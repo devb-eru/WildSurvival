@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public final class ContentBundleService {
-    private static final String PROTOTYPE_ROOT = "content/ws-prototype-r1/";
+    private static final String PROTOTYPE_ROOT = "content/ws-prototype-r1.1/";
     private static final String PRODUCTION_ROOT = "content/ws-content-r2/";
     private final ClassLoader classLoader;
     private ContentBundleValidator.ValidationResult validation;

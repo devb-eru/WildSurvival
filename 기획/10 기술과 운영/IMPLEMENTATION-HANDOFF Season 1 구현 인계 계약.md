@@ -285,6 +285,8 @@ P2 해금 입력은 `non2error`의 실제 GUI에서 성공 문구·원목 잔량
 
 `RAW-NORMALIZATION-LOCAL-001` 구현 후보는 3×3 Craft의 별도 GUI 탭과 11개 `WSN-RAW-*` 버튼을 추가하고, 플레이어 storage 1~35의 PDC 등록 ID 없는 원자재만 서버에서 계획한다. 음식은 Paper의 실제 `FOOD` 데이터 허기값을 바닐라 기준과 비교해 환산한다. `RAW:<거래ID>:<원자재>` 물리 목표 체크포인트를 원자재 차감 전에 저장하고, 실제 차감·플레이어 저장·목표 확인 후 기존 내구 제작 출력 복구를 재사용하되 outbox 타입은 `RAW_NORMALIZED`로 분리한다. 자연 블록은 바닐라 드롭을 남기고 즉시 개인 `WSR` 지급을 없앴다. 자동 Gradle 테스트는 통과했고 `RAW` Test Lab 준비 경로도 있지만, 현 서버는 구 JAR이므로 클라이언트 검증·강제 종료 검증은 아직 없다. 구 프로토타입 레시피 비용과 월드 스폰 환경 보장은 다음 구현 후보로 남아 있으며 현재 인계 상태는 `IMPLEMENTATION_IN_PROGRESS`다.
 
+`DAY1-RECIPE-CANDIDATE-001`은 `ws-prototype-r1` 원본을 변조하지 않은 `ws-prototype-r1.1` 신규 개발 전용 번들이다. 잠금 해시·schema const·manifest·도메인 데이터가 새 revision으로 일치하고, validator는 구 번들과 신 번들을 모두 검증한다. 로더는 새 번들의 동일 19개 조합 중 급조 곡괭이 `WSR-WOOD×1 + WSR-FIBER×1`, 첫 전투 도끼 `WSR-WOOD×1 + WSR-STONE×1`만 Day 1 경로로 사용한다. 이는 로컬 데이터 검증이지 현 서버 배포나 무보정 90초 클라이언트 통과가 아니다. 월드 스폰 시작 사이트 환경 Manifest와 `RAW-E2E`가 선행되어야 한다.
+
 휴대 장치는 최초 사용 또는 배치 시 `portableInstanceId`를 얻는다. P05는 아이템별 런타임 인스턴스로 동시에 가동할 수 있고 충전은 보유자가 가동한 최근접 인스턴스에 적용한다. P06은 스택을 유지하되 배치할 때마다 새 ID를 발급하므로 한 플레이어도 말뚝 3개 이상을 설치할 수 있다. 실제 블록 입력·재시작 복원은 `E2E-55` 전까지 완료로 간주하지 않는다.
 
 `ArenaManifestPolicy`는 활성 P06의 모든 3개 조합을 ID 순서로 검사하고 같은 월드·유한 좌표·Day별 거리 계약을 통과하는 첫 조합과 무게중심을 고른다. 이 결과는 아직 지형 안전 통과 전 `ArenaCandidate`이므로 호출품을 소비하거나 정식 Manifest를 저장하지 않는다.

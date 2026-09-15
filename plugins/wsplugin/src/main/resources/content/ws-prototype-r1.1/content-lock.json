@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contentRevision": "ws-prototype-r1.1",
+  "runType": "PROTOTYPE",
+  "activationPolicy": "DEVELOPMENT_ONLY",
+  "promotionForbidden": true,
+  "manifest": "manifest.json",
+  "manifestSha256": "3eafe2dda6380275e7331f95695ac08459bf95c4ae704393aa3fb9e06d76b689"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "contentRevision": "ws-prototype-r1.1",
+  "activationPolicy": "DEVELOPMENT_ONLY",
+  "runType": "PROTOTYPE",
+  "promotionForbidden": true,
+  "files": [
+    {
+      "path": "schemas/manifest.schema.json",
+      "domain": "schema",
+      "schema": "https://json-schema.org/draft/2020-12/schema",
+      "sha256": "f9e36021eeba9b008948737f7d3e44d674fd8bd104c4288c2903669f93908157"
+    },
+    {
+      "path": "schemas/prototype.schema.json",
+      "domain": "schema",
+      "schema": "https://json-schema.org/draft/2020-12/schema",
+      "sha256": "45b893c3a3aae06fa98da068a1f9e26e76e2996c954390c3567b52596091166e"
+    },
+    {
+      "path": "prototype/prototype-data.json",
+      "domain": "prototype",
+      "schema": "prototype.schema.json",
+      "sha256": "1be1b3a913018e5fe2ca02c98d15e81c379c375b8359fdade7ad0f06c65cdd48"
+    }
+  ]
+}

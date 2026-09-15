@@ -17,6 +17,8 @@ import java.util.Set;
 
 public final class ContentBundleValidator {
     public static final String REVISION = "ws-prototype-r1";
+    public static final String CANDIDATE_REVISION = "ws-prototype-r1.1";
+    private static final Set<String> SUPPORTED_REVISIONS = Set.of(REVISION, CANDIDATE_REVISION);
     private static final Set<Integer> CHECKPOINTS = Set.of(1, 3, 6, 10);
     private final Gson gson = new Gson();
 
@@ -36,7 +38,9 @@ public final class ContentBundleValidator {
             byte[] lockBytes = reader.read("content-lock.json");
             byte[] manifestBytes = reader.read("manifest.json");
             JsonObject lock = JsonParser.parseString(new String(lockBytes, StandardCharsets.UTF_8)).getAsJsonObject();
-            requireExact(lock, "contentRevision", REVISION);
+            String revision = lock.get("contentRevision").getAsString();
+            if (!SUPPORTED_REVISIONS.contains(revision))
+                throw new ContentValidationException("Unsupported prototype revision " + revision);
             requireExact(lock, "runType", "PROTOTYPE");
             requireTrue(lock, "promotionForbidden");
             String expectedManifestHash = lock.get("manifestSha256").getAsString();
@@ -46,7 +50,7 @@ public final class ContentBundleValidator {
             if (manifest == null || manifest.schemaVersion() != 1) {
                 throw new ContentValidationException("manifest schemaVersion must be 1");
             }
-            if (!REVISION.equals(manifest.contentRevision())
+            if (!revision.equals(manifest.contentRevision())
                     || !"DEVELOPMENT_ONLY".equals(manifest.activationPolicy())
                     || !"PROTOTYPE".equals(manifest.runType())
                     || !manifest.promotionForbidden()) {
@@ -66,7 +70,7 @@ public final class ContentBundleValidator {
 
             byte[] data = reader.read("prototype/prototype-data.json");
             PrototypeContent content = gson.fromJson(new String(data, StandardCharsets.UTF_8), PrototypeContent.class);
-            validateContent(content);
+            validateContent(content, revision);
             return new ValidationResult(manifest, content, paths.size() + 2);
         } catch (ContentValidationException exception) {
             throw exception;
@@ -75,8 +79,8 @@ public final class ContentBundleValidator {
         }
     }
 
-    private void validateContent(PrototypeContent content) throws ContentValidationException {
-        if (content == null || content.schemaVersion() != 1 || !REVISION.equals(content.contentRevision())) {
+    private void validateContent(PrototypeContent content, String revision) throws ContentValidationException {
+        if (content == null || content.schemaVersion() != 1 || !revision.equals(content.contentRevision())) {
             throw new ContentValidationException("Prototype data revision mismatch");
         }
         if (!"PROTOTYPE".equals(content.runType()) || !content.promotionForbidden()) {

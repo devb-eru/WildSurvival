@@ -14,6 +14,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 class ContentBundleValidatorTest {
     private static final Path BUNDLE = Path.of("src", "main", "resources", "content", "ws-prototype-r1");
+    private static final Path CANDIDATE = Path.of("src", "main", "resources", "content", "ws-prototype-r1.1");
 
     @Test
     void validatesLockedPrototypeBundle() throws Exception {
@@ -25,6 +26,19 @@ class ContentBundleValidatorTest {
         assertEquals(11, result.content().items().size());
         assertEquals(10, result.content().weapons().size());
         assertEquals(22, result.content().skills().size());
+        assertEquals(19, result.content().recipes().size());
+    }
+
+    @Test
+    void validatesDayOneCandidateWithoutChangingTheLockedBundle() throws Exception {
+        var result = new ContentBundleValidator().validateDirectory(CANDIDATE);
+        assertEquals("ws-prototype-r1.1", result.manifest().contentRevision());
+        var pickaxe = result.content().recipes().stream()
+                .filter(recipe -> "PROTO-RECIPE-CRUDE-PICKAXE".equals(recipe.id())).findFirst().orElseThrow();
+        var axe = result.content().recipes().stream()
+                .filter(recipe -> "PROTO-RECIPE-AXE".equals(recipe.id())).findFirst().orElseThrow();
+        assertEquals(java.util.Map.of("WSR-WOOD", 1, "WSR-FIBER", 1), pickaxe.costs());
+        assertEquals(java.util.Map.of("WSR-WOOD", 1, "WSR-STONE", 1), axe.costs());
         assertEquals(19, result.content().recipes().size());
     }
 
