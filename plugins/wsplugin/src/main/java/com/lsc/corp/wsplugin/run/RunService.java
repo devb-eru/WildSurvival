@@ -89,6 +89,17 @@ public final class RunService {
                 throw new IOException(exception.getMessage(), exception);
             }
             if (current != null && "RUNNING".equals(current.state)) {
+                if ("SEASON_1".equals(current.runType) && current.seasonDay != null
+                        && current.seasonDay.pausedAtEpochMs == 0L) {
+                    long lastActive = current.seasonDay.lastActiveAtEpochMs;
+                    if (lastActive <= 0L) {
+                        lastActive = Instant.now().toEpochMilli();
+                        Bukkit.getLogger().warning("[WildSurvival] Restored legacy Day clock without a saved last-active "
+                                + "timestamp; the prior offline gap cannot be proven paused for run " + current.runId);
+                    }
+                    DayClockPolicy.pause(current.seasonDay, lastActive);
+                    saveLocked();
+                }
                 telemetry.event(current.runId, "RUN_RESTORED", "{\"version\":" + current.version + "}");
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     for (Player player : onlineMembers()) {
@@ -792,6 +803,11 @@ public final class RunService {
     public void shutdown() {
         acceptingCommands.set(false);
         synchronized (serialQueue) {
+            if (loop != null) loop.cleanupUi();
+            if (current != null && "RUNNING".equals(current.state)
+                    && "SEASON_1".equals(current.runType) && current.seasonDay != null) {
+                DayClockPolicy.pause(current.seasonDay, Instant.now().toEpochMilli());
+            }
             if (heartbeat != null) {
                 heartbeat.cancel();
                 heartbeat = null;

@@ -10,6 +10,7 @@ import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.PlayerStatService;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
@@ -88,6 +89,9 @@ public final class PrototypeLoopService implements Listener {
             economy.grantPersonalItem(player, "SURVIVAL-CLOCK", 1);
         }
         beginDay(1);
+        if ("SEASON_1".equals(snapshot.runType)) runs.broadcast(ChatColor.YELLOW
+                + "Day 1 준비: 한 명은 회수함 원자재, 한 명은 원목 4개로 Shift+F → Craft 해금. "
+                + "등록 탭과 3×3으로 급조 곡괭이·돌날 전투 도끼를 만드세요.");
     }
 
     public void restoreWorldObjects() {
@@ -103,12 +107,37 @@ public final class PrototypeLoopService implements Listener {
     }
 
     public void tick() {
-        combat.tick();
-        boss.tick();
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot == null || !"RUNNING".equals(snapshot.state)) return;
+        if ("SEASON_1".equals(snapshot.runType)) {
+            long wallNow = runs.clockNowMillis();
+            boolean activeOnline = runs.onlineMembers().stream().anyMatch(player ->
+                    runs.playerState(player.getUniqueId()).map(state -> "ACTIVE".equals(state.lifeState)).orElse(false));
+            if (!activeOnline) {
+                if (snapshot.seasonDay != null && snapshot.seasonDay.pausedAtEpochMs == 0L) {
+                    runs.mutate(run -> DayClockPolicy.pause(run.seasonDay, wallNow));
+                    telemetry.event(snapshot.runId, "DAY_CLOCK_PAUSED", "{\"day\":" + snapshot.day + "}");
+                }
+                startSite.clearGuidance();
+                return;
+            }
+            if (snapshot.seasonDay != null && snapshot.seasonDay.pausedAtEpochMs > 0L) {
+                long pausedMillis = Math.max(0L, wallNow - snapshot.seasonDay.pausedAtEpochMs);
+                runs.mutate(run -> DayClockPolicy.resume(run.seasonDay, wallNow));
+                runs.broadcast(ChatColor.GREEN + "Day 시계 재개 — 접속자 0명 동안의 "
+                        + pausedMillis / 1000L + "초는 진행되지 않았습니다.");
+                telemetry.event(snapshot.runId, "DAY_CLOCK_RESUMED", "{\"pausedMillis\":"
+                        + pausedMillis + "}");
+            }
+            runs.mutateTransient(run -> run.seasonDay.lastActiveAtEpochMs = wallNow);
+        }
+        combat.tick();
+        boss.tick();
+        startSite.tickGuidance();
+        snapshot = runs.current().orElseThrow();
+        if (!"RUNNING".equals(snapshot.state)) return;
         ProductionContentCatalog.DayEntry day = requireDay(snapshot.day);
-        long now = runs.clockNowMillis();
+        long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
 
         if ("PREPARING".equals(snapshot.seasonDay.state)
                 && now >= snapshot.seasonDay.pressureStartedAtEpochMs) {
@@ -159,11 +188,16 @@ public final class PrototypeLoopService implements Listener {
     }
 
     public void cleanupWorldObjects() {
+        startSite.clearGuidance();
         boss.cleanup();
         economy.removeFacility();
         combat.cleanupCombatEntities();
         graves.cleanup();
         corruptionCenter = null;
+    }
+
+    public void cleanupUi() {
+        startSite.clearGuidance();
     }
 
     private void beginDay(int dayNumber) {
@@ -187,6 +221,7 @@ public final class PrototypeLoopService implements Listener {
                     state.activeEventId = day.eventIds().isEmpty() ? null : day.eventIds().getFirst();
                     state.startedAtEpochMs = now;
                     state.pressureStartedAtEpochMs = pressureAt;
+                    state.lastActiveAtEpochMs = now;
                     state.sequence = before.seasonDay == null ? 1L : before.seasonDay.sequence + 1L;
                     run.seasonDay = state;
                 });

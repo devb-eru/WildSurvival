@@ -186,6 +186,9 @@ public final class RunRepository {
         if (snapshot.reconstructionPartIds == null) snapshot.reconstructionPartIds = new LinkedHashSet<>();
         if (snapshot.discoveryIds == null) snapshot.discoveryIds = new LinkedHashSet<>();
         if (snapshot.seasonDay == null) snapshot.seasonDay = new RunSnapshot.DayState();
+        snapshot.seasonDay.pausedAtEpochMs = Math.max(0L, snapshot.seasonDay.pausedAtEpochMs);
+        snapshot.seasonDay.totalPausedMillis = Math.max(0L, snapshot.seasonDay.totalPausedMillis);
+        snapshot.seasonDay.lastActiveAtEpochMs = Math.max(0L, snapshot.seasonDay.lastActiveAtEpochMs);
         snapshot.seasonDay.day = Math.max(1, Math.min(50, snapshot.day));
         snapshot.seasonDay.dayId = "DAY-%02d".formatted(snapshot.seasonDay.day);
         if (snapshot.seasonDay.state == null || snapshot.seasonDay.state.isBlank()) {

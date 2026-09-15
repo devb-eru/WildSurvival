@@ -86,6 +86,8 @@ public final class RunSnapshot {
         public int equipmentMaxApBonus;
         public long apRegenBlockedUntilEpochMs;
         public long lastDamageAtEpochMs;
+        public long rejoinProtectionUntilEpochMs;
+        public long lastRejoinProtectionAtEpochMs;
         public String mainWeaponId;
         public String mainWeaponInstanceId;
         public String offhandId;
@@ -382,6 +384,11 @@ public final class RunSnapshot {
         public long startedAtEpochMs;
         public long pressureStartedAtEpochMs;
         public long resolvedAtEpochMs;
+        /** Persisted Day-only pause. TEST logical time and active-server research are separate. */
+        public long pausedAtEpochMs;
+        public long totalPausedMillis;
+        /** Updated while a survivor is online and persisted on every run autosave. */
+        public long lastActiveAtEpochMs;
         public long sequence;
         public boolean progressionExpCommitted;
         public boolean activityExpCommitted;

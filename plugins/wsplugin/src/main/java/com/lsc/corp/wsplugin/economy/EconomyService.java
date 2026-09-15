@@ -6,6 +6,7 @@ import com.lsc.corp.wsplugin.content.RecipeTagCatalog;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
@@ -934,7 +935,8 @@ public final class EconomyService implements Listener {
         long now = runs.clockNowMillis();
         long dayStarted = snapshot.seasonDay == null ? snapshot.checkpointStartedAtEpochMs
                 : snapshot.seasonDay.startedAtEpochMs;
-        long elapsedSeconds = Math.max(0L, (now - dayStarted) / 1000L);
+        long elapsedSeconds = snapshot.seasonDay == null ? Math.max(0L, (now - dayStarted) / 1000L)
+                : DayClockPolicy.elapsedSinceStart(snapshot.seasonDay, now) / 1000L;
         long duration = Math.max(60L, plugin.getConfig().getLong("season.day-duration-seconds", 1200L));
         String next = snapshot.day >= 50 ? "최종 목표 단계 · 자동 완료 없음"
                 : "다음 Day까지 최소 " + formatDuration(Math.max(0L, duration - elapsedSeconds));

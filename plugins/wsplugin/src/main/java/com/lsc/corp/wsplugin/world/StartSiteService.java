@@ -2,8 +2,13 @@ package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.HeightMap;
@@ -14,12 +19,17 @@ import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Container;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -42,6 +52,8 @@ public final class StartSiteService implements Listener {
             EntityType.SHEEP, EntityType.CHICKEN, EntityType.RABBIT);
     private final RunService runs;
     private final NamespacedKey crateKey;
+    private final Map<UUID, BossBar> guidanceBars = new HashMap<>();
+    private int guidanceTicks;
 
     public StartSiteService(JavaPlugin plugin, RunService runs) {
         this.runs = runs;
@@ -99,6 +111,80 @@ public final class StartSiteService implements Listener {
         return new Location(world, site.x + 0.5, site.y, site.z + 0.5);
     }
 
+    /** Keeps the shared first-wave route visible even after the one-time chat message scrolls away. */
+    public void tickGuidance() {
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot == null || !"RUNNING".equals(snapshot.state) || !"SEASON_1".equals(snapshot.runType)
+                || snapshot.startSite == null || snapshot.seasonDay == null
+                || snapshot.seasonDay.day != 1 || !"PREPARING".equals(snapshot.seasonDay.state)) {
+            clearGuidance();
+            return;
+        }
+        long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
+        if (now >= snapshot.seasonDay.pressureStartedAtEpochMs) {
+            clearGuidance();
+            return;
+        }
+        if (++guidanceTicks % 20 != 0) return;
+        RunSnapshot.StartSiteState site = snapshot.startSite;
+        boolean cacheNeeded = site.cacheLogs + site.cacheString + site.cacheCobblestone + site.cacheBread > 0;
+        World cacheWorld = cacheNeeded ? Bukkit.getWorld(site.world) : null;
+        Block cache = cacheWorld == null ? null : cacheWorld.getBlockAt(site.cacheX, site.cacheY, site.cacheZ);
+        boolean cacheMissing = cacheNeeded && !isOurCache(cache, snapshot.runId);
+        boolean cacheHasItems = !cacheMissing && cacheNeeded
+                && !((Container) cache.getState()).getInventory().isEmpty();
+        int remaining = StartGuidancePolicy.remainingSeconds(now, snapshot.seasonDay.pressureStartedAtEpochMs);
+        double progress = StartGuidancePolicy.preparationProgress(now,
+                snapshot.seasonDay.startedAtEpochMs, snapshot.seasonDay.pressureStartedAtEpochMs);
+        Set<UUID> active = new HashSet<>();
+        for (Player player : runs.onlineMembers()) {
+            RunSnapshot.PlayerState state = snapshot.players.get(player.getUniqueId().toString());
+            if (state == null || !"ACTIVE".equals(state.lifeState)) continue;
+            active.add(player.getUniqueId());
+            BossBar bar = guidanceBars.computeIfAbsent(player.getUniqueId(), ignored -> {
+                BossBar created = Bukkit.createBossBar("Day 1 준비", BarColor.YELLOW, BarStyle.SEGMENTED_10);
+                created.addPlayer(player);
+                return created;
+            });
+            String title;
+            if (cacheMissing) {
+                title = "Day 1 회수함 이상 · 운영자 확인 필요";
+                bar.setColor(BarColor.RED);
+            } else if (cacheHasItems) {
+                title = "Day 1 회수함 " + StartGuidancePolicy.direction(player.getX(), player.getZ(),
+                        site.cacheX, site.cacheZ) + " "
+                        + StartGuidancePolicy.distanceBlocks(player.getX(), player.getZ(), site.cacheX, site.cacheZ)
+                        + "블록 · 원자재 회수";
+                bar.setColor(BarColor.YELLOW);
+            } else if (!snapshot.craftUnlocked) {
+                title = "Day 1 원목 4개 → Shift+F / Craft 해금";
+                bar.setColor(BarColor.YELLOW);
+            } else {
+                title = "Day 1 원자재 등록 → 곡괭이·전투 도끼 제작";
+                bar.setColor(BarColor.GREEN);
+            }
+            bar.setTitle(title + " · " + remaining + "초");
+            bar.setProgress(progress);
+        }
+        for (UUID playerId : new HashSet<>(guidanceBars.keySet())) {
+            if (!active.contains(playerId)) removeGuidance(playerId);
+        }
+    }
+
+    public void clearGuidance() {
+        for (UUID playerId : new HashSet<>(guidanceBars.keySet())) removeGuidance(playerId);
+    }
+
+    private void removeGuidance(UUID playerId) {
+        BossBar bar = guidanceBars.remove(playerId);
+        if (bar != null) bar.removeAll();
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        removeGuidance(event.getPlayer().getUniqueId());
+    }
+
     public void restoreCache() {
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot == null || snapshot.startSite == null || "TEST".equals(snapshot.runType)) return;
@@ -141,7 +227,11 @@ public final class StartSiteService implements Listener {
         world.save();
         runs.mutateAtomically(run -> run.startSite.cachePlaced = true);
         runs.broadcast(ChatColor.YELLOW + "Day 1 부족 원자재를 담은 야전 회수함: "
-                + site.cacheX + ", " + site.cacheY + ", " + site.cacheZ);
+                + site.cacheX + ", " + site.cacheY + ", " + site.cacheZ
+                + " (시작점에서 " + StartGuidancePolicy.direction(site.x + 0.5, site.z + 0.5,
+                        site.cacheX, site.cacheZ) + " "
+                + StartGuidancePolicy.distanceBlocks(site.x + 0.5, site.z + 0.5,
+                        site.cacheX, site.cacheZ) + "블록)");
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
@@ -181,7 +271,7 @@ public final class StartSiteService implements Listener {
     }
 
     private boolean isOurCache(Block block, String runId) {
-        return block.getType() == Material.BARREL && block.getState() instanceof Container container
+        return block != null && block.getType() == Material.BARREL && block.getState() instanceof Container container
                 && runId.equals(container.getPersistentDataContainer().get(crateKey, PersistentDataType.STRING));
     }
 

@@ -68,6 +68,7 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
@@ -639,6 +640,10 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onVanillaPlayerDamage(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof Player player && runs.isRunningMember(player)) {
+            if (rejoinProtected(player)) {
+                event.setCancelled(true);
+                return;
+            }
             boolean naturalMob = event.getEntity() instanceof LivingEntity living && isNaturalMobTarget(living);
             boolean skillPermit = naturalMob && permittedNaturalMobHits.containsKey(
                     new PlayerMobHitPermit(player.getUniqueId(), event.getEntity().getUniqueId()));
@@ -674,6 +679,11 @@ public final class CombatService implements Listener {
         }
         RunSnapshot.PlayerState playerState = runs.playerState(player.getUniqueId()).orElse(null);
         if (playerState == null) {
+            event.setCancelled(true);
+            return;
+        }
+        if (RejoinProtectionPolicy.active(playerState.rejoinProtectionUntilEpochMs,
+                Instant.now().toEpochMilli())) {
             event.setCancelled(true);
             return;
         }
@@ -884,7 +894,7 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onRestrictedSprint(PlayerToggleSprintEvent event) {
         if (event.isSprinting() && runs.isRunningMember(event.getPlayer())
-                && (isActionRestricted(event.getPlayer()) || hasShortGuard(event.getPlayer()))) {
+                && (isMovementRestricted(event.getPlayer()) || hasShortGuard(event.getPlayer()))) {
             event.setCancelled(true);
             event.getPlayer().setSprinting(false);
         }
@@ -893,7 +903,7 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onRestrictedJump(PlayerJumpEvent event) {
         if (runs.isRunningMember(event.getPlayer())
-                && (isActionRestricted(event.getPlayer()) || hasShortGuard(event.getPlayer()))) {
+                && (isMovementRestricted(event.getPlayer()) || hasShortGuard(event.getPlayer()))) {
             event.setCancelled(true);
         }
     }
@@ -1028,6 +1038,29 @@ public final class CombatService implements Listener {
             executeDodge(player);
             lastSneakAtEpochMs.put(player.getUniqueId(), 0L);
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !"SEASON_1".equals(run.runType) || !runs.isRunningMember(player)) return;
+        RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
+        long now = Instant.now().toEpochMilli();
+        if (state == null || !RejoinProtectionPolicy.canActivate(state.lifeState,
+                state.lastRejoinProtectionAtEpochMs, now)) return;
+        runs.mutate(snapshot -> {
+            RunSnapshot.PlayerState current = snapshot.players.get(player.getUniqueId().toString());
+            current.lastRejoinProtectionAtEpochMs = now;
+            current.rejoinProtectionUntilEpochMs = now + RejoinProtectionPolicy.DURATION_MILLIS;
+        });
+        player.sendMessage(ChatColor.YELLOW + "재접속 안전 시간 5초 — 피해 면역, 전투·아이템·블록 행동 금지, 이동 가능. "
+                + "재발동은 60초 후 가능합니다.");
+        ActionBarService.critical(player, Component.text("재접속 보호 5초 · 안전한 곳으로 이동",
+                NamedTextColor.YELLOW), 80);
+        telemetry.event(run.runId, "REJOIN_PROTECTION_STARTED", "{\"player\":\""
+                + player.getUniqueId() + "\",\"until\":"
+                + (now + RejoinProtectionPolicy.DURATION_MILLIS) + "}");
     }
 
     @EventHandler
@@ -3032,10 +3065,19 @@ public final class CombatService implements Listener {
     }
 
     private boolean isActionRestricted(Player player) {
+        return isMovementRestricted(player) || rejoinProtected(player);
+    }
+
+    private boolean isMovementRestricted(Player player) {
         return runs.playerState(player.getUniqueId())
                 .map(state -> !"ACTIVE".equals(state.lifeState)
                         || Instant.now().toEpochMilli() < state.reviveProtectionUntilEpochMs).orElse(true)
                 || statuses.blocksAllActions(player) || isReviving(player);
+    }
+
+    private boolean rejoinProtected(Player player) {
+        return runs.playerState(player.getUniqueId()).map(state -> RejoinProtectionPolicy.active(
+                state.rejoinProtectionUntilEpochMs, Instant.now().toEpochMilli())).orElse(false);
     }
 
     private static boolean isDowned(String lifeState) {
@@ -3046,6 +3088,8 @@ public final class CombatService implements Listener {
     private void showRestrictedAction(Player player) {
         long now = Instant.now().toEpochMilli();
         String message = isReviving(player) ? "구조 중에는 전투·아이템·블록 행동을 할 수 없습니다."
+                : rejoinProtected(player)
+                ? "재접속 보호 중에는 이동만 가능합니다. 전투·아이템·블록 행동은 5초 뒤 사용하세요."
                 : runs.playerState(player.getUniqueId()).map(state -> now < state.reviveProtectionUntilEpochMs).orElse(false)
                 ? "구조 직후 회복 보호 중에는 공격·아이템·시설 행동을 할 수 없습니다."
                 : statuses.blocksAllActions(player)
