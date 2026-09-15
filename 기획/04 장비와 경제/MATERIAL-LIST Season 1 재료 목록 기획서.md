@@ -9,7 +9,7 @@
 | 적용 범위 | Day 1~50 원장 자원, 가공 부품, 보스 재료, 소각하지 않는 진행 증명 |
 | 상위 기준 | `RES-001`, `CRAFT-001`, `RESOURCE-DATA-D20-001`, `RESOURCE-DATA-D50-001`, `FINAL-DATA-001` |
 | 데이터 리비전 | `material-s1-r2` |
-| 최종 수정일 | 2026-08-24 |
+| 최종 수정일 | 2026-09-15 |
 
 ## 1. 공통 계약
 
@@ -19,6 +19,7 @@
 - 공용 물류고 설치 전 제작은 요청자의 개인 원장과 인벤토리만 사용한다.
 - 공용 물류고 설치 후에도 개인 자원을 자동 입금하지 않는다. GUI에서 명시적으로 입금해야 한다.
 - 원장 1단위와 표시 아이템 스택은 다를 수 있다. 변환은 등록된 대표 Material과 고정 비율만 사용한다.
+- 바닐라 자연 채집은 PDC 없는 원자재 드롭을 남긴다. 원목 4→목재 1 등 등록 단위의 개인 변환은 해금된 Craft GUI의 `RAW-NORMALIZATION-001` 전용 탭에서 명시적으로 실행하며 같은 블록 파괴에 등록 자원을 무상 중복 지급하지 않는다.
 - 보스 진행 증명과 Final 키는 버리기·거래·분해·사망 드롭·난이도 배율 적용을 금지한다.
 
 필수 필드는 `id`, `textKey`, `tier`, `category`, `firstDay`, `ledgerScope`, `unit`, `displayMaterial`, `stackLimit`, `sources`, `sinks`, `fallback`, `codexIndex`다.

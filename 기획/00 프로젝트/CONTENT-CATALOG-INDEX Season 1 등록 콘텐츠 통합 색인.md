@@ -9,7 +9,7 @@
 | 역할 | 모든 생산 콘텐츠 ID의 합계, 소유 문서, 구현 파일과 참조 완결성을 관리하는 단일 색인 |
 | 상위 기준 | `PRODUCTION-DESIGN-GATE-001`, `DOC-AUTHORITY-001`, `DATA-REVISION-002` |
 | 목표 리비전 | `ws-content-r2` |
-| 최종 수정일 | 2026-08-24 |
+| 최종 수정일 | 2026-09-15 |
 
 ## 1. ID 소유권
 
@@ -19,6 +19,7 @@
 | `WSI-*` | 비장비 아이템 | `ITEM-LIST-001` | recipe, loot, codex, skill |
 | `EQL-*`, `EQD20-*`, `EQD50-*` | 장비 템플릿 | `TOOL-LIST-001` | recipe, loot, skill, augment |
 | `WSRCP-*` | 제작·가공 | `RECIPE-LIST-001` | facility, codex, research |
+| `WSN-RAW-*` | Craft GUI 원자재 등록 버튼·거래 | `RAW-NORMALIZATION-001` | material, craft, codex, facility |
 | `ws.*.v1` | 플레이어 스킬 | `SKILL-LIST-001` | equipment, augment, input |
 | `AUG-S/G/P-*` | 개인 증강 | `AUG-LIST-001` | draw, equipment tags |
 | `PAUG-*` | 파티 증강 | `AUG-LIST-002` | party draw, facility, final |
@@ -29,6 +30,8 @@
 | `LOOT-*` | 획득 테이블 | `LOOT-LIST-001` | resource, enemy, event, boss |
 
 ID를 문서 제목, 표시명 또는 와일드카드로 대신하지 않는다. 저장 데이터에 한 번 사용된 ID는 삭제·재사용하지 않고 `enabled:false`와 대체 ID를 기록한다.
+
+`WSN-RAW-*`는 등록 아이템이나 `WSRCP-*` 3×3 제작 레시피가 아니라, 보유 중인 바닐라 원자재를 개인 `WSR-*`로 바꾸는 Craft 하위 GUI 조작 ID다. 따라서 334/335 도감 항목·316 레시피 수량에 더하지 않는다. Day 1~10 고정 버튼 11개와 Day 11+ 특수 노드/사건 획득 범위는 `RAW-NORMALIZATION-001`을 따른다.
 
 ## 2. 2026-08-24 생산 잠금·실행 합계
 
