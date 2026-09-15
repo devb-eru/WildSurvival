@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 
 public final class TestScenarioService {
     public static final List<String> IDS = List.of(
-            "SANDBOX", "GATHER", "CRAFT-UNLOCK", "CRAFT", "COMBAT", "STATUS-BREAK", "AUGMENT",
+            "SANDBOX", "GATHER", "CRAFT-UNLOCK", "CRAFT", "RAW", "COMBAT", "STATUS-BREAK", "AUGMENT",
             "BOSS-PHASE-1", "BOSS-PHASE-2", "DOWNED-REVIVE");
     private final TestLabService lab;
     private final RunService runs;
@@ -59,6 +59,11 @@ public final class TestScenarioService {
             case "CRAFT" -> {
                 economy.prepareCraftTest(player, 50);
                 player.sendMessage(ChatColor.YELLOW + "개인 재료 각 50개와 Craft 해금 상태가 지급됐습니다. 3×3 조합을 확인하세요.");
+            }
+            case "RAW" -> {
+                economy.prepareRawNormalizationTest(player);
+                player.sendMessage(ChatColor.YELLOW
+                        + "Craft 해금·바닐라 원목 12, 실 4, 조약돌 8개가 지급됐습니다. 원자재 등록 탭에서 비율과 재접속 복구를 확인하세요.");
             }
             case "COMBAT" -> {
                 lab.setEquipment(player, "SWORD", true);

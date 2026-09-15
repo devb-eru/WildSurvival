@@ -222,6 +222,8 @@ P2의 관리자 보급 없는 새 회차는 사용자가 정한 오버월드 월
 
 `P2-CRAFT-COMMITTED-KILL-005` **통과**: 수정 JAR의 새 `CRAFT` 시나리오에서 거래 `craft:30a399cb-324b-4f7f-9e96-f0e10de33b4c:84be8f12-adab-4daf-bf6f-79da4363bdc1`가 `COMMITTED`로 멈췄다. 클라이언트는 결과 칸을 클릭했으나 실제 인벤토리 곡괭이 0개로 정정했고, 서버 원장은 목재 47·섬유 48, `pendingRegisteredItems[TOOL-CRUDE-PICKAXE]=1`, `pendingPhysicalItemCounts[REGISTERED:TOOL-CRUDE-PICKAXE]=1`, 시도 1회를 유지했다. 포트 25567의 Java PID 11104와 시작 시각을 재검증한 뒤 종료 훅 없이 중단했다. 같은 JAR의 재기동은 활성 Test Lab을 복원했고, 접속 전에도 같은 거래·잔액·대기 출력·체크포인트가 유지됐다. `non2error` 재접속 뒤 같은 거래 `COMMITTED/시도 1회`, 대기 출력·체크포인트 0, 서버 인벤토리 slot 7의 `TOOL-CRUDE-PICKAXE ×1`, 실제 게임 화면의 곡괭이 1개·목재 47·섬유 48을 확인했다. 이는 `CRAFT` 출력의 `COMMITTED` JVM 중단 복구 증거이며 관리자 보급 없는 Day 1~3와 자연 자원 정규화의 통과를 뜻하지 않는다.
 
+`RAW-NORMALIZATION-LOCAL-001`: Craft 3×3 화면에서 원자재 등록 탭으로 이동해 `WSN-RAW-*` 11개 버튼을 표시하고, storage 1~35의 PDC 등록 ID 없는 바닐라 원자재만 후보로 계산하는 로컬 구현을 추가했다. 예약 거래에 원자재 종류별 물리 목표 수량을 내구 저장하고 실제 차감·`player.saveData()`·목표 확인 뒤 `RAW_NORMALIZED` 이벤트와 개인 등록 자원 1개를 커밋한다. 일반 블록 채집은 바닐라 드롭을 보존하고 자동 `WSR` 지급을 중단하며, `RAW` Test Lab 시나리오는 원목 12·실 4·조약돌 8을 테스트 전용으로 준비한다. 전체 Gradle 테스트는 통과했지만 **접속 중인 격리 서버에는 아직 배포하지 않았고** `RAW-E2E-01~06`는 `OPEN`이다. 일부 원자재의 물리 수량이 예약 목표보다 작아진 거래는 자동 생성·중복 차감 없이 복구 대기로 남긴다. 초기 프로토타입의 구 3×3 비용과 시작 사이트 환경 Manifest가 미반영이므로 `E2E-17/20`도 계속 `OPEN`이다.
+
 ### P3~P7 — 데이터 묶음 확장 규칙
 
 - 새 Day 묶음을 열 때마다 그 구간의 재료, 비장비 아이템, 장비, 레시피, 스킬, 증강, 상태, 적 행동, 엔티티, 시설, 연구, loot를 함께 연다.

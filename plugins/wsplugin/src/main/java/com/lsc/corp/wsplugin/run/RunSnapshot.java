@@ -325,6 +325,9 @@ public final class RunSnapshot {
         public String outputInstanceId;
         public String baseInstanceId;
         public double outputDurabilityRatio = 1.0;
+        /** Raw-normalization only: absolute plain vanilla counts after the reserved physical debit. */
+        public Map<String, Integer> rawInputTargetCounts = new LinkedHashMap<>();
+        public Map<String, Integer> rawInputAmounts = new LinkedHashMap<>();
     }
 
     public static final class LootTransactionState {

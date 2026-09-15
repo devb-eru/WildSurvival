@@ -53,6 +53,8 @@ public final class EconomyService implements Listener {
     private static final int[] INPUTS = {11, 12, 13, 20, 21, 22, 29, 30, 31};
     private static final Set<Integer> INPUT_SET = Set.of(11, 12, 13, 20, 21, 22, 29, 30, 31);
     private static final int RESULT = 24;
+    private static final int RAW_TAB = 47;
+    private static final int[] RAW_BUTTON_SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22};
     private static final String CRAFT_UNLOCK_LOG_CHECKPOINT = "VANILLA:ANY_LOG";
     private static final int[] LEDGER_SLOTS = {
             0, 1, 2, 3, 4, 5, 6, 7, 8,
@@ -68,6 +70,7 @@ public final class EconomyService implements Listener {
     private final EquipmentService equipment;
     private final GrowthService growth;
     private final ItemCodexService codex;
+    private final RawNormalizationService rawNormalization;
     private final NamespacedKey facilityKey;
     private BiPredicate<Player, String> virtualPreflight = (player, outputId) -> true;
     private BiConsumer<Player, String> virtualCommit;
@@ -82,6 +85,7 @@ public final class EconomyService implements Listener {
         this.equipment = equipment;
         this.growth = growth;
         this.codex = codex;
+        this.rawNormalization = new RawNormalizationService(runs, codex);
         this.facilityKey = new NamespacedKey(plugin, "facility_id");
         this.virtualCommit = (player, outputId) -> runs.commitOnce("virtual-output:" + outputId,
                 "VIRTUAL_RECIPE_COMMITTED", "{\"outputId\":\"" + outputId + "\"}",
@@ -117,9 +121,85 @@ public final class EconomyService implements Listener {
                         ChatColor.GRAY + "도감에서 고정 조합법을 확인하세요.")));
         inventory.setItem(23, named(Material.ARROW, ChatColor.GRAY + "→", List.of()));
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
+        inventory.setItem(RAW_TAB, named(Material.CHEST, ChatColor.GOLD + "원자재 등록",
+                List.of(ChatColor.GRAY + "바닐라 원자재를 개인 등록 자원으로 변환합니다.",
+                        ChatColor.GRAY + "보유 재료 차감 · 3×3 장비 제작은 이 화면")));
         for (int slot : INPUTS) inventory.setItem(slot, null);
         player.openInventory(inventory);
         renderCraft(player, inventory);
+    }
+
+    private void openRawNormalization(Player player) {
+        if (!runs.isRunningMember(player) || !runs.current().orElseThrow().craftUnlocked) {
+            player.sendMessage(ChatColor.RED + "Craft 해금 후에 원자재를 등록할 수 있습니다.");
+            return;
+        }
+        RawHolder holder = new RawHolder(player.getUniqueId());
+        Inventory inventory = Bukkit.createInventory(holder, 36, ChatColor.DARK_AQUA + "원자재 등록");
+        inventory.setItem(4, named(Material.CHEST, ChatColor.AQUA + "보유 원자재 → 개인 자원",
+                List.of(ChatColor.GRAY + "slot 1~35의 바닐라 원자재만 차감합니다.",
+                        ChatColor.GRAY + "전투 슬롯 0 · 보조 슬롯은 사용하지 않습니다.")));
+        inventory.setItem(31, named(Material.CRAFTING_TABLE, ChatColor.YELLOW + "3×3 제작으로", List.of()));
+        inventory.setItem(35, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
+        for (int i = 0; i < RAW_BUTTON_SLOTS.length; i++)
+            holder.bySlot.put(RAW_BUTTON_SLOTS[i], RawNormalizationPolicy.definitions().get(i));
+        renderRawNormalization(player, inventory);
+        player.openInventory(inventory);
+    }
+
+    private void renderRawNormalization(Player player, Inventory inventory) {
+        if (!(inventory.getHolder() instanceof RawHolder holder)) return;
+        int day = runs.current().orElseThrow().day;
+        for (var entry : holder.bySlot.entrySet()) {
+            RawNormalizationPolicy.Definition definition = entry.getValue();
+            boolean dayReady = day >= definition.firstDay();
+            RawNormalizationPolicy.Plan plan = dayReady ? rawNormalization.plan(player, definition) : null;
+            Material icon = dayReady ? codex.resourceItem(definition.outputId(), 1).getType() : Material.GRAY_DYE;
+            String cost = definition.food() ? "안전한 음식 허기값 합계 " + definition.requiredValue()
+                    : "바닐라 원자재 " + definition.requiredValue() + "개";
+            inventory.setItem(entry.getKey(), named(icon,
+                    (plan == null ? ChatColor.GRAY : ChatColor.GOLD) + definition.outputId(),
+                    List.of(ChatColor.WHITE + cost + " → 개인 자원 1개",
+                            dayReady ? (plan == null ? ChatColor.RED + "재료 부족" : ChatColor.GREEN + "클릭하여 등록")
+                                    : ChatColor.RED + "Day " + definition.firstDay() + "부터 가능",
+                            ChatColor.DARK_GRAY + definition.id())));
+        }
+    }
+
+    private void normalizeRaw(Player player, RawNormalizationPolicy.Definition definition) {
+        if (rawNormalization.hasPending(player)) {
+            player.sendMessage(ChatColor.YELLOW + "이전 원자재 등록 거래의 복구가 끝나야 합니다.");
+            return;
+        }
+        if (runs.current().orElseThrow().day < definition.firstDay()) {
+            player.sendMessage(ChatColor.RED + "Day " + definition.firstDay() + "부터 등록할 수 있습니다.");
+            return;
+        }
+        RawNormalizationPolicy.Plan plan = rawNormalization.plan(player, definition);
+        if (plan == null) { player.sendMessage(ChatColor.RED + "등록할 원자재가 부족합니다."); return; }
+        if (!canReceiveRawOutput(player, plan)) {
+            player.sendMessage(ChatColor.RED + "등록 자원을 받을 인벤토리 공간이 없습니다.");
+            return;
+        }
+        String transactionId = rawNormalization.reserve(player, plan);
+        if (transactionId == null) return;
+        RunSnapshot.ResourceTransactionState tx = runs.current().orElseThrow().resourceTransactions.get(transactionId);
+        if (!rawNormalization.reconcileInput(player, tx) || !runs.beginResourceTransaction(transactionId)) {
+            player.sendMessage(ChatColor.YELLOW + "원자재가 예약되었습니다. 재접속 시 같은 등록 결과로 재개됩니다.");
+            return;
+        }
+        commitCraftOutput(player, runs.current().orElseThrow().resourceTransactions.get(transactionId));
+    }
+
+    private boolean canReceiveRawOutput(Player player, RawNormalizationPolicy.Plan plan) {
+        ItemStack output = codex.resourceItem(plan.outputId(), 1);
+        for (int slot = 1; slot <= 35; slot++) {
+            ItemStack present = player.getInventory().getItem(slot);
+            if (present == null || present.getType().isAir()) return true;
+            if (present.isSimilar(output) && present.getAmount() < present.getMaxStackSize()) return true;
+            if (plan.takenBySlot().getOrDefault(slot, 0) == present.getAmount()) return true;
+        }
+        return false;
     }
 
     public void openLedger(Player player) {
@@ -192,6 +272,34 @@ public final class EconomyService implements Listener {
         player.saveData();
     }
 
+    public void prepareRawNormalizationTest(Player player) {
+        if (!runs.isTestRun()) throw new IllegalStateException("Test Lab run required");
+        runs.mutate(run -> run.craftUnlocked = true);
+        putRawTest(player, Material.OAK_LOG, 12);
+        putRawTest(player, Material.STRING, 4);
+        putRawTest(player, Material.COBBLESTONE, 8);
+        player.saveData();
+    }
+
+    private void putRawTest(Player player, Material material, int amount) {
+        int remaining = amount;
+        for (int slot = 1; slot <= 35 && remaining > 0; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack == null || stack.getType() != material || codex.itemId(stack) != null) continue;
+            int moved = Math.min(stack.getMaxStackSize() - stack.getAmount(), remaining);
+            stack.setAmount(stack.getAmount() + moved);
+            remaining -= moved;
+        }
+        for (int slot = 1; slot <= 35 && remaining > 0; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (stack != null && !stack.getType().isAir()) continue;
+            int moved = Math.min(material.getMaxStackSize(), remaining);
+            player.getInventory().setItem(slot, new ItemStack(material, moved));
+            remaining -= moved;
+        }
+        if (remaining != 0) throw new IllegalStateException("Test Lab raw inventory full");
+    }
+
     public void restoreFacility() {
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot == null || snapshot.facility == null || !snapshot.facility.active) return;
@@ -255,20 +363,15 @@ public final class EconomyService implements Listener {
         if (!runs.isRunningMember(player)) return;
         RunSnapshot snapshot = runs.current().orElseThrow();
         Material blockMaterial = event.getBlock().getType();
-        // Craft 해금에 필요한 첫 원목 4개는 반드시 바닐라 아이템으로 남긴다.
-        if (!snapshot.craftUnlocked && Tag.LOGS.isTagged(blockMaterial)) return;
-        ProductionContentCatalog.MaterialEntry resource = findResource(blockMaterial, snapshot.day);
+        // Ordinary blocks always keep their vanilla drops. Registered units are only created in Craft.
+        ProductionContentCatalog.MaterialEntry resource = findNaturalResource(blockMaterial, snapshot.day);
         if (resource == null) return;
-        event.setDropItems(false);
-        event.setExpToDrop(0);
         if (!canHarvest(player, resource, blockMaterial)) {
             event.setCancelled(true);
             ActionBarService.notice(player, net.kyori.adventure.text.Component.text(
                     requiredToolMessage(resource), net.kyori.adventure.text.format.NamedTextColor.RED), 40);
             return;
         }
-        int amount = Math.max(1, (int) Math.floor(growth.resourceMultiplier(player)));
-        int personal = codex.grantResource(player, resource.id(), amount);
         String key = "node:" + event.getBlock().getWorld().getUID() + ":" + event.getBlock().getX() + ":"
                 + event.getBlock().getY() + ":" + event.getBlock().getZ();
         int beforeExp = runs.playerState(player.getUniqueId()).map(state -> state.exp).orElse(0);
@@ -277,7 +380,7 @@ public final class EconomyService implements Listener {
         if (activityExp > 0) growth.awardExp(player, activityExp, "node-exp:" + key + ":" + player.getUniqueId());
         int gainedExp = Math.max(0, runs.playerState(player.getUniqueId()).map(state -> state.exp).orElse(beforeExp) - beforeExp);
         ActionBarService.show(player, net.kyori.adventure.text.Component.text(
-                resource.name() + " +" + amount + " · EXP +" + gainedExp + " · 개인 " + personal,
+                "바닐라 원자재 채집 · EXP +" + gainedExp + " · Craft에서 " + resource.name() + " 등록",
                 net.kyori.adventure.text.format.NamedTextColor.GREEN), 45, 25);
     }
 
@@ -361,6 +464,18 @@ public final class EconomyService implements Listener {
             if (id != null) transferLedger(player, id, event.getClick(), holder.page);
             return;
         }
+        if (top.getHolder() instanceof RawHolder holder) {
+            event.setCancelled(true);
+            if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
+            if (event.getRawSlot() == 31) { openCraft(player); return; }
+            if (event.getRawSlot() == 35) { player.closeInventory(); return; }
+            RawNormalizationPolicy.Definition definition = holder.bySlot.get(event.getRawSlot());
+            if (definition != null) {
+                normalizeRaw(player, definition);
+                renderRawNormalization(player, top);
+            }
+            return;
+        }
         if (!(top.getHolder() instanceof CraftHolder holder)) return;
         if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) {
             event.setCancelled(true); return;
@@ -377,6 +492,7 @@ public final class EconomyService implements Listener {
             return;
         }
         if (raw == 49) { event.setCancelled(true); player.closeInventory(); return; }
+        if (raw == RAW_TAB) { event.setCancelled(true); openRawNormalization(player); return; }
         if (raw < top.getSize()) {
             if (!INPUT_SET.contains(raw)) { event.setCancelled(true); return; }
             if (event.getClick() == ClickType.NUMBER_KEY) { event.setCancelled(true); return; }
@@ -389,7 +505,8 @@ public final class EconomyService implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDrag(InventoryDragEvent event) {
         Inventory top = event.getView().getTopInventory();
-        if (top.getHolder() instanceof UnlockHolder || top.getHolder() instanceof LedgerHolder) { event.setCancelled(true); return; }
+        if (top.getHolder() instanceof UnlockHolder || top.getHolder() instanceof LedgerHolder
+                || top.getHolder() instanceof RawHolder) { event.setCancelled(true); return; }
         if (!(top.getHolder() instanceof CraftHolder)) return;
         Set<Integer> topSlots = new HashSet<>();
         for (int raw : event.getRawSlots()) if (raw < top.getSize()) topSlots.add(raw);
@@ -437,6 +554,8 @@ public final class EconomyService implements Listener {
             RunSnapshot.ResourceTransactionState transaction = runs.current().orElseThrow()
                     .resourceTransactions.get(transactionId);
             if (transaction == null) continue;
+            if (transaction.rawInputTargetCounts != null && !transaction.rawInputTargetCounts.isEmpty()
+                    && !rawNormalization.reconcileInput(player, transaction)) continue;
             if ("RESERVED".equals(transaction.state)) {
                 if (!runs.beginResourceTransaction(transactionId)) continue;
                 transaction = runs.current().orElseThrow().resourceTransactions.get(transactionId);
@@ -444,7 +563,8 @@ public final class EconomyService implements Listener {
             if ("PROCESSING".equals(transaction.state)) commitCraftOutput(player, transaction);
             else if ("COMMITTED".equals(transaction.state)) {
                 materializeCommittedCraftOutput(player, transaction);
-                codex.discover(player, transaction.outputId, "CRAFT_RECOVERY");
+                codex.discover(player, transaction.outputId,
+                        transaction.rawInputTargetCounts.isEmpty() ? "CRAFT_RECOVERY" : "RAW_RECOVERY");
             }
         }
     }
@@ -667,8 +787,10 @@ public final class EconomyService implements Listener {
                     transaction.outputInstanceId, transaction.outputDurabilityRatio);
         }
         RunSnapshot.EquipmentInstanceState equipmentOutput = prepared;
+        boolean rawOutput = transaction.rawInputTargetCounts != null && !transaction.rawInputTargetCounts.isEmpty();
         boolean committed = runs.commitResourceTransaction(transaction.transactionId,
-                "CRAFT_COMMITTED", "{\"recipeId\":\"" + transaction.costId
+                rawOutput ? "RAW_NORMALIZED" : "CRAFT_COMMITTED",
+                "{\"recipeId\":\"" + transaction.costId
                         + "\",\"transactionId\":\"" + transaction.transactionId
                         + "\",\"outputSignature\":\"" + transaction.outputSignature + "\"}", run -> {
                     RunSnapshot.ResourceTransactionState candidateTransaction = run.resourceTransactions
@@ -688,7 +810,7 @@ public final class EconomyService implements Listener {
             return false;
         }
         materializeCommittedCraftOutput(player, saved);
-        codex.discover(player, transaction.outputId, "CRAFT");
+        codex.discover(player, transaction.outputId, rawOutput ? "RAW_NORMALIZE" : "CRAFT");
         return true;
     }
 
@@ -903,8 +1025,11 @@ public final class EconomyService implements Listener {
         player.getInventory().setStorageContents(contents);
     }
 
-    private ProductionContentCatalog.MaterialEntry findResource(Material material, int day) {
+    private ProductionContentCatalog.MaterialEntry findNaturalResource(Material material, int day) {
+        Set<String> normalizationIds = RawNormalizationPolicy.definitions().stream()
+                .map(RawNormalizationPolicy.Definition::outputId).collect(java.util.stream.Collectors.toSet());
         return production.materialsById().values().stream()
+                .filter(resource -> normalizationIds.contains(resource.id()))
                 .filter(resource -> "HARVEST".equals(resource.acquisitionKind()) && resource.firstDay() <= day)
                 .filter(resource -> resource.harvestSources().stream().anyMatch(source -> harvestSourceMatches(source, material)))
                 .max(Comparator.comparingInt(ProductionContentCatalog.MaterialEntry::firstDay)
@@ -1014,6 +1139,12 @@ public final class EconomyService implements Listener {
         private String selectedRecipeId;
         private String gridFingerprint = "";
         private CraftHolder(UUID owner) { this.owner = owner; }
+        @Override public Inventory getInventory() { return null; }
+    }
+    private static final class RawHolder implements InventoryHolder {
+        private final UUID owner;
+        private final Map<Integer, RawNormalizationPolicy.Definition> bySlot = new java.util.LinkedHashMap<>();
+        private RawHolder(UUID owner) { this.owner = owner; }
         @Override public Inventory getInventory() { return null; }
     }
     private static final class UnlockHolder implements InventoryHolder {
