@@ -74,6 +74,10 @@ public final class RunService {
         this.personalResourceReconciler = java.util.Objects.requireNonNull(personalResourceReconciler);
     }
 
+    public boolean realPartyEquipmentGrantEnabled() {
+        return plugin.getConfig().getBoolean("test-lab.real-party-equipment-grant", false);
+    }
+
     public void restore() throws IOException {
         synchronized (serialQueue) {
             RunSnapshot season = seasonRepository.load().orElse(null);

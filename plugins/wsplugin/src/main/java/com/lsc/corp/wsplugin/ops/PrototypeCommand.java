@@ -72,6 +72,7 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
                 case "status" -> status(sender);
                 case "augment" -> growth.openPendingPersonalDraw(requirePlayer(sender));
                 case "test" -> testLab.execute(sender, args);
+                case "qa" -> qa(sender, args);
                 default -> help(sender, label);
             }
         } catch (Exception exception) {
@@ -137,6 +138,27 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    private void qa(CommandSender sender, String[] args) {
+        requirePermission(sender, "wildsurvival.test.mutate");
+        if (!runs.realPartyEquipmentGrantEnabled()) {
+            throw new SecurityException("Real-party QA equipment grants are disabled in server config");
+        }
+        if (args.length != 5 || !"equipment".equalsIgnoreCase(args[1]) || !"give".equalsIgnoreCase(args[2])) {
+            throw new IllegalArgumentException("/ws qa equipment give <onlineMember> <equipmentId>");
+        }
+        Player player = Bukkit.getPlayerExact(args[3]);
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        if (!"SEASON_1".equals(snapshot.runType) || !"RUNNING".equals(snapshot.state)
+                || player == null || !runs.isRunningMember(player)) {
+            throw new IllegalStateException("QA equipment grant requires an online active Season 1 member");
+        }
+        equipment.grantEquipment(player, args[4]);
+        telemetry.audit(snapshot.runId, sender.getName(), "qa.equipment.grant",
+                "player=" + player.getUniqueId() + ";equipment=" + args[4].toUpperCase(Locale.ROOT));
+        sender.sendMessage(ChatColor.YELLOW + "QA-only equipment grant recorded for " + player.getName() + ": "
+                + args[4].toUpperCase(Locale.ROOT));
+    }
+
     private void status(CommandSender sender) {
         sender.sendMessage(ChatColor.AQUA + runs.inspect());
         if (sender instanceof Player player) {
@@ -190,19 +212,24 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
         }
     }
 
-    private static void help(CommandSender sender, String label) {
+    private void help(CommandSender sender, String label) {
         sender.sendMessage(ChatColor.GOLD + "WildSurvival Season 1");
         sender.sendMessage(ChatColor.WHITE + "/" + label + " menu | guide | equipment | skills | craft | ledger | status | augment | test");
         if (sender.hasPermission("wildsurvival.season.admin") || sender.hasPermission("wildsurvival.prototype.admin")) {
             sender.sendMessage(ChatColor.GRAY + "/" + label + " season create [players...] | start | inspect | advance | boss");
             sender.sendMessage(ChatColor.GRAY + "/" + label + " season stop <reason> --dry-run|--confirm");
         }
+        if (sender.hasPermission("wildsurvival.test.mutate") && runs.realPartyEquipmentGrantEnabled()) {
+            sender.sendMessage(ChatColor.YELLOW + "/" + label + " qa equipment give <onlineMember> <equipmentId> (QA-only, audited)");
+        }
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            return filter(args[0], List.of("season", "content", "menu", "guide", "equipment", "skills", "craft", "codex", "stats", "settings", "ledger", "status", "augment", "test"));
+            List<String> roots = new ArrayList<>(List.of("season", "content", "menu", "guide", "equipment", "skills", "craft", "codex", "stats", "settings", "ledger", "status", "augment", "test"));
+            if (sender.hasPermission("wildsurvival.test.mutate") && runs.realPartyEquipmentGrantEnabled()) roots.add("qa");
+            return filter(args[0], roots);
         }
         if (args.length >= 2 && "test".equalsIgnoreCase(args[0])) {
             return testLab.complete(sender, args);

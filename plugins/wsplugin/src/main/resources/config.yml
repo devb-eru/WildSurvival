@@ -14,6 +14,7 @@ season:
   day-duration-seconds: 1200
 test-lab:
   enabled: false
+  real-party-equipment-grant: false
   max-snapshots: 20
   virtual-revive-ticks: 60
   default-movement-speed: 0.11
