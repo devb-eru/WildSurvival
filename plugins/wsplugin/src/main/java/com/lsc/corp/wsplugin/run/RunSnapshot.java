@@ -52,7 +52,28 @@ public final class RunSnapshot {
     public Set<String> discoveryIds = new LinkedHashSet<>();
     public FinalState finalObjective = new FinalState();
     public TestState test;
+    public StartSiteState startSite;
     public String endReason;
+
+    public static final class StartSiteState {
+        public String world;
+        public int x;
+        public int y;
+        public int z;
+        public int candidateIndex;
+        public int visibleLogs;
+        public int visibleStone;
+        public int availableFiber;
+        public boolean foodSource;
+        public int cacheX;
+        public int cacheY;
+        public int cacheZ;
+        public int cacheLogs;
+        public int cacheString;
+        public int cacheCobblestone;
+        public int cacheBread;
+        public boolean cachePlaced;
+    }
 
     public static final class PlayerState {
         public String uuid;

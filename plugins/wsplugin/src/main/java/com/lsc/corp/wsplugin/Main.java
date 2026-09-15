@@ -27,6 +27,7 @@ import com.lsc.corp.wsplugin.testlab.TestScenarioService;
 import com.lsc.corp.wsplugin.testlab.VirtualPartyService;
 import com.lsc.corp.wsplugin.tutorial.TutorialService;
 import com.lsc.corp.wsplugin.world.PrototypeLoopService;
+import com.lsc.corp.wsplugin.world.StartSiteService;
 import com.lsc.corp.wsplugin.world.DiscoveryService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
@@ -101,8 +102,9 @@ public final class Main extends JavaPlugin {
                 if (finale.handles(entity)) finale.damage(attacker, entity, damage, breakDamage, executionId);
                 else boss.damage(attacker, entity, damage, breakDamage, executionId);
             });
+            StartSiteService startSite = new StartSiteService(this, runService);
             PrototypeLoopService loop = new PrototypeLoopService(this, runService,
-                    content.productionCatalog(), economy, combat, graves, boss, growth, stats, telemetry);
+                    content.productionCatalog(), economy, combat, graves, boss, growth, stats, telemetry, startSite);
 
             TestLabRepository testLabRepository = new TestLabRepository(getDataFolder().toPath());
             TestLabService testLab = new TestLabService(this, runService, testLabRepository, content.content(),
@@ -114,7 +116,7 @@ public final class Main extends JavaPlugin {
 
             runService.attach(loop, equipment, growth);
             registerListeners(equipment, skills, statuses, combat, graves, economy, facility, ammo, codex, stats, menu, discoveries, story, finale,
-                    research, tutorial, damageNumbers, growth, boss, loop, testLab, virtualParty, testLabGui);
+                    research, tutorial, damageNumbers, growth, boss, loop, startSite, testLab, virtualParty, testLabGui);
 
             PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss, telemetry, testLabCommand, menu);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setExecutor(command);

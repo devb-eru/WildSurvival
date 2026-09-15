@@ -98,6 +98,15 @@ tasks {
         dependsOn(classes)
     }
 
+    register<JavaExec>("validatePrototypeCandidate") {
+        group = "verification"
+        description = "Validates the embedded ws-prototype-r1.1 Day 1 economy candidate."
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("com.lsc.corp.wsplugin.content.ContentValidationCli")
+        args(layout.projectDirectory.dir("src/main/resources/content/ws-prototype-r1.1").asFile.absolutePath)
+        dependsOn(classes)
+    }
+
     register<JavaExec>("validateProductionContent") {
         group = "verification"
         description = "Validates the embedded 70-file ws-content-r2 production catalog bundle."
@@ -119,6 +128,7 @@ tasks {
 
     check {
         dependsOn("validatePrototypeContent")
+        dependsOn("validatePrototypeCandidate")
         dependsOn("validateProductionContent")
         dependsOn("validateCandidateContent")
     }

@@ -25,6 +25,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.potion.PotionEffectType;
@@ -173,6 +174,12 @@ public final class RunService {
             if (online.size() != current.registeredPlayers.size()) {
                 throw new IllegalStateException("All registered players must be online to start");
             }
+            if (!"TEST".equals(current.runType)) for (Player player : online) {
+                String occupied = occupiedStartInventory(player);
+                if (occupied != null) throw new IllegalStateException(player.getName()
+                        + " must empty inventory before starting Season 1: " + occupied);
+            }
+            if (!"TEST".equals(current.runType)) current.startSite = loop.prepareStartSite();
             current.state = "RUNNING";
             current.startedAtEpochMs = clockNowMillisLocked();
             current.checkpointStartedAtEpochMs = current.startedAtEpochMs;
@@ -183,7 +190,20 @@ public final class RunService {
                 player.setExp(0);
                 equipment.syncAuthoritativeEquipment(player);
             }
-            loop.startRunWorld();
+            try {
+                loop.startRunWorld();
+            } catch (RuntimeException startFailure) {
+                current.state = "ABORTED";
+                current.endReason = "START_SITE_FAILED";
+                commitEventLocked("start-failed:" + current.runId, "RUN_ENDED",
+                        "{\"reason\":\"START_SITE_FAILED\"}");
+                saveLocked();
+                throw new IllegalStateException("Season 1 start site failed; run was safely aborted: "
+                        + startFailure.getMessage(), startFailure);
+            }
+            for (Player player : online) captureLocation(current.players.get(player.getUniqueId().toString()),
+                    player.getLocation());
+            saveLocked();
             broadcast(ChatColor.GOLD + "[WildSurvival] Season 1 회차가 시작되었습니다. Day 1");
         }
     }
@@ -931,6 +951,18 @@ public final class RunService {
         state.z = location.getZ();
         state.yaw = location.getYaw();
         state.pitch = location.getPitch();
+    }
+
+    private static String occupiedStartInventory(Player player) {
+        for (int slot = 0; slot <= 35; slot++) {
+            ItemStack item = player.getInventory().getItem(slot);
+            if (item != null && !item.getType().isAir()) return "slot " + slot + " " + item.getType();
+        }
+        ItemStack offhand = player.getInventory().getItemInOffHand();
+        if (offhand != null && !offhand.getType().isAir()) return "offhand " + offhand.getType();
+        for (ItemStack armor : player.getInventory().getArmorContents())
+            if (armor != null && !armor.getType().isAir()) return "armor " + armor.getType();
+        return null;
     }
 
     private static String escape(String value) {

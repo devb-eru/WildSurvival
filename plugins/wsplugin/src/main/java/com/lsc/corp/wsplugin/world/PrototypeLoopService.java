@@ -45,13 +45,14 @@ public final class PrototypeLoopService implements Listener {
     private final GrowthService growth;
     private final PlayerStatService stats;
     private final TelemetryService telemetry;
+    private final StartSiteService startSite;
     private Location corruptionCenter;
     private int tickCounter;
 
     public PrototypeLoopService(JavaPlugin plugin, RunService runs,
                                 ProductionContentCatalog production, EconomyService economy,
                                 CombatService combat, GraveService graves, PrototypeBossService boss, GrowthService growth,
-                                PlayerStatService stats, TelemetryService telemetry) {
+                                PlayerStatService stats, TelemetryService telemetry, StartSiteService startSite) {
         this.plugin = plugin;
         this.runs = runs;
         this.production = production;
@@ -62,10 +63,23 @@ public final class PrototypeLoopService implements Listener {
         this.growth = growth;
         this.stats = stats;
         this.telemetry = telemetry;
+        this.startSite = startSite;
+    }
+
+    public RunSnapshot.StartSiteState prepareStartSite() {
+        return startSite.select();
     }
 
     public void startRunWorld() {
         combat.cleanupForeignCombatEntities();
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        if (!"TEST".equals(snapshot.runType) && snapshot.startSite != null) {
+            Location location = startSite.location(snapshot.startSite);
+            for (Player player : runs.onlineMembers()) {
+                if (!player.teleport(location)) throw new IllegalStateException("Cannot teleport team to shared start site");
+            }
+            startSite.restoreCache();
+        }
         for (Player player : runs.onlineMembers()) {
             player.setGameMode(GameMode.SURVIVAL);
             stats.apply(player);
@@ -77,6 +91,7 @@ public final class PrototypeLoopService implements Listener {
     }
 
     public void restoreWorldObjects() {
+        startSite.restoreCache();
         economy.restoreFacility();
         boss.restore();
         RunSnapshot snapshot = runs.current().orElse(null);

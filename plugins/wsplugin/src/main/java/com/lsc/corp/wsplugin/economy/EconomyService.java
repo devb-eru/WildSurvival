@@ -439,7 +439,7 @@ public final class EconomyService implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onKeyItemDrop(PlayerDropItemEvent event) {
-        if (runs.isMember(event.getPlayer())
+        if (runs.isRunningMember(event.getPlayer())
                 && "SURVIVAL-CLOCK".equals(codex.itemId(event.getItemDrop().getItemStack()))) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(ChatColor.YELLOW + "생존 시계는 버릴 수 없습니다.");
