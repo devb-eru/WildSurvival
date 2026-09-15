@@ -30,6 +30,7 @@ public final class DamageNumberService implements Listener {
     private final RunService runs;
     private final Set<UUID> active = new HashSet<>();
     private final Map<DamageKey, PendingDamage> pending = new HashMap<>();
+    private final Map<DamageKey, Double> scaledVanillaHits = new HashMap<>();
     private final Map<UUID, UUID> victimByDisplay = new HashMap<>();
     private final Map<UUID, ViewerWindow> viewerWindows = new HashMap<>();
 
@@ -47,6 +48,16 @@ public final class DamageNumberService implements Listener {
         if (aggregate.scheduled) return;
         aggregate.scheduled = true;
         Bukkit.getScheduler().runTaskLater(plugin, () -> flush(key), 4L);
+    }
+
+    /** Only the synchronous native hit carrying a custom weapon action gets Season 1 damage units. */
+    public void scaleNextVanillaHit(Player source, LivingEntity victim, double scale) {
+        if (Double.isFinite(scale) && scale > 0.0)
+            scaledVanillaHits.put(new DamageKey(source.getUniqueId(), victim.getUniqueId()), scale);
+    }
+
+    public void clearScaledVanillaHit(Player source, LivingEntity victim) {
+        scaledVanillaHits.remove(new DamageKey(source.getUniqueId(), victim.getUniqueId()));
     }
 
     private void flush(DamageKey key) {
@@ -103,7 +114,11 @@ public final class DamageNumberService implements Listener {
     public void onVanillaDamage(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof LivingEntity victim) || event.getFinalDamage() <= 0.0) return;
         Player source = event.getDamager() instanceof Player player ? player : null;
-        if (source != null && runs.isRunningMember(source)) show(source, victim, event.getFinalDamage());
+        if (source != null && runs.isRunningMember(source)) {
+            Double marked = scaledVanillaHits.remove(new DamageKey(source.getUniqueId(), victim.getUniqueId()));
+            double scale = marked == null ? 1.0 : marked;
+            show(source, victim, event.getFinalDamage() * scale);
+        }
     }
 
     public void cleanup() {
@@ -115,6 +130,7 @@ public final class DamageNumberService implements Listener {
         }
         active.clear();
         pending.clear();
+        scaledVanillaHits.clear();
         victimByDisplay.clear();
         viewerWindows.clear();
     }

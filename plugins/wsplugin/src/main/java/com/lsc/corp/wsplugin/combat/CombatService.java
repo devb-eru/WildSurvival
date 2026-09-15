@@ -45,6 +45,7 @@ import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.Trident;
@@ -130,6 +131,7 @@ public final class CombatService implements Listener {
     private final Map<UUID, EnemyActionState> productionActionStates = new HashMap<>();
     private final Map<UUID, ArmedTestProductionAction> armedTestProductionActions = new HashMap<>();
     private final Map<EnemyHitPermit, EnemyHitContext> permittedEnemyHits = new HashMap<>();
+    private final Map<PlayerMobHitPermit, Double> permittedNaturalMobHits = new HashMap<>();
     private final Map<UUID, QuickUseChannel> quickUseChannels = new HashMap<>();
     private final Map<UUID, ShortGuardPolicy.State> shortGuards = new HashMap<>();
     private final Map<UUID, Long> parryReadyAtTicks = new HashMap<>();
@@ -344,6 +346,7 @@ public final class CombatService implements Listener {
         productionActionStates.clear();
         armedTestProductionActions.clear();
         permittedEnemyHits.clear();
+        permittedNaturalMobHits.clear();
         shortGuards.clear();
         parryReadyAtTicks.clear();
         breakBars.values().forEach(BossBar::removeAll);
@@ -351,7 +354,8 @@ public final class CombatService implements Listener {
     }
 
     public double damageCombatEntity(Player attacker, LivingEntity target, double rawAttack, double breakDamage, String executionId) {
-        if (!isCombatEntity(target)) {
+        boolean registeredEnemy = isCombatEntity(target);
+        if (!registeredEnemy && !isNaturalMobTarget(target)) {
             return 0.0;
         }
         UUID tauntTarget = statuses.tauntTarget(attacker).orElse(null);
@@ -359,7 +363,7 @@ public final class CombatService implements Listener {
             ActionBarService.notice(attacker, Component.text("도발 대상 외에는 공격할 수 없습니다.", NamedTextColor.RED), 24);
             return 0.0;
         }
-        String id = enemyId(target);
+        String id = registeredEnemy ? enemyId(target) : "VANILLA_" + target.getType().name();
         PersistentDataContainer pdc = target.getPersistentDataContainer();
         double defence = Math.max(0.0, pdc.getOrDefault(defenceKey, PersistentDataType.DOUBLE, 0.0)
                 - statuses.strength(target, "ARMOR_BREAK"));
@@ -385,6 +389,7 @@ public final class CombatService implements Listener {
         double finalBreak = Math.max(0.0, breakDamage * growth.breakMultiplier(attacker) * reactive.breakMultiplier()
                 * growth.targetBreakMultiplier(attacker, targetHasDot)
                 * testBreakMultiplier * breakCallMultiplier * (1.0 + equipmentStats.value("BREAK_DAMAGE") / 100.0));
+        if (!registeredEnemy) return damageNaturalMob(attacker, target, finalDamage, executionId);
         if (pdc.getOrDefault(testInvulnerableKey, PersistentDataType.BYTE, (byte) 0) == (byte) 1) {
             finalDamage = 0.0;
             finalBreak = 0.0;
@@ -634,7 +639,12 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onVanillaPlayerDamage(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof Player player && runs.isRunningMember(player)) {
-            event.setCancelled(true);
+            boolean naturalMob = event.getEntity() instanceof LivingEntity living && isNaturalMobTarget(living);
+            boolean skillPermit = naturalMob && permittedNaturalMobHits.containsKey(
+                    new PlayerMobHitPermit(player.getUniqueId(), event.getEntity().getUniqueId()));
+            boolean managedWeapon = equipment.weaponId(player.getInventory().getItemInMainHand()) != null;
+            if (!NaturalMobCombatPolicy.allowNativePlayerHit(naturalMob, inCombatStance(player),
+                    managedWeapon, skillPermit)) event.setCancelled(true);
         }
         if (event.getDamager() instanceof Arrow arrow && arrow.getPersistentDataContainer().has(projectileOwnerKey, PersistentDataType.STRING)) {
             event.setCancelled(true);
@@ -645,6 +655,15 @@ public final class CombatService implements Listener {
         if (event.getEntity() instanceof Player victim && event.getDamager() instanceof Player attacker
                 && runs.isMember(victim) && runs.isMember(attacker)) {
             event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onNaturalMobHitReceipt(EntityDamageByEntityEvent event) {
+        if (event.getDamager() instanceof Player player && event.getEntity() instanceof LivingEntity target) {
+            PlayerMobHitPermit permit = new PlayerMobHitPermit(player.getUniqueId(), target.getUniqueId());
+            if (permittedNaturalMobHits.containsKey(permit))
+                permittedNaturalMobHits.put(permit, Math.max(0.0, event.getFinalDamage()));
         }
     }
 
@@ -686,6 +705,12 @@ public final class CombatService implements Listener {
                             byEntity.getDamager() instanceof Projectile ? List.of("PROJECTILE") : List.of("MELEE"),
                             List.of(), "VANILLA_COMBAT_ENTITY");
                 }
+            } else if (naturalMobAttacker(byEntity) instanceof LivingEntity natural) {
+                combatAttacker = natural;
+                markCombatAction(player);
+                hitContext = new EnemyHitContext(event.getDamage() * PLAYER_HP_SCALE, 0.0,
+                        byEntity.getDamager() instanceof Projectile ? List.of("PROJECTILE") : List.of("MELEE"),
+                        List.of(), "VANILLA_" + natural.getType().name());
             }
         }
         if (runs.isTestRun() && playerState != null) {
@@ -1039,7 +1064,7 @@ public final class CombatService implements Listener {
         if (player == null) {
             return;
         }
-        if (event.getHitEntity() instanceof LivingEntity target && isCombatEntity(target)) {
+        if (event.getHitEntity() instanceof LivingEntity target && isPlayerAttackTarget(target)) {
             PrototypeContent.WeaponDefinition weapon = contentWeapon(player, weaponId);
             damageCombatEntity(player, target, 100.0 * weapon.attackCoefficients().get(0), weapon.breakDamage().get(0),
                     "projectile:" + projectile.getUniqueId());
@@ -1920,7 +1945,7 @@ public final class CombatService implements Listener {
             entity.setGravity(false);
             entity.setVelocity(delta.normalize().multiply(1.2));
             for (Entity nearby : entity.getNearbyEntities(1.2, 1.2, 1.2)) {
-                if (nearby instanceof LivingEntity target && isCombatEntity(target)
+                if (nearby instanceof LivingEntity target && isPlayerAttackTarget(target)
                         && tridentHitCooldown.getOrDefault(target.getUniqueId(), 0L) < now) {
                     tridentHitCooldown.put(target.getUniqueId(), now + 3000L);
                     damageCombatEntity(player, target, 75.0, 60.0,
@@ -2577,7 +2602,8 @@ public final class CombatService implements Listener {
         Location origin = player.getEyeLocation();
         Vector facing = origin.getDirection().normalize();
         double minimumDot = Math.cos(Math.toRadians(arcDegrees / 2.0));
-        Predicate<Entity> eligible = entity -> entity instanceof LivingEntity living && living != player && isCombatEntity(living);
+        Predicate<Entity> eligible = entity -> entity instanceof LivingEntity living && living != player
+                && isPlayerAttackTarget(living);
         return player.getWorld().getNearbyEntities(origin, range, range, range, eligible).stream()
                 .map(entity -> (LivingEntity) entity)
                 .filter(entity -> {
@@ -2592,7 +2618,7 @@ public final class CombatService implements Listener {
 
     private java.util.Optional<LivingEntity> nearestTarget(Player player, double range) {
         RayTraceResult result = player.getWorld().rayTraceEntities(player.getEyeLocation(), player.getEyeLocation().getDirection(),
-                range, 0.8, entity -> entity instanceof LivingEntity living && isCombatEntity(living));
+                range, 0.8, entity -> entity instanceof LivingEntity living && isPlayerAttackTarget(living));
         return result != null && result.getHitEntity() instanceof LivingEntity living
                 && player.hasLineOfSight(living) ? java.util.Optional.of(living) : java.util.Optional.empty();
     }
@@ -2657,6 +2683,36 @@ public final class CombatService implements Listener {
         String runId = pdc.get(enemyRunIdKey, PersistentDataType.STRING);
         return pdc.has(enemyIdKey, PersistentDataType.STRING)
                 && runs.current().map(run -> run.runId.equals(runId)).orElse(false);
+    }
+
+    private boolean isNaturalMobTarget(Entity entity) {
+        return entity instanceof Mob && entity.isValid() && !entity.isDead()
+                && !entity.getPersistentDataContainer().has(enemyIdKey, PersistentDataType.STRING);
+    }
+
+    private boolean isPlayerAttackTarget(Entity entity) {
+        return isCombatEntity(entity) || isNaturalMobTarget(entity);
+    }
+
+    private double damageNaturalMob(Player attacker, LivingEntity target, double rawDamage, String executionId) {
+        double nativeDamage = NaturalMobCombatPolicy.vanillaDamage(rawDamage);
+        if (nativeDamage <= 0.0) return 0.0;
+        PlayerMobHitPermit permit = new PlayerMobHitPermit(attacker.getUniqueId(), target.getUniqueId());
+        permittedNaturalMobHits.put(permit, -1.0);
+        if (damageNumbers != null) damageNumbers.scaleNextVanillaHit(attacker, target, PLAYER_HP_SCALE);
+        try {
+            // A real native damage event preserves vanilla armor, drops and kill attribution.
+            target.damage(nativeDamage, attacker);
+            double applied = Math.max(0.0, permittedNaturalMobHits.getOrDefault(permit, -1.0));
+            if (applied > 0.0) telemetry.event(runs.current().orElseThrow().runId, "COMBAT_RESULT",
+                    "{\"executionId\":\"" + executionId + "\",\"targetId\":\"VANILLA_"
+                            + target.getType().name() + "\",\"damage\":" + round(applied * PLAYER_HP_SCALE)
+                            + ",\"nativeDamage\":" + round(applied) + "}");
+            return applied * PLAYER_HP_SCALE;
+        } finally {
+            permittedNaturalMobHits.remove(permit);
+            if (damageNumbers != null) damageNumbers.clearScaledVanillaHit(attacker, target);
+        }
     }
 
     private String enemyId(Entity entity) {
@@ -2922,6 +2978,13 @@ public final class CombatService implements Listener {
         return null;
     }
 
+    private Entity naturalMobAttacker(EntityDamageByEntityEvent event) {
+        if (isNaturalMobTarget(event.getDamager())) return event.getDamager();
+        if (event.getDamager() instanceof Projectile projectile
+                && projectile.getShooter() instanceof Entity shooter && isNaturalMobTarget(shooter)) return shooter;
+        return null;
+    }
+
     private PrototypeContent.EnemyDefinition contentEnemy(String id) {
         return content.enemy(id);
     }
@@ -3184,7 +3247,7 @@ public final class CombatService implements Listener {
         for (int pulse = 1; pulse <= pulses; pulse++) {
             int sequence = pulse;
             Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (target.isValid() && !target.isDead() && isCombatEntity(target)) {
+                if (target.isValid() && !target.isDead() && isPlayerAttackTarget(target)) {
                     damageCombatEntity(attacker, target, rawDamage, 0.0,
                             "dot:" + skill.id() + ":" + target.getUniqueId() + ":" + sequence);
                 }
@@ -3374,6 +3437,7 @@ public final class CombatService implements Listener {
                                              boolean restoreAi) { }
 
     private record EnemyHitPermit(UUID enemyUuid, UUID playerUuid) { }
+    private record PlayerMobHitPermit(UUID playerUuid, UUID mobUuid) { }
 
     private static final class EnemyHitContext {
         private final double rawDamage;

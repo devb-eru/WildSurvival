@@ -53,7 +53,7 @@ public final class SkillLoadoutService implements Listener {
         if (state == null) return null;
         String id = state.weaponSkillLoadouts.getOrDefault(weaponId, Map.of()).get(slot);
         if (id == null) return null;
-        PrototypeContent.SkillDefinition skill = runtimeSkills.get(id);
+        PrototypeContent.SkillDefinition skill = SkillLoadoutPolicy.lookup(runtimeSkills, id);
         if (skill == null) return null;
         return skill.weaponIds().contains(weaponId) ? skill : null;
     }
@@ -63,12 +63,12 @@ public final class SkillLoadoutService implements Listener {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
         if (state == null || state.commonSkillLoadout == null) return null;
         String id = state.commonSkillLoadout.get(slot);
-        ProductionContentCatalog.SkillEntry entry = production.skillsById().get(id);
-        return entry != null && entry.commonActive() ? runtimeSkills.get(id) : null;
+        ProductionContentCatalog.SkillEntry entry = SkillLoadoutPolicy.lookup(production.skillsById(), id);
+        return entry != null && entry.commonActive() ? SkillLoadoutPolicy.lookup(runtimeSkills, id) : null;
     }
 
     public int cooldownTicks(String skillId) {
-        ProductionContentCatalog.SkillEntry entry = production.skillsById().get(skillId);
+        ProductionContentCatalog.SkillEntry entry = SkillLoadoutPolicy.lookup(production.skillsById(), skillId);
         return entry == null ? 0 : entry.cooldownTicks();
     }
 
@@ -79,7 +79,7 @@ public final class SkillLoadoutService implements Listener {
     }
 
     public String consumableId(String skillId) {
-        ProductionContentCatalog.SkillEntry entry = production.skillsById().get(skillId);
+        ProductionContentCatalog.SkillEntry entry = SkillLoadoutPolicy.lookup(production.skillsById(), skillId);
         return entry == null ? "" : entry.consumableId();
     }
 
@@ -225,16 +225,17 @@ public final class SkillLoadoutService implements Listener {
         String[] inputs = {"R", "Shift+L", "Shift+R / F"};
         for (int i = 0; i < EQUIPPED.length; i++) {
             String skillId = loadout.get(i + 1);
-            inventory.setItem(EQUIPPED[i], skillId == null
+            PrototypeContent.SkillDefinition skill = SkillLoadoutPolicy.lookup(runtimeSkills, skillId);
+            inventory.setItem(EQUIPPED[i], skill == null
                     ? named(Material.BARRIER, ChatColor.RED + "W" + (i + 1) + " 비어 있음", List.of(ChatColor.GRAY + inputs[i]))
-                    : skillIcon(runtimeSkills.get(skillId), ChatColor.GREEN + "W" + (i + 1) + " " + runtimeSkills.get(skillId).name(),
+                    : skillIcon(skill, ChatColor.GREEN + "W" + (i + 1) + " " + skill.name(),
                             List.of(ChatColor.GRAY + "입력: " + inputs[i], ChatColor.YELLOW + "장착됨 · 클릭하면 해제"),
                             state.detailedTooltips, true));
         }
         Map<Integer, String> commonLoadout = state.commonSkillLoadout == null ? Map.of() : state.commonSkillLoadout;
         for (int i = 0; i < COMMON_EQUIPPED.length; i++) {
             String skillId = commonLoadout.get(i + 1);
-            PrototypeContent.SkillDefinition skill = runtimeSkills.get(skillId);
+            PrototypeContent.SkillDefinition skill = SkillLoadoutPolicy.lookup(runtimeSkills, skillId);
             inventory.setItem(COMMON_EQUIPPED[i], skill == null
                     ? named(Material.BARRIER, ChatColor.RED + "C" + (i + 1) + " 비어 있음",
                     List.of(ChatColor.GRAY + "입력: Shift+" + (i + 2)))
