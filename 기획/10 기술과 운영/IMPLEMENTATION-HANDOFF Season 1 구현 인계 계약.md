@@ -293,6 +293,8 @@ P2 해금 입력은 `non2error`의 실제 GUI에서 성공 문구·원목 잔량
 
 `RAW-START-DEPLOY-001`: 격리 서버 25567에서 온라인 0명 확인·정상 종료 뒤 Test Lab 폴더와 구 JAR을 `ops-backups/deploy-2026-09-15-2036`에 해시 검증해 백업했다. 새 JAR SHA-256 `A6D2DA6D50D2AD006793A001F0E7809BE062E035C94D0900FA6965605D2D587F`는 중지된 서버의 정확히 한 플러그인 파일에 배포·대조했고, Paper는 wsplugin 하나와 기존 활성 Test Lab 회차를 정상 복원했다. `.\gradlew.bat check`는 원본/신규 프로토타입 각 5파일·19조합과 r2 70파일·334도감·315조합, r2.1 70파일·335도감·316조합 및 전체 자동 테스트를 통과했다. 실클라이언트 `RAW` 시나리오·물리 차감/등록·거래 3중 중단점 및 Season 1 무보정 시작은 아직 검증 전이므로 전체 상태는 `IMPLEMENTATION_IN_PROGRESS`다.
 
+`RAW-CLIENT-PREP-001`은 재배포 뒤 `non2error` 접속과 `/ws test scenario run RAW` 명령 실행을 서버에서 확인했고, 실제 플레이어 Inventory NBT에는 OAK_LOG×12(slot 1), STRING×4(slot 2), COBBLESTONE×8(slot 3)가 존재한다. 이 단계는 테스트 입력 준비만 확인한 것이며 Craft/원자재 탭 UI와 `WSN-RAW-*` 클릭 뒤 실제 자원 수량은 아직 사용자 증거를 기다린다.
+
 휴대 장치는 최초 사용 또는 배치 시 `portableInstanceId`를 얻는다. P05는 아이템별 런타임 인스턴스로 동시에 가동할 수 있고 충전은 보유자가 가동한 최근접 인스턴스에 적용한다. P06은 스택을 유지하되 배치할 때마다 새 ID를 발급하므로 한 플레이어도 말뚝 3개 이상을 설치할 수 있다. 실제 블록 입력·재시작 복원은 `E2E-55` 전까지 완료로 간주하지 않는다.
 
 `ArenaManifestPolicy`는 활성 P06의 모든 3개 조합을 ID 순서로 검사하고 같은 월드·유한 좌표·Day별 거리 계약을 통과하는 첫 조합과 무게중심을 고른다. 이 결과는 아직 지형 안전 통과 전 `ArenaCandidate`이므로 호출품을 소비하거나 정식 Manifest를 저장하지 않는다.
