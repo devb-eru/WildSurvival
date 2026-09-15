@@ -429,8 +429,21 @@ public final class TestLabService implements Listener {
         }
         view.put("transactionId", transaction.transactionId);
         view.put("state", transaction.state);
+        view.put("transactionKind", transaction.transactionKind);
+        view.put("reservationAttempt", transaction.reservationAttempt);
         view.put("recipeId", transaction.costId);
         view.put("reservedResources", transaction.reservedResources);
+        view.put("rawInputAmounts", transaction.rawInputAmounts);
+        view.put("rawInputTargetCounts", transaction.rawInputTargetCounts);
+        RunSnapshot.PlayerState owner = runs.playerState(actor.getUniqueId()).orElse(null);
+        Map<String, Integer> pendingRawInputs = new LinkedHashMap<>();
+        if (owner != null && owner.pendingPhysicalItemCounts != null) {
+            String prefix = "RAW:" + transaction.transactionId + ":";
+            owner.pendingPhysicalItemCounts.forEach((checkpoint, target) -> {
+                if (checkpoint.startsWith(prefix)) pendingRawInputs.put(checkpoint.substring(prefix.length()), target);
+            });
+        }
+        view.put("pendingRawInputs", pendingRawInputs);
         view.put("inputSignature", transaction.inputSignature);
         view.put("outputSignature", transaction.outputSignature);
         view.put("output", transaction.outputType + ":" + transaction.outputId
