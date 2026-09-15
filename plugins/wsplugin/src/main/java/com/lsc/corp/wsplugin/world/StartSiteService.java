@@ -108,7 +108,19 @@ public final class StartSiteService implements Listener {
         if (world == null) throw new IllegalStateException("Start-cache world missing: " + site.world);
         Block block = world.getBlockAt(site.cacheX, site.cacheY, site.cacheZ);
         if (isOurCache(block, snapshot.runId)) {
-            if (!site.cachePlaced) runs.mutateAtomically(run -> run.startSite.cachePlaced = true);
+            if (!site.cachePlaced) {
+                Container existing = (Container) block.getState();
+                if (!hasExpectedContent(existing, site)) {
+                    if (!existing.getInventory().isEmpty())
+                        throw new IllegalStateException("Start cache has partial contents before durable placement");
+                    fillSnapshot(existing, site);
+                    existing.update(true, false);
+                    if (!hasExpectedContent((Container) block.getState(), site))
+                        throw new IllegalStateException("Start cache contents did not materialize after recovery");
+                    world.save();
+                }
+                runs.mutateAtomically(run -> run.startSite.cachePlaced = true);
+            }
             return;
         }
         if (site.cachePlaced) {
@@ -120,12 +132,12 @@ public final class StartSiteService implements Listener {
         block.setType(Material.BARREL, false);
         if (!(block.getState() instanceof Container container))
             throw new IllegalStateException("Start cache did not become a container");
-        container.getInventory().setItem(0, stack(Material.OAK_LOG, site.cacheLogs));
-        container.getInventory().setItem(1, stack(Material.STRING, site.cacheString));
-        container.getInventory().setItem(2, stack(Material.COBBLESTONE, site.cacheCobblestone));
-        container.getInventory().setItem(3, stack(Material.BREAD, site.cacheBread));
+        fillSnapshot(container, site);
         container.getPersistentDataContainer().set(crateKey, PersistentDataType.STRING, snapshot.runId);
         container.update(true, false);
+        if (!isOurCache(block, snapshot.runId)
+                || !hasExpectedContent((Container) block.getState(), site))
+            throw new IllegalStateException("Start cache contents did not materialize after placement");
         world.save();
         runs.mutateAtomically(run -> run.startSite.cachePlaced = true);
         runs.broadcast(ChatColor.YELLOW + "Day 1 부족 원자재를 담은 야전 회수함: "
@@ -144,6 +156,28 @@ public final class StartSiteService implements Listener {
 
     private static ItemStack stack(Material material, int quantity) {
         return quantity <= 0 ? null : new ItemStack(material, quantity);
+    }
+
+    private static void fillSnapshot(Container container, RunSnapshot.StartSiteState site) {
+        container.getSnapshotInventory().setItem(0, stack(Material.OAK_LOG, site.cacheLogs));
+        container.getSnapshotInventory().setItem(1, stack(Material.STRING, site.cacheString));
+        container.getSnapshotInventory().setItem(2, stack(Material.COBBLESTONE, site.cacheCobblestone));
+        container.getSnapshotInventory().setItem(3, stack(Material.BREAD, site.cacheBread));
+    }
+
+    private static boolean hasExpectedContent(Container container, RunSnapshot.StartSiteState site) {
+        ItemStack[] expected = {stack(Material.OAK_LOG, site.cacheLogs),
+                stack(Material.STRING, site.cacheString), stack(Material.COBBLESTONE, site.cacheCobblestone),
+                stack(Material.BREAD, site.cacheBread)};
+        for (int slot = 0; slot < container.getInventory().getSize(); slot++) {
+            ItemStack actual = container.getInventory().getItem(slot);
+            ItemStack wanted = slot < expected.length ? expected[slot] : null;
+            if (wanted == null) {
+                if (actual != null && !actual.getType().isAir()) return false;
+            } else if (actual == null || actual.getAmount() != wanted.getAmount()
+                    || !actual.isSimilar(wanted)) return false;
+        }
+        return true;
     }
 
     private boolean isOurCache(Block block, String runId) {
