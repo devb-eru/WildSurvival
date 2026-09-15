@@ -218,6 +218,8 @@ P2의 관리자 보급 없는 새 회차는 사용자가 정한 오버월드 월
 
 `P2-CRAFT-COMMITTED-REDEPLOY-004`: 구 빌드의 Test Lab 자료를 `test-lab-1789449833233.json`으로 export하고 `non2error`의 로그아웃 로그를 확인했다. 격리 서버를 정상 `stop`한 뒤 기존 JAR SHA-256 `2C13E408A44C7217011F821276F16FF02DD77859AD373ACF54602643752020FE`를 `wsplugin-old-2C13E408.jar`로 백업했다. 정지된 격리 서버의 플러그인 한 파일을 후보 SHA-256 `80CDD6EF44E1E275BAB0BD393326B1F15632419877EB2F2934D0D96281FA31C6`로 교체·대조하고 Paper 26.1.2-74를 재기동했다. 플러그인 1개 로드, 기존 활성 Test Lab 회차 복원, 70개 콘텐츠 파일·334개 도감·21개 상태 로드와 정상 기동을 확인했다. 새 빌드의 `COMMITTED` 실물 보류와 JVM 중단 후 재접속 수량은 아직 실클라이언트 검증 전이다.
 
+`P2-CRAFT-COMMITTED-KILL-005` **통과**: 수정 JAR의 새 `CRAFT` 시나리오에서 거래 `craft:30a399cb-324b-4f7f-9e96-f0e10de33b4c:84be8f12-adab-4daf-bf6f-79da4363bdc1`가 `COMMITTED`로 멈췄다. 클라이언트는 결과 칸을 클릭했으나 실제 인벤토리 곡괭이 0개로 정정했고, 서버 원장은 목재 47·섬유 48, `pendingRegisteredItems[TOOL-CRUDE-PICKAXE]=1`, `pendingPhysicalItemCounts[REGISTERED:TOOL-CRUDE-PICKAXE]=1`, 시도 1회를 유지했다. 포트 25567의 Java PID 11104와 시작 시각을 재검증한 뒤 종료 훅 없이 중단했다. 같은 JAR의 재기동은 활성 Test Lab을 복원했고, 접속 전에도 같은 거래·잔액·대기 출력·체크포인트가 유지됐다. `non2error` 재접속 뒤 같은 거래 `COMMITTED/시도 1회`, 대기 출력·체크포인트 0, 서버 인벤토리 slot 7의 `TOOL-CRUDE-PICKAXE ×1`, 실제 게임 화면의 곡괭이 1개·목재 47·섬유 48을 확인했다. 이는 `CRAFT` 출력의 `COMMITTED` JVM 중단 복구 증거이며 관리자 보급 없는 Day 1~3와 자연 자원 정규화의 통과를 뜻하지 않는다.
+
 ### P3~P7 — 데이터 묶음 확장 규칙
 
 - 새 Day 묶음을 열 때마다 그 구간의 재료, 비장비 아이템, 장비, 레시피, 스킬, 증강, 상태, 적 행동, 엔티티, 시설, 연구, loot를 함께 연다.
