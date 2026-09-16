@@ -1,0 +1,108 @@
+package com.lsc.corp.wsplugin.world;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.lsc.corp.wsplugin.content.ProductionBundleValidator;
+import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
+import com.lsc.corp.wsplugin.run.RunRepository;
+import com.lsc.corp.wsplugin.run.RunSnapshot;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class EarlyPressurePolicyTest {
+    private static ProductionContentCatalog content;
+    @TempDir Path tempDirectory;
+
+    @BeforeAll
+    static void loadContent() throws Exception {
+        content = new ProductionBundleValidator().validateDirectory(
+                Path.of("src/main/resources/content/ws-content-r2")).catalog();
+    }
+
+    @Test
+    void twoPlayerRowsMatchEventDataPursuitTimesCompositionAndBudget() {
+        var day1 = EarlyPressurePolicy.plan(1, 2, content.enemiesById());
+        assertEquals(6, day1.budget());
+        assertEquals(List.of(0, 45), day1.waves().stream().map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
+        assertEquals(List.of("EN-D1-01", "EN-D1-01", "EN-D1-02"), day1.waves().getFirst().enemyIds());
+        assertEquals(List.of("EN-D1-01", "EN-D1-02", "EN-D1-02"), day1.waves().getLast().enemyIds());
+        var day2 = EarlyPressurePolicy.plan(2, 2, content.enemiesById());
+        assertEquals(8, day2.budget());
+        assertEquals(List.of(0, 45), day2.waves().stream().map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
+        assertEquals(List.of("EN-D1-01", "EN-D1-01", "EN-D1-02", "EN-D2-01"),
+                day2.waves().getFirst().enemyIds());
+        assertEquals(List.of("EN-D1-01", "EN-D2-01"), day2.waves().getLast().enemyIds());
+        var day3 = EarlyPressurePolicy.plan(3, 2, content.enemiesById());
+        assertEquals(10, day3.budget());
+        assertEquals(List.of(0, 32, 66), day3.waves().stream().map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
+        assertEquals(List.of("EN-D1-01", "EN-D2-01"), day3.waves().getLast().enemyIds());
+    }
+
+    @Test
+    void allPartySizesSpendExactBudgetWithoutExtraEliteOrUnsupportedEnemy() {
+        for (int day = 1; day <= 3; day++) {
+            for (int size = 1; size <= 4; size++) {
+                var plan = EarlyPressurePolicy.plan(day, size, content.enemiesById());
+                int spent = plan.flattenedEnemyIds().stream()
+                        .mapToInt(id -> content.enemiesById().get(id).budgetCost()).sum();
+                assertEquals(plan.budget(), spent, "Day " + day + " party " + size);
+                assertTrue(plan.waves().stream().allMatch(wave -> wave.offsetSeconds() <= 82));
+                assertTrue(plan.flattenedEnemyIds().stream().allMatch(content.enemiesById()::containsKey));
+            }
+        }
+        assertEquals(List.of(6, 8, 10), java.util.stream.IntStream.rangeClosed(1, 3)
+                .map(day -> EarlyPressurePolicy.plan(day, 2, content.enemiesById()).budget()).boxed().toList());
+        assertEquals(List.of(10, 13, 16), java.util.stream.IntStream.rangeClosed(1, 3)
+                .map(day -> EarlyPressurePolicy.plan(day, 4, content.enemiesById()).budget()).boxed().toList());
+    }
+
+    @Test
+    void aLateWaveAndLockedTwoPlayerBudgetSurviveAnOfflineDayPause() throws Exception {
+        var plan = EarlyPressurePolicy.plan(1, 2, content.enemiesById());
+        RunSnapshot run = new RunSnapshot();
+        run.runId = "s1-early-pressure-save";
+        run.contentRevision = "ws-content-r2";
+        run.state = "RUNNING";
+        run.seasonDay.day = 1;
+        run.seasonDay.lockedPressurePartySize = 2;
+        run.seasonDay.lockedThreatBudget3 = plan.budget();
+        run.seasonDay.lastActiveAtEpochMs = 20_000L;
+        RunSnapshot.EncounterState encounter = new RunSnapshot.EncounterState();
+        encounter.encounterId = "DAY-1-ENCOUNTER";
+        encounter.day = 1;
+        encounter.startedAtEpochMs = 10_000L;
+        encounter.pressureMode = plan.mode();
+        encounter.plannedEnemyIds.addAll(plan.flattenedEnemyIds());
+        encounter.scheduledWaveEnds.addAll(List.of(3, 6));
+        encounter.scheduledWaveOffsetsSeconds.addAll(List.of(0, 45));
+        encounter.nextEnemyIndex = 3;
+        encounter.waveIndex = 1;
+        encounter.telegraphedWaveIndices.add(0);
+        encounter.defeatedSpawnSlots.add(1);
+        encounter.waveReleaseNotBeforeEpochMs = 55_000L;
+        run.encounters.put(encounter.encounterId, encounter);
+        DayClockPolicy.pause(run.seasonDay, 20_000L);
+        RunRepository.season1(tempDirectory).save(run);
+
+        RunSnapshot restored = RunRepository.season1(tempDirectory).load().orElseThrow();
+        assertEquals(2, restored.seasonDay.lockedPressurePartySize);
+        assertEquals(6, restored.seasonDay.lockedThreatBudget3);
+        var late = restored.encounters.get("DAY-1-ENCOUNTER");
+        assertEquals(List.of(3, 6), late.scheduledWaveEnds);
+        assertEquals(List.of(0, 45), late.scheduledWaveOffsetsSeconds);
+        assertEquals(3, late.nextEnemyIndex);
+        assertEquals(1, late.waveIndex);
+        assertTrue(late.defeatedSpawnSlots.contains(1));
+        assertEquals(55_000L, late.waveReleaseNotBeforeEpochMs);
+        assertEquals(20_000L, DayClockPolicy.effectiveNow(restored.seasonDay, 3_620_000L));
+        DayClockPolicy.resume(restored.seasonDay, 3_620_000L);
+        assertEquals(54_000L, DayClockPolicy.effectiveNow(restored.seasonDay, 3_654_000L));
+        assertEquals(55_000L, late.startedAtEpochMs
+                + late.scheduledWaveOffsetsSeconds.get(1) * 1000L);
+    }
+}

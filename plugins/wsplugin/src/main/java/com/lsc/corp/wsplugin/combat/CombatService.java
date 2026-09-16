@@ -104,6 +104,8 @@ public final class CombatService implements Listener {
     private final StatusService statuses;
     private final NamespacedKey enemyIdKey;
     private final NamespacedKey enemyRunIdKey;
+    private final NamespacedKey pressureEncounterKey;
+    private final NamespacedKey pressureSlotKey;
     private final NamespacedKey customHpKey;
     private final NamespacedKey customMaxHpKey;
     private final NamespacedKey defenceKey;
@@ -163,6 +165,8 @@ public final class CombatService implements Listener {
         this.statuses = statuses;
         this.enemyIdKey = new NamespacedKey(plugin, "enemy_id");
         this.enemyRunIdKey = new NamespacedKey(plugin, "enemy_run_id");
+        this.pressureEncounterKey = new NamespacedKey(plugin, "pressure_encounter");
+        this.pressureSlotKey = new NamespacedKey(plugin, "pressure_spawn_slot");
         this.customHpKey = new NamespacedKey(plugin, "custom_hp");
         this.customMaxHpKey = new NamespacedKey(plugin, "custom_max_hp");
         this.defenceKey = new NamespacedKey(plugin, "defence");
@@ -230,6 +234,11 @@ public final class CombatService implements Listener {
     }
 
     public LivingEntity spawnProductionEnemy(String rawId, Location location, double combatScale) {
+        return spawnProductionEnemy(rawId, location, combatScale, null, -1);
+    }
+
+    public LivingEntity spawnProductionEnemy(String rawId, Location location, double combatScale,
+                                             String encounterId, int spawnSlot) {
         String id = rawId.toUpperCase(java.util.Locale.ROOT);
         ProductionContentCatalog.EnemyEntry definition = production.enemiesById().get(id);
         if (definition == null) throw new IllegalArgumentException("Unknown production enemy " + rawId);
@@ -244,6 +253,10 @@ public final class CombatService implements Listener {
         LivingEntity entity = (LivingEntity) location.getWorld().spawnEntity(location, type);
         tagCombatEntity(entity, definition.id(), definition.baseHp() * scale,
                 definition.defence(), definition.breakMax() * Math.max(0.5, scale));
+        if (encounterId != null && !encounterId.isBlank() && spawnSlot >= 0) {
+            entity.getPersistentDataContainer().set(pressureEncounterKey, PersistentDataType.STRING, encounterId);
+            entity.getPersistentDataContainer().set(pressureSlotKey, PersistentDataType.INTEGER, spawnSlot);
+        }
         entity.setCustomName(ChatColor.RED + definition.name() + ChatColor.GRAY + " [" + definition.role() + "]");
         entity.setCustomNameVisible(true);
         entity.setRemoveWhenFarAway(false);
@@ -1116,6 +1129,7 @@ public final class CombatService implements Listener {
         if (isCombatEntity(event.getEntity())) {
             event.getDrops().clear();
             event.setDroppedExp(0);
+            recordPressureDefeat(event.getEntity());
         }
     }
 
@@ -2560,17 +2574,20 @@ public final class CombatService implements Listener {
     private void defeatEnemy(Player attacker, LivingEntity target, String enemyId) {
         UUID entityId = target.getUniqueId();
         ProductionContentCatalog.EnemyEntry productionEnemy = production.enemiesById().get(enemyId);
+        boolean pressureEnemy = target.getPersistentDataContainer().has(pressureEncounterKey,
+                PersistentDataType.STRING);
         if (productionEnemy != null) {
             List<Player> contributors = productionContributors(entityId, attacker);
-            if (productionEnemy.rewardsPlayers()) {
+            if (!pressureEnemy && productionEnemy.rewardsPlayers()) {
                 productionLootHandler.reward("enemy:" + entityId, productionEnemy, contributors);
             }
-            if (productionEnemy.activityExp() > 0) {
+            if (!pressureEnemy && productionEnemy.activityExp() > 0) {
                 for (Player contributor : contributors) {
                     growth.awardExp(contributor, productionEnemy.activityExp(),
                             "enemy-exp:" + entityId + ":" + contributor.getUniqueId());
                 }
             }
+            if (pressureEnemy) recordPressureDefeat(target);
             runs.commitOnce("enemy-defeat:" + entityId, "ENEMY_DEFEATED",
                     "{\"enemyId\":\"" + enemyId + "\",\"contributors\":" + contributors.size() + "}", run -> { });
         }
@@ -2592,6 +2609,16 @@ public final class CombatService implements Listener {
         for (Player member : runs.onlineMembers()) {
             growth.awardExp(member, definition.activityExp(), "enemy-exp:" + entityId + ":" + member.getUniqueId());
         }
+    }
+
+    private void recordPressureDefeat(LivingEntity entity) {
+        String encounterId = entity.getPersistentDataContainer().get(pressureEncounterKey,
+                PersistentDataType.STRING);
+        Integer slot = entity.getPersistentDataContainer().get(pressureSlotKey, PersistentDataType.INTEGER);
+        if (encounterId == null || slot == null || slot < 0) return;
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !run.encounters.containsKey(encounterId)) return;
+        runs.mutateAtomically(snapshot -> snapshot.encounters.get(encounterId).defeatedSpawnSlots.add(slot));
     }
 
     private void applyWeaponStatus(Player attacker, LivingEntity target, PrototypeContent.WeaponDefinition weapon, int stage,

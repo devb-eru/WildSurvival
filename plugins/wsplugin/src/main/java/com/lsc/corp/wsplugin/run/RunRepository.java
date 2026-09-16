@@ -220,6 +220,11 @@ public final class RunRepository {
         if (snapshot.finalObjective.confirmationUuids == null) snapshot.finalObjective.confirmationUuids = new LinkedHashSet<>();
         for (RunSnapshot.EncounterState encounter : snapshot.encounters.values()) {
             if (encounter.plannedEnemyIds == null) encounter.plannedEnemyIds = new ArrayList<>();
+            if (encounter.scheduledWaveEnds == null) encounter.scheduledWaveEnds = new ArrayList<>();
+            if (encounter.scheduledWaveOffsetsSeconds == null) encounter.scheduledWaveOffsetsSeconds = new ArrayList<>();
+            if (encounter.telegraphedWaveIndices == null) encounter.telegraphedWaveIndices = new LinkedHashSet<>();
+            if (encounter.defeatedSpawnSlots == null) encounter.defeatedSpawnSlots = new LinkedHashSet<>();
+            if (encounter.pressureMode == null) encounter.pressureMode = "";
             if (encounter.spawnedEntityUuids == null) encounter.spawnedEntityUuids = new LinkedHashSet<>();
             if (encounter.participantUuids == null) encounter.participantUuids = new LinkedHashSet<>();
         }

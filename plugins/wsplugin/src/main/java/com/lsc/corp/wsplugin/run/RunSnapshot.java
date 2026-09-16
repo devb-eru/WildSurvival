@@ -378,6 +378,8 @@ public final class RunSnapshot {
         public String state = "PREPARING";
         public String lockedBudgetProfileId = "STD-BALANCED";
         public int lockedThreatBudget3;
+        /** Locked when Day begins; losses cannot discount an already planned pressure. */
+        public int lockedPressurePartySize;
         public List<Integer> lockedResourceBudgets = new ArrayList<>();
         public List<String> eventQueue = new ArrayList<>();
         public String activeEventId;
@@ -389,6 +391,8 @@ public final class RunSnapshot {
         public long totalPausedMillis;
         /** Updated while a survivor is online and persisted on every run autosave. */
         public long lastActiveAtEpochMs;
+        /** The t0 pressure cue can occur while the Day is still PREPARING. */
+        public boolean firstPressureTelegraphed;
         public long sequence;
         public boolean progressionExpCommitted;
         public boolean activityExpCommitted;
@@ -405,6 +409,14 @@ public final class RunSnapshot {
         public int waveIndex;
         public int waveCount;
         public List<String> plannedEnemyIds = new ArrayList<>();
+        /** End-exclusive flattened enemy indices, one per scheduled pressure wave. */
+        public List<Integer> scheduledWaveEnds = new ArrayList<>();
+        public List<Integer> scheduledWaveOffsetsSeconds = new ArrayList<>();
+        public Set<Integer> telegraphedWaveIndices = new LinkedHashSet<>();
+        public Set<Integer> defeatedSpawnSlots = new LinkedHashSet<>();
+        /** Logical Day time: a late warning still reserves two full seconds before release. */
+        public long waveReleaseNotBeforeEpochMs;
+        public String pressureMode = "";
         public int nextEnemyIndex;
         public Set<String> spawnedEntityUuids = new LinkedHashSet<>();
         public Set<String> participantUuids = new LinkedHashSet<>();

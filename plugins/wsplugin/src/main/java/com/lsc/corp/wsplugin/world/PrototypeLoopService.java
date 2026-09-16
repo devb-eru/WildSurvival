@@ -140,6 +140,21 @@ public final class PrototypeLoopService implements Listener {
         long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
 
         if ("PREPARING".equals(snapshot.seasonDay.state)
+                && "SEASON_1".equals(snapshot.runType) && EarlyPressurePolicy.authoritativeDay(day.day())
+                && !snapshot.seasonDay.firstPressureTelegraphed
+                && now >= snapshot.seasonDay.pressureStartedAtEpochMs - 2000L) {
+            pressureCue(1, 0);
+            runs.mutate(run -> {
+                run.seasonDay.firstPressureTelegraphed = true;
+                if (now > run.seasonDay.pressureStartedAtEpochMs - 2000L) {
+                    run.seasonDay.pressureStartedAtEpochMs = Math.max(
+                            run.seasonDay.pressureStartedAtEpochMs, now + 2000L);
+                }
+            });
+            snapshot = runs.current().orElseThrow();
+        }
+
+        if ("PREPARING".equals(snapshot.seasonDay.state)
                 && now >= snapshot.seasonDay.pressureStartedAtEpochMs) {
             startPressure(day);
             snapshot = runs.current().orElseThrow();
@@ -184,7 +199,9 @@ public final class PrototypeLoopService implements Listener {
         if (snapshot.boss != null && "ACTIVE".equals(snapshot.boss.state)) return true;
         return snapshot.encounters.values().stream().anyMatch(encounter -> encounter.day == snapshot.day
                 && Set.of("ACTIVE", "SPAWNING").contains(encounter.state)
-                && !encounter.spawnedEntityUuids.isEmpty()) || combat.hasActiveEnemies();
+                && (!encounter.spawnedEntityUuids.isEmpty()
+                || (!encounter.scheduledWaveEnds.isEmpty()
+                && encounter.waveIndex < encounter.scheduledWaveEnds.size()))) || combat.hasActiveEnemies();
     }
 
     public void cleanupWorldObjects() {
@@ -203,7 +220,10 @@ public final class PrototypeLoopService implements Listener {
     private void beginDay(int dayNumber) {
         ProductionContentCatalog.DayEntry day = requireDay(dayNumber);
         RunSnapshot before = runs.current().orElseThrow();
-        int threat = SeasonDayPolicy.threatForParty(day, production.eventsById(), runs.effectivePartySize());
+        int lockedPartySize = runs.effectivePartySize();
+        int threat = "SEASON_1".equals(before.runType) && EarlyPressurePolicy.authoritativeDay(dayNumber)
+                ? EarlyPressurePolicy.plan(dayNumber, lockedPartySize, production.enemiesById()).budget()
+                : SeasonDayPolicy.threatForParty(day, production.eventsById(), lockedPartySize);
         long now = runs.clockNowMillis();
         long pressureAt = now + preparationMillis(dayNumber);
         boolean committed = runs.commitOnce("season-day-start:" + dayNumber, "DAY_STARTED",
@@ -216,6 +236,7 @@ public final class PrototypeLoopService implements Listener {
                     state.state = "PREPARING";
                     state.lockedBudgetProfileId = "STD-BALANCED";
                     state.lockedThreatBudget3 = threat;
+                    state.lockedPressurePartySize = lockedPartySize;
                     state.lockedResourceBudgets.addAll(day.resourceBudgetTotals());
                     state.eventQueue.addAll(day.eventIds());
                     state.activeEventId = day.eventIds().isEmpty() ? null : day.eventIds().getFirst();
@@ -254,9 +275,22 @@ public final class PrototypeLoopService implements Listener {
             return;
         }
         String encounterId = "DAY-" + day.day() + "-ENCOUNTER";
-        List<String> plan = SeasonDayPolicy.enemyPlan(production.enemiesById(), day.day(),
-                snapshot.seasonDay.lockedThreatBudget3, snapshot.seed);
-        int cap = SeasonDayPolicy.activeCap(day.day(), runs.effectivePartySize());
+        EarlyPressurePolicy.Plan earlyPlan = "SEASON_1".equals(snapshot.runType)
+                && EarlyPressurePolicy.authoritativeDay(day.day())
+                ? EarlyPressurePolicy.plan(day.day(), snapshot.seasonDay.lockedPressurePartySize > 0
+                ? snapshot.seasonDay.lockedPressurePartySize : runs.effectivePartySize(),
+                production.enemiesById()) : null;
+        int pressurePartySize = earlyPlan == null ? runs.effectivePartySize()
+                : snapshot.seasonDay.lockedPressurePartySize > 0
+                ? snapshot.seasonDay.lockedPressurePartySize : runs.effectivePartySize();
+        if (earlyPlan != null && snapshot.seasonDay.lockedPressurePartySize == 0) {
+            runs.mutate(run -> run.seasonDay.lockedPressurePartySize = pressurePartySize);
+        }
+        List<String> plan = earlyPlan == null
+                ? SeasonDayPolicy.enemyPlan(production.enemiesById(), day.day(),
+                snapshot.seasonDay.lockedThreatBudget3, snapshot.seed)
+                : earlyPlan.flattenedEnemyIds();
+        int cap = SeasonDayPolicy.activeCap(day.day(), pressurePartySize);
         runs.commitOnce("encounter-plan:day" + day.day(), "ENCOUNTER_PLANNED",
                 "{\"day\":" + day.day() + ",\"count\":" + plan.size() + "}", run -> {
                     RunSnapshot.EncounterState encounter = new RunSnapshot.EncounterState();
@@ -268,8 +302,19 @@ public final class PrototypeLoopService implements Listener {
                     encounter.budgetProfileId = run.seasonDay.lockedBudgetProfileId;
                     encounter.threatBudget = run.seasonDay.lockedThreatBudget3;
                     encounter.plannedEnemyIds.addAll(plan);
-                    encounter.waveCount = (plan.size() + cap - 1) / cap;
-                    encounter.startedAtEpochMs = runs.clockNowMillis();
+                    if (earlyPlan != null) {
+                        int boundary = 0;
+                        for (EarlyPressurePolicy.Wave wave : earlyPlan.waves()) {
+                            boundary += wave.enemyIds().size();
+                            encounter.scheduledWaveEnds.add(boundary);
+                            encounter.scheduledWaveOffsetsSeconds.add(wave.offsetSeconds());
+                        }
+                        encounter.pressureMode = earlyPlan.mode();
+                        if (run.seasonDay.firstPressureTelegraphed) encounter.telegraphedWaveIndices.add(0);
+                    }
+                    encounter.waveCount = earlyPlan == null ? (plan.size() + cap - 1) / cap
+                            : earlyPlan.waves().size();
+                    encounter.startedAtEpochMs = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
                     run.encounters.put(encounterId, encounter);
                     run.seasonDay.state = "PRESSURE";
                 });
@@ -291,8 +336,13 @@ public final class PrototypeLoopService implements Listener {
             });
             encounter = runs.current().orElseThrow().encounters.get(encounterId);
         }
+        int cap = SeasonDayPolicy.activeCap(day.day(), encounter.scheduledWaveEnds.isEmpty()
+                ? runs.effectivePartySize() : Math.max(1, snapshot.seasonDay.lockedPressurePartySize));
+        if (!encounter.scheduledWaveEnds.isEmpty()) {
+            tickScheduledWave(encounterId, encounter, cap, snapshot.seasonDay);
+            return;
+        }
         if (!encounter.spawnedEntityUuids.isEmpty()) return;
-        int cap = SeasonDayPolicy.activeCap(day.day(), runs.effectivePartySize());
         if (encounter.nextEnemyIndex < encounter.plannedEnemyIds.size()) {
             spawnNextWave(encounterId, cap);
             return;
@@ -301,12 +351,61 @@ public final class PrototypeLoopService implements Listener {
         resolveEncounter(encounterId, day);
     }
 
+    private void tickScheduledWave(String encounterId, RunSnapshot.EncounterState encounter, int cap,
+                                   RunSnapshot.DayState dayState) {
+        if (encounter.waveIndex < encounter.scheduledWaveEnds.size()) {
+            int wave = encounter.waveIndex;
+            long now = DayClockPolicy.effectiveNow(dayState, runs.clockNowMillis());
+            long scheduledAt = encounter.startedAtEpochMs
+                    + encounter.scheduledWaveOffsetsSeconds.get(wave) * 1000L;
+            if (!encounter.telegraphedWaveIndices.contains(wave) && now >= scheduledAt - 2000L) {
+                pressureCue(wave + 1, encounter.scheduledWaveOffsetsSeconds.get(wave));
+                runs.mutate(run -> {
+                    RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+                    stored.telegraphedWaveIndices.add(wave);
+                    stored.waveReleaseNotBeforeEpochMs = Math.max(scheduledAt, now + 2000L);
+                });
+                return;
+            }
+            if (now < Math.max(scheduledAt, encounter.waveReleaseNotBeforeEpochMs)) return;
+            int incoming = encounter.scheduledWaveEnds.get(wave) - encounter.nextEnemyIndex;
+            if (encounter.spawnedEntityUuids.size() + incoming > cap && now < scheduledAt + 10000L) return;
+            spawnNextWave(encounterId, cap);
+            return;
+        }
+        if (!encounter.spawnedEntityUuids.isEmpty() || combat.hasActiveEnemies()) return;
+        resolveEncounter(encounterId, requireDay(encounter.day));
+    }
+
+    private void pressureCue(int waveNumber, int offsetSeconds) {
+        double angle = Math.PI / 4.0 + (waveNumber - 1) * Math.PI / 2.0;
+        int dx = (int) Math.round(Math.cos(angle) * 20.0);
+        int dz = (int) Math.round(Math.sin(angle) * 20.0);
+        String arrow = switch ((waveNumber - 1) % 4) {
+            case 0 -> "↘";
+            case 1 -> "↙";
+            case 2 -> "↖";
+            default -> "↗";
+        };
+        for (Player player : runs.onlineMembers()) {
+            player.playSound(player.getLocation().clone().add(dx, 0, dz), Sound.ENTITY_ZOMBIE_AMBIENT,
+                    1.1f, 0.7f);
+            ActionBarService.critical(player, Component.text(arrow + " 공세 " + waveNumber
+                    + " 접근 · 2초 후", NamedTextColor.RED), 40);
+        }
+        telemetry.event(runs.current().orElseThrow().runId, "PRESSURE_WAVE_TELEGRAPHED",
+                "{\"wave\":" + waveNumber + ",\"offsetSeconds\":" + offsetSeconds + "}");
+    }
+
     private void spawnNextWave(String encounterId, int cap) {
         RunSnapshot snapshot = runs.current().orElseThrow();
         RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
-        if (encounter == null || !encounter.spawnedEntityUuids.isEmpty()) return;
+        if (encounter == null || (encounter.scheduledWaveEnds.isEmpty()
+                && !encounter.spawnedEntityUuids.isEmpty())) return;
         int from = encounter.nextEnemyIndex;
-        int to = Math.min(encounter.plannedEnemyIds.size(), from + cap);
+        int to = encounter.scheduledWaveEnds.isEmpty()
+                ? Math.min(encounter.plannedEnemyIds.size(), from + cap)
+                : encounter.scheduledWaveEnds.get(encounter.waveIndex);
         if (from >= to) return;
         List<String> spawned = new ArrayList<>();
         List<Player> members = runs.onlineMembers();
@@ -314,8 +413,10 @@ public final class PrototypeLoopService implements Listener {
         for (int index = from; index < to; index++) {
             String enemyId = encounter.plannedEnemyIds.get(index);
             Player anchor = members.get((index - from) % members.size());
-            Location location = encounterLocation(anchor, index - from, to - from);
-            LivingEntity entity = combat.spawnProductionEnemy(enemyId, location, 1.0);
+            Location location = encounter.scheduledWaveEnds.isEmpty()
+                    ? encounterLocation(anchor, index - from, to - from)
+                    : scheduledEncounterLocation(anchor, index - from, to - from, encounter.waveIndex);
+            LivingEntity entity = combat.spawnProductionEnemy(enemyId, location, 1.0, encounterId, index);
             spawned.add(entity.getUniqueId().toString());
         }
         runs.mutate(run -> {
@@ -323,6 +424,7 @@ public final class PrototypeLoopService implements Listener {
             stored.spawnedEntityUuids.addAll(spawned);
             stored.nextEnemyIndex = to;
             stored.waveIndex++;
+            stored.waveReleaseNotBeforeEpochMs = 0L;
             stored.state = "ACTIVE";
         });
         runs.broadcast(ChatColor.RED + "[공세 " + (encounter.waveIndex + 1) + "/" + encounter.waveCount
@@ -409,6 +511,16 @@ public final class PrototypeLoopService implements Listener {
         int radius = plugin.getConfig().getInt("season.spawn-radius",
                 plugin.getConfig().getInt("prototype.spawn-radius", 10));
         Location result = anchor.getLocation().clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+        result.setY(result.getWorld().getHighestBlockYAt(result) + 1.0);
+        return result;
+    }
+
+    private Location scheduledEncounterLocation(Player anchor, int index, int count, int waveIndex) {
+        double sector = Math.PI / 4.0 + waveIndex * Math.PI / 2.0;
+        double spread = (index - (count - 1) / 2.0) * Math.PI / 18.0;
+        double angle = sector + spread;
+        Location result = anchor.getLocation().clone().add(Math.cos(angle) * 20.0, 0,
+                Math.sin(angle) * 20.0);
         result.setY(result.getWorld().getHighestBlockYAt(result) + 1.0);
         return result;
     }
