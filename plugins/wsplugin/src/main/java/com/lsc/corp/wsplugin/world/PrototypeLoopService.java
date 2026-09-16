@@ -370,7 +370,7 @@ public final class PrototypeLoopService implements Listener {
                 && logicalNow >= snapshot.seasonDay.pressureEndsAtEpochMs) {
             if (encounter.nextEnemyIndex >= encounter.plannedEnemyIds.size()
                     && encounter.spawnedEntityUuids.isEmpty()
-                    && allIssuedPressureSlotsDefeated(encounter)) resolveEncounter(encounterId, day);
+                    && PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) resolveEncounter(encounterId, day);
             else closePressureWithResidual(encounterId, day);
             return;
         }
@@ -385,7 +385,7 @@ public final class PrototypeLoopService implements Listener {
             spawnNextWave(encounterId, cap);
             return;
         }
-        if (combat.hasActiveEnemies() || !allIssuedPressureSlotsDefeated(encounter)) return;
+        if (combat.hasActiveEnemies() || !PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) return;
         resolveEncounter(encounterId, day);
     }
 
@@ -412,7 +412,7 @@ public final class PrototypeLoopService implements Listener {
             return;
         }
         if (!encounter.spawnedEntityUuids.isEmpty()) return;
-        if (!allIssuedPressureSlotsDefeated(encounter)) return;
+        if (!PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) return;
         resolveEncounter(encounterId, requireDay(encounter.day));
     }
 
@@ -463,7 +463,8 @@ public final class PrototypeLoopService implements Listener {
                     int incoming = encounter.scheduledWaveEnds.isEmpty()
                             ? Math.min(cap, encounter.plannedEnemyIds.size() - encounter.nextEnemyIndex)
                             : encounter.scheduledWaveEnds.get(encounter.waveIndex) - encounter.nextEnemyIndex;
-                    if (active + incoming <= cap) {
+                    if (PressureResidualPolicy.canReleaseCarriedWave(
+                            run.seasonDay.state, active, incoming, cap)) {
                         long logicalNow = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
                         if (encounter.waveReleaseNotBeforeEpochMs == 0L
                                 || encounter.waveReleaseNotBeforeEpochMs < run.seasonDay.pressureStartedAtEpochMs) {
@@ -477,8 +478,7 @@ public final class PrototypeLoopService implements Listener {
                 }
                 continue;
             }
-            if (!live.isEmpty() || !encounter.unspawnedResidualSlots.isEmpty()
-                    || !allIssuedPressureSlotsDefeated(encounter)) continue;
+            if (!PressureResidualPolicy.readyForReward(encounter, !live.isEmpty())) continue;
             ProductionContentCatalog.DayEntry day = requireDay(encounter.day);
             boolean committed = runs.commitOnce("residual-reward:day" + day.day(), "PRESSURE_RESIDUAL_RESOLVED",
                     "{\"day\":" + day.day() + "}", snapshot -> {
@@ -511,14 +511,6 @@ public final class PrototypeLoopService implements Listener {
         }
         telemetry.event(runs.current().orElseThrow().runId, "PRESSURE_WAVE_TELEGRAPHED",
                 "{\"wave\":" + waveNumber + ",\"offsetSeconds\":" + offsetSeconds + "}");
-    }
-
-    private boolean allIssuedPressureSlotsDefeated(RunSnapshot.EncounterState encounter) {
-        if (encounter.scheduledWaveEnds.isEmpty()) return true;
-        for (int index = 0; index < encounter.nextEnemyIndex; index++) {
-            if (!encounter.defeatedSpawnSlots.contains(index)) return false;
-        }
-        return true;
     }
 
     private void spawnNextWave(String encounterId, int cap) {
