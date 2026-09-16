@@ -7,9 +7,11 @@ prototype:
   spawn-radius: 10
   autosave-ticks: 100
 season:
-  day-1-grace-seconds: 90
   spawn-radius: 10
   autosave-ticks: 100
+  activity-seconds: 240
+  warning-seconds: 90
+  pressure-seconds: 90
   preparation-seconds: 30
   day-duration-seconds: 1200
 test-lab:

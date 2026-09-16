@@ -224,6 +224,7 @@ public final class RunRepository {
             if (encounter.scheduledWaveOffsetsSeconds == null) encounter.scheduledWaveOffsetsSeconds = new ArrayList<>();
             if (encounter.telegraphedWaveIndices == null) encounter.telegraphedWaveIndices = new LinkedHashSet<>();
             if (encounter.defeatedSpawnSlots == null) encounter.defeatedSpawnSlots = new LinkedHashSet<>();
+            if (encounter.unspawnedResidualSlots == null) encounter.unspawnedResidualSlots = new LinkedHashSet<>();
             if (encounter.pressureSpawnSlots == null) encounter.pressureSpawnSlots = new LinkedHashMap<>();
             if (encounter.pendingWaveFromIndex < 0
                     || encounter.pendingWaveEndIndex < encounter.pendingWaveFromIndex

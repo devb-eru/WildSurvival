@@ -384,7 +384,10 @@ public final class RunSnapshot {
         public List<String> eventQueue = new ArrayList<>();
         public String activeEventId;
         public long startedAtEpochMs;
+        public long warningStartedAtEpochMs;
+        public boolean warningAnnounced;
         public long pressureStartedAtEpochMs;
+        public long pressureEndsAtEpochMs;
         public long resolvedAtEpochMs;
         /** Persisted Day-only pause. TEST logical time and active-server research are separate. */
         public long pausedAtEpochMs;
@@ -414,6 +417,7 @@ public final class RunSnapshot {
         public List<Integer> scheduledWaveOffsetsSeconds = new ArrayList<>();
         public Set<Integer> telegraphedWaveIndices = new LinkedHashSet<>();
         public Set<Integer> defeatedSpawnSlots = new LinkedHashSet<>();
+        public Set<Integer> unspawnedResidualSlots = new LinkedHashSet<>();
         /** Logical Day time: a late warning still reserves two full seconds before release. */
         public long waveReleaseNotBeforeEpochMs;
         /** Durable reservation before any Bukkit entity is created. */

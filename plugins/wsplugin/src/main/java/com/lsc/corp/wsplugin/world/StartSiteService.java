@@ -133,9 +133,14 @@ public final class StartSiteService implements Listener {
         boolean cacheMissing = cacheNeeded && !isOurCache(cache, snapshot.runId);
         boolean cacheHasItems = !cacheMissing && cacheNeeded
                 && !((Container) cache.getState()).getInventory().isEmpty();
-        int remaining = StartGuidancePolicy.remainingSeconds(now, snapshot.seasonDay.pressureStartedAtEpochMs);
-        double progress = StartGuidancePolicy.preparationProgress(now,
-                snapshot.seasonDay.startedAtEpochMs, snapshot.seasonDay.pressureStartedAtEpochMs);
+        boolean activityPhase = snapshot.seasonDay.warningStartedAtEpochMs > 0L
+                && now < snapshot.seasonDay.warningStartedAtEpochMs;
+        long phaseStartedAt = activityPhase ? snapshot.seasonDay.startedAtEpochMs
+                : snapshot.seasonDay.warningStartedAtEpochMs;
+        long phaseEndsAt = activityPhase ? snapshot.seasonDay.warningStartedAtEpochMs
+                : snapshot.seasonDay.pressureStartedAtEpochMs;
+        int remaining = StartGuidancePolicy.remainingSeconds(now, phaseEndsAt);
+        double progress = StartGuidancePolicy.preparationProgress(now, phaseStartedAt, phaseEndsAt);
         Set<UUID> active = new HashSet<>();
         for (Player player : runs.onlineMembers()) {
             RunSnapshot.PlayerState state = snapshot.players.get(player.getUniqueId().toString());
@@ -163,7 +168,7 @@ public final class StartSiteService implements Listener {
                 title = "Day 1 원자재 등록 → 곡괭이·전투 도끼 제작";
                 bar.setColor(BarColor.GREEN);
             }
-            bar.setTitle(title + " · " + remaining + "초");
+            bar.setTitle(title + " · " + (activityPhase ? "활동" : "경고") + " " + remaining + "초");
             bar.setProgress(progress);
         }
         for (UUID playerId : new HashSet<>(guidanceBars.keySet())) {

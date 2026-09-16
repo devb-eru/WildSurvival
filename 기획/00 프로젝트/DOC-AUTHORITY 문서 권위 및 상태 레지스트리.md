@@ -94,7 +94,7 @@
 | `CRAFT-001` | `DATA_LOCKED` | 제작·가공 레시피 | G0 |
 | `ITEM-LIST-001` | `DATA_LOCKED` | 비장비 아이템 62개 ID·도감 위치·기본 효과; 재생 신호 코어 포함 | DEV-300~400 |
 | `MATERIAL-LIST-001` | `DATA_LOCKED` | 재료 59개 ID·등급·획득·용도 | DEV-300~400 |
-| `RAW-NORMALIZATION-001` | `IMPLEMENTATION_CONTRACT` | MATERIAL의 원장 1단위를 PDC 없는 바닐라 원자재에서 Craft 전용 탭으로 개인 등록, Day 1 90초 비용·환경 보장·장애 복구 | P2·E2E-17/20 |
+| `RAW-NORMALIZATION-001` | `IMPLEMENTATION_CONTRACT` | MATERIAL의 원장 1단위를 PDC 없는 바닐라 원자재에서 Craft 전용 탭으로 개인 등록, Day 1 활동 4분 비용·환경 보장·장애 복구 | P2·E2E-17/20 |
 | `RECIPE-LIST-001` | `DATA_LOCKED` | 제작식 316개 ID·출력·소유 권위 | DEV-300~400 |
 | `TOOL-LIST-001` | `DATA_LOCKED` | 장비·도구 214개 ID·장착 분류 | DEV-300~500 |
 | `WEAPON-EQUIPMENT-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 주무기108·보조무기11 분리 투영 | DEV-300~500 |

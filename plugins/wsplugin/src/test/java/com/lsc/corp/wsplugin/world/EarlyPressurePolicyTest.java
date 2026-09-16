@@ -136,4 +136,38 @@ class EarlyPressurePolicyTest {
         RunRepository.season1(tempDirectory).save(run);
         assertThrows(IOException.class, () -> RunRepository.season1(tempDirectory).load());
     }
+
+    @Test
+    void residualUnissuedSlotsAndPhaseEndSurviveRestartWithoutPretendingTheyWereSpawned() throws Exception {
+        RunSnapshot run = new RunSnapshot();
+        run.runId = "s1-residual-save";
+        run.contentRevision = "ws-content-r2";
+        run.state = "RUNNING";
+        run.seasonDay.day = 1;
+        run.seasonDay.state = "COMPLETED";
+        run.seasonDay.warningStartedAtEpochMs = 250_000L;
+        run.seasonDay.pressureStartedAtEpochMs = 340_000L;
+        run.seasonDay.pressureEndsAtEpochMs = 430_000L;
+        RunSnapshot.EncounterState encounter = new RunSnapshot.EncounterState();
+        encounter.encounterId = "DAY-1-ENCOUNTER";
+        encounter.day = 1;
+        encounter.state = "RESIDUAL";
+        encounter.plannedEnemyIds.addAll(List.of("EN-D1-01", "EN-D1-01", "EN-D1-02"));
+        encounter.scheduledWaveEnds.addAll(List.of(1, 3));
+        encounter.scheduledWaveOffsetsSeconds.addAll(List.of(0, 45));
+        encounter.nextEnemyIndex = 1;
+        encounter.waveIndex = 1;
+        encounter.defeatedSpawnSlots.add(0);
+        encounter.unspawnedResidualSlots.addAll(List.of(1, 2));
+        run.encounters.put(encounter.encounterId, encounter);
+        RunRepository.season1(tempDirectory).save(run);
+
+        RunSnapshot restored = RunRepository.season1(tempDirectory).load().orElseThrow();
+        assertEquals(430_000L, restored.seasonDay.pressureEndsAtEpochMs);
+        var residual = restored.encounters.get(encounter.encounterId);
+        assertEquals("RESIDUAL", residual.state);
+        assertEquals(1, residual.nextEnemyIndex);
+        assertEquals(List.of(1, 2), List.copyOf(residual.unspawnedResidualSlots));
+        assertEquals(1, residual.waveIndex);
+    }
 }

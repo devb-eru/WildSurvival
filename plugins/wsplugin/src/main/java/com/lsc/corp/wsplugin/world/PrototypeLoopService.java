@@ -140,6 +140,16 @@ public final class PrototypeLoopService implements Listener {
         long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
 
         if ("PREPARING".equals(snapshot.seasonDay.state)
+                && snapshot.seasonDay.warningStartedAtEpochMs > 0L
+                && !snapshot.seasonDay.warningAnnounced
+                && now >= snapshot.seasonDay.warningStartedAtEpochMs) {
+            runs.mutate(run -> run.seasonDay.warningAnnounced = true);
+            runs.broadcast(ChatColor.GOLD + "Day " + day.day()
+                    + " 경고 단계 — 90초 후 압박이 시작됩니다. 시설과 이동 경로를 점검하세요.");
+            snapshot = runs.current().orElseThrow();
+        }
+
+        if ("PREPARING".equals(snapshot.seasonDay.state)
                 && "SEASON_1".equals(snapshot.runType) && EarlyPressurePolicy.authoritativeDay(day.day())
                 && !snapshot.seasonDay.firstPressureTelegraphed
                 && now >= snapshot.seasonDay.pressureStartedAtEpochMs - 2000L) {
@@ -147,8 +157,13 @@ public final class PrototypeLoopService implements Listener {
             runs.mutate(run -> {
                 run.seasonDay.firstPressureTelegraphed = true;
                 if (now > run.seasonDay.pressureStartedAtEpochMs - 2000L) {
+                    long original = run.seasonDay.pressureStartedAtEpochMs;
                     run.seasonDay.pressureStartedAtEpochMs = Math.max(
                             run.seasonDay.pressureStartedAtEpochMs, now + 2000L);
+                    if (run.seasonDay.pressureEndsAtEpochMs > 0L) {
+                        run.seasonDay.pressureEndsAtEpochMs +=
+                                run.seasonDay.pressureStartedAtEpochMs - original;
+                    }
                 }
             });
             snapshot = runs.current().orElseThrow();
@@ -164,9 +179,11 @@ public final class PrototypeLoopService implements Listener {
         } else {
             tickEncounter(snapshot, day);
         }
-        snapshot = runs.current().orElseThrow();
+        tickResidualEncounters();
+        snapshot = runs.current().orElse(null);
+        if (snapshot == null || !"RUNNING".equals(snapshot.state)) return;
         if ("COMPLETED".equals(snapshot.seasonDay.state) && snapshot.day < 50
-                && now >= snapshot.seasonDay.startedAtEpochMs + dayDurationMillis()) {
+                && now >= snapshot.seasonDay.startedAtEpochMs + dayDurationMillis(snapshot)) {
             beginDay(snapshot.day + 1);
         }
         if (++tickCounter % 10 == 0) tickCorruption();
@@ -225,7 +242,12 @@ public final class PrototypeLoopService implements Listener {
                 ? EarlyPressurePolicy.plan(dayNumber, lockedPartySize, production.enemiesById()).budget()
                 : SeasonDayPolicy.threatForParty(day, production.eventsById(), lockedPartySize);
         long now = runs.clockNowMillis();
-        long pressureAt = now + preparationMillis(dayNumber);
+        boolean earlySeason = "SEASON_1".equals(before.runType) && dayNumber <= 9;
+        EarlyDaySchedulePolicy.Timeline timeline = earlySeason
+                ? EarlyDaySchedulePolicy.timeline(now, activityMillis(), warningMillis(), pressureMillis()) : null;
+        long warningAt = earlySeason ? timeline.warningAt() : 0L;
+        long pressureAt = earlySeason ? timeline.pressureAt() : now + preparationMillis(dayNumber);
+        long pressureEndsAt = earlySeason ? timeline.pressureEndsAt() : 0L;
         boolean committed = runs.commitOnce("season-day-start:" + dayNumber, "DAY_STARTED",
                 "{\"day\":" + dayNumber + ",\"threat\":" + threat + "}", run -> {
                     run.day = dayNumber;
@@ -241,7 +263,9 @@ public final class PrototypeLoopService implements Listener {
                     state.eventQueue.addAll(day.eventIds());
                     state.activeEventId = day.eventIds().isEmpty() ? null : day.eventIds().getFirst();
                     state.startedAtEpochMs = now;
+                    state.warningStartedAtEpochMs = warningAt;
                     state.pressureStartedAtEpochMs = pressureAt;
+                    state.pressureEndsAtEpochMs = pressureEndsAt;
                     state.lastActiveAtEpochMs = now;
                     state.sequence = before.seasonDay == null ? 1L : before.seasonDay.sequence + 1L;
                     run.seasonDay = state;
@@ -341,6 +365,15 @@ public final class PrototypeLoopService implements Listener {
             });
             encounter = runs.current().orElseThrow().encounters.get(encounterId);
         }
+        long logicalNow = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
+        if (snapshot.seasonDay.pressureEndsAtEpochMs > 0L
+                && logicalNow >= snapshot.seasonDay.pressureEndsAtEpochMs) {
+            if (encounter.nextEnemyIndex >= encounter.plannedEnemyIds.size()
+                    && encounter.spawnedEntityUuids.isEmpty()
+                    && allIssuedPressureSlotsDefeated(encounter)) resolveEncounter(encounterId, day);
+            else closePressureWithResidual(encounterId, day);
+            return;
+        }
         int cap = SeasonDayPolicy.activeCap(day.day(), encounter.scheduledWaveEnds.isEmpty()
                 ? runs.effectivePartySize() : Math.max(1, snapshot.seasonDay.lockedPressurePartySize));
         if (!encounter.scheduledWaveEnds.isEmpty()) {
@@ -352,7 +385,7 @@ public final class PrototypeLoopService implements Listener {
             spawnNextWave(encounterId, cap);
             return;
         }
-        if (combat.hasActiveEnemies()) return;
+        if (combat.hasActiveEnemies() || !allIssuedPressureSlotsDefeated(encounter)) return;
         resolveEncounter(encounterId, day);
     }
 
@@ -378,8 +411,86 @@ public final class PrototypeLoopService implements Listener {
             spawnNextWave(encounterId, cap);
             return;
         }
-        if (!encounter.spawnedEntityUuids.isEmpty() || combat.hasActiveEnemies()) return;
+        if (!encounter.spawnedEntityUuids.isEmpty()) return;
+        if (!allIssuedPressureSlotsDefeated(encounter)) return;
         resolveEncounter(encounterId, requireDay(encounter.day));
+    }
+
+    private void closePressureWithResidual(String encounterId, ProductionContentCatalog.DayEntry day) {
+        runs.commitOnce("pressure-residual:day" + day.day(), "PRESSURE_RESIDUAL_PENDING",
+                "{\"day\":" + day.day() + "}", run -> {
+                    RunSnapshot.EncounterState encounter = run.encounters.get(encounterId);
+                    for (int index = encounter.nextEnemyIndex;
+                         index < encounter.plannedEnemyIds.size(); index++) {
+                        encounter.unspawnedResidualSlots.add(index);
+                    }
+                    encounter.state = "RESIDUAL";
+                    encounter.resolvedAtEpochMs = run.seasonDay.pressureEndsAtEpochMs;
+                    run.seasonDay.state = "COMPLETED";
+                    run.seasonDay.resolvedAtEpochMs = run.seasonDay.pressureEndsAtEpochMs;
+                });
+        runs.broadcast(ChatColor.YELLOW + "Day " + day.day()
+                + " 압박 90초 생존 — 잔존 적/미처리 예산의 보상은 해결 전까지 보류됩니다.");
+    }
+
+    private void tickResidualEncounters() {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !"RUNNING".equals(run.state)) return;
+        for (RunSnapshot.EncounterState encounter : run.encounters.values()) {
+            if (!"RESIDUAL".equals(encounter.state) || encounter.day >= run.day) continue;
+            String encounterId = encounter.encounterId;
+            if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) {
+                if (!"PRESSURE".equals(run.seasonDay.state)) continue;
+                resumePendingWave(encounterId);
+                encounter = runs.current().orElseThrow().encounters.get(encounterId);
+                if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) continue;
+            }
+            Set<String> live = encounter.spawnedEntityUuids.stream().filter(this::isLiveEntity)
+                    .collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
+            if (!live.equals(encounter.spawnedEntityUuids)) {
+                runs.mutate(snapshot -> {
+                    RunSnapshot.EncounterState stored = snapshot.encounters.get(encounterId);
+                    stored.spawnedEntityUuids.clear();
+                    stored.spawnedEntityUuids.addAll(live);
+                });
+            }
+            if (encounter.nextEnemyIndex < encounter.plannedEnemyIds.size()) {
+                if ("PRESSURE".equals(run.seasonDay.state)) {
+                    int partySize = Math.max(1, run.seasonDay.lockedPressurePartySize);
+                    int cap = SeasonDayPolicy.activeCap(run.day, partySize);
+                    int active = runs.current().orElseThrow().encounters.values().stream()
+                            .mapToInt(value -> value.spawnedEntityUuids.size()).sum();
+                    int incoming = encounter.scheduledWaveEnds.isEmpty()
+                            ? Math.min(cap, encounter.plannedEnemyIds.size() - encounter.nextEnemyIndex)
+                            : encounter.scheduledWaveEnds.get(encounter.waveIndex) - encounter.nextEnemyIndex;
+                    if (active + incoming <= cap) {
+                        long logicalNow = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
+                        if (encounter.waveReleaseNotBeforeEpochMs == 0L
+                                || encounter.waveReleaseNotBeforeEpochMs < run.seasonDay.pressureStartedAtEpochMs) {
+                            pressureCue(encounter.waveIndex + 1, 0);
+                            runs.mutate(snapshot -> snapshot.encounters.get(encounterId)
+                                    .waveReleaseNotBeforeEpochMs = logicalNow + 2000L);
+                        } else if (logicalNow >= encounter.waveReleaseNotBeforeEpochMs) {
+                            spawnNextWave(encounterId, cap);
+                        }
+                    }
+                }
+                continue;
+            }
+            if (!live.isEmpty() || !encounter.unspawnedResidualSlots.isEmpty()
+                    || !allIssuedPressureSlotsDefeated(encounter)) continue;
+            ProductionContentCatalog.DayEntry day = requireDay(encounter.day);
+            boolean committed = runs.commitOnce("residual-reward:day" + day.day(), "PRESSURE_RESIDUAL_RESOLVED",
+                    "{\"day\":" + day.day() + "}", snapshot -> {
+                        RunSnapshot.EncounterState stored = snapshot.encounters.get(encounterId);
+                        stored.state = "RESOLVED";
+                        stored.rewardCommitted = true;
+                    });
+            if (committed) {
+                growth.awardSeasonExp(day.activityExp(), "day-" + day.day() + "-activity", true);
+                runs.broadcast(ChatColor.GREEN + "Day " + day.day() + " 잔존 압박 해결 · 보상 확정");
+            }
+        }
     }
 
     private void pressureCue(int waveNumber, int offsetSeconds) {
@@ -400,6 +511,14 @@ public final class PrototypeLoopService implements Listener {
         }
         telemetry.event(runs.current().orElseThrow().runId, "PRESSURE_WAVE_TELEGRAPHED",
                 "{\"wave\":" + waveNumber + ",\"offsetSeconds\":" + offsetSeconds + "}");
+    }
+
+    private boolean allIssuedPressureSlotsDefeated(RunSnapshot.EncounterState encounter) {
+        if (encounter.scheduledWaveEnds.isEmpty()) return true;
+        for (int index = 0; index < encounter.nextEnemyIndex; index++) {
+            if (!encounter.defeatedSpawnSlots.contains(index)) return false;
+        }
+        return true;
     }
 
     private void spawnNextWave(String encounterId, int cap) {
@@ -436,7 +555,7 @@ public final class PrototypeLoopService implements Listener {
             stored.pendingWaveFromIndex = from;
             stored.pendingWaveEndIndex = to;
             stored.pressureSpawnSlots.putAll(reserved);
-            stored.state = "SPAWNING";
+            if (!"RESIDUAL".equals(stored.state)) stored.state = "SPAWNING";
         });
         resumePendingWave(encounterId);
     }
@@ -478,10 +597,11 @@ public final class PrototypeLoopService implements Listener {
             stored.spawnedEntityUuids.addAll(active);
             stored.nextEnemyIndex = to;
             stored.waveIndex++;
+            for (int index = from; index < to; index++) stored.unspawnedResidualSlots.remove(index);
             stored.pendingWaveFromIndex = 0;
             stored.pendingWaveEndIndex = 0;
             stored.waveReleaseNotBeforeEpochMs = 0L;
-            stored.state = "ACTIVE";
+            if (!"RESIDUAL".equals(stored.state)) stored.state = "ACTIVE";
         });
         runs.broadcast(ChatColor.RED + "[공세 " + (currentWave + 1) + "/" + encounter.waveCount
                 + "] 적 " + issuedCount + "체 접근");
@@ -558,7 +678,23 @@ public final class PrototypeLoopService implements Listener {
         return Math.max(0L, seconds) * 1000L;
     }
 
-    private long dayDurationMillis() {
+    private long activityMillis() {
+        return Math.max(1L, plugin.getConfig().getLong("season.activity-seconds", 240L)) * 1000L;
+    }
+
+    private long warningMillis() {
+        return Math.max(1L, plugin.getConfig().getLong("season.warning-seconds", 90L)) * 1000L;
+    }
+
+    private long pressureMillis() {
+        return Math.max(1L, plugin.getConfig().getLong("season.pressure-seconds", 90L)) * 1000L;
+    }
+
+    private long dayDurationMillis(RunSnapshot snapshot) {
+        if ("SEASON_1".equals(snapshot.runType) && snapshot.day <= 9
+                && snapshot.seasonDay.pressureEndsAtEpochMs > snapshot.seasonDay.startedAtEpochMs) {
+            return snapshot.seasonDay.pressureEndsAtEpochMs - snapshot.seasonDay.startedAtEpochMs;
+        }
         return Math.max(60L, plugin.getConfig().getLong("season.day-duration-seconds", 1200L)) * 1000L;
     }
 
