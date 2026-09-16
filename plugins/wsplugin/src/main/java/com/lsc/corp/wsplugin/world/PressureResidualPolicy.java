@@ -7,7 +7,6 @@ public final class PressureResidualPolicy {
     private PressureResidualPolicy() { }
 
     public static boolean allIssuedSlotsDefeated(RunSnapshot.EncounterState encounter) {
-        if (encounter.scheduledWaveEnds.isEmpty()) return true;
         for (int index = 0; index < encounter.nextEnemyIndex; index++) {
             if (!encounter.defeatedSpawnSlots.contains(index)) return false;
         }

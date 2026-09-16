@@ -61,6 +61,7 @@ import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityMountEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.EntityTransformEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerAnimationType;
@@ -256,6 +257,8 @@ public final class CombatService implements Listener {
         if (encounterId != null && !encounterId.isBlank() && spawnSlot >= 0) {
             entity.getPersistentDataContainer().set(pressureEncounterKey, PersistentDataType.STRING, encounterId);
             entity.getPersistentDataContainer().set(pressureSlotKey, PersistentDataType.INTEGER, spawnSlot);
+            if (entity instanceof org.bukkit.entity.Zombie zombie) zombie.setShouldBurnInDay(false);
+            if (entity instanceof org.bukkit.entity.AbstractSkeleton skeleton) skeleton.setShouldBurnInDay(false);
         }
         entity.setCustomName(ChatColor.RED + definition.name() + ChatColor.GRAY + " [" + definition.role() + "]");
         entity.setCustomNameVisible(true);
@@ -1144,6 +1147,20 @@ public final class CombatService implements Listener {
             event.setDroppedExp(0);
             recordPressureDefeat(event.getEntity());
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onPressureZombieTransform(EntityTransformEvent event) {
+        if (event.getTransformReason() != EntityTransformEvent.TransformReason.DROWNED
+                || !(event.getEntity() instanceof org.bukkit.entity.Zombie zombie)) return;
+        PersistentDataContainer pdc = zombie.getPersistentDataContainer();
+        String encounterId = pdc.get(pressureEncounterKey, PersistentDataType.STRING);
+        String taggedRun = pdc.get(enemyRunIdKey, PersistentDataType.STRING);
+        RunSnapshot run = runs.current().orElse(null);
+        if (encounterId == null || run == null || !run.runId.equals(taggedRun)
+                || !run.encounters.containsKey(encounterId)) return;
+        event.setCancelled(true);
+        zombie.stopDrowning();
     }
 
     @EventHandler

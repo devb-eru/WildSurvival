@@ -42,9 +42,11 @@ public final class DamageNumberService implements Listener {
     public void show(Player source, LivingEntity victim, double damage) {
         if (damage <= 0.0 || !victim.isValid()) return;
         DamageKey key = new DamageKey(source.getUniqueId(), victim.getUniqueId());
-        PendingDamage aggregate = pending.computeIfAbsent(key, ignored -> new PendingDamage(source, victim));
+        PendingDamage aggregate = pending.computeIfAbsent(key, ignored -> new PendingDamage());
         aggregate.damage += damage;
         aggregate.hits++;
+        aggregate.lastHitLocation = victim.getLocation().clone();
+        aggregate.victimHeight = victim.getHeight();
         if (aggregate.scheduled) return;
         aggregate.scheduled = true;
         Bukkit.getScheduler().runTaskLater(plugin, () -> flush(key), 4L);
@@ -62,14 +64,14 @@ public final class DamageNumberService implements Listener {
 
     private void flush(DamageKey key) {
         PendingDamage aggregate = pending.remove(key);
-        if (aggregate == null || aggregate.damage <= 0.0 || !aggregate.victim.isValid() || active.size() >= MAX_ACTIVE) return;
-        long victimDisplays = victimByDisplay.values().stream().filter(aggregate.victim.getUniqueId()::equals).count();
+        if (aggregate == null || aggregate.damage <= 0.0 || aggregate.lastHitLocation == null
+                || aggregate.lastHitLocation.getWorld() == null || active.size() >= MAX_ACTIVE) return;
+        long victimDisplays = victimByDisplay.values().stream().filter(key.victim()::equals).count();
         if (victimDisplays >= MAX_PER_VICTIM) return;
-        LivingEntity victim = aggregate.victim;
-        Location location = victim.getLocation().add((Math.random() - 0.5) * 0.5,
-                Math.max(1.0, victim.getHeight() * 0.75), (Math.random() - 0.5) * 0.5);
+        Location location = aggregate.lastHitLocation.clone().add((Math.random() - 0.5) * 0.5,
+                Math.max(1.0, aggregate.victimHeight * 0.75), (Math.random() - 0.5) * 0.5);
         String suffix = aggregate.hits > 1 ? " ×" + aggregate.hits : "";
-        TextDisplay display = victim.getWorld().spawn(location, TextDisplay.class, entity -> {
+        TextDisplay display = location.getWorld().spawn(location, TextDisplay.class, entity -> {
             entity.text(Component.text("-" + FORMAT.format(aggregate.damage) + suffix, NamedTextColor.RED));
             entity.setBillboard(Display.Billboard.CENTER);
             entity.setSeeThrough(true);
@@ -79,12 +81,12 @@ public final class DamageNumberService implements Listener {
             entity.setVisibleByDefault(false);
         });
         active.add(display.getUniqueId());
-        victimByDisplay.put(display.getUniqueId(), victim.getUniqueId());
+        victimByDisplay.put(display.getUniqueId(), key.victim());
         long now = System.currentTimeMillis();
         for (Player viewer : runs.onlineMembers()) {
             boolean enabled = runs.playerState(viewer.getUniqueId()).map(state -> state.damageNumbersEnabled).orElse(true);
-            if (enabled && viewer.getWorld().equals(victim.getWorld())
-                    && viewer.getLocation().distanceSquared(victim.getLocation()) <= 1024.0
+            if (enabled && viewer.getWorld().equals(location.getWorld())
+                    && viewer.getLocation().distanceSquared(location) <= 1024.0
                     && allowViewer(viewer.getUniqueId(), now)) {
                 viewer.showEntity(plugin, display);
             }
@@ -137,12 +139,11 @@ public final class DamageNumberService implements Listener {
 
     private record DamageKey(UUID source, UUID victim) { }
     private static final class PendingDamage {
-        private final Player source;
-        private final LivingEntity victim;
+        private Location lastHitLocation;
+        private double victimHeight;
         private double damage;
         private int hits;
         private boolean scheduled;
-        private PendingDamage(Player source, LivingEntity victim) { this.source = source; this.victim = victim; }
     }
     private static final class ViewerWindow {
         private long startedAt;

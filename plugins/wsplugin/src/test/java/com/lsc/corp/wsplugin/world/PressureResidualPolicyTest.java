@@ -51,4 +51,15 @@ class PressureResidualPolicyTest {
         assertFalse(PressureResidualPolicy.canReleaseCarriedWave("PRESSURE", 6, 2, 7));
         assertTrue(PressureResidualPolicy.canReleaseCarriedWave("PRESSURE", 5, 2, 7));
     }
+
+    @Test
+    void unscheduledPressureCannotRewardAnUntrackedIssuedEnemy() {
+        var encounter = new RunSnapshot.EncounterState();
+        encounter.state = "RESIDUAL";
+        encounter.plannedEnemyIds.add("EN-D4-01");
+        encounter.nextEnemyIndex = 1;
+        assertFalse(PressureResidualPolicy.readyForReward(encounter, false));
+        encounter.defeatedSpawnSlots.add(0);
+        assertTrue(PressureResidualPolicy.readyForReward(encounter, false));
+    }
 }

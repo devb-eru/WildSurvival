@@ -24,9 +24,13 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
+import org.bukkit.HeightMap;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -530,11 +534,19 @@ public final class PrototypeLoopService implements Listener {
         List<Player> members = runs.onlineMembers();
         if (members.isEmpty()) return;
         java.util.Map<Integer, RunSnapshot.PressureSpawnSlotState> reserved = new java.util.LinkedHashMap<>();
+        Set<String> usedSpawnBlocks = new HashSet<>();
         for (int index = from; index < to; index++) {
             Player anchor = members.get((index - from) % members.size());
             Location location = encounter.scheduledWaveEnds.isEmpty()
                     ? encounterLocation(anchor, index - from, to - from)
-                    : scheduledEncounterLocation(anchor, index - from, to - from, encounter.waveIndex);
+                    : scheduledEncounterLocation(anchor, index - from, to - from,
+                    encounter.waveIndex, usedSpawnBlocks);
+            if (location == null) {
+                long retryAt = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis()) + 2000L;
+                runs.mutate(run -> run.encounters.get(encounterId).waveReleaseNotBeforeEpochMs = retryAt);
+                return;
+            }
+            usedSpawnBlocks.add(location.getBlockX() + ":" + location.getBlockY() + ":" + location.getBlockZ());
             RunSnapshot.PressureSpawnSlotState slot = new RunSnapshot.PressureSpawnSlotState();
             slot.world = location.getWorld().getName();
             slot.x = location.getX();
@@ -699,14 +711,45 @@ public final class PrototypeLoopService implements Listener {
         return result;
     }
 
-    private Location scheduledEncounterLocation(Player anchor, int index, int count, int waveIndex) {
+    private Location scheduledEncounterLocation(Player anchor, int index, int count, int waveIndex,
+                                                Set<String> usedSpawnBlocks) {
         double sector = Math.PI / 4.0 + waveIndex * Math.PI / 2.0;
         double spread = (index - (count - 1) / 2.0) * Math.PI / 18.0;
-        double angle = sector + spread;
-        Location result = anchor.getLocation().clone().add(Math.cos(angle) * 20.0, 0,
-                Math.sin(angle) * 20.0);
-        result.setY(result.getWorld().getHighestBlockYAt(result) + 1.0);
-        return result;
+        double[] angleAdjustments = {0.0, Math.PI / 18.0, -Math.PI / 18.0,
+                Math.PI / 9.0, -Math.PI / 9.0, Math.PI / 6.0, -Math.PI / 6.0};
+        int[] radii = {20, 18, 22, 16, 24, 14, 26, 28};
+        World world = anchor.getWorld();
+        for (int radius : radii) {
+            for (double adjustment : angleAdjustments) {
+                double angle = sector + spread + adjustment;
+                int x = (int) Math.floor(anchor.getX() + Math.cos(angle) * radius);
+                int z = (int) Math.floor(anchor.getZ() + Math.sin(angle) * radius);
+                int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1;
+                String key = x + ":" + y + ":" + z;
+                if (usedSpawnBlocks.contains(key)
+                        || !PressureSpawnSurfacePolicy.safeHeight(anchor.getY(), y, radius)
+                        || !safePressureSurface(world, x, y, z)) continue;
+                return new Location(world, x + 0.5, y, z + 0.5);
+            }
+        }
+        return null;
+    }
+
+    private boolean safePressureSurface(World world, int x, int y, int z) {
+        if (y < world.getMinHeight() + 1 || y >= world.getMaxHeight() - 2) return false;
+        Block ground = world.getBlockAt(x, y - 1, z);
+        Block feet = world.getBlockAt(x, y, z);
+        Block head = world.getBlockAt(x, y + 1, z);
+        Material surface = ground.getType();
+        return surface.isSolid() && !surface.name().endsWith("_LEAVES")
+                && !Set.of(Material.MAGMA_BLOCK, Material.CACTUS, Material.CAMPFIRE,
+                        Material.SOUL_CAMPFIRE, Material.POWDER_SNOW).contains(surface)
+                && feet.isPassable() && head.isPassable()
+                && !feet.isLiquid() && !head.isLiquid()
+                && !Set.of(Material.FIRE, Material.SOUL_FIRE, Material.COBWEB,
+                        Material.SWEET_BERRY_BUSH, Material.POWDER_SNOW).contains(feet.getType())
+                && !Set.of(Material.FIRE, Material.SOUL_FIRE, Material.COBWEB,
+                        Material.POWDER_SNOW).contains(head.getType());
     }
 
     private boolean isLiveEntity(String uuidText) {
