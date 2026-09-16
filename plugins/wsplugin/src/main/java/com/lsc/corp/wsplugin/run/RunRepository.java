@@ -202,6 +202,11 @@ public final class RunRepository {
             snapshot.seasonDay.lockedResourceBudgets = new ArrayList<>();
         }
         if (snapshot.seasonDay.eventQueue == null) snapshot.seasonDay.eventQueue = new ArrayList<>();
+        if (snapshot.seasonDay.lockedPressureMode == null) snapshot.seasonDay.lockedPressureMode = "";
+        if (snapshot.seasonDay.lockedPressureClusters == null) snapshot.seasonDay.lockedPressureClusters = new ArrayList<>();
+        snapshot.seasonDay.lockedPressureClusters.forEach(cluster -> {
+            if (cluster.memberUuids == null) cluster.memberUuids = new ArrayList<>();
+        });
         if (snapshot.story == null) snapshot.story = new RunSnapshot.StoryState();
         if (snapshot.story.queuedSceneIds == null) snapshot.story.queuedSceneIds = new LinkedHashSet<>();
         if (snapshot.story.playedSceneIds == null) snapshot.story.playedSceneIds = new LinkedHashSet<>();

@@ -388,6 +388,10 @@ public final class RunSnapshot {
         public long startedAtEpochMs;
         public long warningStartedAtEpochMs;
         public boolean warningAnnounced;
+        /** Selected once at warning start; later movement or facility changes do not reroll it. */
+        public String lockedPressureMode = "";
+        public String lockedPressureTargetNetworkId;
+        public List<PressureClusterState> lockedPressureClusters = new ArrayList<>();
         public long pressureStartedAtEpochMs;
         public long pressureEndsAtEpochMs;
         public long resolvedAtEpochMs;
@@ -401,6 +405,14 @@ public final class RunSnapshot {
         public long sequence;
         public boolean progressionExpCommitted;
         public boolean activityExpCommitted;
+    }
+
+    public static final class PressureClusterState {
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public List<String> memberUuids = new ArrayList<>();
     }
 
     public static final class EncounterState {
@@ -427,6 +439,7 @@ public final class RunSnapshot {
         public int pendingWaveEndIndex;
         public Map<Integer, PressureSpawnSlotState> pressureSpawnSlots = new LinkedHashMap<>();
         public String pressureMode = "";
+        public String pressureTargetNetworkId;
         public int nextEnemyIndex;
         public Set<String> spawnedEntityUuids = new LinkedHashSet<>();
         public Set<String> participantUuids = new LinkedHashSet<>();
