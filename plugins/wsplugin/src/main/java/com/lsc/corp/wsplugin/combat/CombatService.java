@@ -268,6 +268,19 @@ public final class CombatService implements Listener {
         return entity;
     }
 
+    /** Loads the reserved origin chunk, then looks for the same durable wave slot before respawning. */
+    public LivingEntity findPressureSpawn(String encounterId, int spawnSlot, Location origin) {
+        origin.getChunk().load();
+        String runId = runs.current().map(run -> run.runId).orElse("");
+        for (LivingEntity entity : origin.getWorld().getLivingEntities()) {
+            PersistentDataContainer pdc = entity.getPersistentDataContainer();
+            if (encounterId.equals(pdc.get(pressureEncounterKey, PersistentDataType.STRING))
+                    && Integer.valueOf(spawnSlot).equals(pdc.get(pressureSlotKey, PersistentDataType.INTEGER))
+                    && runId.equals(pdc.get(enemyRunIdKey, PersistentDataType.STRING))) return entity;
+        }
+        return null;
+    }
+
     public void tagCombatEntity(LivingEntity entity, String id, double hp, double defence, double breakMax) {
         PersistentDataContainer pdc = entity.getPersistentDataContainer();
         pdc.set(enemyIdKey, PersistentDataType.STRING, id);

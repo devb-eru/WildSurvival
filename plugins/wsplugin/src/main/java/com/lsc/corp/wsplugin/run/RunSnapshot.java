@@ -416,6 +416,10 @@ public final class RunSnapshot {
         public Set<Integer> defeatedSpawnSlots = new LinkedHashSet<>();
         /** Logical Day time: a late warning still reserves two full seconds before release. */
         public long waveReleaseNotBeforeEpochMs;
+        /** Durable reservation before any Bukkit entity is created. */
+        public int pendingWaveFromIndex;
+        public int pendingWaveEndIndex;
+        public Map<Integer, PressureSpawnSlotState> pressureSpawnSlots = new LinkedHashMap<>();
         public String pressureMode = "";
         public int nextEnemyIndex;
         public Set<String> spawnedEntityUuids = new LinkedHashSet<>();
@@ -424,6 +428,14 @@ public final class RunSnapshot {
         public long resolvedAtEpochMs;
         public boolean rewardCommitted;
         public String failureReason;
+    }
+
+    public static final class PressureSpawnSlotState {
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public String entityUuid;
     }
 
     public static final class ResearchNodeState {

@@ -326,6 +326,11 @@ public final class PrototypeLoopService implements Listener {
         String encounterId = "DAY-" + day.day() + "-ENCOUNTER";
         RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
         if (encounter == null) return;
+        if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) {
+            resumePendingWave(encounterId);
+            encounter = runs.current().orElseThrow().encounters.get(encounterId);
+            if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) return;
+        }
         Set<String> live = encounter.spawnedEntityUuids.stream().filter(this::isLiveEntity)
                 .collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
         if (!live.equals(encounter.spawnedEntityUuids)) {
@@ -402,33 +407,84 @@ public final class PrototypeLoopService implements Listener {
         RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
         if (encounter == null || (encounter.scheduledWaveEnds.isEmpty()
                 && !encounter.spawnedEntityUuids.isEmpty())) return;
+        if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) {
+            resumePendingWave(encounterId);
+            return;
+        }
         int from = encounter.nextEnemyIndex;
         int to = encounter.scheduledWaveEnds.isEmpty()
                 ? Math.min(encounter.plannedEnemyIds.size(), from + cap)
                 : encounter.scheduledWaveEnds.get(encounter.waveIndex);
         if (from >= to) return;
-        List<String> spawned = new ArrayList<>();
         List<Player> members = runs.onlineMembers();
         if (members.isEmpty()) return;
+        java.util.Map<Integer, RunSnapshot.PressureSpawnSlotState> reserved = new java.util.LinkedHashMap<>();
         for (int index = from; index < to; index++) {
-            String enemyId = encounter.plannedEnemyIds.get(index);
             Player anchor = members.get((index - from) % members.size());
             Location location = encounter.scheduledWaveEnds.isEmpty()
                     ? encounterLocation(anchor, index - from, to - from)
                     : scheduledEncounterLocation(anchor, index - from, to - from, encounter.waveIndex);
-            LivingEntity entity = combat.spawnProductionEnemy(enemyId, location, 1.0, encounterId, index);
-            spawned.add(entity.getUniqueId().toString());
+            RunSnapshot.PressureSpawnSlotState slot = new RunSnapshot.PressureSpawnSlotState();
+            slot.world = location.getWorld().getName();
+            slot.x = location.getX();
+            slot.y = location.getY();
+            slot.z = location.getZ();
+            reserved.put(index, slot);
         }
-        runs.mutate(run -> {
+        runs.mutateAtomically(run -> {
             RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
-            stored.spawnedEntityUuids.addAll(spawned);
+            stored.pendingWaveFromIndex = from;
+            stored.pendingWaveEndIndex = to;
+            stored.pressureSpawnSlots.putAll(reserved);
+            stored.state = "SPAWNING";
+        });
+        resumePendingWave(encounterId);
+    }
+
+    private void resumePendingWave(String encounterId) {
+        RunSnapshot.EncounterState encounter = runs.current().orElseThrow().encounters.get(encounterId);
+        if (encounter == null || encounter.pendingWaveEndIndex <= encounter.pendingWaveFromIndex) return;
+        int from = encounter.pendingWaveFromIndex;
+        int to = encounter.pendingWaveEndIndex;
+        List<String> active = new ArrayList<>();
+        for (int index = from; index < to; index++) {
+            RunSnapshot.PressureSpawnSlotState slot = encounter.pressureSpawnSlots.get(index);
+            if (slot == null) throw new IllegalStateException("Missing reserved pressure slot " + index);
+            org.bukkit.World world = Bukkit.getWorld(slot.world);
+            if (world == null) return;
+            Location location = new Location(world, slot.x, slot.y, slot.z);
+            LivingEntity entity = combat.findPressureSpawn(encounterId, index, location);
+            if (encounter.defeatedSpawnSlots.contains(index)) {
+                if (entity != null) entity.remove();
+                continue;
+            }
+            if (entity == null) {
+                entity = combat.spawnProductionEnemy(encounter.plannedEnemyIds.get(index), location,
+                        1.0, encounterId, index);
+            }
+            String entityUuid = entity.getUniqueId().toString();
+            active.add(entityUuid);
+            if (!entityUuid.equals(slot.entityUuid)) {
+                int savedIndex = index;
+                runs.mutateAtomically(run -> run.encounters.get(encounterId)
+                        .pressureSpawnSlots.get(savedIndex).entityUuid = entityUuid);
+                encounter = runs.current().orElseThrow().encounters.get(encounterId);
+            }
+        }
+        int issuedCount = to - from;
+        int currentWave = encounter.waveIndex;
+        runs.mutateAtomically(run -> {
+            RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+            stored.spawnedEntityUuids.addAll(active);
             stored.nextEnemyIndex = to;
             stored.waveIndex++;
+            stored.pendingWaveFromIndex = 0;
+            stored.pendingWaveEndIndex = 0;
             stored.waveReleaseNotBeforeEpochMs = 0L;
             stored.state = "ACTIVE";
         });
-        runs.broadcast(ChatColor.RED + "[공세 " + (encounter.waveIndex + 1) + "/" + encounter.waveCount
-                + "] 적 " + spawned.size() + "체 접근");
+        runs.broadcast(ChatColor.RED + "[공세 " + (currentWave + 1) + "/" + encounter.waveCount
+                + "] 적 " + issuedCount + "체 접근");
     }
 
     private void resolveEncounter(String encounterId, ProductionContentCatalog.DayEntry day) {

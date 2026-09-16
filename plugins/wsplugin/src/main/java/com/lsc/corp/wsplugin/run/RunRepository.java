@@ -162,7 +162,7 @@ public final class RunRepository {
         validateIdentity(snapshot);
     }
 
-    private static void normalizeSeasonState(RunSnapshot snapshot) {
+    private static void normalizeSeasonState(RunSnapshot snapshot) throws IOException {
         if (snapshot.registeredPlayers == null) snapshot.registeredPlayers = new ArrayList<>();
         if (snapshot.players == null) snapshot.players = new LinkedHashMap<>();
         if (snapshot.resources == null) snapshot.resources = new LinkedHashMap<>();
@@ -224,6 +224,21 @@ public final class RunRepository {
             if (encounter.scheduledWaveOffsetsSeconds == null) encounter.scheduledWaveOffsetsSeconds = new ArrayList<>();
             if (encounter.telegraphedWaveIndices == null) encounter.telegraphedWaveIndices = new LinkedHashSet<>();
             if (encounter.defeatedSpawnSlots == null) encounter.defeatedSpawnSlots = new LinkedHashSet<>();
+            if (encounter.pressureSpawnSlots == null) encounter.pressureSpawnSlots = new LinkedHashMap<>();
+            if (encounter.pendingWaveFromIndex < 0
+                    || encounter.pendingWaveEndIndex < encounter.pendingWaveFromIndex
+                    || encounter.pendingWaveEndIndex > encounter.plannedEnemyIds.size()) {
+                throw new IOException("Invalid pressure wave reservation in " + encounter.encounterId);
+            }
+            if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) {
+                for (int index = encounter.pendingWaveFromIndex; index < encounter.pendingWaveEndIndex; index++) {
+                    RunSnapshot.PressureSpawnSlotState slot = encounter.pressureSpawnSlots.get(index);
+                    if (slot == null || slot.world == null || slot.world.isBlank()) {
+                        throw new IOException("Missing durable pressure spawn slot " + index
+                                + " in " + encounter.encounterId);
+                    }
+                }
+            }
             if (encounter.pressureMode == null) encounter.pressureMode = "";
             if (encounter.spawnedEntityUuids == null) encounter.spawnedEntityUuids = new LinkedHashSet<>();
             if (encounter.participantUuids == null) encounter.participantUuids = new LinkedHashSet<>();

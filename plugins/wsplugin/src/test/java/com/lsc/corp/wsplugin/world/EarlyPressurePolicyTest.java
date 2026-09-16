@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.world;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.lsc.corp.wsplugin.content.ProductionBundleValidator;
@@ -9,6 +10,7 @@ import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunRepository;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.nio.file.Path;
+import java.io.IOException;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -82,6 +84,16 @@ class EarlyPressurePolicyTest {
         encounter.scheduledWaveOffsetsSeconds.addAll(List.of(0, 45));
         encounter.nextEnemyIndex = 3;
         encounter.waveIndex = 1;
+        encounter.pendingWaveFromIndex = 3;
+        encounter.pendingWaveEndIndex = 6;
+        for (int slotIndex = 3; slotIndex < 6; slotIndex++) {
+            RunSnapshot.PressureSpawnSlotState slot = new RunSnapshot.PressureSpawnSlotState();
+            slot.world = "world";
+            slot.x = -20.0 + slotIndex;
+            slot.y = 65.0;
+            slot.z = 4.0;
+            encounter.pressureSpawnSlots.put(slotIndex, slot);
+        }
         encounter.telegraphedWaveIndices.add(0);
         encounter.defeatedSpawnSlots.add(1);
         encounter.waveReleaseNotBeforeEpochMs = 55_000L;
@@ -97,6 +109,10 @@ class EarlyPressurePolicyTest {
         assertEquals(List.of(0, 45), late.scheduledWaveOffsetsSeconds);
         assertEquals(3, late.nextEnemyIndex);
         assertEquals(1, late.waveIndex);
+        assertEquals(3, late.pendingWaveFromIndex);
+        assertEquals(6, late.pendingWaveEndIndex);
+        assertEquals("world", late.pressureSpawnSlots.get(3).world);
+        assertEquals(-17.0, late.pressureSpawnSlots.get(3).x);
         assertTrue(late.defeatedSpawnSlots.contains(1));
         assertEquals(55_000L, late.waveReleaseNotBeforeEpochMs);
         assertEquals(20_000L, DayClockPolicy.effectiveNow(restored.seasonDay, 3_620_000L));
@@ -104,5 +120,20 @@ class EarlyPressurePolicyTest {
         assertEquals(54_000L, DayClockPolicy.effectiveNow(restored.seasonDay, 3_654_000L));
         assertEquals(55_000L, late.startedAtEpochMs
                 + late.scheduledWaveOffsetsSeconds.get(1) * 1000L);
+    }
+
+    @Test
+    void corruptReservedSlotStopsRecoveryInsteadOfInventingAnotherSpawnLocation() throws Exception {
+        RunSnapshot run = new RunSnapshot();
+        run.runId = "s1-corrupt-reservation";
+        run.contentRevision = "ws-content-r2";
+        RunSnapshot.EncounterState encounter = new RunSnapshot.EncounterState();
+        encounter.encounterId = "DAY-1-ENCOUNTER";
+        encounter.plannedEnemyIds.add("EN-D1-01");
+        encounter.pendingWaveFromIndex = 0;
+        encounter.pendingWaveEndIndex = 1;
+        run.encounters.put(encounter.encounterId, encounter);
+        RunRepository.season1(tempDirectory).save(run);
+        assertThrows(IOException.class, () -> RunRepository.season1(tempDirectory).load());
     }
 }
