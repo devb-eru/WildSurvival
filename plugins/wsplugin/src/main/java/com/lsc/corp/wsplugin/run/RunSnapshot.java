@@ -42,6 +42,8 @@ public final class RunSnapshot {
     public Map<String, LootTransactionState> lootTransactions = new LinkedHashMap<>();
     public Map<String, Integer> lootPityCounters = new LinkedHashMap<>();
     public Map<String, RemainsState> remains = new LinkedHashMap<>();
+    /** Original overworld daylight rules, restored when this run ends. */
+    public Map<String, Boolean> daylightRulesBeforeRun = new LinkedHashMap<>();
     public DayState seasonDay = new DayState();
     public Map<String, EncounterState> encounters = new LinkedHashMap<>();
     public Map<String, ResearchNodeState> researchNodes = new LinkedHashMap<>();

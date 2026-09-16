@@ -24,6 +24,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
+import org.bukkit.GameRule;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -108,6 +109,7 @@ public final class PrototypeLoopService implements Listener {
         if (snapshot.seasonDay == null || snapshot.seasonDay.day != snapshot.day) {
             beginDay(snapshot.day);
         }
+        syncSeasonWorldTime(runs.current().orElseThrow(), runs.clockNowMillis());
     }
 
     public void tick() {
@@ -122,6 +124,7 @@ public final class PrototypeLoopService implements Listener {
                     runs.mutate(run -> DayClockPolicy.pause(run.seasonDay, wallNow));
                     telemetry.event(snapshot.runId, "DAY_CLOCK_PAUSED", "{\"day\":" + snapshot.day + "}");
                 }
+                syncSeasonWorldTime(runs.current().orElseThrow(), wallNow);
                 startSite.clearGuidance();
                 return;
             }
@@ -142,6 +145,7 @@ public final class PrototypeLoopService implements Listener {
         if (!"RUNNING".equals(snapshot.state)) return;
         ProductionContentCatalog.DayEntry day = requireDay(snapshot.day);
         long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
+        syncSeasonWorldTime(snapshot, runs.clockNowMillis());
 
         if ("PREPARING".equals(snapshot.seasonDay.state)
                 && snapshot.seasonDay.warningStartedAtEpochMs > 0L
@@ -226,6 +230,13 @@ public final class PrototypeLoopService implements Listener {
     }
 
     public void cleanupWorldObjects() {
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot != null && snapshot.daylightRulesBeforeRun != null) {
+            snapshot.daylightRulesBeforeRun.forEach((name, previous) -> {
+                World world = Bukkit.getWorld(name);
+                if (world != null && previous != null) world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, previous);
+            });
+        }
         startSite.clearGuidance();
         boss.cleanup();
         economy.removeFacility();
@@ -246,7 +257,7 @@ public final class PrototypeLoopService implements Listener {
                 ? EarlyPressurePolicy.plan(dayNumber, lockedPartySize, production.enemiesById()).budget()
                 : SeasonDayPolicy.threatForParty(day, production.eventsById(), lockedPartySize);
         long now = runs.clockNowMillis();
-        boolean earlySeason = "SEASON_1".equals(before.runType) && dayNumber <= 9;
+        boolean earlySeason = "SEASON_1".equals(before.runType);
         EarlyDaySchedulePolicy.Timeline timeline = earlySeason
                 ? EarlyDaySchedulePolicy.timeline(now, activityMillis(), warningMillis(), pressureMillis()) : null;
         long warningAt = earlySeason ? timeline.warningAt() : 0L;
@@ -275,6 +286,7 @@ public final class PrototypeLoopService implements Listener {
                     run.seasonDay = state;
                 });
         if (!committed) return;
+        syncSeasonWorldTime(runs.current().orElseThrow(), now);
         growth.awardSeasonExp(day.progressExp(), "day-" + dayNumber + "-progress", false);
         runs.mutate(run -> run.seasonDay.progressionExpCommitted = true);
         announceDay(day);
@@ -695,11 +707,27 @@ public final class PrototypeLoopService implements Listener {
     }
 
     private long dayDurationMillis(RunSnapshot snapshot) {
-        if ("SEASON_1".equals(snapshot.runType) && snapshot.day <= 9
+        if ("SEASON_1".equals(snapshot.runType)
                 && snapshot.seasonDay.pressureEndsAtEpochMs > snapshot.seasonDay.startedAtEpochMs) {
             return snapshot.seasonDay.pressureEndsAtEpochMs - snapshot.seasonDay.startedAtEpochMs;
         }
         return Math.max(60L, plugin.getConfig().getLong("season.day-duration-seconds", 1200L)) * 1000L;
+    }
+
+    private void syncSeasonWorldTime(RunSnapshot snapshot, long wallNow) {
+        if (!"SEASON_1".equals(snapshot.runType) || snapshot.seasonDay == null) return;
+        long time = SeasonWorldTimePolicy.minecraftTime(snapshot.seasonDay, wallNow);
+        for (World world : Bukkit.getWorlds()) {
+            if (world.getEnvironment() != World.Environment.NORMAL) continue;
+            if (!snapshot.daylightRulesBeforeRun.containsKey(world.getName())) {
+                Boolean previous = world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE);
+                runs.mutate(run -> run.daylightRulesBeforeRun.putIfAbsent(world.getName(), previous));
+            }
+            if (Boolean.TRUE.equals(world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE))) {
+                world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+            }
+            world.setTime(time);
+        }
     }
 
     private Location encounterLocation(Player anchor, int index, int count) {

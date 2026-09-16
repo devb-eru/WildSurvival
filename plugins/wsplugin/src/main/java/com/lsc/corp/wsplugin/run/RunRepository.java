@@ -180,6 +180,7 @@ public final class RunRepository {
         if (snapshot.lootPityCounters == null) snapshot.lootPityCounters = new LinkedHashMap<>();
         if (snapshot.encounters == null) snapshot.encounters = new LinkedHashMap<>();
         if (snapshot.remains == null) snapshot.remains = new LinkedHashMap<>();
+        if (snapshot.daylightRulesBeforeRun == null) snapshot.daylightRulesBeforeRun = new LinkedHashMap<>();
         if (snapshot.researchNodes == null) snapshot.researchNodes = new LinkedHashMap<>();
         if (snapshot.discoveryNodes == null) snapshot.discoveryNodes = new LinkedHashMap<>();
         if (snapshot.defeatedBossIds == null) snapshot.defeatedBossIds = new LinkedHashSet<>();
