@@ -88,6 +88,8 @@
 | `BREAK-001~002` | `BASELINE_LOCKED` | 브레이크·그로기·중단 | G0 |
 | `WEAPON-001` | `BASELINE_LOCKED` | 10개 무기군 역할 | G0 |
 | `WEAPON-002` | `DATA_LOCKED` | 무기 실행 기초값 | G0 |
+| `VFX-001` | `BASELINE_LOCKED` | 스킬 64종 VFX 및 전투·보스·환경 시각 효과 | G0 |
+| `VFX-DATA-001` | `DATA_LOCKED` | 시각 효과 64종 실행 파라미터·피드백 규격 | DEV-300~500 |
 | `EQUIP-001` | `BASELINE_LOCKED` | 장착·슬롯·인스턴스 | G0 |
 | `EQUIP-LIST-001` | `DATA_LOCKED` | Day 1~20 장비·후반 방향 | G0 |
 | `ECONOMY-001` | `BASELINE_LOCKED` | 공급·소비·강화·재련 | G0 |
