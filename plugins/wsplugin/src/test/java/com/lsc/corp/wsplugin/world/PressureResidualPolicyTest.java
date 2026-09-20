@@ -62,4 +62,16 @@ class PressureResidualPolicyTest {
         encounter.defeatedSpawnSlots.add(0);
         assertTrue(PressureResidualPolicy.readyForReward(encounter, false));
     }
+
+    @Test
+    void controlledAndRiftSealedSlotsCountAsHandledWithoutDefeat() {
+        var encounter = new RunSnapshot.EncounterState();
+        encounter.state = "RESIDUAL";
+        encounter.plannedEnemyIds.add("EN-D1-01");
+        encounter.plannedEnemyIds.add("EN-D1-02");
+        encounter.nextEnemyIndex = 2;
+        encounter.controlledSpawnSlots.add(0);
+        encounter.sealedSpawnSlots.add(1);
+        assertTrue(PressureResidualPolicy.readyForReward(encounter, false));
+    }
 }

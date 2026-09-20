@@ -64,6 +64,15 @@ public final class EarlyPressurePolicy {
         int delta = target - baseBudget;
         if (delta < 0) removeLateBudget(mutable, -delta);
         else if (delta > 0) addPartyBudget(mutable, base, mode, day, size, delta, enemiesById);
+        if ("RIFT_PRESSURE".equals(mode) && size == 1) {
+            for (List<EnemySlot> slots : mutable) {
+                for (int index = 0; index < slots.size(); index++) {
+                    EnemySlot slot = slots.get(index);
+                    if (slot.group() >= 0) slots.set(index,
+                            new EnemySlot(slot.enemyId(), slot.budgetCost(), slot.variant(), 0));
+                }
+            }
+        }
         List<Wave> waves = new ArrayList<>();
         for (int index = 0; index < mutable.size(); index++) {
             if (mutable.get(index).isEmpty()) continue;

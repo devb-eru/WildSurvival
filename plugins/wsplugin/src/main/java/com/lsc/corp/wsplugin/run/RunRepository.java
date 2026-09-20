@@ -249,6 +249,12 @@ public final class RunRepository {
             if (encounter.scheduledWaveOffsetsSeconds == null) encounter.scheduledWaveOffsetsSeconds = new ArrayList<>();
             if (encounter.telegraphedWaveIndices == null) encounter.telegraphedWaveIndices = new LinkedHashSet<>();
             if (encounter.defeatedSpawnSlots == null) encounter.defeatedSpawnSlots = new LinkedHashSet<>();
+            if (encounter.controlledSpawnSlots == null) encounter.controlledSpawnSlots = new LinkedHashSet<>();
+            if (encounter.sealedSpawnSlots == null) encounter.sealedSpawnSlots = new LinkedHashSet<>();
+            if (encounter.stabilizedRiftGroups == null) encounter.stabilizedRiftGroups = new LinkedHashSet<>();
+            if (encounter.riftChannelCompletions == null) encounter.riftChannelCompletions = new LinkedHashMap<>();
+            if (encounter.riftMarkerUuids == null) encounter.riftMarkerUuids = new LinkedHashMap<>();
+            if (encounter.closerChaserSpawnSlots == null) encounter.closerChaserSpawnSlots = new LinkedHashSet<>();
             if (encounter.unspawnedResidualSlots == null) encounter.unspawnedResidualSlots = new LinkedHashSet<>();
             if (encounter.pressureSpawnSlots == null) encounter.pressureSpawnSlots = new LinkedHashMap<>();
             if (encounter.pendingWaveFromIndex < 0
@@ -266,6 +272,7 @@ public final class RunRepository {
                 }
             }
             if (encounter.pressureMode == null) encounter.pressureMode = "";
+            if (encounter.pressureOutcome == null) encounter.pressureOutcome = "ACTIVE";
             if (encounter.spawnedEntityUuids == null) encounter.spawnedEntityUuids = new LinkedHashSet<>();
             if (encounter.participantUuids == null) encounter.participantUuids = new LinkedHashSet<>();
         }

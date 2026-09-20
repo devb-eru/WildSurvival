@@ -37,6 +37,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Registry;
 import org.bukkit.Sound;
+import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -337,6 +338,23 @@ public final class CombatService implements Listener {
                     && runId.equals(pdc.get(enemyRunIdKey, PersistentDataType.STRING))) return entity;
         }
         return null;
+    }
+
+    /** 목표를 달성한 공세의 남은 개체를 보상 없이 전장에서 이탈시킨다. */
+    public int withdrawPressureEncounter(String encounterId) {
+        int removed = 0;
+        for (World world : Bukkit.getWorlds()) {
+            for (LivingEntity entity : world.getLivingEntities()) {
+                String taggedEncounter = entity.getPersistentDataContainer().get(
+                        pressureEncounterKey, PersistentDataType.STRING);
+                if (!encounterId.equals(taggedEncounter)) continue;
+                activeCombatEntities.remove(entity.getUniqueId());
+                productionActionStates.remove(entity.getUniqueId());
+                entity.remove();
+                removed++;
+            }
+        }
+        return removed;
     }
 
     public void tagCombatEntity(LivingEntity entity, String id, double hp, double defence, double breakMax) {

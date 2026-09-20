@@ -81,6 +81,9 @@ class EarlyPressurePolicyTest {
                 .map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
         assertEquals(List.of(0, 1), rift.waves().getFirst().slots().stream()
                 .map(EarlyPressurePolicy.EnemySlot::group).toList());
+        assertTrue(EarlyPressurePolicy.plan(2, "RIFT_PRESSURE", 1, content.enemiesById())
+                .flattenedSlots().stream().filter(slot -> slot.group() >= 0)
+                .allMatch(slot -> slot.group() == 0));
         var day5 = EarlyPressurePolicy.plan(5, "PURSUIT", 2, content.enemiesById());
         assertTrue(day5.flattenedSlots().stream().anyMatch(slot ->
                 "SILVER_LOCKED_L3".equals(slot.variant()) && slot.budgetCost() == 4));

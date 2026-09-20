@@ -444,6 +444,15 @@ public final class RunSnapshot {
         public List<Integer> scheduledWaveOffsetsSeconds = new ArrayList<>();
         public Set<Integer> telegraphedWaveIndices = new LinkedHashSet<>();
         public Set<Integer> defeatedSpawnSlots = new LinkedHashSet<>();
+        /** 장시간 제어 등 처치 이외의 방식으로 대응 완료된 슬롯이다. */
+        public Set<Integer> controlledSpawnSlots = new LinkedHashSet<>();
+        /** 균열 봉합으로 생성하지 않고 보상 없이 처리한 슬롯이다. */
+        public Set<Integer> sealedSpawnSlots = new LinkedHashSet<>();
+        public Set<Integer> stabilizedRiftGroups = new LinkedHashSet<>();
+        public Map<Integer, Integer> riftChannelCompletions = new LinkedHashMap<>();
+        public Map<Integer, String> riftMarkerUuids = new LinkedHashMap<>();
+        /** 12초 정지 페널티로 8블록 가까이 생성할 추적자 슬롯이다. */
+        public Set<Integer> closerChaserSpawnSlots = new LinkedHashSet<>();
         public Set<Integer> unspawnedResidualSlots = new LinkedHashSet<>();
         /** Logical Day time: a late warning still reserves two full seconds before release. */
         public long waveReleaseNotBeforeEpochMs;
@@ -453,6 +462,16 @@ public final class RunSnapshot {
         public Map<Integer, PressureSpawnSlotState> pressureSpawnSlots = new LinkedHashMap<>();
         public String pressureMode = "";
         public String pressureTargetNetworkId;
+        public String pressureOutcome = "ACTIVE";
+        public String pursuitWorld;
+        public boolean pursuitCentroidInitialized;
+        public double pursuitLastCentroidX;
+        public double pursuitLastCentroidZ;
+        public double pursuitDirectionX;
+        public double pursuitDirectionZ;
+        public double pursuitTravelDistance;
+        public long pursuitLastMovedAtEpochMs;
+        public boolean pursuitRouteBlocked;
         public int nextEnemyIndex;
         public Set<String> spawnedEntityUuids = new LinkedHashSet<>();
         public Set<String> participantUuids = new LinkedHashSet<>();

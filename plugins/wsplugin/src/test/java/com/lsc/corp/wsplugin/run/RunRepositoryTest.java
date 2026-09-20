@@ -307,6 +307,14 @@ class RunRepositoryTest {
         encounter.encounterId = "encounter-50";
         encounter.eventId = "EV50-D50-LAST-SIGNAL";
         encounter.day = 50;
+        encounter.pressureOutcome = "FULL_CLEAR";
+        encounter.controlledSpawnSlots.add(2);
+        encounter.sealedSpawnSlots.add(3);
+        encounter.stabilizedRiftGroups.add(1);
+        encounter.riftChannelCompletions.put(1, 2);
+        encounter.riftMarkerUuids.put(1, "marker-1");
+        encounter.closerChaserSpawnSlots.add(4);
+        encounter.pursuitTravelDistance = 48.5;
         snapshot.encounters.put(encounter.encounterId, encounter);
         snapshot.defeatedBossIds.add("BOSS-D40");
         snapshot.reconstructionPartIds.add("D");
@@ -332,6 +340,14 @@ class RunRepositoryTest {
 
         assertEquals("ACTIVE", restored.seasonDay.state);
         assertEquals("EV50-D50-LAST-SIGNAL", restored.encounters.get("encounter-50").eventId);
+        assertEquals("FULL_CLEAR", restored.encounters.get("encounter-50").pressureOutcome);
+        assertTrue(restored.encounters.get("encounter-50").controlledSpawnSlots.contains(2));
+        assertTrue(restored.encounters.get("encounter-50").sealedSpawnSlots.contains(3));
+        assertTrue(restored.encounters.get("encounter-50").stabilizedRiftGroups.contains(1));
+        assertEquals(2, restored.encounters.get("encounter-50").riftChannelCompletions.get(1));
+        assertEquals("marker-1", restored.encounters.get("encounter-50").riftMarkerUuids.get(1));
+        assertTrue(restored.encounters.get("encounter-50").closerChaserSpawnSlots.contains(4));
+        assertEquals(48.5, restored.encounters.get("encounter-50").pursuitTravelDistance);
         assertTrue(restored.defeatedBossIds.contains("BOSS-D40"));
         assertTrue(restored.reconstructionPartIds.contains("D"));
         assertTrue(restored.discoveryIds.contains("C29"));

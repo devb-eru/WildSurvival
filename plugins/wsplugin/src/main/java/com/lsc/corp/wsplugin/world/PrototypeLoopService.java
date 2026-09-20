@@ -15,8 +15,10 @@ import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -28,14 +30,21 @@ import org.bukkit.GameRule;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -52,6 +61,9 @@ public final class PrototypeLoopService implements Listener {
     private final PlayerStatService stats;
     private final TelemetryService telemetry;
     private final StartSiteService startSite;
+    private final NamespacedKey riftEncounterKey;
+    private final NamespacedKey riftGroupKey;
+    private final Map<UUID, RiftChannel> riftChannels = new HashMap<>();
     private Location corruptionCenter;
     private int tickCounter;
 
@@ -70,6 +82,8 @@ public final class PrototypeLoopService implements Listener {
         this.stats = stats;
         this.telemetry = telemetry;
         this.startSite = startSite;
+        this.riftEncounterKey = new NamespacedKey(plugin, "pressure_rift_encounter");
+        this.riftGroupKey = new NamespacedKey(plugin, "pressure_rift_group");
     }
 
     public RunSnapshot.StartSiteState prepareStartSite() {
@@ -109,6 +123,10 @@ public final class PrototypeLoopService implements Listener {
         if (snapshot.seasonDay == null || snapshot.seasonDay.day != snapshot.day) {
             beginDay(snapshot.day);
         }
+        snapshot.encounters.values().stream()
+                .filter(encounter -> "RIFT_PRESSURE".equals(encounter.pressureMode)
+                        && Set.of("SPAWNING", "ACTIVE", "RESIDUAL").contains(encounter.state))
+                .forEach(encounter -> restoreRiftMarkers(encounter.encounterId));
         syncSeasonWorldTime(runs.current().orElseThrow(), runs.clockNowMillis());
     }
 
@@ -146,6 +164,7 @@ public final class PrototypeLoopService implements Listener {
         ProductionContentCatalog.DayEntry day = requireDay(snapshot.day);
         long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
         syncSeasonWorldTime(snapshot, runs.clockNowMillis());
+        tickRiftChannels(now);
 
         if ("PREPARING".equals(snapshot.seasonDay.state)
                 && snapshot.seasonDay.warningStartedAtEpochMs > 0L
@@ -242,6 +261,7 @@ public final class PrototypeLoopService implements Listener {
         }
         startSite.clearGuidance();
         boss.cleanup();
+        cleanupRiftMarkers();
         economy.removeFacility();
         combat.cleanupCombatEntities();
         graves.cleanup();
@@ -337,6 +357,8 @@ public final class PrototypeLoopService implements Listener {
                 snapshot.seasonDay.lockedThreatBudget3, snapshot.seed)
                 : earlyPlan.flattenedEnemyIds();
         int cap = SeasonDayPolicy.activeCap(day.day(), pressurePartySize);
+        PartyCentroid initialCentroid = activePartyCentroid();
+        org.bukkit.util.Vector initialHeading = activePartyHeading();
         runs.commitOnce("encounter-plan:day" + day.day(), "ENCOUNTER_PLANNED",
                 "{\"day\":" + day.day() + ",\"count\":" + plan.size() + "}", run -> {
                     RunSnapshot.EncounterState encounter = new RunSnapshot.EncounterState();
@@ -363,6 +385,16 @@ public final class PrototypeLoopService implements Listener {
                         }
                         encounter.pressureMode = earlyPlan.mode();
                         encounter.pressureTargetNetworkId = run.seasonDay.lockedPressureTargetNetworkId;
+                        if ("PURSUIT".equals(earlyPlan.mode()) && initialCentroid != null) {
+                            encounter.pursuitWorld = initialCentroid.world();
+                            encounter.pursuitLastCentroidX = initialCentroid.x();
+                            encounter.pursuitLastCentroidZ = initialCentroid.z();
+                            encounter.pursuitLastMovedAtEpochMs = DayClockPolicy.effectiveNow(
+                                    run.seasonDay, runs.clockNowMillis());
+                            encounter.pursuitCentroidInitialized = true;
+                            encounter.pursuitDirectionX = initialHeading.getX();
+                            encounter.pursuitDirectionZ = initialHeading.getZ();
+                        }
                         if (run.seasonDay.firstPressureTelegraphed) encounter.telegraphedWaveIndices.add(0);
                     }
                     encounter.waveCount = earlyPlan == null ? (plan.size() + cap - 1) / cap
@@ -371,6 +403,7 @@ public final class PrototypeLoopService implements Listener {
                     run.encounters.put(encounterId, encounter);
                     run.seasonDay.state = "PRESSURE";
                 });
+        restoreRiftMarkers(encounterId);
         spawnNextWave(encounterId, cap);
     }
 
@@ -433,12 +466,29 @@ public final class PrototypeLoopService implements Listener {
             encounter = runs.current().orElseThrow().encounters.get(encounterId);
         }
         long logicalNow = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
-        if (snapshot.seasonDay.pressureEndsAtEpochMs > 0L
+        if (objectivePressureMode(encounter.pressureMode)) {
+            updatePressureObjectiveProgress(encounterId, logicalNow);
+            snapshot = runs.current().orElseThrow();
+            encounter = snapshot.encounters.get(encounterId);
+            PressureObjectivePolicy.Evaluation objective = pressureObjective(snapshot, encounter, logicalNow);
+            if (objective.outcome() == PressureObjectivePolicy.Outcome.FULL_CLEAR) {
+                resolveFullClear(encounterId, day);
+                return;
+            }
+            if (objective.outcome() == PressureObjectivePolicy.Outcome.FACILITY_BREACH) {
+                closePressureWithResidual(encounterId, day, "FACILITY_BREACH");
+                return;
+            }
+            if (objective.outcome() == PressureObjectivePolicy.Outcome.SURVIVED_RESIDUAL) {
+                closePressureWithResidual(encounterId, day, "SURVIVED_RESIDUAL");
+                return;
+            }
+        } else if (snapshot.seasonDay.pressureEndsAtEpochMs > 0L
                 && logicalNow >= snapshot.seasonDay.pressureEndsAtEpochMs) {
             if (encounter.nextEnemyIndex >= encounter.plannedEnemyIds.size()
                     && encounter.spawnedEntityUuids.isEmpty()
                     && PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) resolveEncounter(encounterId, day);
-            else closePressureWithResidual(encounterId, day);
+            else closePressureWithResidual(encounterId, day, "SURVIVED_RESIDUAL");
             return;
         }
         int cap = SeasonDayPolicy.activeCap(day.day(), encounter.scheduledWaveEnds.isEmpty()
@@ -453,7 +503,8 @@ public final class PrototypeLoopService implements Listener {
             return;
         }
         if (combat.hasActiveEnemies() || !PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) return;
-        resolveEncounter(encounterId, day);
+        if (objectivePressureMode(encounter.pressureMode)) resolveFullClear(encounterId, day);
+        else resolveEncounter(encounterId, day);
     }
 
     private void tickScheduledWave(String encounterId, RunSnapshot.EncounterState encounter, int cap,
@@ -480,25 +531,385 @@ public final class PrototypeLoopService implements Listener {
         }
         if (!encounter.spawnedEntityUuids.isEmpty()) return;
         if (!PressureResidualPolicy.allIssuedSlotsDefeated(encounter)) return;
-        resolveEncounter(encounterId, requireDay(encounter.day));
+        if (!objectivePressureMode(encounter.pressureMode)) {
+            resolveEncounter(encounterId, requireDay(encounter.day));
+        }
     }
 
-    private void closePressureWithResidual(String encounterId, ProductionContentCatalog.DayEntry day) {
+    private void closePressureWithResidual(String encounterId, ProductionContentCatalog.DayEntry day,
+                                           String outcome) {
         runs.commitOnce("pressure-residual:day" + day.day(), "PRESSURE_RESIDUAL_PENDING",
-                "{\"day\":" + day.day() + "}", run -> {
+                "{\"day\":" + day.day() + ",\"outcome\":\"" + outcome + "\"}", run -> {
                     RunSnapshot.EncounterState encounter = run.encounters.get(encounterId);
                     for (int index = encounter.nextEnemyIndex;
                          index < encounter.plannedEnemyIds.size(); index++) {
                         encounter.unspawnedResidualSlots.add(index);
                     }
                     encounter.state = "RESIDUAL";
+                    encounter.pressureOutcome = outcome;
                     encounter.resolvedAtEpochMs = run.seasonDay.pressureEndsAtEpochMs;
                     run.seasonDay.state = "COMPLETED";
                     run.seasonDay.resolvedAtEpochMs = run.seasonDay.pressureEndsAtEpochMs;
                 });
-        runs.broadcast(ChatColor.YELLOW + "Day " + day.day()
+        runs.broadcast("FACILITY_BREACH".equals(outcome)
+                ? ChatColor.RED + "Day " + day.day() + " 시설망 기능 정지 — 잔존 적이 추적으로 전환됩니다."
+                : ChatColor.YELLOW + "Day " + day.day()
                 + " 압박 90초 생존 — 잔존 적/미처리 예산의 보상은 해결 전까지 보류됩니다.");
     }
+
+    private void updatePressureObjectiveProgress(String encounterId, long logicalNow) {
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
+        if (encounter == null) return;
+        if ("PURSUIT".equals(encounter.pressureMode)) {
+            PartyCentroid centroid = activePartyCentroid();
+            if (centroid != null) {
+                runs.mutateTransient(run -> {
+                    RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+                    if (!stored.pursuitCentroidInitialized || !centroid.world().equals(stored.pursuitWorld)) {
+                        stored.pursuitWorld = centroid.world();
+                        stored.pursuitLastCentroidX = centroid.x();
+                        stored.pursuitLastCentroidZ = centroid.z();
+                        stored.pursuitLastMovedAtEpochMs = logicalNow;
+                        stored.pursuitCentroidInitialized = true;
+                        return;
+                    }
+                    double dx = centroid.x() - stored.pursuitLastCentroidX;
+                    double dz = centroid.z() - stored.pursuitLastCentroidZ;
+                    double distance = Math.sqrt(dx * dx + dz * dz);
+                    // 순간이동은 추적 이탈 거리로 인정하지 않는다.
+                    if (distance >= 0.25 && distance <= 4.0) {
+                        stored.pursuitTravelDistance += distance;
+                        stored.pursuitDirectionX = dx / distance;
+                        stored.pursuitDirectionZ = dz / distance;
+                        stored.pursuitLastMovedAtEpochMs = logicalNow;
+                    }
+                    stored.pursuitLastCentroidX = centroid.x();
+                    stored.pursuitLastCentroidZ = centroid.z();
+                });
+                encounter = runs.current().orElseThrow().encounters.get(encounterId);
+                if (logicalNow - encounter.pursuitLastMovedAtEpochMs >= 12_000L) {
+                    int closerSlot = nextChaserSlot(encounter);
+                    if (closerSlot >= 0 && !encounter.closerChaserSpawnSlots.contains(closerSlot)) {
+                        int savedSlot = closerSlot;
+                        runs.mutate(run -> {
+                            RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+                            stored.closerChaserSpawnSlots.add(savedSlot);
+                            stored.pursuitLastMovedAtEpochMs = logicalNow;
+                        });
+                    }
+                }
+            }
+        }
+        if ("RIFT_PRESSURE".equals(encounter.pressureMode)) {
+            Set<Integer> groups = encounter.plannedEnemyGroups.stream().filter(group -> group >= 0)
+                    .collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
+            for (int group : groups) {
+                boolean linkedWaveDefeated = true;
+                boolean hasLinkedSlot = false;
+                for (int index = 0; index < encounter.plannedEnemyGroups.size(); index++) {
+                    if (encounter.plannedEnemyGroups.get(index) != group) continue;
+                    hasLinkedSlot = true;
+                    if (!encounter.defeatedSpawnSlots.contains(index)) {
+                        linkedWaveDefeated = false;
+                        break;
+                    }
+                }
+                if (hasLinkedSlot && linkedWaveDefeated && !encounter.stabilizedRiftGroups.contains(group)) {
+                    int savedGroup = group;
+                    runs.mutate(run -> run.encounters.get(encounterId).stabilizedRiftGroups.add(savedGroup));
+                    removeRiftMarker(encounterId, savedGroup);
+                    runs.broadcast(ChatColor.AQUA + "균열 " + (group + 1) + " 연결 파동 제거 · 안정화 완료");
+                }
+            }
+        }
+    }
+
+    private PressureObjectivePolicy.Evaluation pressureObjective(RunSnapshot snapshot,
+                                                                 RunSnapshot.EncounterState encounter,
+                                                                 long logicalNow) {
+        List<Integer> costs = pressureSlotCosts(encounter);
+        int total = costs.stream().mapToInt(Integer::intValue).sum();
+        int handled = PressureObjectivePolicy.handledBudget(costs, encounter.defeatedSpawnSlots,
+                encounter.controlledSpawnSlots, encounter.sealedSpawnSlots);
+        int riftCount = (int) encounter.plannedEnemyGroups.stream().filter(group -> group >= 0).distinct().count();
+        int cores = activeTargetCoreFacilities(snapshot, encounter.pressureTargetNetworkId);
+        int survivors = (int) snapshot.players.values().stream()
+                .filter(player -> Set.of("ACTIVE", "DOWNED_GRACE", "DOWNED", "BEING_REVIVED")
+                        .contains(player.lifeState)).count();
+        long elapsed = Math.max(0L, (logicalNow - encounter.startedAtEpochMs) / 1000L);
+        return PressureObjectivePolicy.evaluate(new PressureObjectivePolicy.Input(
+                encounter.pressureMode, total, handled, encounter.pursuitTravelDistance,
+                encounter.pursuitRouteBlocked, elapsed, cores, riftCount,
+                encounter.stabilizedRiftGroups.size(), survivors));
+    }
+
+    private boolean objectivePressureMode(String mode) {
+        return Set.of("PURSUIT", "SETTLEMENT_ASSAULT", "RIFT_PRESSURE").contains(mode);
+    }
+
+    private List<Integer> pressureSlotCosts(RunSnapshot.EncounterState encounter) {
+        List<Integer> result = new ArrayList<>();
+        for (int index = 0; index < encounter.plannedEnemyIds.size(); index++) {
+            int stored = index < encounter.plannedEnemyBudgetCosts.size()
+                    ? encounter.plannedEnemyBudgetCosts.get(index) : 0;
+            ProductionContentCatalog.EnemyEntry enemy = production.enemiesById()
+                    .get(encounter.plannedEnemyIds.get(index));
+            result.add(stored > 0 ? stored : enemy == null ? 0 : enemy.budgetCost());
+        }
+        return result;
+    }
+
+    private int activeTargetCoreFacilities(RunSnapshot snapshot, String targetNetworkId) {
+        if (targetNetworkId == null || targetNetworkId.isBlank()) return 0;
+        long now = runs.clockNowMillis();
+        return (int) FacilityStateAccess.instances(snapshot).values().stream()
+                .filter(instance -> targetNetworkId.equals(instance.networkId == null || instance.networkId.isBlank()
+                        ? instance.instanceId : instance.networkId))
+                .filter(instance -> "ACTIVE".equals(instance.state) && instance.hp > 0.0
+                        && !FacilityStateAccess.expired(instance, now)).count();
+    }
+
+    private int nextChaserSlot(RunSnapshot.EncounterState encounter) {
+        for (int index = encounter.nextEnemyIndex; index < encounter.plannedEnemyIds.size(); index++) {
+            ProductionContentCatalog.EnemyEntry enemy = production.enemiesById()
+                    .get(encounter.plannedEnemyIds.get(index));
+            if (enemy != null && "CHASER".equals(enemy.role())) return index;
+        }
+        return -1;
+    }
+
+    private PartyCentroid activePartyCentroid() {
+        List<Player> active = runs.onlineMembers().stream()
+                .filter(player -> runs.playerState(player.getUniqueId())
+                        .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false)).toList();
+        if (active.isEmpty()) return null;
+        String world = active.stream().collect(java.util.stream.Collectors.groupingBy(
+                        player -> player.getWorld().getName(), java.util.LinkedHashMap::new,
+                        java.util.stream.Collectors.counting()))
+                .entrySet().stream().max(java.util.Map.Entry.comparingByValue())
+                .orElseThrow().getKey();
+        List<Player> sameWorld = active.stream().filter(player -> world.equals(player.getWorld().getName())).toList();
+        double x = sameWorld.stream().mapToDouble(Player::getX).average().orElse(0.0);
+        double z = sameWorld.stream().mapToDouble(Player::getZ).average().orElse(0.0);
+        return new PartyCentroid(world, x, z);
+    }
+
+    private org.bukkit.util.Vector activePartyHeading() {
+        org.bukkit.util.Vector heading = new org.bukkit.util.Vector();
+        int count = 0;
+        for (Player player : runs.onlineMembers()) {
+            if (!runs.playerState(player.getUniqueId())
+                    .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false)) continue;
+            org.bukkit.util.Vector direction = player.getLocation().getDirection().setY(0.0);
+            if (direction.lengthSquared() < 0.001) continue;
+            heading.add(direction.normalize());
+            count++;
+        }
+        if (count == 0 || heading.lengthSquared() < 0.001) return new org.bukkit.util.Vector(1.0, 0.0, 0.0);
+        return heading.normalize();
+    }
+
+    private void resolveFullClear(String encounterId, ProductionContentCatalog.DayEntry day) {
+        int withdrawn = combat.withdrawPressureEncounter(encounterId);
+        runs.mutateAtomically(run -> {
+            RunSnapshot.EncounterState encounter = run.encounters.get(encounterId);
+            encounter.pressureOutcome = "FULL_CLEAR";
+            encounter.nextEnemyIndex = encounter.plannedEnemyIds.size();
+            encounter.pendingWaveFromIndex = 0;
+            encounter.pendingWaveEndIndex = 0;
+            encounter.spawnedEntityUuids.clear();
+        });
+        if (withdrawn > 0) telemetry.event(runs.current().orElseThrow().runId,
+                "PRESSURE_ENEMIES_WITHDREW", "{\"day\":" + day.day() + ",\"count\":" + withdrawn + "}");
+        resolveEncounter(encounterId, day);
+    }
+
+    private record PartyCentroid(String world, double x, double z) { }
+
+    private void restoreRiftMarkers(String encounterId) {
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot == null) return;
+        RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
+        if (encounter == null || !"RIFT_PRESSURE".equals(encounter.pressureMode)) return;
+        Set<Integer> groups = encounter.plannedEnemyGroups.stream().filter(group -> group >= 0)
+                .collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
+        for (int group : groups) {
+            if (encounter.stabilizedRiftGroups.contains(group)) {
+                removeRiftMarker(encounterId, group);
+                continue;
+            }
+            String storedUuid = encounter.riftMarkerUuids.get(group);
+            Entity existing = findEntity(storedUuid);
+            if (existing instanceof ArmorStand && existing.isValid()) continue;
+            if (snapshot.seasonDay.lockedPressureClusters.isEmpty()) continue;
+            RunSnapshot.PressureClusterState cluster = snapshot.seasonDay.lockedPressureClusters.get(
+                    Math.floorMod(group, snapshot.seasonDay.lockedPressureClusters.size()));
+            World world = Bukkit.getWorld(cluster.world);
+            if (world == null) continue;
+            Location location = new Location(world, cluster.x, cluster.y + 0.2, cluster.z);
+            ArmorStand marker = world.spawn(location, ArmorStand.class, stand -> {
+                stand.setVisible(false);
+                stand.setMarker(false);
+                stand.setSmall(true);
+                stand.setGravity(false);
+                stand.setInvulnerable(true);
+                stand.setPersistent(true);
+                stand.setCustomName(ChatColor.LIGHT_PURPLE + "균열 " + (group + 1)
+                        + ChatColor.GRAY + " · 우클릭 후 4초 유지");
+                stand.setCustomNameVisible(true);
+                if (stand.getEquipment() != null) {
+                    stand.getEquipment().setHelmet(new ItemStack(Material.ENDER_EYE));
+                }
+                stand.getPersistentDataContainer().set(riftEncounterKey, PersistentDataType.STRING, encounterId);
+                stand.getPersistentDataContainer().set(riftGroupKey, PersistentDataType.INTEGER, group);
+            });
+            runs.mutate(run -> run.encounters.get(encounterId).riftMarkerUuids
+                    .put(group, marker.getUniqueId().toString()));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onRiftInteract(PlayerInteractEntityEvent event) {
+        if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
+        String encounterId = event.getRightClicked().getPersistentDataContainer()
+                .get(riftEncounterKey, PersistentDataType.STRING);
+        Integer group = event.getRightClicked().getPersistentDataContainer()
+                .get(riftGroupKey, PersistentDataType.INTEGER);
+        if (encounterId == null || group == null) return;
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        RunSnapshot snapshot = runs.current().orElse(null);
+        RunSnapshot.EncounterState encounter = snapshot == null ? null : snapshot.encounters.get(encounterId);
+        if (encounter == null || !Set.of("SPAWNING", "ACTIVE", "RESIDUAL").contains(encounter.state)
+                || !runs.playerState(player.getUniqueId())
+                .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false)) return;
+        if (encounter.stabilizedRiftGroups.contains(group)) {
+            ActionBarService.notice(player, Component.text("이미 안정화된 균열입니다.", NamedTextColor.AQUA), 30);
+            return;
+        }
+        if (riftChannels.containsKey(player.getUniqueId())) {
+            ActionBarService.notice(player, Component.text("이미 균열을 안정화하고 있습니다.",
+                    NamedTextColor.YELLOW), 30);
+            return;
+        }
+        long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
+        riftChannels.put(player.getUniqueId(), new RiftChannel(encounterId, group,
+                event.getRightClicked().getUniqueId(), now, player.getLocation().clone(), player.getHealth()));
+        ActionBarService.critical(player,
+                Component.text("균열 안정화 시작 · 4초 동안 움직이거나 피해를 받지 마세요.",
+                        NamedTextColor.LIGHT_PURPLE), 40);
+    }
+
+    private void tickRiftChannels(long logicalNow) {
+        for (Map.Entry<UUID, RiftChannel> entry : new ArrayList<>(riftChannels.entrySet())) {
+            Player player = Bukkit.getPlayer(entry.getKey());
+            RiftChannel channel = entry.getValue();
+            RunSnapshot snapshot = runs.current().orElse(null);
+            RunSnapshot.EncounterState encounter = snapshot == null ? null
+                    : snapshot.encounters.get(channel.encounterId());
+            Entity marker = findEntity(channel.markerUuid().toString());
+            boolean interrupted = player == null || !player.isOnline() || encounter == null || marker == null
+                    || encounter.stabilizedRiftGroups.contains(channel.group())
+                    || !player.getWorld().equals(marker.getWorld())
+                    || player.getLocation().distanceSquared(marker.getLocation()) > 3.0 * 3.0
+                    || !player.getWorld().equals(channel.startLocation().getWorld())
+                    || player.getLocation().distanceSquared(channel.startLocation()) > 0.75 * 0.75
+                    || player.getHealth() + 0.001 < channel.startHealth();
+            if (interrupted) {
+                riftChannels.remove(entry.getKey());
+                if (player != null && player.isOnline()) ActionBarService.critical(player,
+                        Component.text("균열 안정화가 중단되었습니다.", NamedTextColor.RED), 35);
+                continue;
+            }
+            long elapsed = Math.max(0L, logicalNow - channel.startedAtEpochMs());
+            if (elapsed < 4_000L) {
+                int percent = (int) Math.min(99L, elapsed * 100L / 4_000L);
+                ActionBarService.notice(player, Component.text("균열 안정화 " + percent + "%",
+                        NamedTextColor.LIGHT_PURPLE), 10);
+                continue;
+            }
+            int before = encounter.riftChannelCompletions.getOrDefault(channel.group(), 0);
+            String key = "rift-channel:" + channel.encounterId() + ":" + channel.group() + ":" + (before + 1);
+            boolean committed = runs.commitOnce(key, "RIFT_CHANNEL_COMPLETED",
+                    "{\"encounterId\":\"" + channel.encounterId() + "\",\"group\":"
+                            + channel.group() + ",\"player\":\"" + player.getUniqueId() + "\"}", run -> {
+                        RunSnapshot.EncounterState stored = run.encounters.get(channel.encounterId());
+                        int completed = Math.min(2,
+                                stored.riftChannelCompletions.getOrDefault(channel.group(), 0) + 1);
+                        stored.riftChannelCompletions.put(channel.group(), completed);
+                        if (completed >= 2) {
+                            stored.stabilizedRiftGroups.add(channel.group());
+                            for (int index = stored.nextEnemyIndex;
+                                 index < stored.plannedEnemyGroups.size(); index++) {
+                                if (stored.plannedEnemyGroups.get(index) == channel.group()
+                                        && !stored.pressureSpawnSlots.containsKey(index)) {
+                                    stored.sealedSpawnSlots.add(index);
+                                    stored.unspawnedResidualSlots.remove(index);
+                                }
+                            }
+                            while (stored.nextEnemyIndex < stored.plannedEnemyIds.size()
+                                    && stored.sealedSpawnSlots.contains(stored.nextEnemyIndex)) {
+                                stored.nextEnemyIndex++;
+                            }
+                            while (stored.waveIndex < stored.scheduledWaveEnds.size()
+                                    && stored.nextEnemyIndex >= stored.scheduledWaveEnds.get(stored.waveIndex)) {
+                                stored.waveIndex++;
+                            }
+                        }
+                    });
+            riftChannels.remove(entry.getKey());
+            RunSnapshot.EncounterState updated = runs.current().orElseThrow().encounters.get(channel.encounterId());
+            int completed = updated.riftChannelCompletions.getOrDefault(channel.group(), before);
+            if (!committed) continue;
+            if (completed >= 2) {
+                removeRiftMarker(channel.encounterId(), channel.group());
+                runs.broadcast(ChatColor.AQUA + player.getName() + "님이 균열 "
+                        + (channel.group() + 1) + "을 안정화했습니다.");
+            } else {
+                ActionBarService.notice(player, Component.text("안정화 1/2 완료 · 한 번 더 채널링하세요.",
+                        NamedTextColor.AQUA), 60);
+            }
+        }
+    }
+
+    private void removeRiftMarker(String encounterId, int group) {
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot == null) return;
+        RunSnapshot.EncounterState encounter = snapshot.encounters.get(encounterId);
+        if (encounter == null) return;
+        Entity entity = findEntity(encounter.riftMarkerUuids.get(group));
+        if (entity != null) entity.remove();
+        runs.mutate(run -> run.encounters.get(encounterId).riftMarkerUuids.remove(group));
+    }
+
+    private void cleanupRiftMarkers() {
+        riftChannels.clear();
+        for (World world : Bukkit.getWorlds()) {
+            for (ArmorStand stand : world.getEntitiesByClass(ArmorStand.class)) {
+                if (stand.getPersistentDataContainer().has(riftEncounterKey, PersistentDataType.STRING)) {
+                    stand.remove();
+                }
+            }
+        }
+    }
+
+    private Entity findEntity(String uuidText) {
+        if (uuidText == null || uuidText.isBlank()) return null;
+        try {
+            UUID uuid = UUID.fromString(uuidText);
+            for (World world : Bukkit.getWorlds()) {
+                Entity entity = world.getEntity(uuid);
+                if (entity != null) return entity;
+            }
+        } catch (IllegalArgumentException ignored) {
+            return null;
+        }
+        return null;
+    }
+
+    private record RiftChannel(String encounterId, int group, UUID markerUuid,
+                               long startedAtEpochMs, Location startLocation, double startHealth) { }
 
     private void tickResidualEncounters() {
         RunSnapshot run = runs.current().orElse(null);
@@ -602,7 +1013,7 @@ public final class PrototypeLoopService implements Listener {
             Location pressureAnchor = pressureAnchor(snapshot, encounter, index, anchor);
             Location location = encounter.scheduledWaveEnds.isEmpty()
                     ? encounterLocation(anchor, index - from, to - from)
-                    : scheduledEncounterLocation(pressureAnchor, encounter.pressureMode,
+                    : scheduledEncounterLocation(pressureAnchor, encounter, index,
                     index - from, to - from, encounter.waveIndex, usedSpawnBlocks);
             if (location == null) {
                 long retryAt = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis()) + 2000L;
@@ -640,7 +1051,7 @@ public final class PrototypeLoopService implements Listener {
             if (world == null) return;
             Location location = new Location(world, slot.x, slot.y, slot.z);
             LivingEntity entity = combat.findPressureSpawn(encounterId, index, location);
-            if (encounter.defeatedSpawnSlots.contains(index)) {
+            if (encounter.defeatedSpawnSlots.contains(index) || encounter.sealedSpawnSlots.contains(index)) {
                 if (entity != null) entity.remove();
                 continue;
             }
@@ -790,9 +1201,23 @@ public final class PrototypeLoopService implements Listener {
         return result;
     }
 
-    private Location scheduledEncounterLocation(Location anchor, String mode, int index, int count, int waveIndex,
+    private Location scheduledEncounterLocation(Location anchor, RunSnapshot.EncounterState encounter,
+                                                int planSlotIndex, int index, int count, int waveIndex,
                                                 Set<String> usedSpawnBlocks) {
-        double sector = Math.PI / 4.0 + waveIndex * Math.PI / 2.0;
+        String mode = encounter.pressureMode;
+        double sector;
+        if ("PURSUIT".equals(mode)
+                && encounter.pursuitDirectionX * encounter.pursuitDirectionX
+                + encounter.pursuitDirectionZ * encounter.pursuitDirectionZ > 0.25) {
+            double rear = Math.atan2(-encounter.pursuitDirectionZ, -encounter.pursuitDirectionX);
+            sector = rear + switch (Math.floorMod(waveIndex, 3)) {
+                case 1 -> Math.PI / 3.0;
+                case 2 -> -Math.PI / 3.0;
+                default -> 0.0;
+            };
+        } else {
+            sector = Math.PI / 4.0 + waveIndex * Math.PI / 2.0;
+        }
         double spread = (index - (count - 1) / 2.0) * Math.PI / 18.0;
         double[] angleAdjustments = {0.0, Math.PI / 18.0, -Math.PI / 18.0,
                 Math.PI / 9.0, -Math.PI / 9.0, Math.PI / 6.0, -Math.PI / 6.0};
@@ -803,7 +1228,9 @@ public final class PrototypeLoopService implements Listener {
         };
         World world = anchor.getWorld();
         if (world == null) return null;
-        for (int radius : radii) {
+        boolean closerChaser = encounter.closerChaserSpawnSlots.contains(planSlotIndex);
+        for (int configuredRadius : radii) {
+            int radius = closerChaser ? Math.max(8, configuredRadius - 8) : configuredRadius;
             for (double adjustment : angleAdjustments) {
                 double angle = sector + spread + adjustment;
                 int x = (int) Math.floor(anchor.getX() + Math.cos(angle) * radius);

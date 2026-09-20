@@ -2,13 +2,15 @@ package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 
-/** Pure gates for a pressure budget that survives its 90-second Day window. */
+/** 90초가 지난 뒤에도 남은 압박 예산의 보상·발행 조건을 계산한다. */
 public final class PressureResidualPolicy {
     private PressureResidualPolicy() { }
 
     public static boolean allIssuedSlotsDefeated(RunSnapshot.EncounterState encounter) {
         for (int index = 0; index < encounter.nextEnemyIndex; index++) {
-            if (!encounter.defeatedSpawnSlots.contains(index)) return false;
+            if (!encounter.defeatedSpawnSlots.contains(index)
+                    && !encounter.controlledSpawnSlots.contains(index)
+                    && !encounter.sealedSpawnSlots.contains(index)) return false;
         }
         return true;
     }
