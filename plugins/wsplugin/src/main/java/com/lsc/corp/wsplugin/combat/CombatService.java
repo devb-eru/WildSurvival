@@ -112,6 +112,14 @@ public final class CombatService implements Listener {
     private final NamespacedKey pressureSlotKey;
     private final NamespacedKey naturalOriginKey;
     private final NamespacedKey naturalSpawnDayKey;
+    private final NamespacedKey enemyVariantKey;
+    private final NamespacedKey enemyAugmentKey;
+    private final NamespacedKey enemyMutationKey;
+    private final NamespacedKey carapaceLastAxisKey;
+    private final NamespacedKey carapaceHitsKey;
+    private final NamespacedKey carapaceResistedAxisKey;
+    private final NamespacedKey carapaceResistedUntilKey;
+    private final NamespacedKey skitterReadyTickKey;
     private final NamespacedKey customHpKey;
     private final NamespacedKey customMaxHpKey;
     private final NamespacedKey defenceKey;
@@ -176,6 +184,14 @@ public final class CombatService implements Listener {
         this.pressureSlotKey = new NamespacedKey(plugin, "pressure_spawn_slot");
         this.naturalOriginKey = new NamespacedKey(plugin, "natural_origin");
         this.naturalSpawnDayKey = new NamespacedKey(plugin, "natural_spawn_day");
+        this.enemyVariantKey = new NamespacedKey(plugin, "enemy_variant");
+        this.enemyAugmentKey = new NamespacedKey(plugin, "enemy_augment");
+        this.enemyMutationKey = new NamespacedKey(plugin, "enemy_mutation");
+        this.carapaceLastAxisKey = new NamespacedKey(plugin, "carapace_last_axis");
+        this.carapaceHitsKey = new NamespacedKey(plugin, "carapace_hits");
+        this.carapaceResistedAxisKey = new NamespacedKey(plugin, "carapace_resisted_axis");
+        this.carapaceResistedUntilKey = new NamespacedKey(plugin, "carapace_resisted_until");
+        this.skitterReadyTickKey = new NamespacedKey(plugin, "skitter_ready_tick");
         this.customHpKey = new NamespacedKey(plugin, "custom_hp");
         this.customMaxHpKey = new NamespacedKey(plugin, "custom_max_hp");
         this.defenceKey = new NamespacedKey(plugin, "defence");
@@ -248,6 +264,11 @@ public final class CombatService implements Listener {
 
     public LivingEntity spawnProductionEnemy(String rawId, Location location, double combatScale,
                                              String encounterId, int spawnSlot) {
+        return spawnProductionEnemy(rawId, location, combatScale, encounterId, spawnSlot, "");
+    }
+
+    public LivingEntity spawnProductionEnemy(String rawId, Location location, double combatScale,
+                                             String encounterId, int spawnSlot, String requestedVariant) {
         String id = rawId.toUpperCase(java.util.Locale.ROOT);
         ProductionContentCatalog.EnemyEntry definition = production.enemiesById().get(id);
         if (definition == null) throw new IllegalArgumentException("Unknown production enemy " + rawId);
@@ -259,6 +280,8 @@ public final class CombatService implements Listener {
         }
         if (!type.isAlive()) throw new IllegalArgumentException("Production entity type is not living " + type);
         double scale = clamp(combatScale, 0.1, 10.0);
+        String variant = resolveEnemyVariant(requestedVariant, encounterId, spawnSlot);
+        if ("EAUG-S-01".equals(variant)) scale *= 1.08;
         LivingEntity entity = (LivingEntity) location.getWorld().spawnEntity(location, type);
         tagCombatEntity(entity, definition.id(), definition.baseHp() * scale,
                 definition.defence(), definition.breakMax() * Math.max(0.5, scale));
@@ -268,7 +291,16 @@ public final class CombatService implements Listener {
             if (entity instanceof org.bukkit.entity.Zombie zombie) zombie.setShouldBurnInDay(false);
             if (entity instanceof org.bukkit.entity.AbstractSkeleton skeleton) skeleton.setShouldBurnInDay(false);
         }
-        entity.setCustomName(ChatColor.RED + definition.name() + ChatColor.GRAY + " [" + definition.role() + "]");
+        if (!variant.isBlank()) {
+            entity.getPersistentDataContainer().set(enemyVariantKey, PersistentDataType.STRING, variant);
+            if (variant.startsWith("EAUG-")) {
+                entity.getPersistentDataContainer().set(enemyAugmentKey, PersistentDataType.STRING, variant);
+            } else if (variant.startsWith("MUT_")) {
+                entity.getPersistentDataContainer().set(enemyMutationKey, PersistentDataType.STRING, variant);
+            }
+        }
+        entity.setCustomName(ChatColor.RED + definition.name() + ChatColor.GRAY + " [" + definition.role()
+                + (variant.isBlank() ? "" : " · " + variant) + "]");
         entity.setCustomNameVisible(true);
         entity.setRemoveWhenFarAway(false);
         var maxHealth = entity.getAttribute(Attribute.MAX_HEALTH);
@@ -277,6 +309,21 @@ public final class CombatService implements Listener {
             entity.setHealth(maxHealth.getBaseValue());
         }
         return entity;
+    }
+
+    private String resolveEnemyVariant(String requested, String encounterId, int spawnSlot) {
+        if (requested == null || requested.isBlank()) return "";
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        String selected = EnemyVariantPolicy.resolve(requested, snapshot.seed, encounterId, spawnSlot,
+                snapshot.pressureMutationByDay.getOrDefault(8, ""));
+        if (requested.startsWith("MUTATION_")) {
+            int day = "MUTATION_POOL_D8".equals(requested) ? 8 : 9;
+            runs.commitOnce("pressure-mutation:day" + day, "PRESSURE_MUTATION_LOCKED",
+                    "{\"day\":" + day + ",\"mutation\":\"" + selected + "\"}", run ->
+                            run.pressureMutationByDay.put(day, selected));
+            return runs.current().orElseThrow().pressureMutationByDay.getOrDefault(day, selected);
+        }
+        return selected;
     }
 
     /** Loads the reserved origin chunk, then looks for the same durable wave slot before respawning. */
@@ -488,6 +535,24 @@ public final class CombatService implements Listener {
         double finalDamage = CombatMath.outgoingDamage(rawAttack + equipmentAttack, effectiveDefence,
                 growth.attackMultiplier(attacker) * reactive.damageMultiplier() * weaknessMultiplier,
                 groggyMultiplier * vulnerableMultiplier, testDamageMultiplier);
+        if ("MUT_CARAPACE".equals(pdc.get(enemyMutationKey, PersistentDataType.STRING))) {
+            EnemyVariantPolicy.CarapaceResult result = EnemyVariantPolicy.carapace(
+                    new EnemyVariantPolicy.CarapaceState(
+                            pdc.getOrDefault(carapaceLastAxisKey, PersistentDataType.STRING, ""),
+                            pdc.getOrDefault(carapaceHitsKey, PersistentDataType.INTEGER, 0),
+                            pdc.getOrDefault(carapaceResistedAxisKey, PersistentDataType.STRING, ""),
+                            pdc.getOrDefault(carapaceResistedUntilKey, PersistentDataType.LONG, 0L)),
+                    damageAxis(attacker), Instant.now().toEpochMilli());
+            finalDamage *= result.damageMultiplier();
+            pdc.set(carapaceLastAxisKey, PersistentDataType.STRING, result.next().lastAxis());
+            pdc.set(carapaceHitsKey, PersistentDataType.INTEGER, result.next().consecutiveHits());
+            pdc.set(carapaceResistedAxisKey, PersistentDataType.STRING, result.next().resistedAxis());
+            pdc.set(carapaceResistedUntilKey, PersistentDataType.LONG, result.next().resistedUntilEpochMs());
+            if (result.damageMultiplier() < 1.0) {
+                target.getWorld().spawnParticle(Particle.ASH, target.getEyeLocation(),
+                        8, 0.35, 0.35, 0.35, 0.01);
+            }
+        }
         double breakCallMultiplier = statusActive(target, "break_call") ? 1.06 : 1.0;
         double finalBreak = Math.max(0.0, breakDamage * growth.breakMultiplier(attacker) * reactive.breakMultiplier()
                 * growth.targetBreakMultiplier(attacker, targetHasDot)
@@ -523,6 +588,15 @@ public final class CombatService implements Listener {
         telemetry.event(runs.current().orElseThrow().runId, "COMBAT_RESULT",
                 "{\"executionId\":\"" + executionId + "\",\"targetId\":\"" + id + "\",\"damage\":" + round(finalDamage) + ",\"break\":" + round(finalBreak) + "}");
         return finalDamage;
+    }
+
+    private String damageAxis(Player attacker) {
+        String weapon = equipment.resolveWeaponId(attacker);
+        if (weapon == null) return "PHYSICAL";
+        String normalized = weapon.toUpperCase(java.util.Locale.ROOT);
+        if (normalized.contains("BOW") || normalized.contains("TRIDENT")) return "PROJECTILE";
+        if (normalized.contains("STAFF") || normalized.contains("WAND")) return "ARCANE";
+        return "PHYSICAL";
     }
 
     public void applyBreak(LivingEntity target, double amount) {
@@ -2961,8 +3035,11 @@ public final class CombatService implements Listener {
                     PersistentDataType.LONG, 0L) > Instant.now().toEpochMilli()) continue;
             Player target = nearestProductionTarget(enemy, definition, action.range()).orElse(null);
             if (target == null) continue;
+            applySkitter(enemy, target, tick);
             state.targetUuid = target.getUniqueId();
-            state.executeAtTick = tick + action.telegraphTicks();
+            String augment = enemy.getPersistentDataContainer().getOrDefault(
+                    enemyAugmentKey, PersistentDataType.STRING, "");
+            state.executeAtTick = tick + EnemyVariantPolicy.telegraphTicks(action.telegraphTicks(), augment);
             telegraphEnemyAction(enemy, target, action);
         }
         productionActionStates.keySet().removeIf(uuid -> !live.contains(uuid));
@@ -3106,7 +3183,10 @@ public final class CombatService implements Listener {
         if (target == null || !target.isOnline() || !target.getWorld().equals(enemy.getWorld())
                 || target.getLocation().distanceSquared(enemy.getLocation()) > action.range() * action.range()
                 || !enemy.hasLineOfSight(target)) return;
-        HitOutcome outcome = damagePlayerFromPattern(enemy, target, action.damage(), action.breakDamage(),
+        String augment = enemy.getPersistentDataContainer().getOrDefault(
+                enemyAugmentKey, PersistentDataType.STRING, "");
+        HitOutcome outcome = damagePlayerFromPattern(enemy, target, action.damage(),
+                EnemyVariantPolicy.guardImpact(action.breakDamage(), augment),
                 action.tags(), action.responseTags(), action.id() + ":" + executionTick);
         boolean guardedStatusPassed = outcome != HitOutcome.GUARDED
                 || java.util.concurrent.ThreadLocalRandom.current().nextDouble() < 0.50;
@@ -3120,7 +3200,22 @@ public final class CombatService implements Listener {
         enemy.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.65f, 0.75f);
         telemetry.event(runs.current().orElseThrow().runId, "ENEMY_ACTION_COMMITTED",
                 "{\"enemyId\":\"" + enemyId(enemy) + "\",\"actionId\":\"" + action.id()
-                        + "\",\"target\":\"" + target.getUniqueId() + "\"}");
+                + "\",\"target\":\"" + target.getUniqueId() + "\"}");
+    }
+
+    private void applySkitter(LivingEntity enemy, Player target, long tick) {
+        PersistentDataContainer pdc = enemy.getPersistentDataContainer();
+        if (!"MUT_SKITTER".equals(pdc.get(enemyMutationKey, PersistentDataType.STRING))
+                || tick < pdc.getOrDefault(skitterReadyTickKey, PersistentDataType.LONG, 0L)) return;
+        Vector forward = target.getLocation().toVector().subtract(enemy.getLocation().toVector()).setY(0.0);
+        if (forward.lengthSquared() < 0.001) return;
+        Vector side = new Vector(-forward.getZ(), 0.0, forward.getX()).normalize()
+                .multiply(((enemy.getUniqueId().getLeastSignificantBits() & 1L) == 0L) ? 0.42 : -0.42);
+        side.setY(0.10);
+        enemy.setVelocity(side);
+        pdc.set(skitterReadyTickKey, PersistentDataType.LONG, tick + 100L);
+        enemy.getWorld().spawnParticle(Particle.CLOUD, enemy.getLocation().add(0, 0.2, 0),
+                7, 0.35, 0.05, 0.35, 0.02);
     }
 
     private void applyEnemyStatus(LivingEntity enemy, Player target, ProductionContentCatalog.ActionEntry action) {

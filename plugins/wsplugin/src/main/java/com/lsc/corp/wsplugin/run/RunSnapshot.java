@@ -44,6 +44,8 @@ public final class RunSnapshot {
     /** Party-wide early-Day natural enemy loot source budget. */
     public Map<Integer, Integer> naturalEnemyLootRollsByDay = new LinkedHashMap<>();
     public Map<Integer, Integer> naturalEnemySpawnSequenceByDay = new LinkedHashMap<>();
+    /** 초반 압박 정예의 교대 규칙에 사용할 변이를 회차마다 고정한다. */
+    public Map<Integer, String> pressureMutationByDay = new LinkedHashMap<>();
     public Map<String, RemainsState> remains = new LinkedHashMap<>();
     /** Original overworld daylight rules, restored when this run ends. */
     public Map<String, Boolean> daylightRulesBeforeRun = new LinkedHashMap<>();
@@ -433,6 +435,10 @@ public final class RunSnapshot {
         public int waveIndex;
         public int waveCount;
         public List<String> plannedEnemyIds = new ArrayList<>();
+        public List<Integer> plannedEnemyBudgetCosts = new ArrayList<>();
+        public List<String> plannedEnemyVariants = new ArrayList<>();
+        /** -1은 공용, 0/1은 경고 단계에서 고정한 균열 군집이다. */
+        public List<Integer> plannedEnemyGroups = new ArrayList<>();
         /** End-exclusive flattened enemy indices, one per scheduled pressure wave. */
         public List<Integer> scheduledWaveEnds = new ArrayList<>();
         public List<Integer> scheduledWaveOffsetsSeconds = new ArrayList<>();

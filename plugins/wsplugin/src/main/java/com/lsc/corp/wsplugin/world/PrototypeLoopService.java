@@ -151,9 +151,12 @@ public final class PrototypeLoopService implements Listener {
                 && snapshot.seasonDay.warningStartedAtEpochMs > 0L
                 && !snapshot.seasonDay.warningAnnounced
                 && now >= snapshot.seasonDay.warningStartedAtEpochMs) {
+            lockPressureMode(snapshot, day);
             runs.mutate(run -> run.seasonDay.warningAnnounced = true);
             runs.broadcast(ChatColor.GOLD + "Day " + day.day()
-                    + " 경고 단계 — 90초 후 압박이 시작됩니다. 시설과 이동 경로를 점검하세요.");
+                    + " 경고 단계 — 90초 후 "
+                    + runs.current().orElseThrow().seasonDay.lockedPressureMode
+                    + " 압박이 시작됩니다. 시설과 이동 경로를 점검하세요.");
             snapshot = runs.current().orElseThrow();
         }
 
@@ -310,6 +313,8 @@ public final class PrototypeLoopService implements Listener {
     private void startPressure(ProductionContentCatalog.DayEntry day) {
         RunSnapshot snapshot = runs.current().orElseThrow();
         if (!"PREPARING".equals(snapshot.seasonDay.state)) return;
+        lockPressureMode(snapshot, day);
+        snapshot = runs.current().orElseThrow();
         if (day.bossDay()) {
             boss.spawn();
             return;
@@ -317,9 +322,10 @@ public final class PrototypeLoopService implements Listener {
         String encounterId = "DAY-" + day.day() + "-ENCOUNTER";
         EarlyPressurePolicy.Plan earlyPlan = "SEASON_1".equals(snapshot.runType)
                 && EarlyPressurePolicy.authoritativeDay(day.day())
-                ? EarlyPressurePolicy.plan(day.day(), snapshot.seasonDay.lockedPressurePartySize > 0
+                ? EarlyPressurePolicy.plan(day.day(), snapshot.seasonDay.lockedPressureMode,
+                snapshot.seasonDay.lockedPressurePartySize > 0
                 ? snapshot.seasonDay.lockedPressurePartySize : runs.effectivePartySize(),
-                production.enemiesById()) : null;
+                production.enemiesById(), snapshot.seed) : null;
         int pressurePartySize = earlyPlan == null ? runs.effectivePartySize()
                 : snapshot.seasonDay.lockedPressurePartySize > 0
                 ? snapshot.seasonDay.lockedPressurePartySize : runs.effectivePartySize();
@@ -343,6 +349,12 @@ public final class PrototypeLoopService implements Listener {
                     encounter.threatBudget = run.seasonDay.lockedThreatBudget3;
                     encounter.plannedEnemyIds.addAll(plan);
                     if (earlyPlan != null) {
+                        encounter.plannedEnemyBudgetCosts.addAll(earlyPlan.flattenedSlots().stream()
+                                .map(EarlyPressurePolicy.EnemySlot::budgetCost).toList());
+                        encounter.plannedEnemyVariants.addAll(earlyPlan.flattenedSlots().stream()
+                                .map(EarlyPressurePolicy.EnemySlot::variant).toList());
+                        encounter.plannedEnemyGroups.addAll(earlyPlan.flattenedSlots().stream()
+                                .map(EarlyPressurePolicy.EnemySlot::group).toList());
                         int boundary = 0;
                         for (EarlyPressurePolicy.Wave wave : earlyPlan.waves()) {
                             boundary += wave.enemyIds().size();
@@ -350,6 +362,7 @@ public final class PrototypeLoopService implements Listener {
                             encounter.scheduledWaveOffsetsSeconds.add(wave.offsetSeconds());
                         }
                         encounter.pressureMode = earlyPlan.mode();
+                        encounter.pressureTargetNetworkId = run.seasonDay.lockedPressureTargetNetworkId;
                         if (run.seasonDay.firstPressureTelegraphed) encounter.telegraphedWaveIndices.add(0);
                     }
                     encounter.waveCount = earlyPlan == null ? (plan.size() + cap - 1) / cap
@@ -359,6 +372,44 @@ public final class PrototypeLoopService implements Listener {
                     run.seasonDay.state = "PRESSURE";
                 });
         spawnNextWave(encounterId, cap);
+    }
+
+    private void lockPressureMode(RunSnapshot snapshot, ProductionContentCatalog.DayEntry day) {
+        if (!"SEASON_1".equals(snapshot.runType) || day.bossDay() || day.day() > 9
+                || !snapshot.seasonDay.lockedPressureMode.isBlank()) return;
+        List<PressureModePolicy.Member> members = runs.onlineMembers().stream()
+                .filter(player -> runs.playerState(player.getUniqueId())
+                        .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false))
+                .map(player -> new PressureModePolicy.Member(player.getUniqueId().toString(),
+                        player.getWorld().getName(), player.getX(), player.getY(), player.getZ()))
+                .toList();
+        long now = runs.clockNowMillis();
+        List<PressureModePolicy.Facility> facilities = FacilityStateAccess.instances(snapshot).values().stream()
+                .filter(instance -> "ACTIVE".equals(instance.state)
+                        && !FacilityStateAccess.expired(instance, now))
+                .map(instance -> {
+                    ProductionContentCatalog.FacilityEntry definition =
+                            production.facilitiesById().get(instance.facilityType);
+                    return definition == null ? null : new PressureModePolicy.Facility(
+                            instance.instanceId, instance.networkId, definition.threatValue(),
+                            instance.hp, instance.maxHp, instance.lastUsedAtEpochMs);
+                }).filter(java.util.Objects::nonNull).toList();
+        PressureModePolicy.Lock lock = PressureModePolicy.choose(members, facilities, now);
+        runs.commitOnce("pressure-mode:day" + day.day(), "PRESSURE_MODE_LOCKED",
+                "{\"day\":" + day.day() + ",\"mode\":\"" + lock.mode() + "\"}", run -> {
+                    run.seasonDay.lockedPressureMode = lock.mode();
+                    run.seasonDay.lockedPressureTargetNetworkId = lock.targetNetworkId();
+                    run.seasonDay.lockedPressureClusters.clear();
+                    for (PressureModePolicy.Cluster cluster : lock.clusters()) {
+                        RunSnapshot.PressureClusterState stored = new RunSnapshot.PressureClusterState();
+                        stored.world = cluster.world();
+                        stored.x = cluster.x();
+                        stored.y = cluster.y();
+                        stored.z = cluster.z();
+                        stored.memberUuids.addAll(cluster.memberUuids());
+                        run.seasonDay.lockedPressureClusters.add(stored);
+                    }
+                });
     }
 
     private void tickEncounter(RunSnapshot snapshot, ProductionContentCatalog.DayEntry day) {
@@ -548,10 +599,11 @@ public final class PrototypeLoopService implements Listener {
         Set<String> usedSpawnBlocks = new HashSet<>();
         for (int index = from; index < to; index++) {
             Player anchor = members.get((index - from) % members.size());
+            Location pressureAnchor = pressureAnchor(snapshot, encounter, index, anchor);
             Location location = encounter.scheduledWaveEnds.isEmpty()
                     ? encounterLocation(anchor, index - from, to - from)
-                    : scheduledEncounterLocation(anchor, index - from, to - from,
-                    encounter.waveIndex, usedSpawnBlocks);
+                    : scheduledEncounterLocation(pressureAnchor, encounter.pressureMode,
+                    index - from, to - from, encounter.waveIndex, usedSpawnBlocks);
             if (location == null) {
                 long retryAt = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis()) + 2000L;
                 runs.mutate(run -> run.encounters.get(encounterId).waveReleaseNotBeforeEpochMs = retryAt);
@@ -593,8 +645,10 @@ public final class PrototypeLoopService implements Listener {
                 continue;
             }
             if (entity == null) {
+                String variant = index < encounter.plannedEnemyVariants.size()
+                        ? encounter.plannedEnemyVariants.get(index) : "";
                 entity = combat.spawnProductionEnemy(encounter.plannedEnemyIds.get(index), location,
-                        1.0, encounterId, index);
+                        1.0, encounterId, index, variant);
             }
             String entityUuid = entity.getUniqueId().toString();
             active.add(entityUuid);
@@ -736,14 +790,19 @@ public final class PrototypeLoopService implements Listener {
         return result;
     }
 
-    private Location scheduledEncounterLocation(Player anchor, int index, int count, int waveIndex,
+    private Location scheduledEncounterLocation(Location anchor, String mode, int index, int count, int waveIndex,
                                                 Set<String> usedSpawnBlocks) {
         double sector = Math.PI / 4.0 + waveIndex * Math.PI / 2.0;
         double spread = (index - (count - 1) / 2.0) * Math.PI / 18.0;
         double[] angleAdjustments = {0.0, Math.PI / 18.0, -Math.PI / 18.0,
                 Math.PI / 9.0, -Math.PI / 9.0, Math.PI / 6.0, -Math.PI / 6.0};
-        int[] radii = {20, 18, 22, 16, 24, 14, 26, 28};
+        int[] radii = switch (mode) {
+            case "SETTLEMENT_ASSAULT" -> new int[]{28, 32, 24, 36, 40};
+            case "RIFT_PRESSURE" -> new int[]{18, 20, 16, 22, 24};
+            default -> new int[]{22, 20, 24, 18, 26, 28, 30};
+        };
         World world = anchor.getWorld();
+        if (world == null) return null;
         for (int radius : radii) {
             for (double adjustment : angleAdjustments) {
                 double angle = sector + spread + adjustment;
@@ -758,6 +817,34 @@ public final class PrototypeLoopService implements Listener {
             }
         }
         return null;
+    }
+
+    private Location pressureAnchor(RunSnapshot snapshot, RunSnapshot.EncounterState encounter,
+                                    int slotIndex, Player fallback) {
+        if ("SETTLEMENT_ASSAULT".equals(encounter.pressureMode)
+                && encounter.pressureTargetNetworkId != null) {
+            return FacilityStateAccess.instances(snapshot).values().stream()
+                    .filter(instance -> encounter.pressureTargetNetworkId.equals(
+                            instance.networkId == null || instance.networkId.isBlank()
+                                    ? instance.instanceId : instance.networkId))
+                    .sorted(java.util.Comparator.comparing(instance -> instance.instanceId))
+                    .map(instance -> {
+                        World world = Bukkit.getWorld(instance.world);
+                        return world == null ? null : new Location(world,
+                                instance.x + 0.5, instance.y + 0.5, instance.z + 0.5);
+                    }).filter(java.util.Objects::nonNull).findFirst().orElse(fallback.getLocation());
+        }
+        if ("RIFT_PRESSURE".equals(encounter.pressureMode)
+                && !snapshot.seasonDay.lockedPressureClusters.isEmpty()) {
+            int group = slotIndex < encounter.plannedEnemyGroups.size()
+                    ? encounter.plannedEnemyGroups.get(slotIndex) : -1;
+            int clusterIndex = group >= 0 ? group : slotIndex;
+            RunSnapshot.PressureClusterState cluster = snapshot.seasonDay.lockedPressureClusters.get(
+                    Math.floorMod(clusterIndex, snapshot.seasonDay.lockedPressureClusters.size()));
+            World world = Bukkit.getWorld(cluster.world);
+            if (world != null) return new Location(world, cluster.x, cluster.y, cluster.z);
+        }
+        return fallback.getLocation();
     }
 
     private boolean safePressureSurface(World world, int x, int y, int z) {

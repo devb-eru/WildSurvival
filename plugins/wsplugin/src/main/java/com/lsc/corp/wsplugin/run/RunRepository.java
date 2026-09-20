@@ -184,6 +184,7 @@ public final class RunRepository {
         if (snapshot.naturalEnemySpawnSequenceByDay == null) {
             snapshot.naturalEnemySpawnSequenceByDay = new LinkedHashMap<>();
         }
+        if (snapshot.pressureMutationByDay == null) snapshot.pressureMutationByDay = new LinkedHashMap<>();
         if (snapshot.encounters == null) snapshot.encounters = new LinkedHashMap<>();
         if (snapshot.remains == null) snapshot.remains = new LinkedHashMap<>();
         if (snapshot.daylightRulesBeforeRun == null) snapshot.daylightRulesBeforeRun = new LinkedHashMap<>();
@@ -232,6 +233,18 @@ public final class RunRepository {
         if (snapshot.finalObjective.confirmationUuids == null) snapshot.finalObjective.confirmationUuids = new LinkedHashSet<>();
         for (RunSnapshot.EncounterState encounter : snapshot.encounters.values()) {
             if (encounter.plannedEnemyIds == null) encounter.plannedEnemyIds = new ArrayList<>();
+            if (encounter.plannedEnemyBudgetCosts == null) encounter.plannedEnemyBudgetCosts = new ArrayList<>();
+            if (encounter.plannedEnemyVariants == null) encounter.plannedEnemyVariants = new ArrayList<>();
+            if (encounter.plannedEnemyGroups == null) encounter.plannedEnemyGroups = new ArrayList<>();
+            while (encounter.plannedEnemyBudgetCosts.size() < encounter.plannedEnemyIds.size()) {
+                encounter.plannedEnemyBudgetCosts.add(0);
+            }
+            while (encounter.plannedEnemyVariants.size() < encounter.plannedEnemyIds.size()) {
+                encounter.plannedEnemyVariants.add("");
+            }
+            while (encounter.plannedEnemyGroups.size() < encounter.plannedEnemyIds.size()) {
+                encounter.plannedEnemyGroups.add(-1);
+            }
             if (encounter.scheduledWaveEnds == null) encounter.scheduledWaveEnds = new ArrayList<>();
             if (encounter.scheduledWaveOffsetsSeconds == null) encounter.scheduledWaveOffsetsSeconds = new ArrayList<>();
             if (encounter.telegraphedWaveIndices == null) encounter.telegraphedWaveIndices = new LinkedHashSet<>();

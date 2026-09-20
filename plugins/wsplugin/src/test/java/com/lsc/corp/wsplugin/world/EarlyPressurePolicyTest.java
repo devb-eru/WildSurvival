@@ -47,20 +47,57 @@ class EarlyPressurePolicyTest {
 
     @Test
     void allPartySizesSpendExactBudgetWithoutExtraEliteOrUnsupportedEnemy() {
-        for (int day = 1; day <= 3; day++) {
-            for (int size = 1; size <= 4; size++) {
-                var plan = EarlyPressurePolicy.plan(day, size, content.enemiesById());
-                int spent = plan.flattenedEnemyIds().stream()
-                        .mapToInt(id -> content.enemiesById().get(id).budgetCost()).sum();
-                assertEquals(plan.budget(), spent, "Day " + day + " party " + size);
-                assertTrue(plan.waves().stream().allMatch(wave -> wave.offsetSeconds() <= 82));
-                assertTrue(plan.flattenedEnemyIds().stream().allMatch(content.enemiesById()::containsKey));
+        for (String mode : List.of("PURSUIT", "SETTLEMENT_ASSAULT", "RIFT_PRESSURE")) {
+            for (int day = 1; day <= 9; day++) {
+                for (int size = 1; size <= 4; size++) {
+                    var plan = EarlyPressurePolicy.plan(day, mode, size, content.enemiesById());
+                    int spent = plan.flattenedSlots().stream()
+                            .mapToInt(EarlyPressurePolicy.EnemySlot::budgetCost).sum();
+                    assertEquals(plan.budget(), spent, "Day " + day + " " + mode + " party " + size);
+                    assertTrue(plan.waves().stream().allMatch(wave -> wave.offsetSeconds() <= 82));
+                    assertTrue(plan.flattenedEnemyIds().stream().allMatch(content.enemiesById()::containsKey));
+                    long elites = plan.flattenedEnemyIds().stream()
+                            .filter(id -> content.enemiesById().get(id).elite()).count();
+                    assertEquals(day >= 8 ? 1 : 0, elites, "elite count Day " + day + " " + mode);
+                    if (day == 9 && size >= 3) assertEquals(4, plan.waves().size());
+                }
             }
         }
-        assertEquals(List.of(6, 8, 10), java.util.stream.IntStream.rangeClosed(1, 3)
+        assertEquals(List.of(6, 8, 10, 11, 13, 14, 16, 18, 20), java.util.stream.IntStream.rangeClosed(1, 9)
                 .map(day -> EarlyPressurePolicy.plan(day, 2, content.enemiesById()).budget()).boxed().toList());
-        assertEquals(List.of(10, 13, 16), java.util.stream.IntStream.rangeClosed(1, 3)
+        assertEquals(List.of(10, 13, 16, 18, 21, 23, 26, 29, 32), java.util.stream.IntStream.rangeClosed(1, 9)
                 .map(day -> EarlyPressurePolicy.plan(day, 4, content.enemiesById()).budget()).boxed().toList());
+    }
+
+    @Test
+    void modeSpecificRowsAndVariantsRemainExplicit() {
+        var settlement = EarlyPressurePolicy.plan(4, "SETTLEMENT_ASSAULT", 2, content.enemiesById());
+        assertEquals(List.of(0, 38, 70), settlement.waves().stream()
+                .map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
+        assertEquals(List.of("EN-D1-01", "EN-D1-01", "EN-D2-01"),
+                settlement.waves().getFirst().enemyIds());
+        var rift = EarlyPressurePolicy.plan(2, "RIFT_PRESSURE", 2, content.enemiesById());
+        assertEquals(List.of(0, 42), rift.waves().stream()
+                .map(EarlyPressurePolicy.Wave::offsetSeconds).toList());
+        assertEquals(List.of(0, 1), rift.waves().getFirst().slots().stream()
+                .map(EarlyPressurePolicy.EnemySlot::group).toList());
+        var day5 = EarlyPressurePolicy.plan(5, "PURSUIT", 2, content.enemiesById());
+        assertTrue(day5.flattenedSlots().stream().anyMatch(slot ->
+                "SILVER_LOCKED_L3".equals(slot.variant()) && slot.budgetCost() == 4));
+        assertTrue(EarlyPressurePolicy.plan(8, "PURSUIT", 2, content.enemiesById())
+                .flattenedSlots().stream().anyMatch(slot -> "MUTATION_POOL_D8".equals(slot.variant())));
+        assertTrue(EarlyPressurePolicy.plan(9, "PURSUIT", 2, content.enemiesById())
+                .flattenedSlots().stream().anyMatch(slot -> "MUTATION_ALTERNATE_D9".equals(slot.variant())));
+        EarlyPressurePolicy.Plan augmented = null;
+        for (long seed = 0; seed < 1_000 && augmented == null; seed++) {
+            var candidate = EarlyPressurePolicy.plan(6, "PURSUIT", 2, content.enemiesById(), seed);
+            if (candidate.flattenedSlots().stream().anyMatch(slot -> "SILVER_LOCKED_L3".equals(slot.variant()))) {
+                augmented = candidate;
+            }
+        }
+        assertTrue(augmented != null, "Day 6 15% silver branch must be reachable");
+        assertEquals(14, augmented.flattenedSlots().stream()
+                .mapToInt(EarlyPressurePolicy.EnemySlot::budgetCost).sum());
     }
 
     @Test
