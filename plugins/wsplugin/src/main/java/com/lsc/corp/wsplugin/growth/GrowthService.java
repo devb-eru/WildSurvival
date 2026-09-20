@@ -99,6 +99,51 @@ public final class GrowthService implements Listener {
         }
     }
 
+    public void awardNaturalEnemyExp(Player player, ProductionContentCatalog.EnemyEntry enemy,
+                                     UUID entityId) {
+        if (!runs.isRunningMember(player) || enemy.activityExp() <= 0) return;
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.PlayerState before = run.players.get(player.getUniqueId().toString());
+        if (before == null || "DEAD".equals(before.lifeState) || "DEAD_PENDING".equals(before.lifeState)) return;
+        int day = run.day;
+        String repeatKey = day + ":" + enemy.id();
+        int priorKills = before.naturalEnemyKillsByDayTemplate.getOrDefault(repeatKey, 0);
+        int alreadyGranted = before.naturalEnemyExpByDay.getOrDefault(day, 0);
+        ProductionContentCatalog.DayEntry definition = production.daysByNumber().get(day);
+        int dayBudget = NaturalEnemyRewardPolicy.budget(day,
+                definition == null ? 0 : definition.activityExp());
+        int rawGrant = NaturalEnemyRewardPolicy.grant(enemy.activityExp(), priorKills,
+                alreadyGranted, dayBudget);
+        int adjusted = rawGrant == 0 ? 0 : Math.max(1,
+                (int) Math.floor(rawGrant * PlayerStatPolicy.activityExpMultiplier(before.investedStats)));
+        int beforeLevel = before.level;
+        boolean committed = runs.commitOnce("natural-exp:" + entityId + ":" + player.getUniqueId(),
+                "NATURAL_EXP_COMMITTED", "{\"day\":" + day + ",\"amount\":" + adjusted + "}", snapshot -> {
+                    RunSnapshot.PlayerState state = snapshot.players.get(player.getUniqueId().toString());
+                    state.naturalEnemyKillsByDayTemplate.merge(repeatKey, 1, Integer::sum);
+                    state.naturalEnemyExpByDay.merge(day, rawGrant, Integer::sum);
+                    state.exp = Math.min(cumulativeExpForLevel(50), state.exp + adjusted);
+                    state.level = levelForExp(state.exp);
+                });
+        if (!committed || adjusted == 0) return;
+        RunSnapshot.PlayerState after = runs.playerState(player.getUniqueId()).orElseThrow();
+        player.setLevel(after.level);
+        player.setExp(levelProgress(after));
+        if (after.level > beforeLevel) {
+            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.1f);
+            player.sendMessage(ChatColor.GREEN + "WildSurvival Lv." + after.level + " 달성");
+            for (int milestone : PERSONAL_MILESTONES) {
+                if (beforeLevel < milestone && after.level >= milestone) {
+                    lockAndOpenPersonalDraw(player, milestone);
+                    break;
+                }
+            }
+        } else {
+            ActionBarService.notice(player,
+                    Component.text("야생 전투 EXP +" + adjusted, NamedTextColor.GREEN), 35);
+        }
+    }
+
     public void awardSeasonExp(int amount, String sourceKey, boolean activityReward) {
         if (amount <= 0) return;
         RunSnapshot snapshot = runs.current().orElseThrow();

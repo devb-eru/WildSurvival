@@ -503,7 +503,6 @@ public final class PrototypeLoopService implements Listener {
                         stored.rewardCommitted = true;
                     });
             if (committed) {
-                growth.awardSeasonExp(day.activityExp(), "day-" + day.day() + "-activity", true);
                 runs.broadcast(ChatColor.GREEN + "Day " + day.day() + " 잔존 압박 해결 · 보상 확정");
             }
         }
@@ -632,7 +631,6 @@ public final class PrototypeLoopService implements Listener {
                     encounter.rewardCommitted = true;
                     run.seasonDay.state = "COMPLETED";
                     run.seasonDay.resolvedAtEpochMs = runs.clockNowMillis();
-                    run.seasonDay.activityExpCommitted = true;
                     run.players.values().stream()
                             .filter(player -> Set.of("ACTIVE", "DOWNED_GRACE", "DOWNED", "BEING_REVIVED")
                                     .contains(player.lifeState))
@@ -641,7 +639,6 @@ public final class PrototypeLoopService implements Listener {
                     if (day.day() == 50) run.finalObjective.state = "AVAILABLE";
                 });
         if (!committed) return;
-        growth.awardSeasonExp(day.activityExp(), "day-" + day.day() + "-activity", true);
         runs.broadcast(day.day() == 50 ? ChatColor.LIGHT_PURPLE
                 + "Day 50 일일 압박 해소 — 인류 재건을 위한 첫 신호를 활성화할 수 있습니다."
                 : ChatColor.GREEN + "Day " + day.day() + " 사건 해결");

@@ -178,6 +178,12 @@ public final class RunRepository {
         if (snapshot.facilityRecoveryLedger == null) snapshot.facilityRecoveryLedger = new LinkedHashMap<>();
         if (snapshot.lootTransactions == null) snapshot.lootTransactions = new LinkedHashMap<>();
         if (snapshot.lootPityCounters == null) snapshot.lootPityCounters = new LinkedHashMap<>();
+        if (snapshot.naturalEnemyLootRollsByDay == null) {
+            snapshot.naturalEnemyLootRollsByDay = new LinkedHashMap<>();
+        }
+        if (snapshot.naturalEnemySpawnSequenceByDay == null) {
+            snapshot.naturalEnemySpawnSequenceByDay = new LinkedHashMap<>();
+        }
         if (snapshot.encounters == null) snapshot.encounters = new LinkedHashMap<>();
         if (snapshot.remains == null) snapshot.remains = new LinkedHashMap<>();
         if (snapshot.daylightRulesBeforeRun == null) snapshot.daylightRulesBeforeRun = new LinkedHashMap<>();
@@ -268,6 +274,10 @@ public final class RunRepository {
             if (player.ammoLedger == null) player.ammoLedger = new LinkedHashMap<>();
             if (player.pendingPhysicalItemCounts == null) player.pendingPhysicalItemCounts = new LinkedHashMap<>();
             if (player.personalResources == null) player.personalResources = new LinkedHashMap<>();
+            if (player.naturalEnemyExpByDay == null) player.naturalEnemyExpByDay = new LinkedHashMap<>();
+            if (player.naturalEnemyKillsByDayTemplate == null) {
+                player.naturalEnemyKillsByDayTemplate = new LinkedHashMap<>();
+            }
             if (!player.personalResourcesInitialized && !player.personalResources.isEmpty()) {
                 player.personalResourcesInitialized = true;
             }

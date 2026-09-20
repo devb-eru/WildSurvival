@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin.economy;
 
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.growth.GrowthService;
+import com.lsc.corp.wsplugin.growth.NaturalEnemyRewardPolicy;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.run.RunService;
@@ -42,6 +43,9 @@ public final class LootService {
         ProductionContentCatalog.LootEntry table = requireTable(enemy.lootTableId());
         if (!enemy.rewardsPlayers() || table.noReward()) return false;
         RunSnapshot before = runs.current().orElseThrow();
+        boolean naturalSource = transactionId.startsWith("natural-enemy:");
+        if (naturalSource && before.naturalEnemyLootRollsByDay.getOrDefault(before.day, 0)
+                >= NaturalEnemyRewardPolicy.lootRollBudget(before.day)) return false;
         List<String> eligible = eligibleContributors(before, contributors);
         if (eligible.isEmpty()) return false;
         List<String> owners = eligible.stream().sorted(Comparator
@@ -76,6 +80,7 @@ public final class LootService {
                     transaction.claimed = transaction.rolledEntries.stream().allMatch(entry -> entry.queued);
                     run.lootTransactions.put(transactionId, transaction);
                     run.lootPityCounters.put(table.profile(), result.nextPityCounter());
+                    if (naturalSource) run.naturalEnemyLootRollsByDay.merge(day, 1, Integer::sum);
                 });
         if (!committed) return false;
         deliverOnline(eligible);

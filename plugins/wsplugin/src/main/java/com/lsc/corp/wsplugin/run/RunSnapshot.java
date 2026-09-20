@@ -41,6 +41,9 @@ public final class RunSnapshot {
     public Map<String, Integer> facilityRecoveryLedger = new LinkedHashMap<>();
     public Map<String, LootTransactionState> lootTransactions = new LinkedHashMap<>();
     public Map<String, Integer> lootPityCounters = new LinkedHashMap<>();
+    /** Party-wide early-Day natural enemy loot source budget. */
+    public Map<Integer, Integer> naturalEnemyLootRollsByDay = new LinkedHashMap<>();
+    public Map<Integer, Integer> naturalEnemySpawnSequenceByDay = new LinkedHashMap<>();
     public Map<String, RemainsState> remains = new LinkedHashMap<>();
     /** Original overworld daylight rules, restored when this run ends. */
     public Map<String, Boolean> daylightRulesBeforeRun = new LinkedHashMap<>();
@@ -130,6 +133,10 @@ public final class RunSnapshot {
         public Set<String> pendingEquipmentInstanceIds = new LinkedHashSet<>();
         public Set<String> pendingBlueprintUnlocks = new LinkedHashSet<>();
         public int lootValueReceived;
+        /** Raw wild-enemy activity EXP spent per Day before personal EXP bonuses. */
+        public Map<Integer, Integer> naturalEnemyExpByDay = new LinkedHashMap<>();
+        /** Day:template -> credited kills, for per-template repeat attenuation. */
+        public Map<String, Integer> naturalEnemyKillsByDayTemplate = new LinkedHashMap<>();
         public Set<String> completedTutorialQuests = new LinkedHashSet<>();
         public Set<String> tutorialSignals = new LinkedHashSet<>();
         public Map<String, Integer> investedStats = new LinkedHashMap<>();

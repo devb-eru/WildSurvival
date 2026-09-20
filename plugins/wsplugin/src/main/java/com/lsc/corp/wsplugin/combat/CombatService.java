@@ -11,6 +11,7 @@ import com.lsc.corp.wsplugin.player.PlayerStatPolicy;
 import com.lsc.corp.wsplugin.player.SkillLoadoutService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.status.StatusService;
 import com.lsc.corp.wsplugin.status.StatusRuntimePolicy;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
@@ -46,6 +47,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
+import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.Trident;
@@ -58,6 +60,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityMountEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
@@ -107,6 +110,8 @@ public final class CombatService implements Listener {
     private final NamespacedKey enemyRunIdKey;
     private final NamespacedKey pressureEncounterKey;
     private final NamespacedKey pressureSlotKey;
+    private final NamespacedKey naturalOriginKey;
+    private final NamespacedKey naturalSpawnDayKey;
     private final NamespacedKey customHpKey;
     private final NamespacedKey customMaxHpKey;
     private final NamespacedKey defenceKey;
@@ -132,6 +137,7 @@ public final class CombatService implements Listener {
     private final Map<UUID, Long> tridentHitCooldown = new HashMap<>();
     private final Map<UUID, CoverField> coverFields = new HashMap<>();
     private final Map<UUID, Map<UUID, Double>> enemyContributions = new HashMap<>();
+    private final Map<UUID, Map<UUID, Long>> enemyContributionAt = new HashMap<>();
     private final Map<UUID, EnemyActionState> productionActionStates = new HashMap<>();
     private final Map<UUID, ArmedTestProductionAction> armedTestProductionActions = new HashMap<>();
     private final Map<EnemyHitPermit, EnemyHitContext> permittedEnemyHits = new HashMap<>();
@@ -168,6 +174,8 @@ public final class CombatService implements Listener {
         this.enemyRunIdKey = new NamespacedKey(plugin, "enemy_run_id");
         this.pressureEncounterKey = new NamespacedKey(plugin, "pressure_encounter");
         this.pressureSlotKey = new NamespacedKey(plugin, "pressure_spawn_slot");
+        this.naturalOriginKey = new NamespacedKey(plugin, "natural_origin");
+        this.naturalSpawnDayKey = new NamespacedKey(plugin, "natural_spawn_day");
         this.customHpKey = new NamespacedKey(plugin, "custom_hp");
         this.customMaxHpKey = new NamespacedKey(plugin, "custom_max_hp");
         this.defenceKey = new NamespacedKey(plugin, "defence");
@@ -296,6 +304,68 @@ public final class CombatService implements Listener {
         activeCombatEntities.add(entity.getUniqueId());
     }
 
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onNaturalHostileSpawn(CreatureSpawnEvent event) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !"SEASON_1".equals(run.runType) || !"RUNNING".equals(run.state)) return;
+        LivingEntity entity = event.getEntity();
+        boolean nearMember = runs.onlineMembers().stream()
+                .filter(player -> runs.playerState(player.getUniqueId())
+                        .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false))
+                .anyMatch(player -> player.getWorld().equals(entity.getWorld())
+                        && player.getLocation().distanceSquared(entity.getLocation()) <= 64.0 * 64.0);
+        if (!nearMember) return;
+        int nearbyConverted = (int) entity.getNearbyEntities(48.0, 32.0, 48.0).stream()
+                .filter(other -> other.getPersistentDataContainer().has(naturalOriginKey,
+                        PersistentDataType.BYTE)).count();
+        boolean activity = run.seasonDay != null
+                && run.seasonDay.warningStartedAtEpochMs > run.seasonDay.startedAtEpochMs
+                && DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis())
+                < run.seasonDay.warningStartedAtEpochMs;
+        int spawnSequence = run.naturalEnemySpawnSequenceByDay.getOrDefault(run.day, 0);
+        NaturalEnemySpawnPolicy.Decision decision = NaturalEnemySpawnPolicy.decide(
+                true, true, event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.NATURAL,
+                entity instanceof Monster, activity, run.day, spawnSequence,
+                nearbyConverted, production.enemiesById());
+        if (decision.action() == NaturalEnemySpawnPolicy.Action.IGNORE) return;
+        if (decision.action() == NaturalEnemySpawnPolicy.Action.CANCEL) {
+            event.setCancelled(true);
+            return;
+        }
+        ProductionContentCatalog.EnemyEntry definition = production.enemiesById().get(decision.templateId());
+        String conversionKey = "natural-convert:" + run.runId + ":" + entity.getUniqueId();
+        int spawnDay = run.day;
+        Location spawnLocation = entity.getLocation().clone();
+        boolean committed = runs.commitOnce(conversionKey, "NATURAL_ENEMY_CONVERTED",
+                "{\"day\":" + spawnDay + ",\"enemyId\":\"" + definition.id() + "\"}", snapshot ->
+                        snapshot.naturalEnemySpawnSequenceByDay.merge(spawnDay, 1, Integer::sum));
+        event.setCancelled(true);
+        if (!committed) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            RunSnapshot current = runs.current().orElse(null);
+            if (current == null || !run.runId.equals(current.runId) || !"RUNNING".equals(current.state)) return;
+            LivingEntity converted = spawnProductionEnemy(definition.id(), spawnLocation, 1.0);
+            converted.getPersistentDataContainer().set(naturalOriginKey, PersistentDataType.BYTE, (byte) 1);
+            converted.getPersistentDataContainer().set(naturalSpawnDayKey, PersistentDataType.INTEGER, spawnDay);
+            if (converted instanceof org.bukkit.entity.Zombie zombie) zombie.setShouldBurnInDay(false);
+            if (converted instanceof org.bukkit.entity.AbstractSkeleton skeleton) skeleton.setShouldBurnInDay(false);
+            converted.setRemoveWhenFarAway(true);
+            updateNaturalEnemyName(converted, definition);
+        });
+    }
+
+    private void updateNaturalEnemyName(LivingEntity entity,
+                                        ProductionContentCatalog.EnemyEntry definition) {
+        PersistentDataContainer pdc = entity.getPersistentDataContainer();
+        if (!pdc.has(naturalOriginKey, PersistentDataType.BYTE)) return;
+        double current = pdc.getOrDefault(customHpKey, PersistentDataType.DOUBLE, definition.baseHp());
+        double maximum = pdc.getOrDefault(customMaxHpKey, PersistentDataType.DOUBLE, definition.baseHp());
+        int spawnDay = pdc.getOrDefault(naturalSpawnDayKey, PersistentDataType.INTEGER, definition.firstDay());
+        entity.setCustomName(ChatColor.RED + definition.name() + ChatColor.GRAY + " [Day " + spawnDay
+                + "] " + ChatColor.GREEN + Math.ceil(current) + "/" + Math.ceil(maximum) + " HP");
+        entity.setCustomNameVisible(true);
+    }
+
     public void damagePlayerFromPattern(LivingEntity attacker, Player target, double rawDamage) {
         damagePlayerFromPattern(attacker, target, rawDamage, 0.0, List.of(), List.of(), "LEGACY");
     }
@@ -348,7 +418,9 @@ public final class CombatService implements Listener {
             scannedPersistedEntities = true;
         }
         activeCombatEntities.removeIf(uuid -> findEntity(uuid.toString()) == null);
-        return !activeCombatEntities.isEmpty();
+        return activeCombatEntities.stream().map(uuid -> findEntity(uuid.toString()))
+                .anyMatch(entity -> entity != null && !entity.getPersistentDataContainer()
+                        .has(naturalOriginKey, PersistentDataType.BYTE));
     }
 
     public void cleanupForeignCombatEntities() {
@@ -373,6 +445,7 @@ public final class CombatService implements Listener {
         }
         activeCombatEntities.clear();
         enemyContributions.clear();
+        enemyContributionAt.clear();
         productionActionStates.clear();
         armedTestProductionActions.clear();
         permittedEnemyHits.clear();
@@ -432,10 +505,14 @@ public final class CombatService implements Listener {
         if (finalDamage > 0.0 && production.enemiesById().containsKey(id)) {
             enemyContributions.computeIfAbsent(target.getUniqueId(), ignored -> new HashMap<>())
                     .merge(attacker.getUniqueId(), finalDamage, Double::sum);
+            enemyContributionAt.computeIfAbsent(target.getUniqueId(), ignored -> new HashMap<>())
+                    .put(attacker.getUniqueId(), Instant.now().toEpochMilli());
         }
         if (finalDamage > 0.0) statuses.remove(target, "SLEEP", 64);
         double hp = pdc.getOrDefault(customHpKey, PersistentDataType.DOUBLE, 1.0) - finalDamage;
         pdc.set(customHpKey, PersistentDataType.DOUBLE, Math.max(0.0, hp));
+        ProductionContentCatalog.EnemyEntry naturalDefinition = production.enemiesById().get(id);
+        if (naturalDefinition != null) updateNaturalEnemyName(target, naturalDefinition);
         applyBreak(target, finalBreak);
         target.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, target.getLocation().add(0, 1, 0), 2, 0.3, 0.3, 0.3, 0.0);
         target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_STRONG, 0.35f, 1.2f);
@@ -1150,6 +1227,15 @@ public final class CombatService implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onNaturalEnemyVanillaDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof LivingEntity living && isCombatEntity(living)
+                && living.getPersistentDataContainer().has(naturalOriginKey, PersistentDataType.BYTE)) {
+            // Registered HP is authoritative; fire, falls and unregistered hits cannot bypass it.
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPressureZombieTransform(EntityTransformEvent event) {
         if (event.getTransformReason() != EntityTransformEvent.TransformReason.DROWNED
                 || !(event.getEntity() instanceof org.bukkit.entity.Zombie zombie)) return;
@@ -1157,8 +1243,9 @@ public final class CombatService implements Listener {
         String encounterId = pdc.get(pressureEncounterKey, PersistentDataType.STRING);
         String taggedRun = pdc.get(enemyRunIdKey, PersistentDataType.STRING);
         RunSnapshot run = runs.current().orElse(null);
-        if (encounterId == null || run == null || !run.runId.equals(taggedRun)
-                || !run.encounters.containsKey(encounterId)) return;
+        if (run == null || !run.runId.equals(taggedRun)) return;
+        if (encounterId == null && !pdc.has(naturalOriginKey, PersistentDataType.BYTE)) return;
+        if (encounterId != null && !run.encounters.containsKey(encounterId)) return;
         event.setCancelled(true);
         zombie.stopDrowning();
     }
@@ -2606,14 +2693,20 @@ public final class CombatService implements Listener {
         ProductionContentCatalog.EnemyEntry productionEnemy = production.enemiesById().get(enemyId);
         boolean pressureEnemy = target.getPersistentDataContainer().has(pressureEncounterKey,
                 PersistentDataType.STRING);
+        boolean naturalEnemy = target.getPersistentDataContainer().has(naturalOriginKey,
+                PersistentDataType.BYTE);
         if (productionEnemy != null) {
-            List<Player> contributors = productionContributors(entityId, attacker);
+            List<Player> contributors = naturalEnemy
+                    ? naturalEnemyContributors(entityId, attacker, target)
+                    : productionContributors(entityId, attacker);
             if (!pressureEnemy && productionEnemy.rewardsPlayers()) {
-                productionLootHandler.reward("enemy:" + entityId, productionEnemy, contributors);
+                productionLootHandler.reward((naturalEnemy ? "natural-enemy:" : "enemy:")
+                        + entityId, productionEnemy, contributors);
             }
             if (!pressureEnemy && productionEnemy.activityExp() > 0) {
                 for (Player contributor : contributors) {
-                    growth.awardExp(contributor, productionEnemy.activityExp(),
+                    if (naturalEnemy) growth.awardNaturalEnemyExp(contributor, productionEnemy, entityId);
+                    else growth.awardExp(contributor, productionEnemy.activityExp(),
                             "enemy-exp:" + entityId + ":" + contributor.getUniqueId());
                 }
             }
@@ -2624,6 +2717,7 @@ public final class CombatService implements Listener {
         target.remove();
         activeCombatEntities.remove(entityId);
         enemyContributions.remove(entityId);
+        enemyContributionAt.remove(entityId);
         BossBar bar = breakBars.remove(entityId);
         if (bar != null) {
             bar.removeAll();
@@ -3055,6 +3149,19 @@ public final class CombatService implements Listener {
         return ids.stream().map(Bukkit::getPlayer).filter(java.util.Objects::nonNull)
                 .filter(Player::isOnline).filter(runs::isMember)
                 .sorted(Comparator.comparing(Player::getUniqueId)).toList();
+    }
+
+    private List<Player> naturalEnemyContributors(UUID entityId, Player fallback, LivingEntity target) {
+        long now = Instant.now().toEpochMilli();
+        Map<UUID, Long> recent = enemyContributionAt.getOrDefault(entityId, Map.of());
+        return productionContributors(entityId, fallback).stream()
+                .filter(player -> player.getWorld().equals(target.getWorld())
+                        && player.getLocation().distanceSquared(target.getLocation()) <= 32.0 * 32.0
+                        && (player.equals(fallback) || now - recent.getOrDefault(player.getUniqueId(), 0L) <= 15_000L)
+                        && runs.playerState(player.getUniqueId())
+                        .map(state -> !"DEAD".equals(state.lifeState) && !"DEAD_PENDING".equals(state.lifeState))
+                        .orElse(false))
+                .toList();
     }
 
     private LivingEntity combatAttacker(EntityDamageByEntityEvent event) {

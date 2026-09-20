@@ -327,11 +327,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                     run.boss.state = "DEFEATED";
                     run.boss.rewardCommitted = true;
                     run.defeatedBossIds.add(definition.id());
-                    run.seasonDay.activityExpCommitted = true;
                 });
         if (!committed) return;
-        ProductionContentCatalog.DayEntry day = production.daysByNumber().get(dayNumber);
-        growth.awardSeasonExp(day.activityExp(), "day-" + dayNumber + "-activity", true);
         loot.rewardBoss("boss-day-" + dayNumber, definition, runs.onlineMembers());
         runs.broadcast(ChatColor.GOLD + definition.name() + " 격파. 재건 증명과 부품이 정산되었습니다.");
         telemetry.event(snapshot.runId, "BOSS_REWARD_COMMITTED", "{\"day\":" + dayNumber + "}");
