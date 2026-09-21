@@ -12,6 +12,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.Random;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -145,11 +146,20 @@ public final class GrowthService implements Listener {
     }
 
     public void awardSeasonExp(int amount, String sourceKey, boolean activityReward) {
+        awardSeasonExp(amount, sourceKey, activityReward, false);
+    }
+
+    public void awardEligibleSeasonExp(int amount, String sourceKey) {
+        awardSeasonExp(amount, sourceKey, false, true);
+    }
+
+    private void awardSeasonExp(int amount, String sourceKey, boolean activityReward, boolean livingOnly) {
         if (amount <= 0) return;
         RunSnapshot snapshot = runs.current().orElseThrow();
         for (String uuidText : List.copyOf(snapshot.registeredPlayers)) {
             RunSnapshot.PlayerState before = snapshot.players.get(uuidText);
-            if (before == null) continue;
+            if (before == null || livingOnly
+                    && java.util.Set.of("DEAD", "DEAD_PENDING").contains(before.lifeState)) continue;
             int adjusted = activityReward
                     ? Math.max(1, (int) Math.floor(amount * PlayerStatPolicy.activityExpMultiplier(before.investedStats)))
                     : amount;

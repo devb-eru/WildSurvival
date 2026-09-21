@@ -184,6 +184,22 @@ public final class ItemCodexService implements Listener {
         return durableAfter[0];
     }
 
+    public boolean grantResourceOnce(Player player, String resourceId, int amount, String idempotencyKey) {
+        if (amount <= 0) return false;
+        String normalized = production.item(resourceId.toUpperCase(java.util.Locale.ROOT)).id();
+        int physicalBefore = countPhysicalResource(player, normalized);
+        Map<String, Integer> observed = physicalResourceCounts(player);
+        boolean committed = runs.commitOnce(idempotencyKey, "PERSONAL_RESOURCE_REWARD_COMMITTED",
+                "{\"resourceId\":\"" + normalized + "\",\"amount\":" + amount + "}", run -> {
+                    RunSnapshot.PlayerState state = run.players.get(player.getUniqueId().toString());
+                    PersonalResourcePolicy.credit(state, normalized, amount,
+                            physicalBefore + amount, observed);
+                });
+        materializeCommittedResource(player, normalized);
+        if (committed) discover(player, normalized, "ACTIVITY_REWARD");
+        return committed;
+    }
+
     public int countResource(Player player, String resourceId) {
         String normalized = resourceId.toUpperCase(java.util.Locale.ROOT);
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);

@@ -2,7 +2,6 @@ package com.lsc.corp.wsplugin.ops;
 
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
 import com.lsc.corp.wsplugin.content.ContentBundleService;
-import com.lsc.corp.wsplugin.content.ProductionBundleValidator;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
@@ -90,7 +89,7 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
         var production = content.productionValidation();
         sender.sendMessage(ChatColor.GREEN + result.manifest().contentRevision() + " L0 validated: "
                 + result.verifiedFileCount() + " files, promotionForbidden=" + result.manifest().promotionForbidden());
-        sender.sendMessage(ChatColor.GREEN + ProductionBundleValidator.REVISION + " production validated: "
+        sender.sendMessage(ChatColor.GREEN + content.productionRevision() + " production validated: "
                 + production.verifiedFileCount() + " files, codex=" + production.catalog().codexEntries().size()
                 + ", recipes=" + production.catalog().recipes().size() + ", skills=" + production.catalog().skills().size()
                 + ", augments=" + production.catalog().augmentsById().size()

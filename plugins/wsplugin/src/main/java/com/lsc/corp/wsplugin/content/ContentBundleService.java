@@ -5,7 +5,7 @@ import java.io.InputStream;
 
 public final class ContentBundleService {
     private static final String PROTOTYPE_ROOT = "content/ws-prototype-r1.1/";
-    private static final String PRODUCTION_ROOT = "content/ws-content-r2/";
+    private static final String PRODUCTION_ROOT = "content/ws-content-r2.1/";
     private final ClassLoader classLoader;
     private ContentBundleValidator.ValidationResult validation;
     private ProductionBundleValidator.ValidationResult productionValidation;
@@ -17,7 +17,8 @@ public final class ContentBundleService {
     public ContentBundleValidator.ValidationResult loadAndValidate() throws ContentValidationException {
         ContentBundleValidator validator = new ContentBundleValidator();
         validation = validator.validate(path -> read(PROTOTYPE_ROOT, path));
-        ProductionBundleValidator productionValidator = new ProductionBundleValidator();
+        ProductionBundleValidator productionValidator = new ProductionBundleValidator(
+                ProductionBundleValidator.CANDIDATE_REVISION);
         productionValidation = productionValidator.validate(path -> read(PRODUCTION_ROOT, path));
         return validation;
     }
@@ -50,5 +51,9 @@ public final class ContentBundleService {
 
     public ProductionContentCatalog productionCatalog() {
         return productionValidation().catalog();
+    }
+
+    public String productionRevision() {
+        return ProductionBundleValidator.CANDIDATE_REVISION;
     }
 }

@@ -1,11 +1,11 @@
 package com.lsc.corp.wsplugin;
 
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
+import com.lsc.corp.wsplugin.boss.BossCallService;
 import com.lsc.corp.wsplugin.combat.AmmoService;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.combat.DamageNumberService;
 import com.lsc.corp.wsplugin.content.ContentBundleService;
-import com.lsc.corp.wsplugin.content.ProductionBundleValidator;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.economy.LootService;
@@ -29,6 +29,8 @@ import com.lsc.corp.wsplugin.tutorial.TutorialService;
 import com.lsc.corp.wsplugin.world.PrototypeLoopService;
 import com.lsc.corp.wsplugin.world.StartSiteService;
 import com.lsc.corp.wsplugin.world.DiscoveryService;
+import com.lsc.corp.wsplugin.world.EarlyActivityService;
+import com.lsc.corp.wsplugin.world.ResourceNodeService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
 import com.lsc.corp.wsplugin.ui.PlayerMenuService;
@@ -57,7 +59,7 @@ public final class Main extends JavaPlugin {
             RunRepository legacyPrototypeRepository = new RunRepository(getDataFolder().toPath());
             RunRepository testRepository = RunRepository.testLab(getDataFolder().toPath());
             runService = new RunService(this, seasonRepository, legacyPrototypeRepository, testRepository,
-                    content.content(), ProductionBundleValidator.REVISION, telemetry);
+                    content.content(), content.productionRevision(), telemetry);
             tutorial = new TutorialService(this, runService);
 
             ItemCodexService codex = new ItemCodexService(this, runService, content.content(), content.productionCatalog(), telemetry);
@@ -74,7 +76,7 @@ public final class Main extends JavaPlugin {
             combat.setDeathHandler(graves::prepareDeath);
             EconomyService economy = new EconomyService(this, runService, content.content(),
                     content.productionCatalog(), equipment, growth, codex);
-            LootService loot = new LootService(runService, content.productionCatalog(), codex, equipment, growth, telemetry);
+            LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry);
             PlayerStatService stats = new PlayerStatService(this, runService, growth, equipment);
             equipment.setStatRefresher(stats::apply);
             FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry);
@@ -83,7 +85,11 @@ public final class Main extends JavaPlugin {
             facility.setOpeners(economy::openCraft, economy::openLedger, codex::open, stats::open,
                     research::open, growth::openAugments);
             economy.setVirtualFacilityHandler(facility::canAssembleVirtual, facility::assembleVirtual);
-            DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog());
+            DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex);
+            EarlyActivityService activities = new EarlyActivityService(this, runService,
+                    content.productionCatalog(), codex, growth, discoveries);
+            ResourceNodeService resourceNodes = new ResourceNodeService(this, runService,
+                    content.productionCatalog(), codex);
             StoryService story = new StoryService(runService, content.productionCatalog());
             damageNumbers = new DamageNumberService(this, runService);
             combat.setItemRewardHandler((player, resourceId, amount) -> codex.grantResource(player, resourceId, amount));
@@ -94,6 +100,8 @@ public final class Main extends JavaPlugin {
             facility.setCombatService(combat);
             PrototypeBossService boss = new PrototypeBossService(this, runService, content.productionCatalog(),
                     combat, growth, loot, telemetry);
+            BossCallService bossCalls = new BossCallService(runService, content.productionCatalog(), codex,
+                    combat, boss, telemetry, discoveries);
             finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, discoveries, story);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
                     growth, tutorial, discoveries, story, finale, research);
@@ -104,7 +112,10 @@ public final class Main extends JavaPlugin {
             });
             StartSiteService startSite = new StartSiteService(this, runService);
             PrototypeLoopService loop = new PrototypeLoopService(this, runService,
-                    content.productionCatalog(), economy, combat, graves, boss, growth, stats, telemetry, startSite);
+                    content.productionCatalog(), economy, combat, graves, boss, growth, stats, telemetry, startSite,
+                    statuses);
+            loop.setActivityService(activities);
+            loop.setResourceNodeService(resourceNodes);
 
             TestLabRepository testLabRepository = new TestLabRepository(getDataFolder().toPath());
             TestLabService testLab = new TestLabService(this, runService, testLabRepository, content.content(),
@@ -115,14 +126,17 @@ public final class Main extends JavaPlugin {
             TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat, runService);
 
             runService.attach(loop, equipment, growth);
-            registerListeners(equipment, skills, statuses, combat, graves, economy, facility, ammo, codex, stats, menu, discoveries, story, finale,
-                    research, tutorial, damageNumbers, growth, boss, loop, startSite, testLab, virtualParty, testLabGui);
+            registerListeners(equipment, skills, statuses, combat, graves, economy, facility, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
+                    research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui);
 
             PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss, telemetry, testLabCommand, menu);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setExecutor(command);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setTabCompleter(command);
 
             runService.restore();
+            activities.restore();
+            resourceNodes.restore();
+            bossCalls.restore();
             economy.restore();
             facility.restore();
             graves.restore();
@@ -130,6 +144,8 @@ public final class Main extends JavaPlugin {
             finale.restore();
             getServer().getScheduler().runTaskTimer(this, facility::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, discoveries::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, activities::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, resourceNodes::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, story::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, research::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, finale::tick, 40L, 1L);
@@ -144,7 +160,8 @@ public final class Main extends JavaPlugin {
             virtualParty.cleanupOrphans();
             testLab.recoverActiveSession();
             runService.startHeartbeat();
-            getLogger().info("WildSurvival Season 1 runtime + ws-content-r2 catalog are ready (70 files, 334 codex entries, 21 statuses).");
+            getLogger().info("WildSurvival Season 1 runtime + ws-content-r2.1 catalog are ready "
+                    + "(70 files, 335 codex entries, 21 statuses).");
         } catch (Exception exception) {
             getLogger().log(java.util.logging.Level.SEVERE, "Prototype bootstrap failed; disabling plugin.", exception);
             getServer().getPluginManager().disablePlugin(this);

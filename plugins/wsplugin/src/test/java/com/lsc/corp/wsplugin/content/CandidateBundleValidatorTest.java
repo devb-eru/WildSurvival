@@ -64,5 +64,13 @@ class CandidateBundleValidatorTest {
         assertEquals(List.of(0, 2, 3, 4, 5, 7), recipe.ingredients().stream()
                 .map(ProductionContentCatalog.IngredientEntry::slot).toList());
         assertEquals(1200, recipe.processTicks());
+
+        var dayTenLoot = result.catalog().lootById().get("LOOT-BOSS-D10");
+        assertEquals(5, dayTenLoot.fixedEntries().size());
+        assertEquals(List.of("WSP-BOSS-D10-CORE", "WSP-REBUILD-PART-A", "WSR-RESONANT_RESIDUE",
+                        "WSR-PRECISION_PART", "WSR-GOLD"),
+                dayTenLoot.fixedEntries().stream().map(ProductionContentCatalog.LootFixedEntry::itemId).toList());
+        assertEquals(5, dayTenLoot.fixedEntries().get(3).amountForPartySize(3));
+        assertEquals(4, dayTenLoot.fixedEntries().get(4).amountForPartySize(4));
     }
 }

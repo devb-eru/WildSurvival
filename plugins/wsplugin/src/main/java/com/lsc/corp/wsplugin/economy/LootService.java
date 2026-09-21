@@ -17,10 +17,23 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.java.JavaPlugin;
 
-public final class LootService {
+public final class LootService implements Listener {
+    private final JavaPlugin plugin;
     private final RunService runs;
     private final ProductionContentCatalog content;
     private final ItemCodexService codex;
@@ -28,8 +41,9 @@ public final class LootService {
     private final GrowthService growth;
     private final TelemetryService telemetry;
 
-    public LootService(RunService runs, ProductionContentCatalog content, ItemCodexService codex,
+    public LootService(JavaPlugin plugin, RunService runs, ProductionContentCatalog content, ItemCodexService codex,
                        EquipmentService equipment, GrowthService growth, TelemetryService telemetry) {
+        this.plugin = plugin;
         this.runs = runs;
         this.content = content;
         this.codex = codex;
@@ -94,7 +108,7 @@ public final class LootService {
         ProductionContentCatalog.LootEntry table = requireTable(boss.lootTableId());
         if (table.noReward()) return false;
         RunSnapshot before = runs.current().orElseThrow();
-        List<String> eligible = eligibleContributors(before, contributors);
+        List<String> eligible = eligibleBossRecipients(before);
         if (eligible.isEmpty()) return false;
         List<String> owners = eligible.stream().sorted(Comparator
                 .comparingInt((String id) -> before.players.get(id).lootValueReceived)
@@ -113,11 +127,8 @@ public final class LootService {
                 }
             }
         }
-        String equipmentId = chooseBossEquipment(table.equipmentSelectionProfile(), before.day,
+        List<String> equipmentChoices = chooseBossEquipmentChoices(table.equipmentSelectionProfile(), before.day,
                 LootRollPolicy.transactionSeed(before.seed, transactionId));
-        if (equipmentId != null) {
-            awards.add(new PendingRoll("EQUIPMENT", equipmentId, 1, owners.get(cursor % owners.size()), 50));
-        }
         boolean committed = runs.commitOnce("loot-roll:" + transactionId, "BOSS_LOOT_ROLLED",
                 "{\"transactionId\":\"" + transactionId + "\",\"lootTableId\":\""
                         + table.id() + "\",\"entries\":" + awards.size() + "}", run -> {
@@ -126,6 +137,8 @@ public final class LootService {
                     transaction.sourceId = boss.id();
                     transaction.lootTableId = table.id();
                     transaction.eligibleContributors.addAll(eligible);
+                    transaction.equipmentChoiceIds.addAll(equipmentChoices);
+                    transaction.equipmentChoiceResolved = equipmentChoices.isEmpty();
                     transaction.rolledAtEpochMs = System.currentTimeMillis();
                     for (ProductionContentCatalog.LootFixedEntry fixed : table.fixedEntries()) {
                         if (!"RUN_PROOF".equals(fixed.scope())) continue;
@@ -140,6 +153,7 @@ public final class LootService {
                 });
         if (!committed) return false;
         deliverOnline(eligible);
+        openBossChoiceForOnline(transactionId);
         telemetry.event(before.runId, "BOSS_LOOT_CLAIM_QUEUED", "{\"transactionId\":\""
                 + transactionId + "\",\"owners\":" + eligible.size() + "}");
         return true;
@@ -148,6 +162,7 @@ public final class LootService {
     public void deliverPending(Player player) {
         codex.flushPending(player);
         equipment.reconcilePendingRewards(player);
+        unresolvedBossChoiceFor(player).ifPresent(transaction -> openBossChoice(player, transaction));
     }
 
     private void queueRoll(RunSnapshot run, RunSnapshot.LootTransactionState transaction, PendingRoll roll) {
@@ -209,14 +224,120 @@ public final class LootService {
         return null;
     }
 
-    private String chooseBossEquipment(String profile, int day, long seed) {
-        if (profile == null || profile.isBlank()) return null;
+    private List<String> chooseBossEquipmentChoices(String profile, int day, long seed) {
+        if (profile == null || profile.isBlank()) return List.of();
         List<String> candidates = content.equipmentById().values().stream()
                 .filter(entry -> entry.firstDay() <= day)
                 .filter(entry -> entry.id().startsWith(profile))
                 .map(ProductionContentCatalog.EquipmentEntry::id).sorted().toList();
-        if (candidates.isEmpty()) return null;
-        return candidates.get(new SplittableRandom(seed ^ profile.hashCode()).nextInt(candidates.size()));
+        if (candidates.isEmpty()) return List.of();
+        return BossRewardChoicePolicy.draw(candidates, seed ^ profile.hashCode(), 3);
+    }
+
+    @EventHandler
+    public void onBossChoiceClick(InventoryClickEvent event) {
+        if (!(event.getInventory().getHolder() instanceof BossEquipmentChoiceHolder holder)) return;
+        event.setCancelled(true);
+        if (!(event.getWhoClicked() instanceof Player player) || !player.getUniqueId().equals(holder.playerId)) return;
+        int index = switch (event.getRawSlot()) { case 11 -> 0; case 13 -> 1; case 15 -> 2; default -> -1; };
+        RunSnapshot snapshot = runs.current().orElse(null);
+        RunSnapshot.LootTransactionState transaction = snapshot == null ? null
+                : snapshot.lootTransactions.get(holder.transactionId);
+        if (transaction == null || transaction.equipmentChoiceResolved || index < 0
+                || index >= transaction.equipmentChoiceIds.size()) return;
+        runs.mutate(run -> run.lootTransactions.get(holder.transactionId).equipmentVotes
+                .put(player.getUniqueId().toString(), index));
+        player.sendMessage(ChatColor.AQUA + "보스 장비 투표: "
+                + equipmentName(transaction.equipmentChoiceIds.get(index)));
+        player.closeInventory();
+        resolveBossChoiceIfReady(holder.transactionId);
+    }
+
+    @EventHandler
+    public void onBossChoiceDrag(InventoryDragEvent event) {
+        if (event.getInventory().getHolder() instanceof BossEquipmentChoiceHolder) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onBossChoiceClose(InventoryCloseEvent event) {
+        if (!(event.getInventory().getHolder() instanceof BossEquipmentChoiceHolder holder)
+                || !(event.getPlayer() instanceof Player player)) return;
+        Bukkit.getScheduler().runTask(plugin, () -> unresolvedBossChoiceFor(player)
+                .filter(transaction -> transaction.transactionId.equals(holder.transactionId))
+                .ifPresent(transaction -> openBossChoice(player, transaction)));
+    }
+
+    private void openBossChoiceForOnline(String transactionId) {
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        RunSnapshot.LootTransactionState transaction = snapshot.lootTransactions.get(transactionId);
+        if (transaction == null || transaction.equipmentChoiceResolved) return;
+        for (Player player : runs.onlineMembers()) {
+            if (transaction.eligibleContributors.contains(player.getUniqueId().toString())) {
+                openBossChoice(player, transaction);
+            }
+        }
+    }
+
+    private void openBossChoice(Player player, RunSnapshot.LootTransactionState transaction) {
+        if (transaction.equipmentVotes.containsKey(player.getUniqueId().toString())) return;
+        Inventory inventory = Bukkit.createInventory(
+                new BossEquipmentChoiceHolder(player.getUniqueId(), transaction.transactionId), 27,
+                ChatColor.DARK_RED + "보스 장비 3개 중 파티 투표");
+        int[] slots = {11, 13, 15};
+        for (int index = 0; index < transaction.equipmentChoiceIds.size(); index++) {
+            String id = transaction.equipmentChoiceIds.get(index);
+            ProductionContentCatalog.EquipmentEntry entry = content.equipmentById().get(id);
+            Material material = entry == null ? Material.BARRIER : Material.matchMaterial(entry.displayMaterial());
+            ItemStack icon = new ItemStack(material == null ? Material.BARRIER : material);
+            ItemMeta meta = icon.getItemMeta();
+            meta.setDisplayName(ChatColor.LIGHT_PURPLE + equipmentName(id));
+            meta.setLore(List.of(ChatColor.GRAY + id, ChatColor.YELLOW + "클릭하여 파티 투표"));
+            icon.setItemMeta(meta);
+            inventory.setItem(slots[index], icon);
+        }
+        player.openInventory(inventory);
+    }
+
+    private java.util.Optional<RunSnapshot.LootTransactionState> unresolvedBossChoiceFor(Player player) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null) return java.util.Optional.empty();
+        String id = player.getUniqueId().toString();
+        return run.lootTransactions.values().stream()
+                .filter(transaction -> !transaction.equipmentChoiceResolved
+                        && transaction.eligibleContributors.contains(id)
+                        && !transaction.equipmentVotes.containsKey(id))
+                .findFirst();
+    }
+
+    private void resolveBossChoiceIfReady(String transactionId) {
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        RunSnapshot.LootTransactionState transaction = snapshot.lootTransactions.get(transactionId);
+        if (transaction == null || transaction.equipmentChoiceResolved) return;
+        Set<String> eligibleOnline = transaction.eligibleContributors.stream()
+                .filter(id -> player(id).map(Player::isOnline).orElse(false)).collect(java.util.stream.Collectors.toSet());
+        if (eligibleOnline.isEmpty() || !transaction.equipmentVotes.keySet().containsAll(eligibleOnline)) return;
+        int winner = BossRewardChoicePolicy.winner(transaction.equipmentVotes,
+                transaction.equipmentChoiceIds.size());
+        String selected = transaction.equipmentChoiceIds.get(Math.min(winner, transaction.equipmentChoiceIds.size() - 1));
+        String owner = transaction.eligibleContributors.stream().filter(snapshot.players::containsKey)
+                .min(Comparator.comparingInt((String id) -> snapshot.players.get(id).lootValueReceived)
+                        .thenComparing(Comparator.naturalOrder())).orElseThrow();
+        boolean committed = runs.commitOnce("boss-equipment-choice:" + transactionId,
+                "BOSS_EQUIPMENT_CHOICE_COMMITTED", "{\"transactionId\":\"" + transactionId
+                        + "\",\"equipmentId\":\"" + selected + "\"}", run -> {
+                    RunSnapshot.LootTransactionState stored = run.lootTransactions.get(transactionId);
+                    queueRoll(run, stored, new PendingRoll("EQUIPMENT", selected, 1, owner, 50));
+                    stored.equipmentChoiceResolved = true;
+                    stored.claimed = stored.rolledEntries.stream().allMatch(entry -> entry.queued);
+                });
+        if (!committed) return;
+        deliverOnline(transaction.eligibleContributors);
+        runs.broadcast(ChatColor.GOLD + "보스 장비 투표 확정: " + equipmentName(selected));
+    }
+
+    private String equipmentName(String id) {
+        ProductionContentCatalog.EquipmentEntry entry = content.equipmentById().get(id);
+        return entry == null ? id : entry.name();
     }
 
     private ProductionContentCatalog.LootEntry representativeDayTable(int day) {
@@ -233,6 +354,12 @@ public final class LootService {
             if (run.registeredPlayers.contains(id) && run.players.containsKey(id)) result.add(id);
         }
         return List.copyOf(result);
+    }
+
+    private static List<String> eligibleBossRecipients(RunSnapshot run) {
+        return run.registeredPlayers.stream().filter(run.players::containsKey)
+                .filter(id -> !Set.of("DEAD", "DEAD_PENDING").contains(run.players.get(id).lifeState))
+                .distinct().toList();
     }
 
     private void deliverOnline(List<String> eligible) {
@@ -254,6 +381,21 @@ public final class LootService {
         ProductionContentCatalog.LootEntry table = content.lootById().get(id);
         if (table == null) throw new IllegalArgumentException("Unknown loot table " + id);
         return table;
+    }
+
+    private static final class BossEquipmentChoiceHolder implements InventoryHolder {
+        private final UUID playerId;
+        private final String transactionId;
+
+        private BossEquipmentChoiceHolder(UUID playerId, String transactionId) {
+            this.playerId = playerId;
+            this.transactionId = transactionId;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return null;
+        }
     }
 
     private record PendingRoll(String kind, String itemId, int amount, String ownerUuid, int value) { }

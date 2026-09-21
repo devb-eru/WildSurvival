@@ -1269,7 +1269,9 @@ $bossFixed = @{
     'LOOT-BOSS-D10'=@(
         [ordered]@{itemId='WSP-BOSS-D10-CORE';amounts=@(1,1,1);scope='RUN_PROOF'},
         [ordered]@{itemId='WSP-REBUILD-PART-A';amounts=@(1,1,1);scope='RUN_PROOF'},
-        [ordered]@{itemId='WSR-RESONANT_RESIDUE';amounts=@(6,7,8);scope='PARTY_DISTRIBUTED'})
+        [ordered]@{itemId='WSR-RESONANT_RESIDUE';amounts=@(6,7,8);scope='PARTY_DISTRIBUTED'},
+        [ordered]@{itemId='WSR-PRECISION_PART';amounts=@(4,5,6);scope='PARTY_DISTRIBUTED'},
+        [ordered]@{itemId='WSR-GOLD';amounts=@(2,3,4);scope='PARTY_DISTRIBUTED'})
     'LOOT-BOSS-D20'=@(
         [ordered]@{itemId='WSP-REBUILD-PART-B';amounts=@(1,1,1);scope='RUN_PROOF'},
         [ordered]@{itemId='WSR-NEURAL_RESIDUE';amounts=@(8,10,12);scope='PARTY_DISTRIBUTED'})

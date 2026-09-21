@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.ArrayList;
@@ -13,9 +14,16 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.inventory.FurnaceExtractEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
@@ -37,11 +45,13 @@ public final class DiscoveryService implements Listener {
 
     private final RunService runs;
     private final ProductionContentCatalog production;
+    private final ItemCodexService codex;
     private final List<ProductionContentCatalog.DiscoveryEntry> ordered;
 
-    public DiscoveryService(RunService runs, ProductionContentCatalog production) {
+    public DiscoveryService(RunService runs, ProductionContentCatalog production, ItemCodexService codex) {
         this.runs = runs;
         this.production = production;
+        this.codex = codex;
         this.ordered = production.discoveriesById().values().stream()
                 .sorted(Comparator.comparing(ProductionContentCatalog.DiscoveryEntry::id)).toList();
     }
@@ -74,6 +84,88 @@ public final class DiscoveryService implements Listener {
 
     public void recordFinalCompletion() {
         recordEvidence("C30", "FINAL_COMPLETION_TRANSACTION", null, true);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHarvest(BlockBreakEvent event) {
+        Player player = event.getPlayer();
+        if (!runs.isRunningMember(player)) return;
+        Material material = event.getBlock().getType();
+        if (Tag.LOGS.isTagged(material)) recordThresholdEvidence("C01", "MATERIAL:WOOD", player);
+        if (Set.of(Material.STONE, Material.COBBLESTONE, Material.DEEPSLATE,
+                Material.COBBLED_DEEPSLATE).contains(material)) {
+            recordThresholdEvidence("C01", "MATERIAL:STONE", player);
+        }
+        if (Set.of(Material.WHEAT, Material.CARROTS, Material.POTATOES, Material.BEETROOTS,
+                Material.MELON, Material.PUMPKIN).contains(material)) {
+            recordThresholdEvidence("C01", "MATERIAL:FOOD", player);
+        }
+        String tool = toolFamily(player.getInventory().getItemInMainHand().getType());
+        if (tool != null) recordThresholdEvidence("C01", "TOOL:" + tool, player);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player player) || !runs.isRunningMember(player)) return;
+        Material material = event.getItem().getItemStack().getType();
+        if (Tag.LOGS.isTagged(material)) recordThresholdEvidence("C01", "MATERIAL:WOOD", player);
+        if (material.isEdible()) recordThresholdEvidence("C01", "MATERIAL:FOOD", player);
+        if (Set.of(Material.COBBLESTONE, Material.COBBLED_DEEPSLATE, Material.STONE,
+                Material.DEEPSLATE).contains(material)) {
+            recordThresholdEvidence("C01", "MATERIAL:STONE", player);
+        }
+        String itemId = codex.itemId(event.getItem().getItemStack());
+        if (itemId != null && Set.of("WSR-TISSUE", "WSR-MUTATION_SHARD",
+                "WSR-RESONANT_RESIDUE").contains(itemId)) {
+            recordThresholdEvidence("C04", "SAMPLE:" + itemId, player);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFurnaceExtract(FurnaceExtractEvent event) {
+        if (!runs.isRunningMember(event.getPlayer()) || event.getItemAmount() <= 0) return;
+        recordEvidence("C02", "FURNACE_PROCESS:" + event.getItemType(), event.getPlayer(), true);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onWeaponHit(EntityDamageByEntityEvent event) {
+        Player player = event.getDamager() instanceof Player direct ? direct
+                : event.getDamager() instanceof Projectile projectile
+                && projectile.getShooter() instanceof Player shooter ? shooter : null;
+        if (player == null || !runs.isRunningMember(player) || event.getFinalDamage() <= 0.0) return;
+        RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
+        if (state == null || state.mainWeaponId == null) return;
+        ProductionContentCatalog.EquipmentEntry weapon = production.equipmentById().get(state.mainWeaponId);
+        if (weapon == null || weapon.weaponClass().isBlank()) return;
+        recordThresholdEvidence("C03", "WEAPON:" + weapon.weaponClass(), player);
+    }
+
+    private void recordThresholdEvidence(String discoveryId, String evidenceId, Player player) {
+        recordEvidence(discoveryId, evidenceId, player, false);
+        RunSnapshot.DiscoveryNodeState state = runs.current().orElseThrow().discoveryNodes.get(discoveryId);
+        if (state == null || state.evidence.stream().anyMatch(value -> value.startsWith("COMPLETE:"))) return;
+        boolean complete = switch (discoveryId) {
+            case "C01" -> countPrefix(state.evidence, "EVIDENCE:MATERIAL:") >= 3
+                    && countPrefix(state.evidence, "EVIDENCE:TOOL:") >= 2;
+            case "C03" -> countPrefix(state.evidence, "EVIDENCE:WEAPON:") >= 2;
+            case "C04" -> countPrefix(state.evidence, "EVIDENCE:SAMPLE:") >= 2;
+            default -> false;
+        };
+        if (complete) recordEvidence(discoveryId, "RUNTIME_THRESHOLD", player, true);
+    }
+
+    private static long countPrefix(Set<String> evidence, String prefix) {
+        return evidence.stream().filter(value -> value.startsWith(prefix)).count();
+    }
+
+    private static String toolFamily(Material material) {
+        String name = material.name();
+        if (name.endsWith("_PICKAXE")) return "PICKAXE";
+        if (name.endsWith("_AXE")) return "AXE";
+        if (name.endsWith("_SHOVEL")) return "SHOVEL";
+        if (name.endsWith("_HOE")) return "HOE";
+        if (name.endsWith("_SWORD")) return "SWORD";
+        return null;
     }
 
     public void open(Player player) {

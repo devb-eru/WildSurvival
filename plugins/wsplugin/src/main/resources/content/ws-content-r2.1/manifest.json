@@ -324,7 +324,7 @@
       "path": "loot/season1-loot.json",
       "domain": "loot",
       "schema": "loot.schema.json",
-      "sha256": "efa4a1b68bf6f6530bd34fd147b0d8e314785b1d4eca24acdf7e9c7a807ce899"
+      "sha256": "fa14a197b124899733cf43321cc05e3fbc66efbc5744cf94c27d225f2014cc9f"
     },
     {
       "path": "bosses/day10.json",

@@ -44,7 +44,8 @@ public final class RunRepository {
 
     public static RunRepository season1(Path dataDirectory) {
         return new RunRepository(dataDirectory.resolve("season-1").resolve("runs"),
-                Set.of(new RunIdentity("SEASON_1", "ws-content-r2")), "season-1", AtomicFileStore::replace);
+                Set.of(new RunIdentity("SEASON_1", "ws-content-r2"),
+                        new RunIdentity("SEASON_1", "ws-content-r2.1")), "season-1", AtomicFileStore::replace);
     }
 
     public static RunRepository testLab(Path dataDirectory) {
@@ -193,6 +194,16 @@ public final class RunRepository {
         if (snapshot.defeatedBossIds == null) snapshot.defeatedBossIds = new LinkedHashSet<>();
         if (snapshot.reconstructionPartIds == null) snapshot.reconstructionPartIds = new LinkedHashSet<>();
         if (snapshot.discoveryIds == null) snapshot.discoveryIds = new LinkedHashSet<>();
+        if (snapshot.arenaManifest != null && snapshot.arenaManifest.stakeInstanceIds == null) {
+            snapshot.arenaManifest.stakeInstanceIds = new ArrayList<>();
+        }
+        if (snapshot.boss != null) {
+            if (snapshot.boss.channelParticipants == null) snapshot.boss.channelParticipants = new LinkedHashSet<>();
+            if (snapshot.boss.state == null || snapshot.boss.state.isBlank()) snapshot.boss.state = "ACTIVE";
+            if (snapshot.boss.instanceId == null || snapshot.boss.instanceId.isBlank()) {
+                snapshot.boss.instanceId = "boss:legacy:" + snapshot.runId + ":day" + snapshot.day;
+            }
+        }
         if (snapshot.seasonDay == null) snapshot.seasonDay = new RunSnapshot.DayState();
         snapshot.seasonDay.pausedAtEpochMs = Math.max(0L, snapshot.seasonDay.pausedAtEpochMs);
         snapshot.seasonDay.totalPausedMillis = Math.max(0L, snapshot.seasonDay.totalPausedMillis);
@@ -257,6 +268,7 @@ public final class RunRepository {
             if (encounter.closerChaserSpawnSlots == null) encounter.closerChaserSpawnSlots = new LinkedHashSet<>();
             if (encounter.unspawnedResidualSlots == null) encounter.unspawnedResidualSlots = new LinkedHashSet<>();
             if (encounter.pressureSpawnSlots == null) encounter.pressureSpawnSlots = new LinkedHashMap<>();
+            if (encounter.controlStartedAtBySlot == null) encounter.controlStartedAtBySlot = new LinkedHashMap<>();
             if (encounter.pendingWaveFromIndex < 0
                     || encounter.pendingWaveEndIndex < encounter.pendingWaveFromIndex
                     || encounter.pendingWaveEndIndex > encounter.plannedEnemyIds.size()) {
@@ -328,6 +340,12 @@ public final class RunRepository {
             transaction.reservationAttempt = Math.max(1, transaction.reservationAttempt);
             if (transaction.state == null || transaction.state.isBlank()) transaction.state = "VALIDATED";
         }
+        for (RunSnapshot.LootTransactionState transaction : snapshot.lootTransactions.values()) {
+            if (transaction.eligibleContributors == null) transaction.eligibleContributors = new ArrayList<>();
+            if (transaction.rolledEntries == null) transaction.rolledEntries = new ArrayList<>();
+            if (transaction.equipmentChoiceIds == null) transaction.equipmentChoiceIds = new ArrayList<>();
+            if (transaction.equipmentVotes == null) transaction.equipmentVotes = new LinkedHashMap<>();
+        }
         for (RunSnapshot.FacilityInstanceState facility : snapshot.facilities.values()) {
             if (facility.queue == null) facility.queue = new ArrayList<>();
             if (facility.outputLedger == null) facility.outputLedger = new LinkedHashMap<>();
@@ -352,6 +370,20 @@ public final class RunRepository {
         for (RunSnapshot.DiscoveryNodeState discovery : snapshot.discoveryNodes.values()) {
             if (discovery.evidence == null) discovery.evidence = new LinkedHashSet<>();
             if (discovery.state == null || discovery.state.isBlank()) discovery.state = "HIDDEN";
+        }
+        if (snapshot.activities == null) snapshot.activities = new LinkedHashMap<>();
+        for (RunSnapshot.ActivityState activity : snapshot.activities.values()) {
+            if (activity.state == null || activity.state.isBlank()) activity.state = "PLANNED";
+            if (activity.measurementPoints == null) activity.measurementPoints = new ArrayList<>();
+            if (activity.participantUuids == null) activity.participantUuids = new LinkedHashSet<>();
+        }
+        if (snapshot.resourceNodes == null) snapshot.resourceNodes = new LinkedHashMap<>();
+        for (RunSnapshot.ResourceNodeState node : snapshot.resourceNodes.values()) {
+            if (node.state == null || node.state.isBlank()) node.state = "ACTIVE";
+        }
+        if (snapshot.boss != null) {
+            if (snapshot.boss.channelParticipants == null) snapshot.boss.channelParticipants = new LinkedHashSet<>();
+            if (snapshot.boss.activePatternId == null) snapshot.boss.activePatternId = "";
         }
     }
 

@@ -1,11 +1,13 @@
 package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
+import com.lsc.corp.wsplugin.boss.BossRewardPolicy;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.combat.DeathRuntimePolicy;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.death.GraveService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
+import com.lsc.corp.wsplugin.facility.FacilityPolicy;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
@@ -13,6 +15,7 @@ import com.lsc.corp.wsplugin.player.PlayerStatService;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.status.StatusService;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -61,16 +64,20 @@ public final class PrototypeLoopService implements Listener {
     private final PlayerStatService stats;
     private final TelemetryService telemetry;
     private final StartSiteService startSite;
+    private final StatusService statuses;
     private final NamespacedKey riftEncounterKey;
     private final NamespacedKey riftGroupKey;
     private final Map<UUID, RiftChannel> riftChannels = new HashMap<>();
+    private EarlyActivityService activities;
+    private ResourceNodeService resourceNodes;
     private Location corruptionCenter;
     private int tickCounter;
 
     public PrototypeLoopService(JavaPlugin plugin, RunService runs,
                                 ProductionContentCatalog production, EconomyService economy,
                                 CombatService combat, GraveService graves, PrototypeBossService boss, GrowthService growth,
-                                PlayerStatService stats, TelemetryService telemetry, StartSiteService startSite) {
+                                PlayerStatService stats, TelemetryService telemetry, StartSiteService startSite,
+                                StatusService statuses) {
         this.plugin = plugin;
         this.runs = runs;
         this.production = production;
@@ -82,8 +89,17 @@ public final class PrototypeLoopService implements Listener {
         this.stats = stats;
         this.telemetry = telemetry;
         this.startSite = startSite;
+        this.statuses = statuses;
         this.riftEncounterKey = new NamespacedKey(plugin, "pressure_rift_encounter");
         this.riftGroupKey = new NamespacedKey(plugin, "pressure_rift_group");
+    }
+
+    public void setActivityService(EarlyActivityService activities) {
+        this.activities = java.util.Objects.requireNonNull(activities);
+    }
+
+    public void setResourceNodeService(ResourceNodeService resourceNodes) {
+        this.resourceNodes = java.util.Objects.requireNonNull(resourceNodes);
     }
 
     public RunSnapshot.StartSiteState prepareStartSite() {
@@ -233,8 +249,7 @@ public final class PrototypeLoopService implements Listener {
             return;
         }
         if (day.bossDay() && snapshot.boss == null) {
-            boss.spawn();
-            return;
+            throw new IllegalStateException("보스 호출 세트와 유효한 전장 Manifest가 필요합니다.");
         }
         if (isCombatActive()) throw new IllegalStateException("Active combat must be resolved before advancing");
         if (!day.bossDay()) tickEncounter(snapshot, day);
@@ -310,9 +325,13 @@ public final class PrototypeLoopService implements Listener {
                 });
         if (!committed) return;
         syncSeasonWorldTime(runs.current().orElseThrow(), now);
-        growth.awardSeasonExp(day.progressExp(), "day-" + dayNumber + "-progress", false);
-        runs.mutate(run -> run.seasonDay.progressionExpCommitted = true);
+        if (!(day.bossDay() && day.day() == 10)) {
+            growth.awardSeasonExp(day.progressExp(), "day-" + dayNumber + "-progress", false);
+            runs.mutate(run -> run.seasonDay.progressionExpCommitted = true);
+        }
         announceDay(day);
+        if (activities != null) activities.beginDay(day);
+        if (resourceNodes != null) resourceNodes.beginDay(day);
         if (dayNumber >= 6) corruptionCenter = facilityOrAnchor();
     }
 
@@ -333,12 +352,15 @@ public final class PrototypeLoopService implements Listener {
     private void startPressure(ProductionContentCatalog.DayEntry day) {
         RunSnapshot snapshot = runs.current().orElseThrow();
         if (!"PREPARING".equals(snapshot.seasonDay.state)) return;
-        lockPressureMode(snapshot, day);
-        snapshot = runs.current().orElseThrow();
         if (day.bossDay()) {
-            boss.spawn();
+            runs.commitOnceAtomically("boss-call-window:day" + day.day(), "BOSS_CALL_WINDOW_OPENED",
+                    "{\"day\":" + day.day() + "}", run -> run.seasonDay.state = "PRESSURE");
+            runs.broadcast(ChatColor.DARK_RED + "[Day " + day.day()
+                    + "] 일반 공세가 중지되었습니다. 신호 말뚝 3개와 호출 세트를 사용해 보스를 호출하세요.");
             return;
         }
+        lockPressureMode(snapshot, day);
+        snapshot = runs.current().orElseThrow();
         String encounterId = "DAY-" + day.day() + "-ENCOUNTER";
         EarlyPressurePolicy.Plan earlyPlan = "SEASON_1".equals(snapshot.runType)
                 && EarlyPressurePolicy.authoritativeDay(day.day())
@@ -600,6 +622,12 @@ public final class PrototypeLoopService implements Listener {
                     }
                 }
             }
+            updatePursuitRouteState(encounterId, encounter, logicalNow);
+            encounter = runs.current().orElseThrow().encounters.get(encounterId);
+        }
+        if ("SETTLEMENT_ASSAULT".equals(encounter.pressureMode)) {
+            updateSettlementAssault(encounterId, encounter, logicalNow);
+            encounter = runs.current().orElseThrow().encounters.get(encounterId);
         }
         if ("RIFT_PRESSURE".equals(encounter.pressureMode)) {
             Set<Integer> groups = encounter.plannedEnemyGroups.stream().filter(group -> group >= 0)
@@ -623,6 +651,180 @@ public final class PrototypeLoopService implements Listener {
                 }
             }
         }
+        updateControlledPressureSlots(encounterId, encounter, logicalNow);
+    }
+
+    private void updatePursuitRouteState(String encounterId, RunSnapshot.EncounterState encounter,
+                                         long logicalNow) {
+        if (encounter.pursuitRouteBlocked || !encounter.pursuitCentroidInitialized) return;
+        World world = Bukkit.getWorld(encounter.pursuitWorld);
+        if (world == null) return;
+        double length = Math.hypot(encounter.pursuitDirectionX, encounter.pursuitDirectionZ);
+        if (length < 0.25) return;
+        boolean anyRouteOpen = false;
+        for (double offset : new double[]{-Math.PI / 4.0, 0.0, Math.PI / 4.0}) {
+            double base = Math.atan2(encounter.pursuitDirectionZ, encounter.pursuitDirectionX) + offset;
+            if (walkablePursuitPath(world, encounter.pursuitLastCentroidX,
+                    encounter.pursuitLastCentroidZ, Math.cos(base), Math.sin(base))) {
+                anyRouteOpen = true;
+                break;
+            }
+        }
+        PursuitRoutePolicy.Decision decision = PursuitRoutePolicy.evaluate(logicalNow, anyRouteOpen,
+                encounter.pursuitBlockedProbeStartedAtEpochMs, encounter.pursuitRouteBlocked);
+        if (decision.blockedProbeStartedAt() == encounter.pursuitBlockedProbeStartedAtEpochMs
+                && decision.blocked() == encounter.pursuitRouteBlocked) return;
+        runs.mutate(run -> {
+            RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+            stored.pursuitBlockedProbeStartedAtEpochMs = decision.blockedProbeStartedAt();
+            stored.pursuitRouteBlocked = decision.blocked();
+        });
+        if (decision.blocked()) runs.broadcast(ChatColor.YELLOW
+                + "추적 이동 경로가 막혔습니다. 목표가 70초 생존과 예산 70% 대응으로 전환됩니다.");
+    }
+
+    private boolean walkablePursuitPath(World world, double x, double z, double directionX,
+                                        double directionZ) {
+        Integer previousY = null;
+        for (int distance = 2; distance <= 14; distance += 2) {
+            int blockX = (int) Math.floor(x + directionX * distance);
+            int blockZ = (int) Math.floor(z + directionZ * distance);
+            int y = world.getHighestBlockYAt(blockX, blockZ, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1;
+            if (previousY != null && Math.abs(y - previousY) > 2) return false;
+            Block feet = world.getBlockAt(blockX, y, blockZ);
+            Block head = world.getBlockAt(blockX, y + 1, blockZ);
+            if (!feet.isPassable() || !head.isPassable()) return false;
+            previousY = y;
+        }
+        return true;
+    }
+
+    private void updateControlledPressureSlots(String encounterId, RunSnapshot.EncounterState encounter,
+                                               long logicalNow) {
+        for (Map.Entry<Integer, RunSnapshot.PressureSpawnSlotState> entry
+                : encounter.pressureSpawnSlots.entrySet()) {
+            int slot = entry.getKey();
+            if (encounter.defeatedSpawnSlots.contains(slot) || encounter.controlledSpawnSlots.contains(slot)
+                    || encounter.sealedSpawnSlots.contains(slot)) continue;
+            Entity raw = findEntity(entry.getValue().entityUuid);
+            boolean controlled = raw instanceof LivingEntity living && statuses.hardControlled(living);
+            long startedAt = encounter.controlStartedAtBySlot.getOrDefault(slot, 0L);
+            PressureControlPolicy.Decision decision = PressureControlPolicy.evaluate(
+                    logicalNow, controlled, startedAt);
+            if (decision.completed()) {
+                runs.mutate(run -> {
+                    RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+                    stored.controlStartedAtBySlot.remove(slot);
+                    stored.controlledSpawnSlots.add(slot);
+                    if (entry.getValue().entityUuid != null) {
+                        stored.spawnedEntityUuids.remove(entry.getValue().entityUuid);
+                    }
+                });
+                if (raw != null) raw.remove();
+                telemetry.event(runs.current().orElseThrow().runId, "PRESSURE_SLOT_CONTROLLED",
+                        "{\"encounterId\":\"" + encounterId + "\",\"slot\":" + slot + "}");
+            } else if (decision.startedAt() != startedAt) {
+                runs.mutateTransient(run -> {
+                    RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+                    if (decision.startedAt() == 0L) stored.controlStartedAtBySlot.remove(slot);
+                    else stored.controlStartedAtBySlot.put(slot, decision.startedAt());
+                });
+            }
+        }
+    }
+
+    private void updateSettlementAssault(String encounterId, RunSnapshot.EncounterState encounter,
+                                         long logicalNow) {
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        List<RunSnapshot.FacilityInstanceState> targets = targetNetworkFacilities(snapshot,
+                encounter.pressureTargetNetworkId);
+        boolean activeEnemy = !encounter.spawnedEntityUuids.isEmpty();
+        boolean defender = targets.stream().anyMatch(this::hasActiveDefenderNear);
+        SettlementAssaultPolicy.Decision decision = SettlementAssaultPolicy.evaluate(logicalNow,
+                activeEnemy, defender, encounter.settlementUnattendedSinceEpochMs,
+                encounter.settlementLastDamageAtEpochMs);
+        if (decision.unattendedSince() != encounter.settlementUnattendedSinceEpochMs) {
+            runs.mutate(run -> run.encounters.get(encounterId).settlementUnattendedSinceEpochMs
+                    = decision.unattendedSince());
+        }
+        if (!decision.damage()) return;
+        RunSnapshot.FacilityInstanceState target = targets.stream()
+                .filter(instance -> Set.of("ACTIVE", "DEGRADED").contains(instance.state))
+                .sorted(java.util.Comparator
+                        .comparingInt((RunSnapshot.FacilityInstanceState instance) -> {
+                            ProductionContentCatalog.FacilityEntry profile = production.facilitiesById()
+                                    .get(instance.facilityType);
+                            return profile == null ? 0 : profile.threatValue();
+                        }).reversed().thenComparing(instance -> instance.instanceId))
+                .findFirst().orElse(null);
+        if (target == null) return;
+        double damage = SettlementAssaultPolicy.damage(target.maxHp);
+        String previousState = target.state;
+        runs.mutate(run -> {
+            RunSnapshot.EncounterState stored = run.encounters.get(encounterId);
+            stored.settlementLastDamageAtEpochMs = logicalNow;
+            RunSnapshot.FacilityInstanceState storedTarget = FacilityStateAccess.instances(run)
+                    .get(target.instanceId);
+            if (storedTarget == null || !Set.of("ACTIVE", "DEGRADED").contains(storedTarget.state)) return;
+            storedTarget.hp = Math.max(0.0, storedTarget.hp - damage);
+            storedTarget.state = FacilityPolicy.healthState(storedTarget.hp, storedTarget.maxHp);
+        });
+        RunSnapshot.FacilityInstanceState updated = FacilityStateAccess.instances(runs.current().orElseThrow())
+                .get(target.instanceId);
+        if (updated == null) return;
+        showSettlementDamage(updated, damage);
+        telemetry.event(snapshot.runId, "SETTLEMENT_FACILITY_DAMAGED", "{\"encounterId\":\""
+                + encounterId + "\",\"instanceId\":\"" + updated.instanceId + "\",\"damage\":"
+                + damage + ",\"hp\":" + updated.hp + "}");
+        if (!previousState.equals(updated.state)) {
+            runs.broadcast("DISABLED".equals(updated.state)
+                    ? ChatColor.RED + "시설 기능 정지: " + updated.facilityType
+                    : ChatColor.GOLD + "시설 성능 저하: " + updated.facilityType);
+        }
+    }
+
+    private List<RunSnapshot.FacilityInstanceState> targetNetworkFacilities(RunSnapshot snapshot,
+                                                                              String networkId) {
+        if (networkId == null || networkId.isBlank()) return List.of();
+        long now = runs.clockNowMillis();
+        return FacilityStateAccess.instances(snapshot).values().stream()
+                .filter(instance -> networkId.equals(facilityNetworkId(instance)))
+                .filter(instance -> instance.hp > 0.0 && !FacilityStateAccess.expired(instance, now))
+                .toList();
+    }
+
+    private boolean hasActiveDefenderNear(RunSnapshot.FacilityInstanceState facility) {
+        World world = Bukkit.getWorld(facility.world);
+        if (world == null) return false;
+        double radiusSquared = SettlementAssaultPolicy.DEFENDER_RADIUS
+                * SettlementAssaultPolicy.DEFENDER_RADIUS;
+        return runs.onlineMembers().stream()
+                .filter(player -> player.getWorld().equals(world))
+                .filter(player -> runs.playerState(player.getUniqueId())
+                        .map(state -> "ACTIVE".equals(state.lifeState)).orElse(false))
+                .anyMatch(player -> player.getLocation().distanceSquared(new Location(world,
+                        facility.x + 0.5, facility.y + 0.5, facility.z + 0.5)) <= radiusSquared);
+    }
+
+    private void showSettlementDamage(RunSnapshot.FacilityInstanceState facility, double damage) {
+        World world = Bukkit.getWorld(facility.world);
+        if (world != null) {
+            Location location = new Location(world, facility.x + 0.5, facility.y + 1.0, facility.z + 0.5);
+            world.spawnParticle(Particle.BLOCK, location, 12, 0.45, 0.5, 0.45, 0.05,
+                    Material.CRACKED_STONE_BRICKS.createBlockData());
+            world.playSound(location, Sound.ENTITY_ZOMBIE_ATTACK_IRON_DOOR, 0.8f, 0.8f);
+        }
+        double hpRatio = facility.maxHp <= 0.0 ? 0.0 : facility.hp / facility.maxHp;
+        for (Player player : runs.onlineMembers()) {
+            ActionBarService.notice(player, Component.text("시설 공성 피해 -"
+                    + Math.round(damage) + " · 내구 " + Math.round(hpRatio * 100.0) + "%",
+                    NamedTextColor.RED), 35);
+        }
+    }
+
+    private static String facilityNetworkId(RunSnapshot.FacilityInstanceState instance) {
+        return instance.networkId == null || instance.networkId.isBlank()
+                ? instance.instanceId : instance.networkId;
     }
 
     private PressureObjectivePolicy.Evaluation pressureObjective(RunSnapshot snapshot,
@@ -664,9 +866,8 @@ public final class PrototypeLoopService implements Listener {
         if (targetNetworkId == null || targetNetworkId.isBlank()) return 0;
         long now = runs.clockNowMillis();
         return (int) FacilityStateAccess.instances(snapshot).values().stream()
-                .filter(instance -> targetNetworkId.equals(instance.networkId == null || instance.networkId.isBlank()
-                        ? instance.instanceId : instance.networkId))
-                .filter(instance -> "ACTIVE".equals(instance.state) && instance.hp > 0.0
+                .filter(instance -> targetNetworkId.equals(facilityNetworkId(instance)))
+                .filter(instance -> Set.of("ACTIVE", "DEGRADED").contains(instance.state) && instance.hp > 0.0
                         && !FacilityStateAccess.expired(instance, now)).count();
     }
 
@@ -1115,6 +1316,13 @@ public final class PrototypeLoopService implements Listener {
         if (!growth.partyAugmentSelected()) {
             growth.startPartyVoteWhenReady();
             return;
+        }
+        if (day.day() == 10) {
+            if (!snapshot.seasonDay.progressionExpCommitted) {
+                growth.awardEligibleSeasonExp(BossRewardPolicy.experience(day.day()).dayCompletionExperience(),
+                        "day-10-completion");
+                runs.mutate(run -> run.seasonDay.progressionExpCommitted = true);
+            }
         }
         runs.commitOnce("boss-day-resolved:" + day.day(), "DAY_RESOLVED",
                 "{\"day\":" + day.day() + "}", run -> {

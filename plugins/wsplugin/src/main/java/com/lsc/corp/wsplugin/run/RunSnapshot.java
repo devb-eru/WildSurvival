@@ -35,6 +35,8 @@ public final class RunSnapshot {
     public boolean craftUnlocked;
     public boolean sharedLedgerUnlocked;
     public BossState boss;
+    public ArenaManifestState arenaManifest;
+    public BossCallTransactionState bossCallTransaction;
     public FacilityState facility;
     public Map<String, FacilityInstanceState> facilities = new LinkedHashMap<>();
     public Set<String> facilityTypesEverActivated = new LinkedHashSet<>();
@@ -53,6 +55,8 @@ public final class RunSnapshot {
     public Map<String, EncounterState> encounters = new LinkedHashMap<>();
     public Map<String, ResearchNodeState> researchNodes = new LinkedHashMap<>();
     public Map<String, DiscoveryNodeState> discoveryNodes = new LinkedHashMap<>();
+    public Map<String, ActivityState> activities = new LinkedHashMap<>();
+    public Map<String, ResourceNodeState> resourceNodes = new LinkedHashMap<>();
     public StoryState story = new StoryState();
     public Set<String> defeatedBossIds = new LinkedHashSet<>();
     public Set<String> reconstructionPartIds = new LinkedHashSet<>();
@@ -266,6 +270,9 @@ public final class RunSnapshot {
     }
 
     public static final class BossState {
+        public String instanceId;
+        public String arenaManifestId;
+        public String callTransactionId;
         public String bossId;
         public String entityUuid;
         public String world;
@@ -280,8 +287,60 @@ public final class RunSnapshot {
         public double breakMax;
         public boolean phaseTwoChannelResolved;
         public Set<String> channelParticipants = new LinkedHashSet<>();
+        /** 현재 실행 중인 상호작용형 보스 패턴 ID다. */
+        public String activePatternId;
+        public long activePatternEndsAtEpochMs;
+        /** 재기동 직후 서버와 클라이언트가 위치를 맞추는 상호 무피해 구간이다. */
+        public long resumeSyncUntilEpochMs;
+        public long phaseTransitionUntilEpochMs;
+        public boolean finalPulseExecuted;
         public boolean rewardCommitted;
         public long patternSequence;
+    }
+
+    public static final class ArenaManifestState {
+        public String manifestId;
+        public String callTransactionId;
+        public String callItemId;
+        public String bossId;
+        public String state = "VALIDATED";
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public int arenaRadius;
+        public int recoveryRadius;
+        public String candidateFingerprint;
+        public List<String> stakeInstanceIds = new ArrayList<>();
+        public double platformRatio;
+        public int connectedStakePaths;
+        public double maximumStepHeight;
+        public double heightRange;
+        public double liquidRatio;
+        public double lavaRatio;
+        public boolean bodyPassage;
+        public boolean protectedOverlap;
+        public int coverCount;
+        public String terrainProfile;
+        public long createdAtEpochMs;
+        public long cleanedAtEpochMs;
+    }
+
+    public static final class BossCallTransactionState {
+        public String transactionId;
+        public String callItemId;
+        public String ownerUuid;
+        public String manifestId;
+        public String bossInstanceId;
+        public String state = "VALIDATED";
+        public int expectedPhysicalCount = -1;
+        public long validatedAtEpochMs;
+        public long manifestedAtEpochMs;
+        public long reservedAtEpochMs;
+        public long spawnedAtEpochMs;
+        public long committedAtEpochMs;
+        public long rolledBackAtEpochMs;
+        public String failureReason;
     }
 
     public static final class FacilityState {
@@ -371,6 +430,9 @@ public final class RunSnapshot {
         public String revision = "loot-s1-r1";
         public List<String> eligibleContributors = new ArrayList<>();
         public List<LootRollState> rolledEntries = new ArrayList<>();
+        public List<String> equipmentChoiceIds = new ArrayList<>();
+        public Map<String, Integer> equipmentVotes = new LinkedHashMap<>();
+        public boolean equipmentChoiceResolved;
         public long rolledAtEpochMs;
         public boolean claimed;
     }
@@ -472,6 +534,13 @@ public final class RunSnapshot {
         public double pursuitTravelDistance;
         public long pursuitLastMovedAtEpochMs;
         public boolean pursuitRouteBlocked;
+        public long pursuitBlockedProbeStartedAtEpochMs;
+        /** 공성 목표 시설망에 방어자가 없는 상태가 시작된 논리 Day 시각이다. */
+        public long settlementUnattendedSinceEpochMs;
+        /** 공성 피해가 마지막으로 확정된 논리 Day 시각이다. */
+        public long settlementLastDamageAtEpochMs;
+        /** 압박 슬롯별 연속 하드 제어 시작 시각이다. */
+        public Map<Integer, Long> controlStartedAtBySlot = new LinkedHashMap<>();
         public int nextEnemyIndex;
         public Set<String> spawnedEntityUuids = new LinkedHashSet<>();
         public Set<String> participantUuids = new LinkedHashSet<>();
@@ -513,6 +582,46 @@ public final class RunSnapshot {
         public long discoveredAtEpochMs;
         public long masteredAtEpochMs;
         public boolean unlockCommitted;
+    }
+
+    public static final class ActivityState {
+        public String activityId;
+        public int day;
+        public String state = "PLANNED";
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public String markerUuid;
+        public int requiredInteractions;
+        public int completedInteractions;
+        public List<String> measurementPoints = new ArrayList<>();
+        public Set<String> participantUuids = new LinkedHashSet<>();
+        public String rewardOwnerUuid;
+        public long lastInteractionAtEpochMs;
+        public long startedAtEpochMs;
+        public long expiresAtEpochMs;
+        public long completedAtEpochMs;
+        public boolean rewardCommitted;
+    }
+
+    public static final class ResourceNodeState {
+        public String nodeInstanceId;
+        public String eventId;
+        public int day;
+        public String state = "ACTIVE";
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public String markerUuid;
+        public int requiredInteractions;
+        public int completedInteractions;
+        public long startedAtEpochMs;
+        public long expiresAtEpochMs;
+        public long lastInteractionAtEpochMs;
+        public String rewardOwnerUuid;
+        public boolean rewardCommitted;
     }
 
     public static final class StoryState {

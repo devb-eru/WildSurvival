@@ -1899,6 +1899,24 @@
             8
           ],
           "scope": "PARTY_DISTRIBUTED"
+        },
+        {
+          "itemId": "WSR-PRECISION_PART",
+          "amounts": [
+            4,
+            5,
+            6
+          ],
+          "scope": "PARTY_DISTRIBUTED"
+        },
+        {
+          "itemId": "WSR-GOLD",
+          "amounts": [
+            2,
+            3,
+            4
+          ],
+          "scope": "PARTY_DISTRIBUTED"
         }
       ],
       "equipmentSelectionProfile": "EQL-D10",
