@@ -50,6 +50,7 @@ public final class StatusService implements Listener {
     private final Gson gson = new GsonBuilder().disableHtmlEscaping().create();
     private final Map<UUID, TargetState> states = new HashMap<>();
     private final Set<UUID> tracked = new HashSet<>();
+    private com.lsc.corp.wsplugin.world.StatusDiscoveryService discoveryObservations;
 
     public StatusService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                          EquipmentService equipment, TelemetryService telemetry) {
@@ -58,6 +59,15 @@ public final class StatusService implements Listener {
         this.equipment = equipment;
         this.telemetry = telemetry;
         this.stateKey = new NamespacedKey(plugin, "status_runtime_v1");
+    }
+
+    public void setDiscoveryObservations(com.lsc.corp.wsplugin.world.StatusDiscoveryService observations) {
+        this.discoveryObservations = Objects.requireNonNull(observations);
+        observations.setActiveManagedPoison(player -> active(player, "POISON"));
+    }
+
+    public com.lsc.corp.wsplugin.world.StatusDiscoveryService discoveryObservations() {
+        return discoveryObservations;
     }
 
     public ApplyResult apply(LivingEntity target, String rawStatusId, UUID sourceEntityId, String sourceId,
@@ -114,7 +124,12 @@ public final class StatusService implements Listener {
             double chance = StatusRuntimePolicy.applicationChance(definition.resistPolicy(), baseChance,
                     sourceHitBonus(sourceEntityId), targetResistance(target));
             double roll = deterministicRoll(executionId, target.getUniqueId(), definition.id());
-            if (roll >= chance) return ApplyResult.rejected("RESISTED");
+            if (roll >= chance) {
+                if (discoveryObservations != null && target instanceof Player player) {
+                    discoveryObservations.resisted(player, definition.id(), sourceEntityId, sourceId, executionId);
+                }
+                return ApplyResult.rejected("RESISTED");
+            }
         }
 
         double baseDuration = durationOverrideSeconds > 0.0
@@ -275,8 +290,10 @@ public final class StatusService implements Listener {
         ProductionContentCatalog.StatusEntry definition = definition(rawStatusId);
         if (definition == null || target == null || maximumStacks <= 0) return 0;
         TargetState state = state(target);
+        expire(target, state, runs.clockNowMillis());
         List<InstanceState> instances = state.active.get(definition.id());
         if (instances == null || instances.isEmpty()) return 0;
+        String source = observedSource(instances);
         int remaining = maximumStacks;
         int removed = 0;
         while (remaining > 0 && !instances.isEmpty()) {
@@ -299,7 +316,10 @@ public final class StatusService implements Listener {
             applyVisual(target, definition, Math.max(1L, remainingDuration), remainingStacks);
         }
         save(target, state);
-        if (removed > 0) telemetry("STATUS_REMOVED", definition.id(), target, "ITEM", "\"stacks\":" + removed);
+        if (removed > 0) {
+            telemetry("STATUS_REMOVED", definition.id(), target, "ITEM", "\"stacks\":" + removed);
+            if (instances.isEmpty()) observeSurvival(target, definition.id(), source);
+        }
         return removed;
     }
 
@@ -412,6 +432,7 @@ public final class StatusService implements Listener {
     private int cleanse(Player target, Set<String> categories, int maximum, boolean controlBreak) {
         if (maximum <= 0) return 0;
         TargetState state = state(target);
+        expire(target, state, runs.clockNowMillis());
         List<String> eligible = state.active.keySet().stream().filter(id -> {
             ProductionContentCatalog.StatusEntry definition = definition(id);
             return definition != null && categories.contains(definition.cleanseCategory());
@@ -424,8 +445,9 @@ public final class StatusService implements Listener {
         for (String id : eligible) {
             if (removed >= maximum) break;
             ProductionContentCatalog.StatusEntry definition = definition(id);
-            state.active.remove(id);
+            String source = observedSource(state.active.remove(id));
             clearVisual(target, definition);
+            observeSurvival(target, id, source);
             removed++;
         }
         if (removed > 0 && controlBreak) state.controlImmunityUntilEpochMs = runs.clockNowMillis() + CONTROL_BREAK_IMMUNITY_MILLIS;
@@ -501,15 +523,28 @@ public final class StatusService implements Listener {
         boolean hardBefore = containsHardControl(state);
         for (String id : new ArrayList<>(state.active.keySet())) {
             List<InstanceState> instances = state.active.get(id);
+            String source = observedSource(instances);
             if (instances.removeIf(value -> value.expiresAtEpochMs <= now)) changed = true;
             if (instances.isEmpty()) {
                 state.active.remove(id);
                 ProductionContentCatalog.StatusEntry definition = definition(id);
                 if (definition != null) clearVisual(target, definition);
+                observeSurvival(target, id, source);
             }
         }
         if (hardBefore && !containsHardControl(state)) state.lastHardControlEndedAtEpochMs = now;
         return changed;
+    }
+
+    private static String observedSource(List<InstanceState> instances) {
+        return instances.stream().map(instance -> instance.sourceId).filter(Objects::nonNull)
+                .filter(source -> !"TEST_LAB".equals(source)).findFirst().orElse(null);
+    }
+
+    private void observeSurvival(LivingEntity target, String status, String source) {
+        if (discoveryObservations != null && source != null && target instanceof Player player) {
+            discoveryObservations.survived(player, status, source);
+        }
     }
 
     private double prepareHardControl(TargetState state, long now) {

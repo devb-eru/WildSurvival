@@ -1,0 +1,11 @@
+{
+  "eventId": "EVT-S02",
+  "firstDay": 11,
+  "lastDay": 20,
+  "prerequisite": "C08",
+  "discovery": "C10",
+  "carryTicks": 200,
+  "interactionRadius": 3,
+  "extractionRadius": 1.5,
+  "carryDistance": 5
+}

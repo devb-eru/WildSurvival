@@ -1,0 +1,11 @@
+{
+  "mutationDiscoveryId": "C18",
+  "distinctCombatPatterns": 5,
+  "observedVariants": ["EAUG-S-01", "EAUG-S-02", "EAUG-S-04", "MUT_CARAPACE", "MUT_SKITTER"],
+  "riftDiscoveryId": "C19",
+  "riftEventId": "EV50-D27-RIFT-STABILITY",
+  "riftMinimumDay": 27,
+  "riftReplayDiscovery": "C04",
+  "riftPoints": 3,
+  "riftChannelSeconds": 6
+}

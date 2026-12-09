@@ -31,6 +31,10 @@ import com.lsc.corp.wsplugin.world.PrototypeLoopService;
 import com.lsc.corp.wsplugin.world.StartSiteService;
 import com.lsc.corp.wsplugin.world.DiscoveryService;
 import com.lsc.corp.wsplugin.world.EarlyActivityService;
+import com.lsc.corp.wsplugin.world.EarlyPurificationTrials;
+import com.lsc.corp.wsplugin.world.MidseasonDiscoveryService;
+import com.lsc.corp.wsplugin.world.MockRescueDiscovery;
+import com.lsc.corp.wsplugin.world.StatusDiscoveryService;
 import com.lsc.corp.wsplugin.world.ResourceNodeService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
@@ -48,6 +52,7 @@ public final class Main extends JavaPlugin {
     private FinalService finale;
     private StatusService statuses;
     private CombatService combat;
+    private MockRescueDiscovery mockRescue;
 
     @Override
     public void onEnable() {
@@ -91,6 +96,15 @@ public final class Main extends JavaPlugin {
             facility.setReconstructionTrials(reconstructionTrials);
             economy.setVirtualFacilityHandler(facility::canAssembleVirtual, facility::assembleVirtual);
             DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex);
+            mockRescue = new MockRescueDiscovery(this, runService, discoveries);
+            discoveries.setMockRescue(mockRescue);
+            var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries);
+            var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries);
+            var midseasonDiscoveries = new MidseasonDiscoveryService(this, runService, content.productionCatalog(), discoveries);
+            statuses.setDiscoveryObservations(statusDiscoveries);
+            combat.setMidseasonDiscovery(midseasonDiscoveries);
+            facility.setStatusDiscoveryOpener(statusDiscoveries::open);
+            facility.setPortableDiscoveryOpeners(player -> statusDiscoveries.open(player, null), purificationDiscoveries::open);
             EarlyActivityService activities = new EarlyActivityService(this, runService,
                     content.productionCatalog(), codex, growth, discoveries);
             ResourceNodeService resourceNodes = new ResourceNodeService(this, runService,
@@ -122,6 +136,7 @@ public final class Main extends JavaPlugin {
             loop.setActivityService(activities);
             loop.setResourceNodeService(resourceNodes);
             loop.setFinalRecoveryTick(finale::tickRecovery);
+            statusDiscoveries.setCombatActive(loop::isCombatActive);
             var revival = new com.lsc.corp.wsplugin.death.RevivalRitualService(
                     runService, codex, loop::isCombatActive, statuses);
             facility.setRevivalOpener(revival::open);
@@ -143,7 +158,7 @@ public final class Main extends JavaPlugin {
             runService.attach(loop, equipment, growth);
             registerListeners(equipment, skills, statuses, combat, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
                     research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
-                    revival);
+                    revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries);
 
             PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss, telemetry, testLabCommand, menu);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setExecutor(command);
@@ -165,6 +180,10 @@ public final class Main extends JavaPlugin {
             getServer().getScheduler().runTaskTimer(this, reconstructionTrials::surveyEnvironment, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, economy::tickReconstructionCraft, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, discoveries::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, mockRescue::tick, 5L, 5L);
+            getServer().getScheduler().runTaskTimer(this, statusDiscoveries::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, purificationDiscoveries::tick, 1L, 1L);
+            getServer().getScheduler().runTaskTimer(this, midseasonDiscoveries::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, activities::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, resourceNodes::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, story::tick, 30L, 20L);
@@ -193,6 +212,7 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (mockRescue != null) mockRescue.cleanup();
         if (tutorial != null) {
             tutorial.shutdown();
         }

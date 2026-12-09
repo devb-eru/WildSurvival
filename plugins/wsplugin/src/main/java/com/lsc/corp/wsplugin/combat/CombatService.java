@@ -172,6 +172,7 @@ public final class CombatService implements Listener {
     private FacilityService facilityService;
     private AmmoService ammoService;
     private DeathHandler deathHandler = (player, reason) -> false;
+    private com.lsc.corp.wsplugin.world.MidseasonDiscoveryService midseasonDiscovery;
     private BiPredicate<UUID, String> offlineDeathHandler = (id, reason) -> false;
     private Function<Player, RunSnapshot.DownedInventoryState> downedInventoryCapture = player -> null;
     private boolean scannedPersistedEntities;
@@ -228,6 +229,10 @@ public final class CombatService implements Listener {
 
     public void setProductionLootHandler(ProductionLootHandler productionLootHandler) {
         this.productionLootHandler = java.util.Objects.requireNonNull(productionLootHandler);
+    }
+
+    public void setMidseasonDiscovery(com.lsc.corp.wsplugin.world.MidseasonDiscoveryService midseasonDiscovery) {
+        this.midseasonDiscovery = java.util.Objects.requireNonNull(midseasonDiscovery);
     }
 
     public void setFacilityService(FacilityService facilityService) {
@@ -623,6 +628,9 @@ public final class CombatService implements Listener {
         if (finalDamage > 0.0) statuses.remove(target, "SLEEP", 64);
         double hp = pdc.getOrDefault(customHpKey, PersistentDataType.DOUBLE, 1.0) - finalDamage;
         pdc.set(customHpKey, PersistentDataType.DOUBLE, Math.max(0.0, hp));
+        if (finalDamage > 0.0 && midseasonDiscovery != null && production.enemiesById().containsKey(id)) {
+            midseasonDiscovery.recordCombatObservation(attacker, target, null, null);
+        }
         ProductionContentCatalog.EnemyEntry naturalDefinition = production.enemiesById().get(id);
         if (naturalDefinition != null) updateNaturalEnemyName(target, naturalDefinition);
         applyBreak(target, finalBreak);
@@ -1703,6 +1711,9 @@ public final class CombatService implements Listener {
                     }
                 }) : equipment.consumeQuickItem(player, bound);
         if (!consumed) return;
+        var discovery = statuses.discoveryObservations();
+        Set<String> priorStatuses = discovery == null ? Set.of() : discoveryStatusesBeforeQuickUse(player, bound);
+        boolean duringCombat = !priorStatuses.isEmpty() && discovery.combatActive();
         if (repairInstanceId != null) equipment.finishQuickRepair(player, repairInstanceId);
         double maxHealth = player.getAttribute(Attribute.MAX_HEALTH) == null ? 20.0
                 : player.getAttribute(Attribute.MAX_HEALTH).getValue();
@@ -1785,10 +1796,34 @@ public final class CombatService implements Listener {
             }
             default -> { ActionBarService.notice(player, Component.text("지원하지 않는 Q 아이템 " + bound, NamedTextColor.RED), 40); return; }
         }
+        if (discovery != null) {
+            String useId = bound + ":" + transactionNow;
+            for (String status : priorStatuses) {
+                if (!discoveryStatusActive(player, status)) discovery.cleared(player, status, bound, useId, duringCombat);
+            }
+        }
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_GENERIC_EAT, 0.8f, 1.0f);
         ProductionContentCatalog.ItemEntry definition = production.nonEquipmentItemsById().get(bound);
         String name = definition == null ? content.item(bound).name() : definition.name();
         ActionBarService.notice(player, Component.text("Q" + slot + " " + name + ": " + result, NamedTextColor.GREEN), 40);
+    }
+
+    private Set<String> discoveryStatusesBeforeQuickUse(Player player, String item) {
+        Set<String> candidates = switch (item) {
+            case "ANTIDOTE", "WSI-CONS-ANTIDOTE_INJECTION" -> Set.of("POISON");
+            case "WSI-CONS-COOLING_SALVE" -> Set.of("BURN");
+            case "WSI-CONS-BANDAGE", "WSI-CONS-TOURNIQUET" -> Set.of("BLEED");
+            case "WSI-CONS-PURIFY_AMPOULE" -> Set.of("POISON", "BURN", "BLEED", "WEAKNESS", "SLOW", "VULNERABLE");
+            case "WSI-CONS-NEURAL_STABILIZER" -> Set.of("ROOT", "SILENCE", "DISARM");
+            default -> Set.of();
+        };
+        return candidates.stream().filter(status -> discoveryStatusActive(player, status))
+                .collect(java.util.stream.Collectors.toSet());
+    }
+
+    private boolean discoveryStatusActive(Player player, String status) {
+        return statuses.active(player, status) || ("POISON".equals(status) && player.hasPotionEffect(PotionEffectType.POISON))
+                || ("BURN".equals(status) && player.getFireTicks() > 0);
     }
 
     private boolean quickEffectSupported(String id) {
@@ -2476,6 +2511,7 @@ public final class CombatService implements Listener {
 
     private void revive(Player target, List<Player> contributors) {
         RunSnapshot.PlayerState before = runs.playerState(target.getUniqueId()).orElseThrow();
+        long downedAt = before.downedAtEpochMs;
         Player primary = contributors.stream().max(Comparator.comparingDouble(player ->
                 before.reviveContributions.getOrDefault(player.getUniqueId().toString(), 0.0))).orElse(null);
         long now = Instant.now().toEpochMilli();
@@ -2510,7 +2546,11 @@ public final class CombatService implements Listener {
                 : target.getAttribute(Attribute.MAX_HEALTH).getValue();
         target.setHealth(Math.max(1.0, maximum * DeathRuntimePolicy.reviveHealthFraction(
                 Math.max(1, revived.injuryStacks))));
-        if (primary != null) growth.onReviveCompleted(primary, target);
+        if (primary != null) {
+            growth.onReviveCompleted(primary, target);
+            var discovery = statuses.discoveryObservations();
+            if (discovery != null) discovery.rescued(primary, target, downedAt);
+        }
         String rescuerNames = contributors.isEmpty() ? "파티" : contributors.stream().map(Player::getName)
                 .collect(java.util.stream.Collectors.joining(", "));
         runs.broadcast(ChatColor.GREEN + rescuerNames + "이(가) " + target.getName() + "을 구조했습니다.");
@@ -2834,6 +2874,8 @@ public final class CombatService implements Listener {
         ActionBarService.critical(player, Component.text("도움 요청을 보냈습니다.", NamedTextColor.YELLOW), 60);
         telemetry.event(runs.current().orElseThrow().runId, "DOWNED_HELP_SIGNAL",
                 "{\"player\":\"" + player.getUniqueId() + "\"}");
+        var discovery = statuses.discoveryObservations();
+        if (discovery != null) discovery.requestedHelp(player, state.downedAtEpochMs);
     }
 
     private String compassDirection(Location from, Location to) {
@@ -3343,8 +3385,7 @@ public final class CombatService implements Listener {
         if (validInterruptEvidenceTarget(enemy) && runs.isRunningMember(target)
                 && runs.playerState(target.getUniqueId()).map(player -> "ACTIVE".equals(player.lifeState)).orElse(false)) {
             String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().patternKey(action.id());
-            runs.commitOnceAtomically(key, "INTERRUPT_PATTERN_OBSERVED", "{\"actionId\":\"" + action.id() + "\"}",
-                    candidate -> { });
+            commitInterruptEvidence(key, "INTERRUPT_PATTERN_OBSERVED", "{\"actionId\":\"" + action.id() + "\"}");
         }
         enemy.getWorld().spawnParticle(Particle.ENCHANTED_HIT, enemy.getEyeLocation(), 8, 0.35, 0.35, 0.35, 0.01);
         enemy.getWorld().spawnParticle(Particle.DUST_PLUME, target.getLocation().add(0, 0.1, 0),
@@ -3359,8 +3400,7 @@ public final class CombatService implements Listener {
         if (!validInterruptEvidenceTarget(target) || target.getPersistentDataContainer()
                 .getOrDefault(breakMaxKey, PersistentDataType.DOUBLE, 0.0) <= 0.0) return;
         String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().methodKey(tag);
-        runs.commitOnceAtomically(key, "INTERRUPT_METHOD_OBSERVED", "{\"actionTag\":\"" + tag + "\"}",
-                candidate -> { });
+        commitInterruptEvidence(key, "INTERRUPT_METHOD_OBSERVED", "{\"actionTag\":\"" + tag + "\"}");
     }
 
     private void interruptProductionChannel(LivingEntity target) {
@@ -3390,7 +3430,13 @@ public final class CombatService implements Listener {
     private void recordChannelInterrupt(String method, String patternId) {
         String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard()
                 .channelInterruptedKey(method, patternId);
-        runs.commitOnceAtomically(key, "PATTERN_CHANNEL_INTERRUPTED", "{}", candidate -> { });
+        commitInterruptEvidence(key, "PATTERN_CHANNEL_INTERRUPTED", "{}");
+    }
+
+    private void commitInterruptEvidence(String key, String event, String payload) {
+        if (!runs.current().orElseThrow().committedKeys.contains(key)) {
+            runs.commitOnceAtomically(key, event, payload, candidate -> { });
+        }
     }
 
     private boolean validInterruptEvidenceTarget(LivingEntity target) {
@@ -3502,6 +3548,9 @@ public final class CombatService implements Listener {
         HitOutcome outcome = damagePlayerFromPattern(enemy, target, action.damage(),
                 EnemyVariantPolicy.guardImpact(action.breakDamage(), augment),
                 action.tags(), action.responseTags(), action.id() + ":" + executionTick);
+        if (outcome != HitOutcome.REJECTED && midseasonDiscovery != null) {
+            midseasonDiscovery.recordCombatObservation(target, enemy, action.id(), action.statusId());
+        }
         boolean guardedStatusPassed = outcome != HitOutcome.GUARDED
                 || java.util.concurrent.ThreadLocalRandom.current().nextDouble() < 0.50;
         if (outcome != HitOutcome.PARRIED && guardedStatusPassed && !action.statusId().isBlank()

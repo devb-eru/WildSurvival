@@ -82,9 +82,13 @@ public final class FacilityService implements Listener {
     private Consumer<Player> augmentOpener = ignored -> { };
     private java.util.function.BiConsumer<Player, CraftStation> craftStationOpener = (player, ignored) -> craftOpener.accept(player);
     private java.util.function.BiConsumer<Player, String> revivalOpener = (player, ignored) -> { };
+    private java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> statusDiscoveryOpener
+            = (player, ignored) -> false;
     private java.util.function.BiConsumer<Player, RunSnapshot.FacilityInstanceState> patternObservation = (player, ignored) -> { };
     private java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> survivalCallSignal = (player, ignored) -> false;
     private SurvivalBenchTrials survivalBenchTrials;
+    private Consumer<Player> portableStatusDiscovery;
+    private Consumer<Player> portablePurificationDiscovery;
     private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
     private ReconstructionTrials reconstructionTrials;
     private CombatService combat;
@@ -133,6 +137,11 @@ public final class FacilityService implements Listener {
         revivalOpener = Objects.requireNonNull(opener);
     }
 
+    public void setStatusDiscoveryOpener(
+            java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> opener) {
+        statusDiscoveryOpener = Objects.requireNonNull(opener);
+    }
+
     public void setSurvivalObservationHandlers(
             java.util.function.BiConsumer<Player, RunSnapshot.FacilityInstanceState> pattern,
             java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> signal) {
@@ -142,6 +151,11 @@ public final class FacilityService implements Listener {
 
     public void setSurvivalBenchTrials(SurvivalBenchTrials trials) {
         survivalBenchTrials = Objects.requireNonNull(trials);
+    }
+
+    public void setPortableDiscoveryOpeners(Consumer<Player> status, Consumer<Player> purification) {
+        portableStatusDiscovery = Objects.requireNonNull(status);
+        portablePurificationDiscovery = Objects.requireNonNull(purification);
     }
 
     public void setReconstructionTrials(ReconstructionTrials trials) {
@@ -376,6 +390,22 @@ public final class FacilityService implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onClick(InventoryClickEvent event) {
+        if (event.getView().getTopInventory().getHolder() instanceof PortableAnalysisHolder holder) {
+            event.setCancelled(true);
+            if (!(event.getWhoClicked() instanceof Player player) || !holder.owner().equals(player.getUniqueId())
+                    || !runs.isRunningMember(player) || event.getCurrentItem() == null) return;
+            Consumer<Player> action = switch (event.getRawSlot()) {
+                case 10 -> portableStatusDiscovery;
+                case 12 -> portablePurificationDiscovery;
+                case 14 -> this::showAnalysis;
+                case 16 -> reconstructionTrials == null ? null : reconstructionTrials::openPortableAnalyzer;
+                default -> null;
+            };
+            if (action != null) Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline() && runs.isRunningMember(player)) action.accept(player);
+            });
+            return;
+        }
         if (event.getView().getTopInventory().getHolder() instanceof StorageHolder holder) {
             if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) {
                 event.setCancelled(true);
@@ -398,6 +428,14 @@ public final class FacilityService implements Listener {
         else if ((event.getRawSlot() == 26 || event.getRawSlot() == 27) && "FAC-S08".equals(instance.facilityType)
                 && survivalBenchTrials != null) {
             survivalBenchTrials.start(player, instance.instanceId, event.getRawSlot() == 26 ? "C22" : "C25");
+            return;
+        }
+        else if (event.getRawSlot() == 27 && "FAC-S06".equals(instance.facilityType)) {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!statusDiscoveryOpener.test(player, instance)) {
+                    player.sendMessage(ChatColor.YELLOW + "가동 중인 연구 단말에서 상태 관측을 열 수 있습니다.");
+                }
+            });
             return;
         }
         else if (event.getRawSlot() == 23 && "FAC-S11".equals(instance.facilityType)) {
@@ -424,7 +462,8 @@ public final class FacilityService implements Listener {
             Bukkit.getScheduler().runTask(plugin, () -> persistStorage(holder, event.getView().getTopInventory()));
             return;
         }
-        if (event.getView().getTopInventory().getHolder() instanceof FacilityHolder) event.setCancelled(true);
+        if (event.getView().getTopInventory().getHolder() instanceof FacilityHolder
+                || event.getView().getTopInventory().getHolder() instanceof PortableAnalysisHolder) event.setCancelled(true);
     }
 
     @EventHandler
@@ -465,6 +504,9 @@ public final class FacilityService implements Listener {
         if ("FAC-S11".equals(instance.facilityType)) {
             inventory.setItem(23, named(Material.ECHO_SHARD, ChatColor.AQUA + "재생 신호 의식",
                     List.of("Day 21+ · 코어 1개", "완전 사망 동료 선택")));
+        }
+        if ("FAC-S06".equals(instance.facilityType)) {
+            inventory.setItem(27, named(Material.SPYGLASS, ChatColor.AQUA + "상태 관측", List.of()));
         }
         if ("FAC-S08".equals(instance.facilityType) && survivalBenchTrials != null) {
             inventory.setItem(26, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "공진 충격 시험",
@@ -610,9 +652,7 @@ public final class FacilityService implements Listener {
             case "ANALYZE_PORTABLE" -> {
                 if (player.isSneaking()) {
                     craftStationOpener.accept(player, new CraftStation(profile.id(), portableInstanceId));
-                } else if (reconstructionTrials != null && runs.current().orElseThrow().day >= 41) {
-                    reconstructionTrials.openPortableAnalyzer(player);
-                } else showAnalysis(player);
+                } else openPortableAnalysis(player);
             }
             case "PURIFY_PORTABLE" -> activateTimedPortable(player, profile, portableInstanceId, 60_000L, 5.0);
             case "SIGNAL_STAKE" -> placeSignalStake(player, profile, clicked, face);
@@ -1213,6 +1253,26 @@ public final class FacilityService implements Listener {
         player.sendMessage(ChatColor.GREEN + "이동 앵커 전송 완료");
     }
 
+    private void openPortableAnalysis(Player player) {
+        RunSnapshot run = runs.current().orElseThrow();
+        boolean statusPending = run.day >= 11 && !run.discoveryIds.contains("C11") && portableStatusDiscovery != null;
+        boolean purificationPending = run.day >= 21 && !run.discoveryIds.contains("C16")
+                && portablePurificationDiscovery != null;
+        boolean reconstructionAvailable = run.day >= 41 && reconstructionTrials != null;
+        if (!statusPending && !purificationPending) {
+            if (reconstructionAvailable) reconstructionTrials.openPortableAnalyzer(player);
+            else showAnalysis(player);
+            return;
+        }
+        Inventory inventory = Bukkit.createInventory(new PortableAnalysisHolder(player.getUniqueId()), 27,
+                ChatColor.DARK_AQUA + "휴대 분석기");
+        if (statusPending) inventory.setItem(10, named(Material.SPYGLASS, ChatColor.AQUA + "상태 표본 분석", List.of()));
+        if (purificationPending) inventory.setItem(12, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "변이·정화 분석", List.of()));
+        inventory.setItem(14, named(Material.COMPASS, ChatColor.WHITE + "시설 현황", List.of()));
+        if (reconstructionAvailable) inventory.setItem(16, named(Material.ECHO_SHARD, ChatColor.AQUA + "재건 분석", List.of()));
+        player.openInventory(inventory);
+    }
+
     private void showAnalysis(Player player) {
         RunSnapshot run = runs.current().orElseThrow();
         int active = (int) FacilityStateAccess.instances(run).values().stream().filter(value -> "ACTIVE".equals(value.state)).count();
@@ -1292,6 +1352,10 @@ public final class FacilityService implements Listener {
     }
 
     private record PendingVirtualBuild(String outputId, List<Location> targets) { }
+
+    private record PortableAnalysisHolder(UUID owner) implements InventoryHolder {
+        @Override public Inventory getInventory() { return null; }
+    }
 
     private static final class FacilityHolder implements InventoryHolder {
         private final UUID owner;

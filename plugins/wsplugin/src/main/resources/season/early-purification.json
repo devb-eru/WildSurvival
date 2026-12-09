@@ -1,0 +1,19 @@
+{
+  "earliestDays": {
+    "C14": 21,
+    "C15": 21,
+    "C16": 21
+  },
+  "analyzerItemId": "WSI-PORTABLE-ANALYZER",
+  "requiredPriorBoss": "BOSS-D20",
+  "samples": [
+    { "category": "TISSUE", "itemId": "WSR-TISSUE", "label": "오염 조직", "display": "ROTTEN_FLESH" },
+    { "category": "BONE_FRAGMENT", "itemId": "WSR-MUTATION_SHARD", "label": "변이 파편", "display": "ECHO_SHARD" },
+    { "category": "CRYSTAL", "itemId": "WSR-MAGIC_CRYSTAL", "label": "마력 결정", "display": "AMETHYST_SHARD" }
+  ],
+  "reactionRecipeId": "WSRCP-D50-P01",
+  "reactionOutputId": "WSR-PURIFY_CATALYST",
+  "portableFacilityId": "FAC-P05",
+  "portableDurationMillis": 30000,
+  "portableRadiusBlocks": 5.0
+}

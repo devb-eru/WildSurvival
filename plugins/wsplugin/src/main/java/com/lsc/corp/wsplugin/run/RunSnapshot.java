@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.run;
 
 import com.lsc.corp.wsplugin.facility.ReconstructionState;
+import com.lsc.corp.wsplugin.world.MidseasonRiftState;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -61,6 +62,7 @@ public final class RunSnapshot {
     public Map<String, ActivityState> activities = new LinkedHashMap<>();
     public Map<String, ResourceNodeState> resourceNodes = new LinkedHashMap<>();
     public ReconstructionState reconstruction = new ReconstructionState();
+    public MidseasonRiftState midseasonRift;
     public StoryState story = new StoryState();
     public Set<String> defeatedBossIds = new LinkedHashSet<>();
     public Set<String> reconstructionPartIds = new LinkedHashSet<>();

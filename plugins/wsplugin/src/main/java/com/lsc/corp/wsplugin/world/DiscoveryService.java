@@ -48,6 +48,7 @@ public final class DiscoveryService implements Listener {
     private final ProductionContentCatalog production;
     private final ItemCodexService codex;
     private final List<ProductionContentCatalog.DiscoveryEntry> ordered;
+    private MockRescueDiscovery mockRescue;
 
     public DiscoveryService(RunService runs, ProductionContentCatalog production, ItemCodexService codex) {
         this.runs = runs;
@@ -62,6 +63,10 @@ public final class DiscoveryService implements Listener {
         if (run == null || !"RUNNING".equals(run.state)) return;
         reconcileObjectiveFacts(run);
         refreshStates();
+    }
+
+    public void setMockRescue(MockRescueDiscovery exercise) {
+        mockRescue = java.util.Objects.requireNonNull(exercise);
     }
 
     public boolean recordEvidence(String discoveryId, String evidenceId, Player actor, boolean conclusive) {
@@ -196,6 +201,10 @@ public final class DiscoveryService implements Listener {
                 ChatColor.GRAY + "관찰·실험 증거는 숨김 상태에서도 소급 저장됩니다.",
                 ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)));
         if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
+        if (mockRescue != null && MockRescueDiscovery.available(run)) {
+            inventory.setItem(48, named(Material.LEAD, ChatColor.AQUA + "C10 모의 구조",
+                    List.of(ChatColor.GRAY + "좌클릭으로 요청 · 우클릭으로 중단")));
+        }
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
         if (page + 1 < pageCount) inventory.setItem(53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()));
         player.openInventory(inventory);
@@ -391,6 +400,9 @@ public final class DiscoveryService implements Listener {
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
         if (event.getRawSlot() == 45) open(player, holder.page - 1);
+        else if (event.getRawSlot() == 48 && mockRescue != null) {
+            mockRescue.request(player, event.isRightClick());
+        }
         else if (event.getRawSlot() == 53) open(player, holder.page + 1);
         else if (event.getRawSlot() == 49) player.closeInventory();
     }

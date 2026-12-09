@@ -1,0 +1,30 @@
+{
+  "c08SurvivedTypes": 3,
+  "c08AnalyzedSamples": 2,
+  "c09DistinctNeutralizations": 2,
+  "c09IngredientCategories": 3,
+  "c11ComparedSamples": 3,
+  "c11CombatSuccesses": 5,
+  "portableSampleCapacity": 2,
+  "portableItem": "WSI-PORTABLE-ANALYZER",
+  "medicineItem": "WSR-HERB",
+  "researchFacility": "FAC-S06",
+  "purificationSample": "WSR-PURIFY_CATALYST",
+  "samples": {
+    "WSR-TOXIN_SAMPLE": "POISON",
+    "WSR-THERMAL_SAMPLE": "BURN",
+    "WSR-HEMATIC_SAMPLE": "BLEED",
+    "WSR-NEURAL_SAMPLE": "SLOW"
+  },
+  "neutralizableStatuses": ["POISON", "BURN", "BLEED"],
+  "cleanseMethods": {
+    "ANTIDOTE": "ANTIDOTE",
+    "WSI-CONS-ANTIDOTE_INJECTION": "ANTIDOTE",
+    "WSI-CONS-COOLING_SALVE": "COOLING",
+    "WSI-CONS-BANDAGE": "DRESSING",
+    "WSI-CONS-TOURNIQUET": "DRESSING",
+    "WSI-CONS-PURIFY_AMPOULE": "PURIFICATION",
+    "WSI-CONS-NEURAL_STABILIZER": "STABILIZATION",
+    "HONEY_BOTTLE": "HONEY"
+  }
+}
