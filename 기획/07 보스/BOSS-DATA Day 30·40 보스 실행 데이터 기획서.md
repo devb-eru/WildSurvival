@@ -20,7 +20,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 → SUBDUED → REWARDING → CLEARED
 ```
 
-오류는 호출 소비 전 `CALL_READY`, 소비 후 복구 가능하면 `SPAWNING`, 자동 복구 불가면 `ADMIN_RECOVERY_REQUIRED`에 둔다. `CLEARED` 뒤 동일 보스 호출·보상·파티 증강을 다시 실행할 수 없다.
+오류는 호출 소비 전 `CALL_READY`, 소비 후 복구 가능하면 `SPAWNING`, 자동 복구 불가면 `ADMIN_RECOVERY_REQUIRED`에 둔다. `CLEARED` 뒤에는 기존 호출과 보상 결과를 사용한다. 이미 저장한 개인 선택권만 해당 마일스톤에서 계속 처리할 수 있다.
 
 ### 1.1 공통 원자 순서
 
@@ -29,8 +29,8 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 3. 호출 입력을 예약하고 `ARENA_VALIDATING`을 커밋한다.
 4. 보스·오브젝트 생성 성공 뒤 호출을 소비 확정하고 `ACTIVE`를 저장한다.
 5. 사망/제압 시 공격·소환·투사체를 정지하고 결과를 커밋한다.
-6. 공용 부품·재료→EXP→개인 증강→장비 후보→파티 증강 순으로 각 멱등 단계를 처리한다.
-7. 모든 정산 단계가 완료돼야 `CLEARED`와 다음 Day를 허용한다.
+6. 공용 부품·재료와 자격자별 진행 EXP를 기존 키로 확정한다. 실제 지급 EXP를 반영한 레벨로 개인 증강 결과 `GRANTED`·`PENDING`·`NOT_APPLICABLE`을 저장하고 장비 후보·파티 증강 정산을 각각 진행한다. [PROG-001 §20](<../02 플레이어 성장/PROG 레벨 시스템 상세 기획서.md>)
+7. 공용 부품·재료, 진행 EXP, 고유 장비와 파티 증강의 지급·정산을 각자의 키로 확정하면 `CLEARED`와 다음 Day를 허용한다. 개인 증강 자격자가 없거나 선택을 보류한 경우에도 이 단계는 진행한다. 개인 후보 선택 및 수령은 보존한 마일스톤 기록에서 이어 간다.
 
 ## 2. 인원 배율
 
@@ -106,7 +106,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B30-RW-PART-C` | 재건 정화 부품 C | 1 고정 |
 | `B30-RW-MATERIAL` | 정제 변이/정화 매질 | 2인 8/6, 3인 10/8, 4인 12/10 |
 | `B30-RW-EXP` | 진행 EXP | 2,200/인 + Day·C20 2,350 |
-| `B30-RW-PERSONAL-AUG` | Lv30 잠금·후보 | 등록 생존 자격자별 |
+| `B30-RW-PERSONAL-AUG` | Lv30 개인 증강 자격 판정 | 실제 지급 EXP 반영 뒤 등록 플레이어별 `GRANTED`·`PENDING`·`NOT_APPLICABLE` |
 | `B30-RW-ABYSSAL` | `EQD50-B30-*` 후보 3→1 | 파티 최초 1개 |
 | `B30-RW-PARTY-AUG` | 파티 증강 3회차 | 1회 |
 
@@ -173,7 +173,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B40-RW-PART-D` | 재건 공명 부품 D | 1 고정 |
 | `B40-RW-MATERIAL` | 패턴 잔재/고밀도 합금 | 2인10/7, 3인13/9, 4인16/11 |
 | `B40-RW-EXP` | 진행 EXP | 4,000/인 + Day·C26 4,330 |
-| `B40-RW-PERSONAL-AUG` | Lv40 잠금·후보 | 자격자별 |
+| `B40-RW-PERSONAL-AUG` | Lv40 개인 증강 자격 판정 | 실제 지급 EXP 반영 뒤 등록 플레이어별 `GRANTED`·`PENDING`·`NOT_APPLICABLE` |
 | `B40-RW-ABYSSAL` | `EQD50-B40-*` 후보 3→1 | 파티 최초 1개 |
 | `B40-RW-PARTY-AUG` | 네 번째·마지막 파티 증강 | 1회 |
 
@@ -201,7 +201,7 @@ boss-instance:
 
 - 5초 이하 투사체·입력 버퍼는 저장하지 않고 재시작 시 안전 제거한다.
 - 현재 패턴은 재시작 후 취소하되 HP·브레이크·페이즈·내성·자원·RNG는 유지한다.
-- 보상 단계는 완료 배열로 저장해 다음 미완 단계부터 재개한다.
+- 공용 보상 단계는 완료 배열로 저장해 다음 미완 단계부터 재개한다. 개인 증강 상태는 해당 보스 보상 기록에 저장하고, 선택권은 회차·플레이어·마일스톤 단위로 보존한다. `PENDING` 상태를 재개할 때 이미 저장한 공용 보상, EXP, 후보나 등급을 다시 확정하지 않는다.
 
 ## 6. 테스트·완료 기준
 
@@ -211,7 +211,7 @@ boss-instance:
 - `T-BD50-004`: D30 변이 금지 조합·세 전투 자원·3~5 브레이크
 - `T-BD50-005`: D40 네 태그·수단 감쇠·4~6 브레이크
 - `T-BD50-006`: 모든 패턴 전조·대응 2개·1인 순차 수행
-- `T-BD50-007`: 보상 단계 순서와 부품·심연·증강 중복 방지
+- `T-BD50-007`: 공용 정산 순서와 부품·심연·증강 중복 방지. 개인 자격자가 0명이거나 접속 종료로 보류해도 공용 정산 뒤 같은 회차가 다음 Day로 진행하며 개인 선택권은 복구 시 한 번 처리
 - `T-BD50-008`: 재시작·이탈·언로드 후 HP·게이지·RNG·보상 불변
 - `T-BD50-009`: 소환체·핵 EXP·드롭·증강 발동 없음
 - `T-BD50-010`: 리소스 팩 없이 태그·변이·정화·중단 판독
