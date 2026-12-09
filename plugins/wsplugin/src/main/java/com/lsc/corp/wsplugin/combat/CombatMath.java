@@ -30,6 +30,10 @@ public final class CombatMath {
         return Math.max(1L, Math.round(baseTicks * multiplier));
     }
 
+    static long cooldownDisplaySeconds(long remainingNanos) {
+        return Math.ceilDiv(Math.max(0L, remainingNanos), 1_000_000_000L);
+    }
+
     private static void requireFiniteNonNegative(String label, double value) {
         if (!Double.isFinite(value) || value < 0.0) {
             throw new IllegalArgumentException(label + " must be finite and non-negative");

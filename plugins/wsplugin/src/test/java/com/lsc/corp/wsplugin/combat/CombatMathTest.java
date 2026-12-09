@@ -23,4 +23,13 @@ class CombatMathTest {
         assertEquals(26L, CombatMath.cooldownTicks(13, 2.0));
         assertThrows(IllegalArgumentException.class, () -> CombatMath.cooldownTicks(13, 0.0));
     }
+
+    @Test
+    void displaysPositiveCooldownUntilTheActualExpiry() {
+        assertEquals(0L, CombatMath.cooldownDisplaySeconds(-1L));
+        assertEquals(0L, CombatMath.cooldownDisplaySeconds(0L));
+        assertEquals(1L, CombatMath.cooldownDisplaySeconds(1L));
+        assertEquals(1L, CombatMath.cooldownDisplaySeconds(1_000_000_000L));
+        assertEquals(2L, CombatMath.cooldownDisplaySeconds(1_000_000_001L));
+    }
 }

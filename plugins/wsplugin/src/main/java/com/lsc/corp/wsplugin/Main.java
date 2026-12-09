@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin;
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
 import com.lsc.corp.wsplugin.boss.BossCallService;
 import com.lsc.corp.wsplugin.combat.AmmoService;
+import com.lsc.corp.wsplugin.combat.BetterHudCombatBridge;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.combat.DamageNumberService;
 import com.lsc.corp.wsplugin.content.ContentBundleService;
@@ -42,6 +43,7 @@ import com.lsc.corp.wsplugin.ui.PlayerMenuService;
 import com.lsc.corp.wsplugin.research.ResearchService;
 import com.lsc.corp.wsplugin.status.StatusService;
 import java.util.Objects;
+import java.util.logging.Level;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Main extends JavaPlugin {
@@ -52,6 +54,7 @@ public final class Main extends JavaPlugin {
     private FinalService finale;
     private StatusService statuses;
     private CombatService combat;
+    private BetterHudCombatBridge combatHud;
     private MockRescueDiscovery mockRescue;
 
     @Override
@@ -203,6 +206,13 @@ public final class Main extends JavaPlugin {
             virtualParty.cleanupOrphans();
             testLab.recoverActiveSession();
             runService.startHeartbeat();
+            if (getServer().getPluginManager().isPluginEnabled("BetterHud")) {
+                try {
+                    combatHud = BetterHudCombatBridge.enable(this, runService, equipment, skills, combat);
+                } catch (RuntimeException | LinkageError error) {
+                    getLogger().log(Level.WARNING, "BetterHud integration could not be enabled; the action bar remains available.", error);
+                }
+            }
             getLogger().info("WildSurvival Season 1 runtime + ws-content-r2.1 catalog are ready "
                     + "(70 files, 335 codex entries, 21 statuses).");
         } catch (Exception exception) {
@@ -213,6 +223,7 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (combatHud != null) combatHud.close();
         if (mockRescue != null) mockRescue.cleanup();
         if (tutorial != null) {
             tutorial.shutdown();

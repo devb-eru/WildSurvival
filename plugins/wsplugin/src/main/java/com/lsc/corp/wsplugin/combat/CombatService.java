@@ -3120,8 +3120,7 @@ public final class CombatService implements Listener {
         }
         for (Player player : runs.onlineMembers()) {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-            if ("DOWNED".equals(state.lifeState) || "DOWNED_GRACE".equals(state.lifeState)
-                    || "BEING_REVIVED".equals(state.lifeState)) {
+            if (isDowned(state.lifeState)) {
                 ActionBarService.renderHud(player, Component.text("빈사 체력 " + Math.round(state.downedHp) + "/"
                         + Math.round(state.downedMaxHp) + " | 부상 " + state.injuryStacks + "/3"
                         + ("DOWNED_GRACE".equals(state.lifeState) ? " | 보호"
@@ -3731,7 +3730,7 @@ public final class CombatService implements Listener {
                 state.rejoinProtectionUntilEpochMs, Instant.now().toEpochMilli())).orElse(false);
     }
 
-    private static boolean isDowned(String lifeState) {
+    static boolean isDowned(String lifeState) {
         return "DOWNED_GRACE".equals(lifeState) || "DOWNED".equals(lifeState)
                 || "BEING_REVIVED".equals(lifeState);
     }
@@ -3898,11 +3897,20 @@ public final class CombatService implements Listener {
     }
 
     private boolean requireSkillReady(Player player, PrototypeContent.SkillDefinition skill) {
-        long remaining = skillReadyAtNanos.getOrDefault(player.getUniqueId() + ":" + skill.id(), 0L) - System.nanoTime();
+        long remaining = remainingSkillCooldownNanos(player.getUniqueId(), skill.id(), System.nanoTime());
         if (remaining <= 0L) return true;
         ActionBarService.notice(player, Component.text(skill.name() + " 재사용 대기 "
                 + String.format(java.util.Locale.ROOT, "%.1f", remaining / 1_000_000_000.0) + "초", NamedTextColor.RED), 25);
         return false;
+    }
+
+    long skillCooldownSeconds(UUID player, String skillId, long now) {
+        return CombatMath.cooldownDisplaySeconds(remainingSkillCooldownNanos(player, skillId, now));
+    }
+
+    private long remainingSkillCooldownNanos(UUID player, String skillId, long now) {
+        Long readyAt = skillReadyAtNanos.get(player + ":" + skillId);
+        return readyAt == null ? 0L : readyAt - now;
     }
 
     private void startSkillCooldown(Player player, PrototypeContent.SkillDefinition skill) {

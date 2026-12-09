@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -70,6 +69,22 @@ public final class SkillLoadoutService implements Listener {
     public int cooldownTicks(String skillId) {
         ProductionContentCatalog.SkillEntry entry = SkillLoadoutPolicy.lookup(production.skillsById(), skillId);
         return entry == null ? 0 : entry.cooldownTicks();
+    }
+
+    public Map<Integer, String> readWeaponLoadout(RunSnapshot.PlayerState state, String weaponId) {
+        Map<Integer, String> saved = state.weaponSkillLoadouts == null ? null : state.weaponSkillLoadouts.get(weaponId);
+        Map<Integer, String> loadout = saved == null ? new LinkedHashMap<>() : new LinkedHashMap<>(saved);
+        SkillLoadoutPolicy.normalize(loadout, candidateIds(compatible(weaponId, state.level)), EQUIPPED.length,
+                !state.productionWeaponSkillLoadoutsInitialized || saved == null);
+        return loadout;
+    }
+
+    public Map<Integer, String> readCommonLoadout(RunSnapshot.PlayerState state) {
+        Map<Integer, String> loadout = state.commonSkillLoadout == null
+                ? new LinkedHashMap<>() : new LinkedHashMap<>(state.commonSkillLoadout);
+        SkillLoadoutPolicy.normalize(loadout, candidateIds(commonSkills(state.level)), COMMON_EQUIPPED.length,
+                !state.productionCommonSkillLoadoutInitialized);
+        return loadout;
     }
 
     public PrototypeContent.SkillDefinition basicAttack(String weaponClass) {
@@ -157,27 +172,11 @@ public final class SkillLoadoutService implements Listener {
     private void ensureDefaults(Player player, String weaponId) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
         if (state == null) return;
-        List<PrototypeContent.SkillDefinition> compatible = compatible(player, weaponId);
-        Set<String> allowed = compatible.stream().map(PrototypeContent.SkillDefinition::id)
-                .collect(java.util.stream.Collectors.toSet());
-        boolean initialize = !state.productionWeaponSkillLoadoutsInitialized
-                || state.weaponSkillLoadouts == null || !state.weaponSkillLoadouts.containsKey(weaponId);
         runs.mutate(run -> {
             RunSnapshot.PlayerState mutable = run.players.get(player.getUniqueId().toString());
+            Map<Integer, String> loadout = readWeaponLoadout(mutable, weaponId);
             if (mutable.weaponSkillLoadouts == null) mutable.weaponSkillLoadouts = new LinkedHashMap<>();
-            Map<Integer, String> loadout = mutable.weaponSkillLoadouts
-                    .computeIfAbsent(weaponId, ignored -> new LinkedHashMap<>());
-            loadout.entrySet().removeIf(entry -> entry.getKey() < 1 || entry.getKey() > 3 || !allowed.contains(entry.getValue()));
-            if (initialize) {
-                for (PrototypeContent.SkillDefinition skill : compatible) {
-                    if (loadout.size() >= 3) break;
-                    if (loadout.containsValue(skill.id())) continue;
-                    for (int slot = 1; slot <= 3; slot++) if (!loadout.containsKey(slot)) {
-                        loadout.put(slot, skill.id());
-                        break;
-                    }
-                }
-            }
+            mutable.weaponSkillLoadouts.put(weaponId, loadout);
             mutable.productionWeaponSkillLoadoutsInitialized = true;
         });
     }
@@ -185,25 +184,9 @@ public final class SkillLoadoutService implements Listener {
     private void ensureCommonDefaults(Player player) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
         if (state == null) return;
-        List<PrototypeContent.SkillDefinition> candidates = commonSkills(player);
-        Set<String> allowed = candidates.stream().map(PrototypeContent.SkillDefinition::id)
-                .collect(java.util.stream.Collectors.toSet());
-        boolean initialize = !state.productionCommonSkillLoadoutInitialized;
         runs.mutate(run -> {
             RunSnapshot.PlayerState mutable = run.players.get(player.getUniqueId().toString());
-            if (mutable.commonSkillLoadout == null) mutable.commonSkillLoadout = new LinkedHashMap<>();
-            mutable.commonSkillLoadout.entrySet().removeIf(entry -> entry.getKey() < 1 || entry.getKey() > 4
-                    || !allowed.contains(entry.getValue()));
-            if (initialize) {
-                for (PrototypeContent.SkillDefinition skill : candidates) {
-                    if (mutable.commonSkillLoadout.size() >= 4) break;
-                    if (mutable.commonSkillLoadout.containsValue(skill.id())) continue;
-                    for (int slot = 1; slot <= 4; slot++) if (!mutable.commonSkillLoadout.containsKey(slot)) {
-                        mutable.commonSkillLoadout.put(slot, skill.id());
-                        break;
-                    }
-                }
-            }
+            mutable.commonSkillLoadout = readCommonLoadout(mutable);
             mutable.productionCommonSkillLoadoutInitialized = true;
         });
     }
@@ -288,6 +271,10 @@ public final class SkillLoadoutService implements Listener {
 
     private List<PrototypeContent.SkillDefinition> compatible(Player player, String weaponId) {
         int level = player == null ? 1 : runs.playerState(player.getUniqueId()).map(state -> state.level).orElse(1);
+        return compatible(weaponId, level);
+    }
+
+    private List<PrototypeContent.SkillDefinition> compatible(String weaponId, int level) {
         return production.skills().stream().filter(ProductionContentCatalog.SkillEntry::weaponActive)
                 .filter(skill -> weaponId.equals(skill.weaponClass()) && skill.unlockLevel() <= level)
                 .map(skill -> runtimeSkills.get(skill.id())).toList();
@@ -295,8 +282,16 @@ public final class SkillLoadoutService implements Listener {
 
     private List<PrototypeContent.SkillDefinition> commonSkills(Player player) {
         int level = player == null ? 1 : runs.playerState(player.getUniqueId()).map(state -> state.level).orElse(1);
+        return commonSkills(level);
+    }
+
+    private List<PrototypeContent.SkillDefinition> commonSkills(int level) {
         return production.skills().stream().filter(ProductionContentCatalog.SkillEntry::commonActive)
                 .filter(skill -> skill.unlockLevel() <= level).map(skill -> runtimeSkills.get(skill.id())).toList();
+    }
+
+    private static List<String> candidateIds(List<PrototypeContent.SkillDefinition> candidates) {
+        return candidates.stream().map(PrototypeContent.SkillDefinition::id).toList();
     }
 
     private static PrototypeContent.SkillDefinition runtimeSkill(ProductionContentCatalog.SkillEntry skill) {
