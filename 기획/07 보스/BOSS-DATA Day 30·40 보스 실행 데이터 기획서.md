@@ -71,14 +71,17 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 |---|---:|---|---|---|
 | `ARENA_CONTAMINATION` | 0~100 | 웅덩이 +2/초, 섭식 +15 | 균열 -12, 정화 -2/초 | 100: 웅덩이 +1, 85로 복귀 |
 | `PLAYER_CORRUPTION_PRESSURE` | 0~5 | 지정 피격 +1 | 정화 3초·브레이크 성공 -1 | 5: 다음 상태 +20%, 뒤 2 |
-| `PURIFY_CHARGE` | 0~100 | 정화 출력·유효 행동 | 방해 완료 -20 | 100: 외피 취약 8초, 0 |
+| `PURIFY_CHARGE` | 0~100 | 유효 자동 출력 최대 +5/초, 브레이크 성공 +15 | 방해 완료 -20 | 100: 외피 취약 8초, 0 |
+
+- 자동 충전율은 `FAC-S13` +5/초, `FAC-P05` 기기당 +2/초다. 전장에 연결되어 가동 중이며 유효 범위 안에서 출력이 적용되는 기기를 시설 ID별로 중복 제거한 뒤 합산 상한 +5/초를 적용한다. 공통 전투 틱에서 `자동 충전율 × 해당 틱 경과 초`를 한 번 더하고 소수는 이월한다.
+- 브레이크 성공 +15와 교란 완료 -20은 별도 유효 사건을 한 번씩 반영한다. 자동 출력만으로 S13 1기 또는 P05 3기가 모두 유효하면 0에서 100까지 20초다. 그 밖의 정화 행동이 `PURIFY_CHARGE`를 증가시키려면 별도 수치 계약이 필요하다.
 
 ### 3.3 페이즈·패턴 데이터
 
 | 페이즈 | HP | 고정 규칙 | 사용 패턴 |
 |---|---|---|---|
 | `P1_FEEDING` | 100~70% | `MUT_MENDING_FOG` | CUT, FEED_LINE, RIFT_SPORE, HIDE_SWEEP |
-| `P2_MUTATION` | 70~35% | 안전한 변이 후보 2개 | MUTATION_SHIFT, SPLIT_VOLLEY, PURIFY_JAM, CLING_CHASE |
+| `P2_MUTATION` | 70~35% | 서로 다른 후보 축 2개 공개, 행동 인원에 맞춰 활성 | MUTATION_SHIFT, SPLIT_VOLLEY, PURIFY_JAM, CLING_CHASE |
 | `P3_BACKFLOW` | 35~0% | 축소 `MUT_PURIFIER_JAMMER` | PURIFY_BACKFLOW, TRIPLE_RIFT, CORE_SEPARATION, FINAL_FEED |
 
 | ID | 전조/쿨다운 | 실행 | 중단·대응 |
@@ -87,7 +90,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B30-FEED_LINE` | 1.20초/12초 | 5초 뒤 오염 +15, HP 2% 회복 | 선 절단·브레이크 1,800·정화; 회복 총 8% |
 | `B30-RIFT_SPORE` | 1.10초/10초 | 무보상 소환체 2 | 지점 선점·광역·본체 브레이크 |
 | `B30-HIDE_SWEEP` | 0.75초/6초 | 160도 210, 가드 충격 24 | 회피·HEAVY_GUARD·패링·후방 |
-| `B30-MUTATION_SHIFT` | 1.40초/12초 | 공개 변이 1개 12초 | 축 전환·브레이크 |
+| `B30-MUTATION_SHIFT` | 1.40초/12초 | 공개 후보 2개 중 전조에 표시한 축을 12초간 활성 | 축 전환·브레이크 |
 | `B30-SPLIT_VOLLEY` | 1.0초/8초 | 4갈래 105, 최대 2회 | 엄폐·회피·방어·제거 |
 | `B30-PURIFY_JAM` | 1.5초/14초 | 6초 뒤 충전 -20 | 공격·브레이크 2,200·재배치 |
 | `B30-CLING_CHASE` | 1.1초/10초 | 190, 흔적 4초 | 표적 교대·외곽·회피 |
@@ -96,8 +99,8 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B30-CORE_SEPARATION` | 7초/20초 | 핵 3, 실패 280+압력 | 합계 HP 8,000 또는 브레이크 4,000 |
 | `B30-FINAL_FEED` | HP10% 1회 | 공개 4구역, 260 | 안전 구역; 충전80+ 전조 +0.5초 |
 
-- P2 변이는 피해·이동·상태·브레이크 중 서로 다른 축 2개다. 1인은 CLING+BREAK_SHELL을 함께 쓰지 않는다.
-- 정화 취약은 피해 +12%, 브레이크 +15%이고 전역 취약 상한을 따른다.
+- P2는 피해·이동·상태·브레이크 중 충돌 없는 서로 다른 후보 축 2개를 공개한다. 행동 가능한 등록 생존자가 한 명이면 새 위험은 한 축만 예약한다. 둘 이상이면 잠긴 상한 안에서 두 축을 사용할 수 있다. 새로 적용할 축은 전조에 표시하고 이미 예고한 위험은 기존 종료 조건을 따른다. 한 명에게 CLING과 BREAK_SHELL을 동시에 활성화하지 않는다.
+- 정화 취약의 받는 HP 피해 +12%는 기존 HP 취약 규칙을 따른다. 받는 BREAK +10%는 후면 등 다른 대상 보정과 합산한 뒤 `BREAK` §9의 보스 전체 상한 +10%를 적용한다. HUD에는 받는 HP 피해 취약과 상한 적용 후 받는 BREAK 증가를 따로 표시한다.
 
 ### 3.4 보상 단계
 
