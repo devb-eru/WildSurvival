@@ -100,6 +100,7 @@ public final class Main extends JavaPlugin {
             discoveries.setMockRescue(mockRescue);
             var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries);
             var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries);
+            combat.setEarlyPurificationTrials(purificationDiscoveries);
             var midseasonDiscoveries = new MidseasonDiscoveryService(this, runService, content.productionCatalog(), discoveries);
             statuses.setDiscoveryObservations(statusDiscoveries);
             combat.setMidseasonDiscovery(midseasonDiscoveries);

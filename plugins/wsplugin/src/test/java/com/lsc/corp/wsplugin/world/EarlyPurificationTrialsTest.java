@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.lsc.corp.wsplugin.content.ContentBundleService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class EarlyPurificationTrialsTest {
@@ -83,6 +85,65 @@ class EarlyPurificationTrialsTest {
         field.expiresAtEpochMs = 5_001;
         alternate.state = "DEGRADED";
         assertNull(EarlyPurificationPolicy.qualifyingField(run, "world", .5, .5, .5, 5_001, field.instanceId));
+    }
+
+    @Test
+    void pressureSampleUsesOnlyTheActualEnemySlotAndTheUnspentDailyBudget() throws Exception {
+        var bundles = new ContentBundleService(getClass().getClassLoader());
+        bundles.loadAndValidate();
+        var enemy = bundles.productionCatalog().enemiesById().get("EN-D8-E01");
+        RunSnapshot run = new RunSnapshot();
+        run.day = 8;
+        run.seasonDay.lockedResourceBudgets.addAll(List.of(32, 19, 28, 10, 6));
+        var encounter = pressure(run, enemy.id());
+        assertTrue(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "MUT_SKITTER"));
+        assertFalse(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "fake", enemy, "MUT_SKITTER"));
+        encounter.defeatedSpawnSlots.add(0);
+        assertFalse(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "MUT_SKITTER"));
+        encounter.defeatedSpawnSlots.clear();
+        run.committedKeys.add(EarlyPurificationPolicy.pressureSampleKey("encounter"));
+        assertFalse(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "MUT_SKITTER"));
+        run.committedKeys.clear();
+        run.seasonDay.lockedResourceBudgets.set(4, 0);
+        assertFalse(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "MUT_SKITTER"));
+        run.seasonDay.lockedResourceBudgets.set(4, 7);
+        run.day = 9;
+        assertFalse(EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "MUT_SKITTER"));
+    }
+
+    @Test
+    void publishedDayTwentyOnePressurePlansContainARepeatableSampleSource() throws Exception {
+        var bundles = new ContentBundleService(getClass().getClassLoader());
+        bundles.loadAndValidate();
+        var published = bundles.productionCatalog();
+        var resources = EarlyPurificationPolicy.RULES.pressureSamples();
+        assertTrue(published.materialsById().containsKey(resources.resourceId()));
+        var day = published.daysByNumber().get(21);
+        RunSnapshot run = new RunSnapshot();
+        run.day = 21;
+        run.seasonDay.lockedResourceBudgets.addAll(day.resourceBudgetTotals());
+        for (int size = 1; size <= 4; size++) {
+            for (long seed = 0; seed < 64; seed++) {
+                var plan = SeasonDayPolicy.enemyPlan(published.enemiesById(), 21,
+                        SeasonDayPolicy.threatForParty(day, published.eventsById(), size), seed);
+                assertTrue(plan.stream().map(published.enemiesById()::get).anyMatch(enemy -> {
+                    pressure(run, enemy.id());
+                    return EarlyPurificationPolicy.eligiblePressureSample(run, "encounter", 0, "entity", enemy, "");
+                }));
+            }
+        }
+    }
+
+    private static RunSnapshot.EncounterState pressure(RunSnapshot run, String enemyId) {
+        var encounter = new RunSnapshot.EncounterState();
+        encounter.day = run.day;
+        encounter.state = "ACTIVE";
+        encounter.plannedEnemyIds.add(enemyId);
+        var slot = new RunSnapshot.PressureSpawnSlotState();
+        slot.entityUuid = "entity";
+        encounter.pressureSpawnSlots.put(0, slot);
+        run.encounters.put("encounter", encounter);
+        return encounter;
     }
 
     private static RunSnapshot.FacilityInstanceState purifier(String id) {

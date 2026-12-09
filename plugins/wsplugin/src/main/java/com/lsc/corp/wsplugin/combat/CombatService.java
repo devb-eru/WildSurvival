@@ -173,6 +173,7 @@ public final class CombatService implements Listener {
     private AmmoService ammoService;
     private DeathHandler deathHandler = (player, reason) -> false;
     private com.lsc.corp.wsplugin.world.MidseasonDiscoveryService midseasonDiscovery;
+    private com.lsc.corp.wsplugin.world.EarlyPurificationTrials earlyPurificationTrials;
     private BiPredicate<UUID, String> offlineDeathHandler = (id, reason) -> false;
     private Function<Player, RunSnapshot.DownedInventoryState> downedInventoryCapture = player -> null;
     private boolean scannedPersistedEntities;
@@ -233,6 +234,10 @@ public final class CombatService implements Listener {
 
     public void setMidseasonDiscovery(com.lsc.corp.wsplugin.world.MidseasonDiscoveryService midseasonDiscovery) {
         this.midseasonDiscovery = java.util.Objects.requireNonNull(midseasonDiscovery);
+    }
+
+    public void setEarlyPurificationTrials(com.lsc.corp.wsplugin.world.EarlyPurificationTrials trials) {
+        earlyPurificationTrials = java.util.Objects.requireNonNull(trials);
     }
 
     public void setFacilityService(FacilityService facilityService) {
@@ -2993,7 +2998,9 @@ public final class CombatService implements Listener {
                             "enemy-exp:" + entityId + ":" + contributor.getUniqueId());
                 }
             }
-            if (pressureEnemy) recordPressureDefeat(target);
+            if (pressureEnemy && !rewardPurificationSample(attacker, target, productionEnemy, contributors)) {
+                recordPressureDefeat(target);
+            }
             runs.commitOnce("enemy-defeat:" + entityId, "ENEMY_DEFEATED",
                     "{\"enemyId\":\"" + enemyId + "\",\"contributors\":" + contributors.size() + "}", run -> { });
         }
@@ -3016,6 +3023,17 @@ public final class CombatService implements Listener {
         for (Player member : runs.onlineMembers()) {
             growth.awardExp(member, definition.activityExp(), "enemy-exp:" + entityId + ":" + member.getUniqueId());
         }
+    }
+
+    private boolean rewardPurificationSample(Player attacker, LivingEntity target,
+                                             ProductionContentCatalog.EnemyEntry enemy, List<Player> contributors) {
+        if (earlyPurificationTrials == null || attacker == null || !contributors.contains(attacker)) return false;
+        var data = target.getPersistentDataContainer();
+        return earlyPurificationTrials.rewardPressureSample(attacker,
+                data.get(enemyRunIdKey, PersistentDataType.STRING),
+                data.get(pressureEncounterKey, PersistentDataType.STRING),
+                data.get(pressureSlotKey, PersistentDataType.INTEGER), target.getUniqueId(), enemy,
+                data.getOrDefault(enemyVariantKey, PersistentDataType.STRING, ""));
     }
 
     private void recordPressureDefeat(LivingEntity entity) {

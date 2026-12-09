@@ -10,6 +10,7 @@ import static com.lsc.corp.wsplugin.world.EarlyPurificationPolicy.sustained;
 
 import com.lsc.corp.wsplugin.world.EarlyPurificationPolicy.Exposure;
 import com.lsc.corp.wsplugin.world.EarlyPurificationPolicy.Sample;
+import com.lsc.corp.wsplugin.content.ProductionContentCatalog.EnemyEntry;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
@@ -49,6 +50,23 @@ public final class EarlyPurificationTrials implements Listener {
         this.runs = runs;
         this.codex = codex;
         this.discoveries = discoveries;
+    }
+
+    public boolean rewardPressureSample(Player actor, String runId, String encounterId, Integer slot, UUID entityId,
+                                        EnemyEntry enemy, String variant) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !run.runId.equals(runId) || !canAct(run, actor) || slot == null
+                || !EarlyPurificationPolicy.eligiblePressureSample(run, encounterId, slot, entityId.toString(),
+                enemy, variant)) return false;
+        var source = RULES.pressureSamples();
+        boolean committed = codex.grantResourceOnceAtomically(actor, source.resourceId(), source.amount(),
+                EarlyPurificationPolicy.pressureSampleKey(encounterId), candidate -> {
+                    var budget = candidate.seasonDay.lockedResourceBudgets;
+                    budget.set(source.budgetLane(), budget.get(source.budgetLane()) - source.budgetCost());
+                    candidate.encounters.get(encounterId).defeatedSpawnSlots.add(slot);
+                });
+        if (committed) actor.sendMessage(ChatColor.GREEN + "공세에서 변이 파편 1개를 확보했습니다.");
+        return committed;
     }
 
     public void open(Player player) {

@@ -13,6 +13,16 @@
   ],
   "reactionRecipeId": "WSRCP-D50-P01",
   "reactionOutputId": "WSR-PURIFY_CATALYST",
+  "pressureSamples": {
+    "earlyDays": [8, 9],
+    "laterMinimumDay": 21,
+    "resourceId": "WSR-MUTATION_SHARD",
+    "amount": 1,
+    "budgetLane": 4,
+    "budgetCost": 1,
+    "minorVariants": ["MUT_CARAPACE", "MUT_SKITTER"],
+    "corruptionEnemies": ["EN-D21-01", "EN-D22-01"]
+  },
   "portableFacilityId": "FAC-P05",
   "portableDurationMillis": 30000,
   "portableRadiusBlocks": 5.0

@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.world;
 
 import com.google.gson.Gson;
+import com.lsc.corp.wsplugin.content.ProductionContentCatalog.EnemyEntry;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.io.IOException;
@@ -39,6 +40,32 @@ public final class EarlyPurificationPolicy {
 
     static List<String> sampleKeys() {
         return RULES.samples().stream().map(EarlyPurificationPolicy::sampleKey).toList();
+    }
+
+    static boolean eligiblePressureSample(RunSnapshot run, String encounterId, int slot, String entityId,
+                                          EnemyEntry enemy, String variant) {
+        PressureSamples options = RULES.pressureSamples();
+        if (run.seasonDay == null || run.seasonDay.lockedResourceBudgets.size() <= options.budgetLane()
+                || run.seasonDay.lockedResourceBudgets.get(options.budgetLane()) < options.budgetCost()
+                || (!options.earlyDays().contains(run.day) && run.day < options.laterMinimumDay())
+                || !enemy.rewardsPlayers() || (!enemy.elite()
+                && !options.minorVariants().contains(variant) && !options.corruptionEnemies().contains(enemy.id()))) {
+            return false;
+        }
+        var encounter = run.encounters.get(encounterId);
+        if (encounter == null || encounter.day != run.day || !"ACTIVE".equals(encounter.state)
+                || run.committedKeys.contains(pressureSampleKey(encounterId))
+                || slot < 0 || slot >= encounter.plannedEnemyIds.size()
+                || !enemy.id().equals(encounter.plannedEnemyIds.get(slot))
+                || encounter.defeatedSpawnSlots.contains(slot) || encounter.sealedSpawnSlots.contains(slot)) {
+            return false;
+        }
+        var reserved = encounter.pressureSpawnSlots.get(slot);
+        return reserved != null && entityId.equals(reserved.entityUuid);
+    }
+
+    static String pressureSampleKey(String encounterId) {
+        return "purification-pressure-sample:" + encounterId;
     }
 
     static String sampleKey(Sample sample) {
@@ -93,8 +120,11 @@ public final class EarlyPurificationPolicy {
 
     record Exposure(String runId, String facilityId, long startedAt) { }
     record Sample(String category, String itemId, String label, String display) { }
+    record PressureSamples(List<Integer> earlyDays, int laterMinimumDay, String resourceId, int amount,
+                           int budgetLane, int budgetCost, List<String> minorVariants, List<String> corruptionEnemies) { }
     record Rules(Map<String, Integer> earliestDays, String analyzerItemId, String requiredPriorBoss,
                          List<Sample> samples, String reactionRecipeId, String reactionOutputId,
-                         String portableFacilityId, long portableDurationMillis, double portableRadiusBlocks) { }
+                         PressureSamples pressureSamples, String portableFacilityId, long portableDurationMillis,
+                         double portableRadiusBlocks) { }
 
 }
