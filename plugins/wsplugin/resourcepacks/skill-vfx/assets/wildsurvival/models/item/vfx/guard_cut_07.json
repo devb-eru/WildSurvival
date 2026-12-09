@@ -2,7 +2,8 @@
   "ambientocclusion": false,
   "gui_light": "front",
   "textures": {
-    "ribbon": "wildsurvival:item/vfx/guard_cut"
+    "ribbon": "wildsurvival:item/vfx/guard_cut",
+    "particle": "#ribbon"
   },
   "elements": [
     {"from":[3.56924,7.6872,20.68329],"to":[5.22962,8.3128,22.99529],"rotation":{"origin":[4.39943,8,21.83929],"axis":"y","angle":-14.58333},"shade":false,"light_emission":15,"faces":{"up":{"uv":[0.0,16,1.7778,0],"texture":"#ribbon"},"down":{"uv":[0.0,16,1.7778,0],"texture":"#ribbon"},"south":{"uv":[0.0,3,1.7778,9],"texture":"#ribbon"},"north":{"uv":[1.7778,6,0.0,12],"texture":"#ribbon"}}},

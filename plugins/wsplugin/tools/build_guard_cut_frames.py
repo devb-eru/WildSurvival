@@ -58,7 +58,8 @@ def main():
         name = f"guard_cut_{frame:02d}"
         item = {"model": {"type": "minecraft:model", "model": f"wildsurvival:item/vfx/{name}"}}
         (item_dir / f"{name}.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
-        header = {"ambientocclusion": False, "gui_light": "front", "textures": {"ribbon": TEXTURE}}
+        header = {"ambientocclusion": False, "gui_light": "front",
+                  "textures": {"ribbon": TEXTURE, "particle": "#ribbon"}}
         elements = [json.dumps(segment(index, start, end, width), separators=(",", ":"))
                     for index in range(start, end)]
         model = json.dumps(header, indent=2)[:-2] + ',\n  "elements": [\n'
