@@ -49,6 +49,7 @@ public final class RunSnapshot {
     /** 초반 압박 정예의 교대 규칙에 사용할 변이를 회차마다 고정한다. */
     public Map<Integer, String> pressureMutationByDay = new LinkedHashMap<>();
     public Map<String, RemainsState> remains = new LinkedHashMap<>();
+    public Set<String> pendingOfflineDeathInventories = new LinkedHashSet<>();
     /** Original overworld daylight rules, restored when this run ends. */
     public Map<String, Boolean> daylightRulesBeforeRun = new LinkedHashMap<>();
     public DayState seasonDay = new DayState();
@@ -65,6 +66,21 @@ public final class RunSnapshot {
     public TestState test;
     public StartSiteState startSite;
     public String endReason;
+    public long partyWipeDeadlineEpochMs;
+    public Long partyWipePausedRemainingMillis;
+
+    public static boolean isTerminalState(String state) {
+        return "ENDED".equals(state) || "ABORTED".equals(state)
+                || "FAILED".equals(state) || "COMPLETED".equals(state);
+    }
+
+    public static final class DownedInventoryState {
+        public String world;
+        public double x;
+        public double y;
+        public double z;
+        public List<String> itemPayloads = new ArrayList<>();
+    }
 
     public static final class StartSiteState {
         public String world;
@@ -90,6 +106,8 @@ public final class RunSnapshot {
         public String uuid;
         public String lastKnownName;
         public String lifeState = "ACTIVE";
+        public DownedInventoryState downedInventory;
+        public String pendingDeathReason;
         public int level = 1;
         public int exp = 0;
         public double ap = 100.0;

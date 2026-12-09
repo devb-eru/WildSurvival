@@ -154,6 +154,9 @@ public final class PrototypeLoopService implements Listener {
             boolean activeOnline = runs.onlineMembers().stream().anyMatch(player ->
                     runs.playerState(player.getUniqueId()).map(state -> "ACTIVE".equals(state.lifeState)).orElse(false));
             if (!activeOnline) {
+                combat.processLifeStates(wallNow);
+                snapshot = runs.current().orElseThrow();
+                if (!"RUNNING".equals(snapshot.state)) return;
                 if (snapshot.seasonDay != null && snapshot.seasonDay.pausedAtEpochMs == 0L) {
                     runs.mutate(run -> DayClockPolicy.pause(run.seasonDay, wallNow));
                     telemetry.event(snapshot.runId, "DAY_CLOCK_PAUSED", "{\"day\":" + snapshot.day + "}");

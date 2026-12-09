@@ -165,6 +165,7 @@ public final class RunRepository {
 
     private static void normalizeSeasonState(RunSnapshot snapshot) throws IOException {
         if (snapshot.registeredPlayers == null) snapshot.registeredPlayers = new ArrayList<>();
+        if (snapshot.pendingOfflineDeathInventories == null) snapshot.pendingOfflineDeathInventories = new LinkedHashSet<>();
         if (snapshot.players == null) snapshot.players = new LinkedHashMap<>();
         if (snapshot.resources == null) snapshot.resources = new LinkedHashMap<>();
         if (snapshot.resourceTransactions == null) snapshot.resourceTransactions = new LinkedHashMap<>();

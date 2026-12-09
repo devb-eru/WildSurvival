@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.ui;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.growth.GrowthService;
+import com.lsc.corp.wsplugin.ops.PrototypeCommand;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.player.PlayerStatService;
 import com.lsc.corp.wsplugin.player.SkillLoadoutService;
@@ -13,7 +14,14 @@ import com.lsc.corp.wsplugin.world.DiscoveryService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
 import com.lsc.corp.wsplugin.research.ResearchService;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -27,8 +35,10 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public final class PlayerMenuService implements Listener {
+    private static final int SEASON_PAGE_SIZE = 36;
     private final RunService runs;
     private final EconomyService economy;
     private final ItemCodexService codex;
@@ -57,6 +67,17 @@ public final class PlayerMenuService implements Listener {
     }
 
     public void open(Player player) {
+        RunSnapshot current = runs.current().orElse(null);
+        if (PrototypeCommand.canManageSeason(player)) {
+            if (current == null || RunSnapshot.isTerminalState(current.state)) {
+                openSeasonSetup(player, Set.of(player.getUniqueId()), 0);
+                return;
+            }
+            if ("SEASON_1".equals(current.runType) && "LOBBY".equals(current.state)) {
+                openSeasonLobby(player, current);
+                return;
+            }
+        }
         if (!runs.isMember(player)) { player.sendMessage(ChatColor.RED + "현재 회차 멤버가 아닙니다."); return; }
         RunSnapshot run = runs.current().orElseThrow();
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
@@ -92,6 +113,45 @@ public final class PlayerMenuService implements Listener {
         player.openInventory(inventory);
     }
 
+    private void openSeasonSetup(Player player, Set<UUID> selected, int requestedPage) {
+        List<? extends Player> online = Bukkit.getOnlinePlayers().stream()
+                .sorted(Comparator.comparing(Player::getName, String.CASE_INSENSITIVE_ORDER)).toList();
+        int pages = Math.max(1, (online.size() + SEASON_PAGE_SIZE - 1) / SEASON_PAGE_SIZE);
+        int page = Math.max(0, Math.min(requestedPage, pages - 1));
+        SeasonSetupHolder holder = new SeasonSetupHolder(player.getUniqueId(), new LinkedHashSet<>(selected), page);
+        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "Season 1 회차 생성");
+        inventory.setItem(4, named(Material.BOOK, ChatColor.GOLD + "참가자 " + selected.size()
+                + "/" + runs.maximumSeasonPlayers(), List.of(ChatColor.GRAY + "혼자 또는 한 팀으로 시작합니다.",
+                ChatColor.GRAY + "생성할 때 참가 명단을 확정합니다.")));
+        for (int index = page * SEASON_PAGE_SIZE; index < Math.min(online.size(), (page + 1) * SEASON_PAGE_SIZE); index++) {
+            Player candidate = online.get(index);
+            int slot = 9 + index % SEASON_PAGE_SIZE;
+            UUID id = candidate.getUniqueId();
+            holder.candidates.put(slot, id);
+            boolean included = selected.contains(id);
+            inventory.setItem(slot, named(included ? Material.LIME_DYE : Material.GRAY_DYE,
+                    (included ? ChatColor.GREEN : ChatColor.GRAY) + candidate.getName(),
+                    List.of(included ? "참가 명단에 포함" : "클릭하여 참가자 추가")));
+        }
+        if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
+        inventory.setItem(47, named(Material.CRAFTING_TABLE, ChatColor.GREEN + "회차 생성", List.of()));
+        inventory.setItem(49, named(Material.BARRIER, ChatColor.RED + "닫기", List.of()));
+        if (page + 1 < pages) inventory.setItem(53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()));
+        player.openInventory(inventory);
+    }
+
+    private void openSeasonLobby(Player player, RunSnapshot run) {
+        Inventory inventory = Bukkit.createInventory(new SeasonLobbyHolder(player.getUniqueId(), run.runId), 27,
+                ChatColor.DARK_AQUA + "Season 1 시작 대기");
+        List<String> roster = run.registeredPlayers.stream().map(run.players::get)
+                .map(member -> member.lastKnownName).toList();
+        inventory.setItem(4, named(Material.PLAYER_HEAD, ChatColor.GOLD + "등록 참가자 " + roster.size() + "명", roster));
+        inventory.setItem(13, named(Material.LIME_DYE, ChatColor.GREEN + "Day 1 시작",
+                List.of(ChatColor.GRAY + "등록 참가자 전원이 접속하고 인벤토리를 비워야 합니다.")));
+        inventory.setItem(22, named(Material.BARRIER, ChatColor.RED + "닫기", List.of()));
+        player.openInventory(inventory);
+    }
+
     public void openSettings(Player player) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
         Inventory inventory = Bukkit.createInventory(new SettingsHolder(player.getUniqueId()), 27, ChatColor.DARK_GRAY + "WildSurvival 설정");
@@ -111,6 +171,22 @@ public final class PlayerMenuService implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
+        if (event.getInventory().getHolder() instanceof SeasonSetupHolder holder) {
+            event.setCancelled(true);
+            if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())
+                    || !PrototypeCommand.canManageSeason(player)) return;
+            Bukkit.getScheduler().runTask(JavaPlugin.getProvidingPlugin(PlayerMenuService.class),
+                    () -> handleSeasonSetup(player, event.getInventory(), holder, event.getRawSlot()));
+            return;
+        }
+        if (event.getInventory().getHolder() instanceof SeasonLobbyHolder holder) {
+            event.setCancelled(true);
+            if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())
+                    || !PrototypeCommand.canManageSeason(player)) return;
+            Bukkit.getScheduler().runTask(JavaPlugin.getProvidingPlugin(PlayerMenuService.class),
+                    () -> handleSeasonLobby(player, event.getInventory(), holder, event.getRawSlot()));
+            return;
+        }
         if (event.getInventory().getHolder() instanceof MenuHolder holder) {
             event.setCancelled(true);
             if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
@@ -142,7 +218,67 @@ public final class PlayerMenuService implements Listener {
     }
 
     @EventHandler public void onDrag(InventoryDragEvent event) {
-        if (event.getInventory().getHolder() instanceof MenuHolder || event.getInventory().getHolder() instanceof SettingsHolder) event.setCancelled(true);
+        InventoryHolder holder = event.getInventory().getHolder();
+        if (holder instanceof MenuHolder || holder instanceof SettingsHolder
+                || holder instanceof SeasonSetupHolder || holder instanceof SeasonLobbyHolder) event.setCancelled(true);
+    }
+
+    private void handleSeasonSetup(Player player, Inventory inventory, SeasonSetupHolder holder, int slot) {
+        if (!player.isOnline() || !PrototypeCommand.canManageSeason(player)
+                || !player.getOpenInventory().getTopInventory().equals(inventory)) return;
+        if (slot == 49) {
+            player.closeInventory();
+        } else if (slot == 45 || slot == 53) {
+            openSeasonSetup(player, holder.selected, holder.page + (slot == 45 ? -1 : 1));
+        } else if (slot == 47) {
+            List<Player> roster = new ArrayList<>();
+            for (UUID id : holder.selected) {
+                Player member = Bukkit.getPlayer(id);
+                if (member == null || !member.isOnline()) {
+                    player.sendMessage(ChatColor.RED + "접속이 끊긴 참가자가 있습니다. 참가 명단을 다시 선택하세요.");
+                    openSeasonSetup(player, Set.of(player.getUniqueId()), 0);
+                    return;
+                }
+                roster.add(member);
+            }
+            try {
+                openSeasonLobby(player, runs.create(roster));
+            } catch (IOException | IllegalArgumentException | IllegalStateException exception) {
+                player.sendMessage(ChatColor.RED + exception.getMessage());
+            }
+        } else {
+            UUID candidate = holder.candidates.get(slot);
+            if (candidate == null || candidate.equals(holder.owner)) return;
+            if (!holder.selected.remove(candidate)) {
+                if (holder.selected.size() >= runs.maximumSeasonPlayers()) {
+                    player.sendMessage(ChatColor.RED + "참가자는 최대 " + runs.maximumSeasonPlayers() + "명입니다.");
+                    return;
+                }
+                holder.selected.add(candidate);
+            }
+            openSeasonSetup(player, holder.selected, holder.page);
+        }
+    }
+
+    private void handleSeasonLobby(Player player, Inventory inventory, SeasonLobbyHolder holder, int slot) {
+        if (!player.isOnline() || !PrototypeCommand.canManageSeason(player)
+                || !player.getOpenInventory().getTopInventory().equals(inventory)) return;
+        if (slot == 22) {
+            player.closeInventory();
+            return;
+        }
+        if (slot != 13) return;
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !holder.runId.equals(run.runId) || !"LOBBY".equals(run.state)) {
+            open(player);
+            return;
+        }
+        try {
+            runs.start();
+            player.closeInventory();
+        } catch (IOException | IllegalArgumentException | IllegalStateException exception) {
+            player.sendMessage(ChatColor.RED + exception.getMessage());
+        }
     }
 
     private ItemStack toggle(Material material, String name, boolean enabled) {
@@ -157,6 +293,24 @@ public final class PlayerMenuService implements Listener {
     }
     private static final class SettingsHolder implements InventoryHolder {
         private final UUID owner; private SettingsHolder(UUID owner) { this.owner = owner; }
+        @Override public Inventory getInventory() { return null; }
+    }
+    private static final class SeasonSetupHolder implements InventoryHolder {
+        private final UUID owner;
+        private final Set<UUID> selected;
+        private final int page;
+        private final Map<Integer, UUID> candidates = new LinkedHashMap<>();
+
+        private SeasonSetupHolder(UUID owner, Set<UUID> selected, int page) {
+            this.owner = owner;
+            this.selected = selected;
+            this.page = page;
+        }
+
+        @Override public Inventory getInventory() { return null; }
+    }
+
+    private record SeasonLobbyHolder(UUID owner, String runId) implements InventoryHolder {
         @Override public Inventory getInventory() { return null; }
     }
 }

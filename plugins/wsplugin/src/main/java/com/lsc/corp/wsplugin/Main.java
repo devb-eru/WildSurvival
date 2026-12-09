@@ -73,7 +73,7 @@ public final class Main extends JavaPlugin {
                     equipment, growth, skills, telemetry, statuses);
             GraveService graves = new GraveService(this, runService, content.content(),
                     content.productionCatalog(), codex, equipment, telemetry);
-            combat.setDeathHandler(graves::prepareDeath);
+            combat.setDeathHandlers(graves::prepareDeath, graves::prepareOfflineDeath, graves::captureDownedInventory);
             EconomyService economy = new EconomyService(this, runService, content.content(),
                     content.productionCatalog(), equipment, growth, codex);
             LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry);

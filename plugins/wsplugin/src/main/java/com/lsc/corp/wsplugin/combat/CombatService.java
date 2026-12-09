@@ -11,6 +11,7 @@ import com.lsc.corp.wsplugin.player.PlayerStatPolicy;
 import com.lsc.corp.wsplugin.player.SkillLoadoutService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.run.PartyWipePolicy;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.status.StatusService;
 import com.lsc.corp.wsplugin.status.StatusRuntimePolicy;
@@ -20,12 +21,16 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.Consumer;
+import java.util.function.BiPredicate;
+import java.util.function.Function;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -163,6 +168,8 @@ public final class CombatService implements Listener {
     private FacilityService facilityService;
     private AmmoService ammoService;
     private DeathHandler deathHandler = (player, reason) -> false;
+    private BiPredicate<UUID, String> offlineDeathHandler = (id, reason) -> false;
+    private Function<Player, RunSnapshot.DownedInventoryState> downedInventoryCapture = player -> null;
     private boolean scannedPersistedEntities;
     private int hudTick;
 
@@ -221,8 +228,11 @@ public final class CombatService implements Listener {
         this.ammoService = java.util.Objects.requireNonNull(ammoService);
     }
 
-    public void setDeathHandler(DeathHandler deathHandler) {
+    public void setDeathHandlers(DeathHandler deathHandler, BiPredicate<UUID, String> offlineDeathHandler,
+                                 Function<Player, RunSnapshot.DownedInventoryState> downedInventoryCapture) {
         this.deathHandler = java.util.Objects.requireNonNull(deathHandler);
+        this.offlineDeathHandler = java.util.Objects.requireNonNull(offlineDeathHandler);
+        this.downedInventoryCapture = java.util.Objects.requireNonNull(downedInventoryCapture);
     }
 
     public void setMenuOpener(Consumer<Player> menuOpener) {
@@ -1269,15 +1279,27 @@ public final class CombatService implements Listener {
         restoreArmedTestProductionAction(armedTestProductionActions.remove(player.getUniqueId()));
         parryReadyAtTicks.remove(player.getUniqueId());
         cancelAllReviveParticipation(player.getUniqueId(), "접속 종료로 구조 중단");
+        RunSnapshot run = runs.current().orElse(null);
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
-        if (state == null || !("DOWNED_GRACE".equals(state.lifeState) || "DOWNED".equals(state.lifeState)
-                || "BEING_REVIVED".equals(state.lifeState))) return;
+        if (run == null || state == null || !"RUNNING".equals(run.state) || !isDowned(state.lifeState)) return;
+        if ("SEASON_1".equals(run.runType)) {
+            RunSnapshot.DownedInventoryState inventory = downedInventoryCapture.apply(player);
+            runs.mutateAtomically(snapshot -> snapshot.players.get(state.uuid).downedInventory = inventory);
+            if (!PartyWipePolicy.hasRegisteredAlive(run)) return;
+        }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline()) return;
+            RunSnapshot activeRun = runs.current().orElse(null);
+            if (activeRun == null || !run.runId.equals(activeRun.runId) || !"RUNNING".equals(activeRun.state)) return;
             RunSnapshot.PlayerState current = runs.playerState(player.getUniqueId()).orElse(null);
-            if (current != null && ("DOWNED_GRACE".equals(current.lifeState) || "DOWNED".equals(current.lifeState)
-                    || "BEING_REVIVED".equals(current.lifeState))) {
-                completeDeath(player, "DOWNED_DISCONNECT");
+            if (current != null && isDowned(current.lifeState)) {
+                if ("SEASON_1".equals(activeRun.runType)) {
+                    if (PartyWipePolicy.hasRegisteredAlive(activeRun)) {
+                        completeOfflineDeath(player.getUniqueId(), "DOWNED_DISCONNECT");
+                    }
+                } else {
+                    completeDeath(player, "DOWNED_DISCONNECT");
+                }
             }
         }, 1L);
     }
@@ -1804,6 +1826,7 @@ public final class CombatService implements Listener {
     }
 
     public void shutdown() {
+        runs.suspendPartyWipeClock();
         for (UUID playerId : new HashSet<>(quickUseChannels.keySet())) {
             Player player = Bukkit.getPlayer(playerId);
             if (player != null) cancelQuickUse(player, "서버 종료로 사용 취소");
@@ -1811,6 +1834,20 @@ public final class CombatService implements Listener {
         quickUseChannels.clear();
         shortGuards.clear();
         parryReadyAtTicks.clear();
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot != null && "SEASON_1".equals(snapshot.runType) && "RUNNING".equals(snapshot.state)) {
+            Map<String, RunSnapshot.DownedInventoryState> inventories = new LinkedHashMap<>();
+            for (Player player : runs.onlineMembers()) {
+                RunSnapshot.PlayerState state = snapshot.players.get(player.getUniqueId().toString());
+                if (state.remainsId == null && (isDowned(state.lifeState) || "DEAD_PENDING".equals(state.lifeState))) {
+                    inventories.put(state.uuid, downedInventoryCapture.apply(player));
+                }
+            }
+            if (!inventories.isEmpty()) {
+                runs.mutateAtomically(run -> inventories.forEach((id, inventory) ->
+                        run.players.get(id).downedInventory = inventory));
+            }
+        }
     }
 
     private boolean canUseLimitedConsumable(Player player, String id) {
@@ -2251,13 +2288,16 @@ public final class CombatService implements Listener {
         double maximumHealth = player.getAttribute(Attribute.MAX_HEALTH) == null ? 20.0
                 : player.getAttribute(Attribute.MAX_HEALTH).getValue();
         double downedMaximum = maximumHealth * DeathRuntimePolicy.downedHealthFraction(nextInjury);
-        runs.mutate(run -> {
+        RunSnapshot.DownedInventoryState inventory = runs.current()
+                .filter(run -> "SEASON_1".equals(run.runType)).map(run -> downedInventoryCapture.apply(player)).orElse(null);
+        runs.mutateAtomically(run -> {
             RunSnapshot.PlayerState value = run.players.get(player.getUniqueId().toString());
             value.lifeState = "DOWNED_GRACE";
             value.downedAtEpochMs = now;
             value.downedGraceUntilEpochMs = now + DeathRuntimePolicy.DOWNED_GRACE_MILLIS;
             value.downedMaxHp = downedMaximum;
             value.downedHp = downedMaximum;
+            value.downedInventory = inventory;
             value.injuryStacks = nextInjury;
             value.reviveProgress = 0.0;
             value.reviveLastContributionAtEpochMs = 0L;
@@ -2265,6 +2305,7 @@ public final class CombatService implements Listener {
             value.reviveProtectionUntilEpochMs = 0L;
             value.reviveTailProtectionUntilEpochMs = 0L;
             value.ap = 0.0;
+            runs.updatePartyWipeGrace(run, now);
         });
         invulnerableUntilEpochMs.remove(player.getUniqueId());
         cancelAllReviveParticipation(player.getUniqueId(), "구조자 빈사");
@@ -2392,6 +2433,7 @@ public final class CombatService implements Listener {
         runs.mutate(run -> {
             RunSnapshot.PlayerState state = run.players.get(target.getUniqueId().toString());
             state.lifeState = "ACTIVE";
+            state.downedInventory = null;
             state.downedAtEpochMs = 0L;
             state.downedGraceUntilEpochMs = 0L;
             state.downedHp = 0.0;
@@ -2400,6 +2442,7 @@ public final class CombatService implements Listener {
             state.reviveLastContributionAtEpochMs = 0L;
             state.reviveProtectionUntilEpochMs = now + 2_000L;
             state.reviveTailProtectionUntilEpochMs = now + 3_000L;
+            runs.updatePartyWipeGrace(run, now);
             state.ap = state.maxAp * 0.20;
         });
         target.removePotionEffect(PotionEffectType.SLOWNESS);
@@ -2522,11 +2565,11 @@ public final class CombatService implements Listener {
                 || cause == EntityDamageEvent.DamageCause.WITHER;
     }
 
-    private void processLifeStates(long now) {
+    public void processLifeStates(long now) {
         for (Player player : runs.onlineMembers()) {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
             if ("DEAD_PENDING".equals(state.lifeState)) {
-                completeDeath(player, "RECOVER_PENDING");
+                completeDeath(player, Objects.requireNonNullElse(state.pendingDeathReason, "RECOVER_PENDING"));
                 continue;
             }
             if ("DOWNED_GRACE".equals(state.lifeState) && now >= state.downedGraceUntilEpochMs) {
@@ -2534,9 +2577,13 @@ public final class CombatService implements Listener {
                 ActionBarService.critical(player, Component.text("빈사 상태 · 구조가 필요합니다.", NamedTextColor.RED), 60);
             }
         }
-        boolean deathTransactionPending = runs.current().stream().flatMap(run -> run.players.values().stream())
-                .anyMatch(state -> "DEAD_PENDING".equals(state.lifeState));
-        if (!deathTransactionPending && runs.current().map(run -> "RUNNING".equals(run.state)).orElse(false)
+        RunSnapshot snapshot = runs.current().orElse(null);
+        if (snapshot != null && "SEASON_1".equals(snapshot.runType)) {
+            settleSeasonWipe(now);
+            return;
+        }
+        if (snapshot != null && "RUNNING".equals(snapshot.state)
+                && snapshot.players.values().stream().noneMatch(state -> "DEAD_PENDING".equals(state.lifeState))
                 && runs.survivableCount() == 0) {
             try {
                 runs.stop("PARTY_WIPED", "system");
@@ -2544,6 +2591,25 @@ public final class CombatService implements Listener {
                 throw new IllegalStateException(exception);
             }
         }
+    }
+
+    private void settleSeasonWipe(long now) {
+        runs.refreshPartyWipeGrace(now);
+        RunSnapshot run = runs.current().orElseThrow();
+        boolean graceExpired = PartyWipePolicy.shouldSettleDowned(run, now);
+        for (String id : run.registeredPlayers) {
+            UUID uuid = UUID.fromString(id);
+            RunSnapshot.PlayerState state = runs.playerState(uuid).orElse(null);
+            if (state == null) continue;
+            Player player = Bukkit.getPlayer(uuid);
+            if ("DEAD_PENDING".equals(state.lifeState) && (player == null || !player.isOnline())) {
+                completeOfflineDeath(uuid, Objects.requireNonNullElse(state.pendingDeathReason, "RECOVER_PENDING"));
+            } else if (graceExpired && isDowned(state.lifeState)) {
+                if (player != null && player.isOnline()) completeDeath(player, "PARTY_WIPE_GRACE_EXPIRED");
+                else completeOfflineDeath(uuid, "PARTY_WIPE_GRACE_EXPIRED");
+            }
+        }
+        runs.failWipedParty();
     }
 
     private void synchronizeLifeMovement() {
@@ -2757,7 +2823,9 @@ public final class CombatService implements Listener {
         cancelAllReviveParticipation(player.getUniqueId(), "구조자 완전 사망");
         reviveSessions.remove(player.getUniqueId());
         if (!"DEAD_PENDING".equals(state.lifeState)) {
-            runs.mutate(run -> run.players.get(player.getUniqueId().toString()).lifeState = "DEAD_PENDING");
+            RunSnapshot.DownedInventoryState inventory = runs.current()
+                    .filter(run -> "SEASON_1".equals(run.runType)).map(run -> downedInventoryCapture.apply(player)).orElse(null);
+            beginDeath(player.getUniqueId(), reason, inventory);
         }
         if (!deathHandler.prepareDeath(player, reason)) {
             telemetry.event(runs.current().orElseThrow().runId, "PLAYER_DEATH_BLOCKED",
@@ -2771,13 +2839,43 @@ public final class CombatService implements Listener {
             player.removePotionEffect(PotionEffectType.SLOWNESS);
             player.removePotionEffect(PotionEffectType.GLOWING);
         }
-        runs.mutate(run -> run.players.get(player.getUniqueId().toString()).lifeState = "DEAD");
-        runs.broadcast(ChatColor.DARK_RED + "[완전 사망] " + player.getName());
+        finishDeath(player.getUniqueId(), player.getName(), reason);
+    }
+
+    private void completeOfflineDeath(UUID player, String reason) {
+        RunSnapshot.PlayerState state = runs.playerState(player).orElse(null);
+        if (state == null || "DEAD".equals(state.lifeState)) return;
+        if (!"DEAD_PENDING".equals(state.lifeState)) beginDeath(player, reason, null);
+        if (offlineDeathHandler.test(player, reason)) finishDeath(player, state.lastKnownName, reason);
+    }
+
+    private void beginDeath(UUID player, String reason, RunSnapshot.DownedInventoryState inventory) {
+        long now = Instant.now().toEpochMilli();
+        runs.mutateAtomically(run -> {
+            RunSnapshot.PlayerState state = run.players.get(player.toString());
+            state.lifeState = "DEAD_PENDING";
+            state.pendingDeathReason = reason;
+            if (inventory != null) state.downedInventory = inventory;
+            runs.updatePartyWipeGrace(run, now);
+        });
+    }
+
+    private void finishDeath(UUID player, String name, String reason) {
+        long now = Instant.now().toEpochMilli();
+        RunSnapshot.PlayerState owner = runs.playerState(player).orElseThrow();
+        boolean committed = runs.commitOnceAtomically("death:" + player + ":" + owner.deathCount, "PLAYER_STATE_CHANGED",
+                "{\"state\":\"DEAD\",\"reason\":\"" + reason + "\"}", run -> {
+            RunSnapshot.PlayerState state = run.players.get(player.toString());
+            state.lifeState = "DEAD";
+            state.pendingDeathReason = null;
+            state.downedInventory = null;
+            runs.updatePartyWipeGrace(run, now);
+        });
+        if (!committed) return;
+        runs.broadcast(ChatColor.DARK_RED + "[완전 사망] " + name);
         for (Player member : runs.onlineMembers()) {
-            ActionBarService.critical(member, Component.text("[완전 사망] " + player.getName(), NamedTextColor.DARK_RED), 80);
+            ActionBarService.critical(member, Component.text("[완전 사망] " + name, NamedTextColor.DARK_RED), 80);
         }
-        telemetry.event(runs.current().orElseThrow().runId, "PLAYER_STATE_CHANGED",
-                "{\"state\":\"DEAD\",\"reason\":\"" + reason + "\"}");
     }
 
     private void defeatEnemy(Player attacker, LivingEntity target, String enemyId) {

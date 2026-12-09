@@ -79,19 +79,57 @@ public final class GraveService implements Listener {
         if (snapshot == null || owner == null) return false;
         if (owner.remainsId != null && snapshot.remains.containsKey(owner.remainsId)) {
             clearCommittedOwnerInventory(player);
+            player.saveData();
             restoreMarker(snapshot.remains.get(owner.remainsId));
             return true;
         }
+        if (!commitRemains(snapshot, owner, player.getLocation(), copyPhysicalInventory(player), cause, false)) {
+            return false;
+        }
+        clearCommittedOwnerInventory(player);
+        player.saveData();
+        return true;
+    }
 
-        Location safe = safeRemainsLocation(player.getLocation(), snapshot, owner);
+    public RunSnapshot.DownedInventoryState captureDownedInventory(Player player) {
+        Location location = player.getLocation();
+        RunSnapshot.DownedInventoryState saved = new RunSnapshot.DownedInventoryState();
+        saved.world = location.getWorld().getName();
+        saved.x = location.getX();
+        saved.y = location.getY();
+        saved.z = location.getZ();
+        saved.itemPayloads = copyPhysicalInventory(player).stream().map(GraveService::encode).toList();
+        return saved;
+    }
+
+    public boolean prepareOfflineDeath(UUID playerId, String cause) {
+        RunSnapshot snapshot = runs.current().orElse(null);
+        RunSnapshot.PlayerState owner = runs.playerState(playerId).orElse(null);
+        if (snapshot == null || owner == null) return false;
+        if (owner.remainsId != null && snapshot.remains.containsKey(owner.remainsId)) {
+            if (!snapshot.pendingOfflineDeathInventories.contains(owner.uuid)) {
+                runs.mutateAtomically(run -> run.pendingOfflineDeathInventories.add(owner.uuid));
+            }
+            return true;
+        }
+        RunSnapshot.DownedInventoryState saved = owner.downedInventory;
+        if (saved == null) return false;
+        List<ItemStack> physical = saved.itemPayloads.stream().map(GraveService::decode).toList();
+        World world = saved.world == null ? null : Bukkit.getWorld(saved.world);
+        return commitRemains(snapshot, owner, new Location(world, saved.x, saved.y, saved.z), physical, cause, true);
+    }
+
+    private boolean commitRemains(RunSnapshot snapshot, RunSnapshot.PlayerState owner, Location requested,
+                                  List<ItemStack> physical, String cause, boolean offline) {
+        Location safe = safeRemainsLocation(requested, snapshot, owner);
         long now = Instant.now().toEpochMilli();
         int deathNumber = owner.deathCount + 1;
-        String remainsId = "remains-" + player.getUniqueId() + "-" + deathNumber;
-        CapturedContents captured = capture(player, owner, remainsId);
+        String remainsId = "remains-" + owner.uuid + "-" + deathNumber;
+        CapturedContents captured = capture(physical, owner, remainsId);
         RunSnapshot.RemainsState remains = new RunSnapshot.RemainsState();
         remains.remainsId = remainsId;
-        remains.ownerUuid = player.getUniqueId().toString();
-        remains.ownerName = player.getName();
+        remains.ownerUuid = owner.uuid;
+        remains.ownerName = owner.lastKnownName;
         remains.day = snapshot.day;
         remains.world = safe.getWorld().getName();
         remains.x = safe.getX();
@@ -102,14 +140,16 @@ public final class GraveService implements Listener {
         remains.contents.putAll(captured.items);
         remains.equipmentInstances.putAll(captured.equipmentInstances);
 
-        boolean committed = runs.commitOnce("remains-create:" + remainsId, "REMAINS_CREATED",
-                "{\"remainsId\":\"" + remainsId + "\",\"owner\":\"" + player.getUniqueId()
+        boolean committed = runs.commitOnceAtomically("remains-create:" + remainsId, "REMAINS_CREATED",
+                "{\"remainsId\":\"" + remainsId + "\",\"owner\":\"" + owner.uuid
                         + "\",\"entries\":" + captured.items.size() + ",\"lostConsumables\":"
                         + captured.lostConsumables + "}", run -> {
                     run.remains.put(remainsId, remains);
-                    RunSnapshot.PlayerState state = run.players.get(player.getUniqueId().toString());
+                    RunSnapshot.PlayerState state = run.players.get(owner.uuid);
                     state.deathCount = deathNumber;
                     state.remainsId = remainsId;
+                    state.downedInventory = null;
+                    if (offline) run.pendingOfflineDeathInventories.add(owner.uuid);
                     RunSnapshot.DeathRecordState death = new RunSnapshot.DeathRecordState();
                     death.day = run.day;
                     death.cause = cause;
@@ -132,9 +172,8 @@ public final class GraveService implements Listener {
                     state.pendingRegisteredItems.clear();
                 });
         if (!committed) return runs.current().map(run -> run.remains.containsKey(remainsId)).orElse(false);
-        clearCommittedOwnerInventory(player);
         restoreMarker(remains);
-        telemetry.audit(snapshot.runId, player.getUniqueId().toString(), "death.remains_created",
+        telemetry.audit(snapshot.runId, owner.uuid, "death.remains_created",
                 "remainsId=" + remainsId + ",entries=" + remains.contents.size());
         return true;
     }
@@ -143,11 +182,12 @@ public final class GraveService implements Listener {
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot == null) return;
         cleanupForeignMarkers(snapshot);
-        snapshot.remains.values().forEach(this::restoreMarker);
+        if (!"FAILED".equals(snapshot.state)) snapshot.remains.values().forEach(this::restoreMarker);
         runs.onlineMembers().forEach(this::reconcile);
     }
 
     public void reconcile(Player player) {
+        runs.reconcileOfflineDeathInventory(player, this::clearCommittedOwnerInventory);
         RunSnapshot snapshot = runs.current().orElse(null);
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
         if (snapshot == null || state == null) return;
@@ -167,8 +207,9 @@ public final class GraveService implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onJoin(PlayerJoinEvent event) {
+        runs.reconcileOfflineDeathInventory(event.getPlayer(), this::clearCommittedOwnerInventory);
         Bukkit.getScheduler().runTask(plugin, () -> reconcile(event.getPlayer()));
     }
 
@@ -220,19 +261,21 @@ public final class GraveService implements Listener {
         if (event.getView().getTopInventory().getHolder() instanceof GraveHolder) event.setCancelled(true);
     }
 
-    private CapturedContents capture(Player player, RunSnapshot.PlayerState owner, String remainsId) {
+    private static List<ItemStack> copyPhysicalInventory(Player player) {
         List<ItemStack> raw = new ArrayList<>();
-        Set<String> physicalEquipment = new HashSet<>();
         for (ItemStack item : player.getInventory().getContents()) {
-            if (item == null || item.getType().isAir()) continue;
-            raw.add(item.clone());
-            String instanceId = equipment.equipmentInstanceId(item);
-            if (instanceId != null) physicalEquipment.add(instanceId);
+            if (item != null && !item.getType().isAir()) raw.add(item.clone());
         }
         ItemStack cursor = player.getItemOnCursor();
-        if (cursor != null && !cursor.getType().isAir()) {
-            raw.add(cursor.clone());
-            String instanceId = equipment.equipmentInstanceId(cursor);
+        if (cursor != null && !cursor.getType().isAir()) raw.add(cursor.clone());
+        return raw;
+    }
+
+    private CapturedContents capture(List<ItemStack> physical, RunSnapshot.PlayerState owner, String remainsId) {
+        List<ItemStack> raw = new ArrayList<>(physical);
+        Set<String> physicalEquipment = new HashSet<>();
+        for (ItemStack item : physical) {
+            String instanceId = equipment.equipmentInstanceId(item);
             if (instanceId != null) physicalEquipment.add(instanceId);
         }
         if (owner.pendingRegisteredItems != null) {

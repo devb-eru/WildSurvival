@@ -1,7 +1,5 @@
 package com.lsc.corp.wsplugin.run;
 
-import java.util.List;
-
 final class RunRecoveryPolicy {
     private RunRecoveryPolicy() {
     }
@@ -27,6 +25,6 @@ final class RunRecoveryPolicy {
     }
 
     private static boolean isActive(RunSnapshot snapshot) {
-        return snapshot != null && !List.of("ENDED", "ABORTED").contains(snapshot.state);
+        return snapshot != null && !RunSnapshot.isTerminalState(snapshot.state);
     }
 }

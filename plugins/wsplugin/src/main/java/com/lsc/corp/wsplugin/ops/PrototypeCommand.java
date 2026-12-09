@@ -99,6 +99,10 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
     private void season(CommandSender sender, String[] args) throws Exception {
         requireSeasonPermission(sender);
         if (args.length < 2) {
+            if (sender instanceof Player player) {
+                menu.open(player);
+                return;
+            }
             throw new IllegalArgumentException("/ws season <create|start|stop|inspect|advance|boss>");
         }
         String sub = args[1].toLowerCase(Locale.ROOT);
@@ -205,10 +209,14 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
     }
 
     private static void requireSeasonPermission(CommandSender sender) {
-        if (!sender.hasPermission("wildsurvival.season.admin")
-                && !sender.hasPermission("wildsurvival.prototype.admin")) {
+        if (!canManageSeason(sender)) {
             throw new SecurityException("Missing permission wildsurvival.season.admin");
         }
+    }
+
+    public static boolean canManageSeason(CommandSender sender) {
+        return sender.hasPermission("wildsurvival.season.admin")
+                || sender.hasPermission("wildsurvival.prototype.admin");
     }
 
     private void help(CommandSender sender, String label) {

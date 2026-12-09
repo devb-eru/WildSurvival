@@ -44,6 +44,16 @@ class RunServiceRecoveryTest {
     }
 
     @Test
+    void leavesFailedAndCompletedSeasonSnapshotsTerminal() {
+        RunSnapshot test = testRun("RUNNING", true);
+        for (String state : new String[]{"FAILED", "COMPLETED"}) {
+            RunSnapshot season = run("SEASON_1", state);
+            assertEquals(season, RunRecoveryPolicy.select(season, null, null));
+            assertEquals(test, RunRecoveryPolicy.select(season, null, test));
+        }
+    }
+
+    @Test
     void rejectsConflictingRecoverableRepositories() {
         RunSnapshot season = run("SEASON_1", "RUNNING");
         RunSnapshot test = testRun("RUNNING", true);

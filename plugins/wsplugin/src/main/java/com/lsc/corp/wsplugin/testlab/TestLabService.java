@@ -87,7 +87,7 @@ public final class TestLabService implements Listener {
 
     public RunSnapshot enter(Player player, long seed, int virtualPartySize) throws IOException {
         requireEnabled();
-        if (runs.current().map(run -> !List.of("ENDED", "ABORTED").contains(run.state)).orElse(false)) {
+        if (runs.current().map(run -> !RunSnapshot.isTerminalState(run.state)).orElse(false)) {
             throw new IllegalStateException("Stop the active run before entering Test Lab");
         }
         repository.saveBackup(TestPlayerBackup.capture(player));
@@ -114,7 +114,7 @@ public final class TestLabService implements Listener {
         String before = summary();
         TestPlayerBackup backup = repository.loadBackup(player.getUniqueId().toString())
                 .orElseThrow(() -> new IOException("Test Lab player backup is missing"));
-        if (!List.of("ENDED", "ABORTED").contains(run.state)) {
+        if (!RunSnapshot.isTerminalState(run.state)) {
             runs.stop(reason, player.getName());
         }
         loop.cleanupWorldObjects();
@@ -1225,7 +1225,7 @@ public final class TestLabService implements Listener {
             TestPlayerBackup backup = repository.loadBackup(player.getUniqueId().toString()).orElse(null);
             if (runs.isTestRun()) {
                 RunSnapshot run = runs.current().orElse(null);
-                if (run != null && !List.of("ENDED", "ABORTED").contains(run.state)) {
+                if (run != null && !RunSnapshot.isTerminalState(run.state)) {
                     runs.stop("TEST_ENTRY_FAILED", "system");
                 }
                 loop.cleanupWorldObjects();

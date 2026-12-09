@@ -36,6 +36,7 @@ public final class RunService {
     private final RunRepository legacyPrototypeRepository;
     private final RunRepository testRepository;
     private final PrototypeContent content;
+    private final SeasonRunRules seasonRules;
     private final String runtimeRevision;
     private final TelemetryService telemetry;
     private final Object serialQueue = new Object();
@@ -57,6 +58,7 @@ public final class RunService {
         this.legacyPrototypeRepository = legacyPrototypeRepository;
         this.testRepository = testRepository;
         this.content = content;
+        this.seasonRules = SeasonRunRules.load(plugin.getResource(SeasonRunRules.RESOURCE_PATH));
         this.runtimeRevision = runtimeRevision;
         this.telemetry = telemetry;
         this.ticksUntilSave = autosaveTicks();
@@ -89,6 +91,7 @@ public final class RunService {
                 throw new IOException(exception.getMessage(), exception);
             }
             if (current != null && "RUNNING".equals(current.state)) {
+                boolean changed = PartyWipePolicy.resume(current, clockNowMillisLocked());
                 if ("SEASON_1".equals(current.runType) && current.seasonDay != null
                         && current.seasonDay.pausedAtEpochMs == 0L) {
                     long lastActive = current.seasonDay.lastActiveAtEpochMs;
@@ -98,8 +101,9 @@ public final class RunService {
                                 + "timestamp; the prior offline gap cannot be proven paused for run " + current.runId);
                     }
                     DayClockPolicy.pause(current.seasonDay, lastActive);
-                    saveLocked();
+                    changed = true;
                 }
+                if (changed) saveLocked();
                 telemetry.event(current.runId, "RUN_RESTORED", "{\"version\":" + current.version + "}");
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     for (Player player : onlineMembers()) {
@@ -109,6 +113,8 @@ public final class RunService {
                         loop.restoreWorldObjects();
                     }
                 });
+            } else if (current != null && "FAILED".equals(current.state) && loop != null) {
+                loop.cleanupWorldObjects();
             }
         }
     }
@@ -117,12 +123,15 @@ public final class RunService {
         if (!acceptingCommands.get()) {
             throw new IllegalStateException("Server is shutting down");
         }
-        if (players.size() < content.minimumPlayers() || players.size() > content.maximumPlayers()) {
-            throw new IllegalArgumentException("Season 1 run requires 2 to 4 players");
-        }
+        List<Player> roster = List.copyOf(players);
+        seasonRules.validateRoster(roster.stream().map(Player::getUniqueId).toList());
         synchronized (serialQueue) {
-            return createLocked(players, "SEASON_1", runtimeRevision, "s1-", 0L, players.size());
+            return createLocked(roster, "SEASON_1", runtimeRevision, "s1-", 0L, roster.size());
         }
+    }
+
+    public int maximumSeasonPlayers() {
+        return seasonRules.maximumPlayers();
     }
 
     public RunSnapshot createTest(Player owner, long deterministicSeed, int virtualPartySize) throws IOException {
@@ -148,7 +157,7 @@ public final class RunService {
 
     private RunSnapshot createLocked(Collection<Player> players, String runType, String contentRevision, String idPrefix,
                                      long requestedSeed, int effectivePartySize) throws IOException {
-        if (current != null && !List.of("ENDED", "ABORTED").contains(current.state)) {
+        if (current != null && !RunSnapshot.isTerminalState(current.state)) {
             throw new IllegalStateException("A run already exists: " + current.runId);
         }
         RunSnapshot snapshot = new RunSnapshot();
@@ -156,6 +165,13 @@ public final class RunService {
         snapshot.runId = idPrefix + id;
         snapshot.runType = runType;
         snapshot.contentRevision = contentRevision;
+        if ("SEASON_1".equals(runType)) {
+            RunSnapshot previousSeason = current != null && "SEASON_1".equals(current.runType)
+                    ? current : seasonRepository.load().orElse(null);
+            if (previousSeason != null) {
+                snapshot.pendingOfflineDeathInventories.addAll(previousSeason.pendingOfflineDeathInventories);
+            }
+        }
         snapshot.createdAtEpochMs = Instant.now().toEpochMilli();
         snapshot.checkpointStartedAtEpochMs = snapshot.createdAtEpochMs;
         snapshot.seed = requestedSeed == 0L ? id.getMostSignificantBits() : requestedSeed;
@@ -223,10 +239,47 @@ public final class RunService {
         }
     }
 
+    public void refreshPartyWipeGrace(long now) {
+        synchronized (serialQueue) {
+            if (current == null || current.partyWipeDeadlineEpochMs
+                    == PartyWipePolicy.deadline(current, now, seasonRules.partyWipeGraceMillis())) return;
+            mutateAtomically(run -> updatePartyWipeGrace(run, now));
+        }
+    }
+
+    public void updatePartyWipeGrace(RunSnapshot run, long now) {
+        run.partyWipeDeadlineEpochMs = PartyWipePolicy.deadline(run, now, seasonRules.partyWipeGraceMillis());
+    }
+
+    public void suspendPartyWipeClock() {
+        synchronized (serialQueue) {
+            if (current == null || !PartyWipePolicy.applies(current) || current.partyWipeDeadlineEpochMs <= 0L) return;
+            long now = Instant.now().toEpochMilli();
+            mutateAtomically(run -> PartyWipePolicy.suspend(run, now));
+        }
+    }
+
+    public void failWipedParty() {
+        synchronized (serialQueue) {
+            if (current == null || !PartyWipePolicy.shouldFail(current)) return;
+            boolean committed = commitOnceAtomically("party-wiped:" + current.runId, "RUN_ENDED",
+                    "{\"result\":\"FAILED\",\"reason\":\"PARTY_WIPED\"}", run -> {
+                        run.state = "FAILED";
+                        run.endReason = "PARTY_WIPED";
+                        run.partyWipeDeadlineEpochMs = 0L;
+                        run.partyWipePausedRemainingMillis = null;
+                    });
+            if (!committed) return;
+            if (loop != null) loop.cleanupWorldObjects();
+            telemetry.sessionReport(current);
+            broadcast(ChatColor.RED + "[WildSurvival] 마지막 생존자가 사망하여 회차가 종료되었습니다.");
+        }
+    }
+
     public void stop(String reason, String actor) throws IOException {
         synchronized (serialQueue) {
             requireCurrent();
-            if (List.of("ENDED", "ABORTED").contains(current.state)) {
+            if (RunSnapshot.isTerminalState(current.state)) {
                 return;
             }
             current.state = "ABORTED";
@@ -638,7 +691,7 @@ public final class RunService {
     public void clearCurrentTest() throws IOException {
         synchronized (serialQueue) {
             requireTestRun();
-            if (!List.of("ENDED", "ABORTED").contains(current.state)) {
+            if (!RunSnapshot.isTerminalState(current.state)) {
                 throw new IllegalStateException("Test run must be stopped before it is cleared");
             }
             boolean restorePending = current.test.restorePending;
@@ -728,6 +781,27 @@ public final class RunService {
         }
     }
 
+    public void reconcileOfflineDeathInventory(Player player, Consumer<Player> clearInventory) {
+        synchronized (serialQueue) {
+            String uuid = player.getUniqueId().toString();
+            boolean currentSeason = current != null && "SEASON_1".equals(current.runType);
+            try {
+                RunSnapshot season = currentSeason ? current : seasonRepository.load().orElse(null);
+                if (season == null || !season.pendingOfflineDeathInventories.contains(uuid)) return;
+                clearInventory.accept(player);
+                player.saveData();
+                if (currentSeason) {
+                    mutateAtomically(run -> run.pendingOfflineDeathInventories.remove(uuid));
+                } else {
+                    season.pendingOfflineDeathInventories.remove(uuid);
+                    seasonRepository.save(season);
+                }
+            } catch (IOException exception) {
+                throw new IllegalStateException("Cannot reconcile offline death inventory", exception);
+            }
+        }
+    }
+
     public void restorePlayer(Player player) {
         synchronized (serialQueue) {
             playerState(player.getUniqueId()).ifPresent(state -> {
@@ -804,9 +878,11 @@ public final class RunService {
         acceptingCommands.set(false);
         synchronized (serialQueue) {
             if (loop != null) loop.cleanupUi();
+            long now = Instant.now().toEpochMilli();
+            if (current != null) PartyWipePolicy.suspend(current, now);
             if (current != null && "RUNNING".equals(current.state)
                     && "SEASON_1".equals(current.runType) && current.seasonDay != null) {
-                DayClockPolicy.pause(current.seasonDay, Instant.now().toEpochMilli());
+                DayClockPolicy.pause(current.seasonDay, now);
             }
             if (heartbeat != null) {
                 heartbeat.cancel();
