@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.facility;
 import com.lsc.corp.wsplugin.boss.ArenaManifestPolicy;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.combat.CombatService;
+import com.lsc.corp.wsplugin.combat.SkillVfx;
 import com.lsc.corp.wsplugin.economy.CostValuePolicy;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.economy.ResourceLedger;
@@ -31,6 +32,7 @@ import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -41,10 +43,14 @@ import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
@@ -73,6 +79,7 @@ public final class FacilityService implements Listener {
     private final TelemetryService telemetry;
     private final NamespacedKey instanceKey;
     private final NamespacedKey portableInstanceKey;
+    private final SampleExtractionService samples;
     private final Map<String, ProductionContentCatalog.FacilityEntry> facilityByItem = new HashMap<>();
     private Consumer<Player> craftOpener = ignored -> { };
     private Consumer<Player> ledgerOpener = ignored -> { };
@@ -107,6 +114,7 @@ public final class FacilityService implements Listener {
         this.telemetry = telemetry;
         this.instanceKey = new NamespacedKey(plugin, "facility_instance_id");
         this.portableInstanceKey = new NamespacedKey(plugin, "portable_instance_id");
+        this.samples = new SampleExtractionService(plugin, runs, production, codex, portableInstanceKey);
         this.reconstruction.validateAgainst(production);
         production.facilitiesById().values().stream().filter(value -> !value.itemId().isBlank())
                 .forEach(value -> facilityByItem.put(value.itemId(), value));
@@ -125,6 +133,11 @@ public final class FacilityService implements Listener {
 
     public void setCombatService(CombatService combat) {
         this.combat = Objects.requireNonNull(combat);
+        samples.setCombatService(combat);
+    }
+
+    public void setSkillVfx(SkillVfx skillVfx) {
+        samples.setSkillVfx(Objects.requireNonNull(skillVfx));
     }
 
     public record CraftStation(String type, String id) { }
@@ -345,6 +358,34 @@ public final class FacilityService implements Listener {
         else placeFromKit(event.getPlayer(), facility, event.getClickedBlock(), event.getBlockFace());
     }
 
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSampleEntity(PlayerInteractEntityEvent event) {
+        Player player = event.getPlayer();
+        if (event.getHand() != EquipmentSlot.HAND || !runs.isRunningMember(player)
+                || !samples.isTool(player.getInventory().getItemInMainHand())) return;
+        event.setCancelled(true);
+        beginSample(player, null, event.getRightClicked());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSampleMove(PlayerMoveEvent event) {
+        samples.moved(event.getPlayer(), event.getFrom(), event.getTo());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSampleDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player player && event.getFinalDamage() > 0.0) {
+            samples.interrupt(player, "피격으로 표본 채취가 중단됐습니다.");
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSampleToolChange(PlayerItemHeldEvent event) {
+        if (event.getPreviousSlot() != event.getNewSlot()) {
+            samples.interrupt(event.getPlayer(), "채취 도구가 바뀌어 중단됐습니다.");
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND || event.getClickedBlock() == null
@@ -476,6 +517,7 @@ public final class FacilityService implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        samples.interrupt(event.getPlayer(), null);
         if (event.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof StorageHolder holder) {
             persistStorage(holder, event.getPlayer().getOpenInventory().getTopInventory());
             storageSessions.remove(holder.instanceId, holder.owner);
@@ -639,6 +681,10 @@ public final class FacilityService implements Listener {
 
     private void executePortable(Player player, ProductionContentCatalog.FacilityEntry profile, ItemStack sourceItem,
                                  Block clicked, org.bukkit.block.BlockFace face) {
+        if ("SAMPLE_EXTRACT".equals(profile.effectOpcode())) {
+            beginSample(player, clicked, null);
+            return;
+        }
         String portableInstanceId = "FAC-P06".equals(profile.id())
                 ? null : ensurePortableInstanceId(sourceItem);
         switch (profile.effectOpcode()) {
@@ -648,7 +694,6 @@ public final class FacilityService implements Listener {
                 if (!codex.takeItem(player, profile.itemId(), 1)) return;
                 if (!equipment.repairMostDamagedWithConsumedKit(player)) codex.grantItem(player, profile.itemId(), 1);
             }
-            case "SAMPLE_EXTRACT" -> player.sendMessage(ChatColor.AQUA + "표본 채취 모드: 적·오염·광물 상호작용 데이터가 도감에 기록됩니다.");
             case "ANALYZE_PORTABLE" -> {
                 if (player.isSneaking()) {
                     craftStationOpener.accept(player, new CraftStation(profile.id(), portableInstanceId));
@@ -660,6 +705,14 @@ public final class FacilityService implements Listener {
             case "LEDGER_REMOTE" -> ledgerOpener.accept(player);
             default -> player.sendMessage(ChatColor.RED + "지원하지 않는 휴대 시설 기능입니다: " + profile.effectOpcode());
         }
+    }
+
+    private void beginSample(Player player, Block clicked, Entity target) {
+        ItemStack held = player.getInventory().getItemInMainHand();
+        if (!samples.isTool(held)) return;
+        String instance = ensurePortableInstanceId(held);
+        player.getInventory().setItemInMainHand(held);
+        samples.begin(player, clicked, target, instance);
     }
 
     private void executeFacility(Player player, RunSnapshot.FacilityInstanceState instance) {

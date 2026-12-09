@@ -30,4 +30,28 @@ class AmmoLedgerPolicyTest {
         assertThrows(IllegalArgumentException.class,
                 () -> AmmoLedgerPolicy.deposit(new LinkedHashMap<>(), "UNKNOWN", 1));
     }
+
+    @Test
+    void transferPreservesAmmoTypeAndTotalAndRemovesZeroBalance() {
+        String bolts = "WSI-AMMO-PIERCING_BOLT_BUNDLE";
+        Map<String, Integer> sender = new LinkedHashMap<>(Map.of(bolts, 9, AmmoLedgerPolicy.GENERAL_ARROW, 3));
+        Map<String, Integer> recipient = new LinkedHashMap<>(Map.of(bolts, 4));
+
+        assertTrue(AmmoLedgerPolicy.transfer(sender, recipient, bolts, 9));
+        assertEquals(Map.of(AmmoLedgerPolicy.GENERAL_ARROW, 3), sender);
+        assertEquals(Map.of(bolts, 13), recipient);
+    }
+
+    @Test
+    void rejectedTransferLeavesBothLedgersUntouched() {
+        String arrows = AmmoLedgerPolicy.GENERAL_ARROW;
+        Map<String, Integer> sender = new LinkedHashMap<>(Map.of(arrows, 2));
+        Map<String, Integer> recipient = new LinkedHashMap<>(Map.of(arrows, Integer.MAX_VALUE));
+
+        assertFalse(AmmoLedgerPolicy.transfer(sender, new LinkedHashMap<>(), arrows, 3));
+        assertFalse(AmmoLedgerPolicy.transfer(sender, recipient, arrows, 1));
+        assertThrows(IllegalArgumentException.class, () -> AmmoLedgerPolicy.transfer(sender, sender, arrows, 1));
+        assertEquals(Map.of(arrows, 2), sender);
+        assertEquals(Map.of(arrows, Integer.MAX_VALUE), recipient);
+    }
 }

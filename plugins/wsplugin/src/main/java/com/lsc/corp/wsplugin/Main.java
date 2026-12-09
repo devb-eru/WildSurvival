@@ -6,6 +6,7 @@ import com.lsc.corp.wsplugin.combat.AmmoService;
 import com.lsc.corp.wsplugin.combat.BetterHudCombatBridge;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.combat.DamageNumberService;
+import com.lsc.corp.wsplugin.combat.SwordSlashVfx;
 import com.lsc.corp.wsplugin.content.ContentBundleService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
@@ -54,6 +55,7 @@ public final class Main extends JavaPlugin {
     private FinalService finale;
     private StatusService statuses;
     private CombatService combat;
+    private SwordSlashVfx swordSlashVfx;
     private BetterHudCombatBridge combatHud;
     private MockRescueDiscovery mockRescue;
 
@@ -80,6 +82,9 @@ public final class Main extends JavaPlugin {
             statuses = new StatusService(this, runService, content.productionCatalog(), equipment, telemetry);
             combat = new CombatService(this, runService, content.content(), content.productionCatalog(),
                     equipment, growth, skills, telemetry, statuses);
+            swordSlashVfx = new SwordSlashVfx(this);
+            combat.setSwordSlashVfx(swordSlashVfx);
+            equipment.setSkillVfx(combat.skillVfx());
             GraveService graves = new GraveService(this, runService, content.content(),
                     content.productionCatalog(), codex, equipment, telemetry);
             combat.setDeathHandlers(graves::prepareDeath, graves::prepareOfflineDeath, graves::captureDownedInventory);
@@ -90,6 +95,8 @@ public final class Main extends JavaPlugin {
             equipment.setStatRefresher(stats::apply);
             FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry);
             AmmoService ammo = new AmmoService(this, runService, content.productionCatalog(), codex, telemetry);
+            facility.setSkillVfx(combat.skillVfx());
+            ammo.setSkillVfx(combat.skillVfx());
             ResearchService research = new ResearchService(runService, content.productionCatalog());
             research.setPortableAnalyzer(player -> codex.countItem(player, "WSI-PORTABLE-ANALYZER") > 0);
             facility.setOpeners(economy::openCraft, economy::openLedger, codex::open, stats::open,
@@ -127,7 +134,7 @@ public final class Main extends JavaPlugin {
                     combat, boss, telemetry, discoveries);
             finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
-                    growth, tutorial, discoveries, story, finale, research);
+                    growth, tutorial, discoveries, story, finale, research, ammo);
             combat.setMenuOpener(menu::open);
             combat.setBossDamageHandler((attacker, entity, damage, breakDamage, executionId) -> {
                 if (finale.handles(entity)) finale.damage(attacker, entity, damage, breakDamage, executionId);
@@ -160,7 +167,7 @@ public final class Main extends JavaPlugin {
             TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat, runService);
 
             runService.attach(loop, equipment, growth);
-            registerListeners(equipment, skills, statuses, combat, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
+            registerListeners(equipment, skills, statuses, combat, swordSlashVfx, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
                     research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
                     revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries);
 
@@ -224,6 +231,7 @@ public final class Main extends JavaPlugin {
     @Override
     public void onDisable() {
         if (combatHud != null) combatHud.close();
+        if (swordSlashVfx != null) swordSlashVfx.close();
         if (mockRescue != null) mockRescue.cleanup();
         if (tutorial != null) {
             tutorial.shutdown();

@@ -61,6 +61,7 @@ public final class RunSnapshot {
     public Map<String, DiscoveryNodeState> discoveryNodes = new LinkedHashMap<>();
     public Map<String, ActivityState> activities = new LinkedHashMap<>();
     public Map<String, ResourceNodeState> resourceNodes = new LinkedHashMap<>();
+    public Map<String, FieldSample> fieldSamples = new LinkedHashMap<>();
     public ReconstructionState reconstruction = new ReconstructionState();
     public MidseasonRiftState midseasonRift;
     public StoryState story = new StoryState();
@@ -662,6 +663,8 @@ public final class RunSnapshot {
         public String rewardOwnerUuid;
         public boolean rewardCommitted;
     }
+
+    public record FieldSample(String playerUuid, String resourceId, int amount, int day, long recordedAtEpochMs) { }
 
     public static final class StoryState {
         public Set<String> queuedSceneIds = new LinkedHashSet<>();

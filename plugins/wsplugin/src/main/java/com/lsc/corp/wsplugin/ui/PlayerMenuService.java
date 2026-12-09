@@ -1,5 +1,6 @@
 package com.lsc.corp.wsplugin.ui;
 
+import com.lsc.corp.wsplugin.combat.AmmoService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.growth.GrowthService;
@@ -51,11 +52,12 @@ public final class PlayerMenuService implements Listener {
     private final StoryService story;
     private final FinalService finale;
     private final ResearchService research;
+    private final PartyAmmoMenu partyAmmo;
 
     public PlayerMenuService(RunService runs, EconomyService economy, ItemCodexService codex,
                              PlayerStatService stats, EquipmentService equipment, SkillLoadoutService skills,
                              GrowthService growth, TutorialService tutorial, DiscoveryService discoveries,
-                             StoryService story, FinalService finale, ResearchService research) {
+                             StoryService story, FinalService finale, ResearchService research, AmmoService ammo) {
         this.runs = runs; this.economy = economy; this.codex = codex;
         this.stats = stats; this.equipment = equipment; this.growth = growth;
         this.skills = skills;
@@ -64,6 +66,7 @@ public final class PlayerMenuService implements Listener {
         this.story = story;
         this.finale = finale;
         this.research = research;
+        this.partyAmmo = new PartyAmmoMenu(runs, ammo, this::open);
     }
 
     public void open(Player player) {
@@ -109,6 +112,8 @@ public final class PlayerMenuService implements Listener {
                 List.of(ChatColor.GRAY + "Day 50 Final 조건·단계·확정 확인")));
         inventory.setItem(43, named(Material.LECTERN, ChatColor.GREEN + "파티 연구",
                 List.of(ChatColor.GRAY + "연구 상태·비교 입력·비용·해금 확인")));
+        inventory.setItem(45, named(Material.PLAYER_HEAD, ChatColor.GREEN + "파티",
+                List.of(ChatColor.GRAY + "탄약 전달")));
         inventory.setItem(49, named(Material.BARRIER, ChatColor.RED + "닫기", List.of()));
         player.openInventory(inventory);
     }
@@ -171,6 +176,7 @@ public final class PlayerMenuService implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
+        if (partyAmmo.handleClick(event)) return;
         if (event.getInventory().getHolder() instanceof SeasonSetupHolder holder) {
             event.setCancelled(true);
             if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())
@@ -198,6 +204,11 @@ public final class PlayerMenuService implements Listener {
                 case 39 -> story.open(player);
                 case 41 -> finale.open(player);
                 case 43 -> research.open(player);
+                case 45 -> Bukkit.getScheduler().runTask(JavaPlugin.getProvidingPlugin(PlayerMenuService.class), () -> {
+                    if (player.isOnline() && player.getOpenInventory().getTopInventory().getHolder() == holder) {
+                        partyAmmo.open(player);
+                    }
+                });
                 case 49 -> player.closeInventory();
                 default -> { }
             }
@@ -220,7 +231,8 @@ public final class PlayerMenuService implements Listener {
     @EventHandler public void onDrag(InventoryDragEvent event) {
         InventoryHolder holder = event.getInventory().getHolder();
         if (holder instanceof MenuHolder || holder instanceof SettingsHolder
-                || holder instanceof SeasonSetupHolder || holder instanceof SeasonLobbyHolder) event.setCancelled(true);
+                || holder instanceof SeasonSetupHolder || holder instanceof SeasonLobbyHolder
+                || partyAmmo.owns(event.getInventory())) event.setCancelled(true);
     }
 
     private void handleSeasonSetup(Player player, Inventory inventory, SeasonSetupHolder holder, int slot) {

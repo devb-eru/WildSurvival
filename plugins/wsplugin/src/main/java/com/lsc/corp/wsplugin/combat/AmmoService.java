@@ -7,8 +7,11 @@ import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -31,6 +34,7 @@ public final class AmmoService implements Listener {
     private final ProductionContentCatalog production;
     private final ItemCodexService codex;
     private final TelemetryService telemetry;
+    private SkillVfx skillVfx;
 
     public AmmoService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                        ItemCodexService codex, TelemetryService telemetry) {
@@ -39,6 +43,10 @@ public final class AmmoService implements Listener {
         this.production = production;
         this.codex = codex;
         this.telemetry = telemetry;
+    }
+
+    public void setSkillVfx(SkillVfx skillVfx) {
+        this.skillVfx = skillVfx;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -90,6 +98,69 @@ public final class AmmoService implements Listener {
     public int generalArrowBalance(Player player) {
         return balance(player, AmmoLedgerPolicy.GENERAL_ARROW);
     }
+
+    public List<AmmoBalance> transferableBalances(Player player) {
+        RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
+        if (state == null) return List.of();
+        return AmmoLedgerPolicy.REGISTERED_AMMO.stream().sorted()
+                .map(itemId -> new AmmoBalance(itemId, ammoName(itemId),
+                        AmmoLedgerPolicy.balance(state.ammoLedger, itemId)))
+                .filter(balance -> balance.amount() > 0)
+                .toList();
+    }
+
+    public void transfer(Player sender, UUID recipientId, String expectedRunId, String itemId, int amount) {
+        Player recipient = Bukkit.getPlayer(recipientId);
+        String senderId = sender.getUniqueId().toString();
+        String targetId = recipientId.toString();
+        if (recipient == null || !recipient.isOnline() || !sender.isOnline() || senderId.equals(targetId)) {
+            throw new IllegalArgumentException("접속 중인 다른 파티원을 선택하세요.");
+        }
+        if (!AmmoLedgerPolicy.registered(itemId) || amount < 1) {
+            throw new IllegalArgumentException("전달할 탄약과 수량을 확인하세요.");
+        }
+
+        runs.mutateAtomically(run -> {
+            RunSnapshot.PlayerState source = run.players.get(senderId);
+            RunSnapshot.PlayerState target = run.players.get(targetId);
+            if (!expectedRunId.equals(run.runId) || !"RUNNING".equals(run.state)
+                    || !run.registeredPlayers.contains(senderId) || !run.registeredPlayers.contains(targetId)
+                    || source == null || target == null || !"ACTIVE".equals(source.lifeState)
+                    || !"ACTIVE".equals(target.lifeState)) {
+                throw new IllegalArgumentException("같은 회차에서 활동 중인 파티원에게만 탄약을 전달할 수 있습니다.");
+            }
+            long now = runs.clockNowMillis();
+            if (CombatUseScopePolicy.sharedScope(run).isPresent()
+                    || source.personalCombatScopeExpiresAtEpochMs >= now
+                    || target.personalCombatScopeExpiresAtEpochMs >= now) {
+                throw new IllegalArgumentException("전투 중에는 탄약을 전달할 수 없습니다.");
+            }
+            if (!AmmoLedgerPolicy.transfer(source.ammoLedger, target.ammoLedger, itemId, amount)) {
+                throw new IllegalArgumentException("보유 탄약이 부족하거나 상대 원장에 수량을 더할 수 없습니다.");
+            }
+        });
+
+        String label = ammoName(itemId) + " " + amount + "발";
+        sender.sendMessage(ChatColor.AQUA + recipient.getName() + "님에게 " + label + "을 전달했습니다.");
+        recipient.sendMessage(ChatColor.AQUA + sender.getName() + "님에게서 " + label + "을 받았습니다.");
+        try {
+            telemetry.event(expectedRunId, "AMMO_LEDGER_TRANSFERRED",
+                    "{\"sender\":\"" + senderId + "\",\"recipient\":\"" + targetId
+                            + "\",\"itemId\":\"" + itemId + "\",\"amount\":" + amount + "}");
+        } catch (IllegalStateException failure) {
+            plugin.getLogger().log(Level.WARNING, "Could not record a committed ammo transfer", failure);
+        }
+        if (skillVfx != null) {
+            skillVfx.context(SkillVfx.AMMO_SHARE, sender.getEyeLocation(), recipient.getEyeLocation());
+        }
+    }
+
+    private String ammoName(String itemId) {
+        ProductionContentCatalog.ItemEntry definition = production.nonEquipmentItemsById().get(itemId);
+        return definition == null ? itemId : definition.name();
+    }
+
+    public record AmmoBalance(String itemId, String name, int amount) { }
 
     public boolean consumeGeneralArrows(Player player, int amount) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);

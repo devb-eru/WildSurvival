@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin.player;
 
 import com.lsc.corp.wsplugin.content.PrototypeContent;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.combat.SkillVfx;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
@@ -58,6 +59,7 @@ public final class EquipmentService implements Listener {
     private final NamespacedKey equipmentInstanceIdKey;
     private final java.util.Map<UUID, String> statSignatures = new java.util.HashMap<>();
     private java.util.function.Consumer<Player> statRefresher = ignored -> { };
+    private SkillVfx skillVfx;
     private int tickCounter;
 
     public EquipmentService(JavaPlugin plugin, RunService runs, PrototypeContent content,
@@ -75,6 +77,10 @@ public final class EquipmentService implements Listener {
 
     public void setStatRefresher(java.util.function.Consumer<Player> statRefresher) {
         this.statRefresher = Objects.requireNonNull(statRefresher);
+    }
+
+    public void setSkillVfx(SkillVfx skillVfx) {
+        this.skillVfx = Objects.requireNonNull(skillVfx);
     }
 
     public void open(Player player) {
@@ -409,6 +415,7 @@ public final class EquipmentService implements Listener {
         syncAuthoritativeEquipment(player);
         telemetry.event(runs.current().orElseThrow().runId, "EQUIPMENT_REPAIRED",
                 "{\"instanceId\":\"" + instanceId + "\",\"method\":\"QUICK_KIT\"}");
+        showRepairEffect(player);
     }
 
     public boolean repairMostDamagedWithConsumedKit(Player player) {
@@ -863,29 +870,7 @@ public final class EquipmentService implements Listener {
 
     private void fieldRepair(Player player, boolean offhand) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-        String instanceId = offhand ? state.offhandInstanceId : state.mainWeaponInstanceId;
-        RunSnapshot.EquipmentInstanceState instance = equipmentInstances(state).get(instanceId);
-        if (instance == null || instance.currentDurability >= instance.maxDurability) {
-            player.sendMessage(ChatColor.YELLOW + "수리가 필요한 장비가 아닙니다.");
-            return;
-        }
-        if (!codex.takeItem(player, "WSI-CONS-REPAIR_KIT", 1)) {
-            player.sendMessage(ChatColor.RED + "야전 수리 키트가 필요합니다.");
-            return;
-        }
-        runs.mutate(run -> {
-            RunSnapshot.EquipmentInstanceState target = equipmentInstances(
-                    run.players.get(player.getUniqueId().toString())).get(instanceId);
-            if (target == null) return;
-            int recovery = Math.max(1, (int) Math.ceil(target.maxDurability * 0.40));
-            target.currentDurability = "BROKEN".equals(target.condition)
-                    ? recovery : Math.min(target.maxDurability, target.currentDurability + recovery);
-            target.condition = "ACTIVE";
-        });
-        syncAuthoritativeEquipment(player);
-        telemetry.event(runs.current().orElseThrow().runId, "EQUIPMENT_REPAIRED",
-                "{\"instanceId\":\"" + instanceId + "\",\"method\":\"FIELD_KIT\"}");
-        player.sendMessage(ChatColor.GREEN + "같은 장비 인스턴스를 야전 수리했습니다.");
+        repairInstance(player, offhand ? state.offhandInstanceId : state.mainWeaponInstanceId);
     }
 
     private void fieldRepair(Player player, String slot) {
@@ -916,7 +901,12 @@ public final class EquipmentService implements Listener {
         syncAuthoritativeEquipment(player);
         telemetry.event(runs.current().orElseThrow().runId, "EQUIPMENT_REPAIRED",
                 "{\"instanceId\":\"" + instanceId + "\",\"method\":\"FIELD_KIT\"}");
+        showRepairEffect(player);
         player.sendMessage(ChatColor.GREEN + "같은 장비 인스턴스를 야전 수리했습니다.");
+    }
+
+    private void showRepairEffect(Player player) {
+        if (skillVfx != null) skillVfx.context(SkillVfx.FIELD_REPAIR, player.getLocation().add(0, 1.1, 0), null);
     }
 
     private void repairSlot(Player player, boolean offhand, String expectedWeaponId, String expectedInstanceId) {

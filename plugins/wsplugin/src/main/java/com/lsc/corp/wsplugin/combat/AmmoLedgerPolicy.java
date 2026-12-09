@@ -46,6 +46,22 @@ public final class AmmoLedgerPolicy {
         return true;
     }
 
+    public static boolean transfer(Map<String, Integer> sender, Map<String, Integer> recipient,
+                                   String itemId, int amount) {
+        requireLedger(sender);
+        requireLedger(recipient);
+        if (sender == recipient || !registered(itemId) || amount < 1) {
+            throw new IllegalArgumentException("Invalid ammo transfer");
+        }
+        int available = balance(sender, itemId);
+        int received = balance(recipient, itemId);
+        if (available < amount || received > Integer.MAX_VALUE - amount) return false;
+
+        consume(sender, itemId, amount);
+        deposit(recipient, itemId, amount);
+        return true;
+    }
+
     private static void requireLedger(Map<String, Integer> ledger) {
         if (ledger == null) throw new IllegalArgumentException("Ammo ledger is required");
     }

@@ -40,7 +40,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
-import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
@@ -112,6 +111,8 @@ public final class CombatService implements Listener {
     private final SkillLoadoutService skills;
     private final TelemetryService telemetry;
     private final StatusService statuses;
+    private final SkillVfx skillVfx;
+    private SwordSlashVfx swordSlashVfx;
     private final NamespacedKey enemyIdKey;
     private final NamespacedKey enemyRunIdKey;
     private final NamespacedKey pressureEncounterKey;
@@ -192,6 +193,7 @@ public final class CombatService implements Listener {
         this.skills = skills;
         this.telemetry = telemetry;
         this.statuses = statuses;
+        this.skillVfx = new SkillVfx(production);
         this.enemyIdKey = new NamespacedKey(plugin, "enemy_id");
         this.enemyRunIdKey = new NamespacedKey(plugin, "enemy_run_id");
         this.pressureEncounterKey = new NamespacedKey(plugin, "pressure_encounter");
@@ -265,6 +267,18 @@ public final class CombatService implements Listener {
 
     public void setDamageNumbers(DamageNumberService damageNumbers) {
         this.damageNumbers = damageNumbers;
+    }
+
+    public SkillVfx skillVfx() {
+        return skillVfx;
+    }
+
+    public boolean allowsContextAction(Player player) {
+        return runs.isRunningMember(player) && !isActionRestricted(player);
+    }
+
+    public void setSwordSlashVfx(SwordSlashVfx swordSlashVfx) {
+        this.swordSlashVfx = Objects.requireNonNull(swordSlashVfx);
     }
 
     public LivingEntity spawnEnemy(PrototypeContent.EnemyDefinition definition, Location location) {
@@ -1363,10 +1377,18 @@ public final class CombatService implements Listener {
         if (player == null) {
             return;
         }
+        PrototypeContent.SkillDefinition basic = skills.basicAttack(weaponId);
+        String skillId = projectile instanceof Trident ? "ws.trident.cast_recall.v1"
+                : basic == null ? null : basic.id();
         if (event.getHitEntity() instanceof LivingEntity target && isPlayerAttackTarget(target)) {
             PrototypeContent.WeaponDefinition weapon = contentWeapon(player, weaponId);
-            damageCombatEntity(player, target, 100.0 * weapon.attackCoefficients().get(0), weapon.breakDamage().get(0),
+            Location hit = skillEffectPoint(target);
+            double damage = damageCombatEntity(player, target,
+                    100.0 * weapon.attackCoefficients().get(0), weapon.breakDamage().get(0),
                     "projectile:" + projectile.getUniqueId());
+            if (damage > 0.0 && skillId != null) skillVfx.impact(skillId, hit);
+        } else if (event.getHitBlock() != null && skillId != null) {
+            skillVfx.impact(skillId, projectile.getLocation());
         }
         if (projectile instanceof Trident) {
             storeThrownTrident(player, projectile.getLocation(), projectile.getUniqueId());
@@ -1444,6 +1466,7 @@ public final class CombatService implements Listener {
             ActionBarService.notice(reviver, Component.text("이 대상은 이미 2명이 구조 중입니다.", NamedTextColor.RED), 40);
             return;
         }
+        boolean newContributor = !session.contributors.containsKey(reviver.getUniqueId());
         session.contributors.computeIfAbsent(reviver.getUniqueId(), ignored ->
                 new ReviveContributor(reviver.getUniqueId(), now, reviver.getLocation().clone()));
         runs.mutate(run -> {
@@ -1452,6 +1475,9 @@ public final class CombatService implements Listener {
             state.reviveLastContributionAtEpochMs = now;
             state.reviveContributions.putIfAbsent(reviver.getUniqueId().toString(), 0.0);
         });
+        if (newContributor) {
+            skillVfx.context(SkillVfx.RESCUE, skillEffectPoint(reviver), skillEffectPoint(target));
+        }
         reviver.sendMessage(ChatColor.YELLOW + target.getName() + " 구조 참여 — " + session.contributors.size() + "/2명");
         ActionBarService.critical(reviver, Component.text(target.getName() + " 구조 시작", NamedTextColor.YELLOW), 30);
         ActionBarService.critical(target, Component.text(reviver.getName() + "이(가) 구조 중", NamedTextColor.YELLOW), 30);
@@ -1534,18 +1560,21 @@ public final class CombatService implements Listener {
             arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
             arrow.getPersistentDataContainer().set(projectileOwnerKey, PersistentDataType.STRING, player.getUniqueId().toString());
             arrow.getPersistentDataContainer().set(projectileWeaponKey, PersistentDataType.STRING, weaponId);
-            player.getWorld().playSound(player.getLocation(), "CROSSBOW".equals(weaponId)
-                    ? Sound.ITEM_CROSSBOW_SHOOT : Sound.ENTITY_ARROW_SHOOT, 0.7f, 1.1f);
+            if (basic != null) skillVfx.projectileLaunch(basic.id(), player.getEyeLocation());
             return true;
         }
         List<LivingEntity> targets = coneTargets(player, weapon.range(), weapon.arcDegrees(), "UNARMED".equals(weaponId) ? 2 : 3);
+        Location castOrigin = player.getLocation().add(0, 1.1, 0);
+        Location endpoint = targets.isEmpty() ? null : skillEffectPoint(targets.getFirst());
+        if (basic != null) skillVfx.cast(basic.id(), castOrigin, weapon.range(), weapon.arcDegrees(), endpoint);
         for (LivingEntity target : targets) {
             double raw = 100.0 * weapon.attackCoefficients().get(stage);
             double breakDamage = weapon.breakDamage().get(Math.min(stage, weapon.breakDamage().size() - 1));
-            damageCombatEntity(player, target, raw, breakDamage, executionId + ":" + target.getUniqueId());
+            Location hit = skillEffectPoint(target);
+            double damage = damageCombatEntity(player, target, raw, breakDamage, executionId + ":" + target.getUniqueId());
+            if (damage > 0.0 && basic != null) skillVfx.impact(basic.id(), hit);
             applyWeaponStatus(player, target, weapon, stage, executionId);
         }
-        if (!targets.isEmpty()) player.getWorld().playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_STRONG, 0.6f, 1.15f);
         return !targets.isEmpty();
     }
 
@@ -1564,14 +1593,18 @@ public final class CombatService implements Listener {
         }
         if (!requireSkillReady(player, skill)) return false;
         double apCost = growth.skillApCost(player, skill.id(), skill.apCost());
+        Location castOrigin = player.getLocation().add(0, 1.1, 0);
         if ("TRIDENT_TOGGLE".equals(skill.effect())) {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-            boolean success = "HELD".equals(state.tridentState)
+            boolean throwing = "HELD".equals(state.tridentState);
+            Entity thrownTrident = throwing ? null : findEntity(state.tridentEntityUuid);
+            boolean success = throwing
                     ? throwTrident(player, apCost, skill.id())
                     : recallTrident(player, growth.skillApCost(player, skill.id(), Math.min(20.0, skill.apCost())), skill.id());
             if (success) {
                 startSkillCooldown(player, skill);
-                showSkillEffect(player, skill, List.of());
+                if (throwing) skillVfx.projectileLaunch(skill.id(), castOrigin);
+                else skillVfx.context(skill.id(), castOrigin, thrownTrident == null ? null : thrownTrident.getLocation());
             }
             return success;
         }
@@ -1579,7 +1612,7 @@ public final class CombatService implements Listener {
             if (!commitWeaponCost(player, weaponId, apCost, 2,
                     false, false, 2, false, 0, "SKILL:" + skill.id())) return false;
             startSkillCooldown(player, skill);
-            showSkillEffect(player, skill, List.of());
+            skillVfx.cast(skill.id(), castOrigin, 0, 0, null);
             ActionBarService.notice(player, Component.text("순간 장전 · 탄창 +2", NamedTextColor.AQUA), 30);
             return true;
         }
@@ -1590,15 +1623,23 @@ public final class CombatService implements Listener {
                 "CROSSBOW".equals(weaponId), conserveAmmo, 0, true, 1, "SKILL:" + skill.id())) return false;
         startSkillCooldown(player, skill);
         List<LivingEntity> targets = coneTargets(player, skill.range(), skill.arcDegrees(), skill.maxTargets());
+        Location endpoint = targets.isEmpty() ? null : skillEffectPoint(targets.getFirst());
+        boolean isGuardCut = SkillVfx.GUARD_CUT.equals(skill.id());
+        List<LivingEntity> slashHits = isGuardCut && swordSlashVfx != null ? new ArrayList<>() : null;
         String executionId = "skill:" + skill.id() + ":" + UUID.randomUUID();
         CounterWindow counter = counterWindows.get(player.getUniqueId());
-        boolean guardCounter = "ws.sword.guard_cut.v1".equals(skill.id()) && counter != null
+        boolean guardCounter = isGuardCut && counter != null
                 && counter.runId().equals(runs.current().orElseThrow().runId)
                 && runs.clockTick() <= counter.expiresAtTick();
         for (LivingEntity target : targets) {
+            Location hit = skillEffectPoint(target);
             double damage = damageCombatEntity(player, target,
                     100.0 * skill.damageCoefficient() * (guardCounter ? 1.20 : 1.0), skill.breakDamage(),
                     executionId + ":" + target.getUniqueId());
+            if (damage > 0.0) {
+                skillVfx.impact(skill.id(), hit);
+                if (slashHits != null) slashHits.add(target);
+            }
             if (guardCounter && damage > 0.0 && skill.breakDamage() > 0.0) {
                 recordInterruptMethod("COUNTER", target);
                 counterWindows.remove(player.getUniqueId());
@@ -1606,7 +1647,19 @@ public final class CombatService implements Listener {
             applySkillEffect(player, target, skill, executionId);
         }
         applyCasterSkillEffect(player, skill, targets);
-        showSkillEffect(player, skill, targets);
+        if ("ws.dagger.fading_feint.v1".equals(skill.id())) {
+            castOrigin.setYaw(castOrigin.getYaw() + 180);
+            castOrigin.setPitch(0);
+            endpoint = null;
+        }
+        double visualRange = "ws.staff.purifying_field.v1".equals(skill.id()) ? 5.0 : skill.range();
+        if (isGuardCut) {
+            Set<UUID> customViewers = slashHits == null ? Set.of()
+                    : swordSlashVfx.play(player, castOrigin, castOrigin.getDirection(), skill.range(), skill.arcDegrees(), slashHits);
+            skillVfx.guardCut(player, castOrigin, visualRange, skill.arcDegrees(), customViewers);
+        } else {
+            skillVfx.cast(skill.id(), castOrigin, visualRange, skill.arcDegrees(), endpoint);
+        }
         ActionBarService.notice(player, Component.text("W" + slot + " " + skill.name() + " / AP -" + Math.round(apCost), NamedTextColor.AQUA), 30);
         return true;
     }
@@ -1664,8 +1717,10 @@ public final class CombatService implements Listener {
         }
         markCombatAction(player);
         startSkillCooldown(player, skill);
+        Location castOrigin = player.getLocation().add(0, 1.1, 0);
+        Location endpoint = target == null ? null : skillEffectPoint(target);
         if (!apStimTransaction) executeCommonEffect(player, skill, target);
-        showSkillEffect(player, skill, target == null ? List.of() : List.of(target));
+        skillVfx.cast(skill.id(), castOrigin, skill.range(), skill.arcDegrees(), endpoint);
         ActionBarService.notice(player, Component.text("C" + slot + " " + skill.name()
                 + " / AP -" + Math.round(apCost), NamedTextColor.LIGHT_PURPLE), 35);
     }
@@ -4000,24 +4055,8 @@ public final class CombatService implements Listener {
         teleportRestricted(member, destination);
     }
 
-    private void showSkillEffect(Player player, PrototypeContent.SkillDefinition skill, List<LivingEntity> targets) {
-        Particle particle;
-        Sound sound;
-        try { particle = Particle.valueOf(skill.particle()); }
-        catch (IllegalArgumentException exception) { particle = Particle.CRIT; }
-        sound = Registry.SOUND_EVENT.get(NamespacedKey.minecraft(
-                skill.sound().toLowerCase(java.util.Locale.ROOT).replace('_', '.')));
-        if (sound == null) sound = Sound.ENTITY_PLAYER_ATTACK_STRONG;
-        Vector direction = player.getEyeLocation().getDirection().normalize();
-        for (int step = 1; step <= 6; step++) {
-            Location point = player.getEyeLocation().clone().add(direction.clone().multiply(skill.range() * step / 6.0));
-            player.getWorld().spawnParticle(particle, point, 4, 0.18, 0.18, 0.18, 0.01);
-        }
-        for (LivingEntity target : targets) {
-            target.getWorld().spawnParticle(particle, target.getLocation().add(0, target.getHeight() * 0.6, 0),
-                    18, 0.45, 0.5, 0.45, 0.03);
-        }
-        player.getWorld().playSound(player.getLocation(), sound, 0.85f, 1.1f);
+    private static Location skillEffectPoint(LivingEntity entity) {
+        return entity.getLocation().add(0, entity.getHeight() * 0.6, 0);
     }
 
     private static boolean usesArrowAmmo(String weaponId) {
