@@ -181,8 +181,8 @@ effectiveOutput = 40 + activeStakes×20 + min(playerChannels,2)×10 - activeJamm
 | `F50-TX-05` | 회차 `COMPLETED`, 통계 스냅샷 | `completionId:run` |
 | `F50-TX-06` | Story·결과 책 소비 이벤트 | `completionId:presentation` |
 
-- 01~05 중 실패하면 `RESOLVING`에서 다음 미완 단계부터 재개하고 성공 연출을 하지 않는다.
-- 06 실패는 완료를 롤백하지 않고 Story 조정기가 재생성한다.
+- 01~05 중 실패하면 `RESOLVING`에서 다음 미완 단계부터 재개한다. 05에서 저장한 `COMPLETED`와 완료 통계가 있어야 성공 연출·결과 책·다음 시즌 스냅샷을 열 수 있다.
+- 06 실패 시 저장된 `completionId`로 다시 처리한다. Story `EMPTY`도 완료 원장에서 같은 성공 사실과 결과 기록을 제공한다.
 - 완료 뒤 회차는 읽기 전용이며 Day·전투·아이템 변경 명령을 거부한다.
 
 ## 9. 중단·재시작

@@ -152,7 +152,8 @@ scene:
 | `ST5-FINAL-COMPLETE` | `FINAL_COMPLETION_STEP:F50-TX-05` | STORY_MAJOR, C30·첫 송신 | 텍스트 true/월드 false |
 | `ST5-EPILOGUE-FIRST-EMBER` | `RUN_STATE:COMPLETED` | 결과 책·타이틀·응답 헤더 3개 | true |
 
-- `ST5-FINAL-COMPLETE`는 `F50-TX-05` 성공 전 절대 실행하지 않는다.
+- `ST5-FINAL-COMPLETE`, 결과 책, 에필로그와 `seasonBridgeSnapshot`은 모두 `F50-TX-05`에서 저장한 `COMPLETED`와 `completionId`를 확인한다. `F50-TX-06` 재시도에서는 기존 완료 ID를 사용한다.
+- `EMPTY`나 Story 오류도 같은 완료 장부에서 성공 사실과 결과 기록을 읽는다. 본문·연출이 비어 있으면 시스템 완료 표시와 읽기 전용 결과 보관함을 제공한다.
 - 마지막 선택 버튼은 Story가 아니라 Final 상태 머신에 명령을 제출한다. Story 스킵은 확정을 대신하지 않는다.
 - 응답은 `CIVITAS-0`, `TIDE-12`, `MIRROR-NULL` 헤더만 저장하고 정체·선악·진위를 확정하지 않는다.
 
@@ -260,7 +261,7 @@ season-bridge-snapshot:
 - `T-STORY-005`: 재접속·Day 스킵·다시 보기에서 진행·보상 중복 없음
 - `T-STORY-006`: FULL/REDUCED의 사실·판정·대사·난이도 동일
 - `T-STORY-007`: `EMPTY`와 Story 오류에서 회차 정상 완주. 신규 1인과 팀 출발 후 1인 완주를 각각 검증하고 구조·증강 이력이 없으면 해당 기록을 생성하지 않음
-- `T-STORY-008`: `F50-TX-05` 전 성공 연출 없음, TX-06 실패 독립
+- `T-STORY-008`: `F50-TX-03/04` 이후 저장에 실패하면 성공 연출·결과 책·연결 스냅샷 비공개. `F50-TX-05` 재시도 성공 뒤 같은 완료 ID로 한 번 공개, TX-06과 EMPTY에서도 완료 결과 조회
 - `T-STORY-009`: seasonBridgeSnapshot 재생성·체크섬·전투력 미이관
 - `T-STORY-010`: 응답 헤더 3개가 미확정 상태로 보존
 
