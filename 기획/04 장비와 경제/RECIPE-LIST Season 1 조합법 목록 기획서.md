@@ -13,7 +13,7 @@
 
 ## 1. 전체 레지스트리
 
-기존 85개 ID는 출력 텍스트를 고정 ID로 바꾸고, 신규 231개를 추가한다.
+기존 85개 ID는 출력 텍스트를 고정 ID로 바꾸고, 신규 233개를 등록한다.
 
 ### 1.1 기존 85개
 
@@ -105,7 +105,7 @@
 | `WSRCP-W08` | `EQL-W08` | EQUIPMENT_FORGE | CRAFT-001 |
 | `WSRCP-W09` | `EQL-W09` | EQUIPMENT_FORGE | CRAFT-001 |
 
-### 1.2 신규 230개
+### 1.2 신규 233개
 
 | recipeId | outputId | 종류 | 입력·수치 정의 |
 |---|---|---|---|
@@ -114,7 +114,9 @@
 | `WSRCP-D50-S01` | `WSI-AMMO-PURIFY_ARROW_BUNDLE` | CRAFT | RECIPE-LIST-001 |
 | `WSRCP-D50-S02` | `WSI-AMMO-RESONANCE_BOLT_BUNDLE` | CRAFT | RECIPE-LIST-001 |
 | `WSRCP-D50-S03` | `WSI-AMMO-STABILIZER_DART_BUNDLE` | CRAFT | RECIPE-LIST-001 |
-| `WSRCP-D31-S01` | `WSI-CONS-REVIVAL_CORE` | CRAFT | RECIPE-LIST-001 |
+| `WSRCP-D08-CLINIC` | `WSI-FAC-S11-KIT` | FACILITY_KIT | RECIPE-LIST-001 §5, RESOURCE-DATA-D20-001 §5 |
+| `WSRCP-D21-REVIVAL` | `WSI-CONS-REVIVAL_CORE` | CRAFT | RECIPE-LIST-001 §5, RESOURCE-DATA-D50-001 §3.1 |
+| `WSRCP-D31-S01` | `WSI-CONS-REVIVAL_CORE` | CRAFT | RECIPE-LIST-001 §5, RESOURCE-DATA-D50-001 §3.1 |
 | `WSRCP-F08` | `WSI-PORTABLE-SAMPLE_EXTRACTOR` | FACILITY_KIT | RECIPE-LIST-001 |
 | `WSRCP-F09` | `WSI-PORTABLE-PURIFIER` | FACILITY_KIT | RECIPE-LIST-001 |
 | `WSRCP-F10` | `WSI-PORTABLE-RESCUE_BEACON` | FACILITY_KIT | RECIPE-LIST-001 |
@@ -403,20 +405,26 @@ OPEN → PLACE/REMOVE → MATCHED → CONFIRM
 | `WSRCP-D50-S01` | `WSI-AMMO-ARROW_BUNDLE×1, WSR-PURIFY_CATALYST×1, WSR-REFINED_MUTATION×1` | 8 | Day23, FAC-S05 |
 | `WSRCP-D50-S02` | `WSI-AMMO-PIERCING_BOLT_BUNDLE×1, WSR-RESONANCE_COIL×1, WSR-PATTERN_RESIDUE×1` | 8 | Day33, FAC-S05 |
 | `WSRCP-D50-S03` | `WSI-AMMO-ARROW_BUNDLE×1, WSR-POWER_MATRIX×1, WSR-STERILE_GEL×2` | 4 | Day41, FAC-S05 Lv4 |
-| `WSRCP-D31-S01` | `slot0 WSR-PURIFY_CATALYST×1; slot2 WSR-PURIFY_CATALYST×1; slot3 WSR-BIO_MEDIUM×1; slot4 WSR-INTERRUPT_CORE×1; slot5 WSR-BIO_MEDIUM×1; slot7 WSR-NEURAL_CIRCUIT×1; 나머지 EMPTY` | 1 | Day33, `RS-D33-INTERRUPT`, FAC-S11 Lv4, 60초 |
+| `WSRCP-D08-CLINIC` | `slot0 WSR-WOOD×12; slot2 WSR-STONE×8; slot4 WSR-IRON×12; slot6 WSR-REINFORCED_CLOTH×6; slot8 WSR-MAGIC_CRYSTAL×2; 나머지 EMPTY` | 1 | Day 8+, C06 완료, 활성 `FAC-C01` |
+| `WSRCP-D21-REVIVAL` | `slot0 WSR-PURIFY_CATALYST×2; slot2 WSR-PURIFY_CATALYST×2; slot3 WSR-BIO_MEDIUM×2; slot4 WSR-STATUS_PLATE×1; slot5 WSR-BIO_MEDIUM×2; slot7 WSR-NEURAL_CIRCUIT×3; 나머지 EMPTY` | 1 | Day 21~30, C16 완료, `WSP-REBUILD-PART-B`, 안전한 활성 `FAC-S11` Lv1+, 60초 |
+| `WSRCP-D31-S01` | `slot0 WSR-PURIFY_CATALYST×1; slot2 WSR-PURIFY_CATALYST×1; slot3 WSR-BIO_MEDIUM×1; slot4 WSR-HARD_AGGREGATE×1; slot5 WSR-BIO_MEDIUM×1; slot7 WSR-NEURAL_CIRCUIT×1; 나머지 EMPTY` | 1 | Day 31+, C16 완료, `WSP-REBUILD-PART-B`, 안전한 활성 `FAC-S11` Lv1+, 60초 |
 | `WSRCP-F08` | `WSR-PRECISION_PART×1, WSR-REINFORCED_CLOTH×1, WSR-IRON×1` | 1 | C04, FAC-P01/C01 |
-| `WSRCP-F09` | `WSR-CRUDE_PURIFY_CATALYST×2, WSR-MAGIC_CRYSTAL×1, WSR-COPPER_COIL×2, WSR-METAL_PLATE×2` | 1 | C05, FAC-C01 |
+| `WSRCP-F09` | `WSR-CRUDE_PURIFY_CATALYST×2, WSR-MAGIC_CRYSTAL×1, WSR-COPPER_COIL×2, WSR-METAL_PLATE×2` | 1 | Day 5+, C05, 활성 FAC-C01. 결정 획득은 Day 6+ |
 | `WSRCP-F10` | `WSR-METAL_PLATE×2, WSR-REDSTONE×2, WSR-SIGNAL_LENS×1` | 1 | C06, FAC-C01 |
 | `WSRCP-F11` | `minecraft:book×1, WSR-COPPER_COIL×1, WSR-REDSTONE×2` | 1 | FAC-S16 최초 설치 뒤 |
 | `WSRCP-F12` | `WSR-WOOD×2, WSR-REINFORCED_CLOTH×2` | 1 | C02, FAC-P01 |
 | `WSRCP-F13` | `WSR-METAL_PLATE×2, WSR-COPPER_COIL×1` | 1 | C03, FAC-C01 |
 | `WSRCP-F14` | `WSR-METAL_PLATE×3, WSR-HARDWOOD_PART×2` | 4 | C03, FAC-C01 |
 
-`WSRCP-D31-S01`은 선택형 고비용 소모품이므로 `progressionReservePolicy=PROGRESSION_RESERVE_DAY40_FINAL`을 가진다. 서버는 제작 예약 직전에 현재 가용량+아직 수령 가능한 보장 공급-기존 예약을 계산하고, 코어 입력을 뺀 뒤에도 Day40 호출과 Final 최소 재건 입력의 ID별 필요량이 모두 0 이상일 때만 시작한다. 실패는 `BLOCKED_PROGRESSION_RESERVE`와 부족 ID·수량을 반환하며 재료를 예약하지 않는다.
+두 코어 제작식은 같은 `WSI-CONS-REVIVAL_CORE`를 만들고 각각 다른 고정 배열과 Day 범위를 검사한다. `WSP-REBUILD-PART-B`는 Day 20 보스 완료 증명으로 검사하며, 재료 칸과 소비 목록에서 제외한다. 안전한 활성 치료소의 판정과 완전 사망자에게 사용하는 의식은 `DEATH-003` §12를 따른다.
+
+두 식 모두 `progressionReservePolicy=PROGRESSION_RESERVE_DAY40_FINAL`을 가진다. 제작 예약 직전에 현재 가용량과 아직 수령 가능한 보장 공급을 합산하고 기존 예약·제작 입력·남은 Day 40 호출 및 Final 최소 재건의 ID별 필요량을 뺀다. 전 품목이 0 이상인 경우에만 작업을 시작한다. 실패는 `BLOCKED_PROGRESSION_RESERVE`와 부족 ID·수량을 반환하며 재료를 예약하지 않는다.
 
 ## 6. 시설 키트 입력
 
 - `WSRCP-FAC-S01~S20`과 `WSRCP-FAC-D01~D04`는 대상 시설의 `FACILITY-DATA-D50-001` Lv1 비용 프로필을 사용한다.
+- `WSRCP-FAC-S13`은 Day 15+와 C15, `WSRCP-FAC-S14`는 Day 15+와 C17을 각각 제작·배치에서 확인한다.
+- 치료소 조기 식 `WSRCP-D08-CLINIC`은 §5의 고정 배열을 사용한다. 일반 식 `WSRCP-D20-F03`은 Day 15부터 C11과 기존 조합 비용을 적용한다. 두 식의 키트는 같은 Lv1 `FAC-S11`을 배치하며, 조기 설치 권한은 조기 식의 커밋 기록에서 확인한다. [RESOURCE-DATA-D20 §5](<../05 세계와 생존/RESOURCE-DATA Day 11-20 자원·제작 목록 기획서.md>)
 - `FACILITY_FRAME`의 0/2/4/6/8번 칸은 각각 건설/생존/금속/신호/전문 가치다.
 - 가치 입력은 아래 태그의 실제 아이템을 선택해 합계를 채운다. 시설 키트 제작 뒤 설치 비용을 다시 받지 않는다.
 
@@ -451,7 +459,9 @@ RC 전문 재료는 곡괭이 CALIBRATED_LENS, 도끼 RESONANCE_COIL×2, 삽 PUR
 - D10/D20/D30/D40 최초 보상 1개는 reward로 생성한다. 같은 템플릿의 추가 제작만 해당 장비 recipe를 사용하며 보스 잔류물과 완료 증명을 검사한다.
 - 결과 장비는 기반 instance의 강화, 내구 비율, 귀속, 허용 재련 옵션과 원본 UUID 계보를 원자적으로 계승한다.
 
-`WSRCP-R06`은 FAC-R01~R05가 모두 READY/CALIBRATED이고 최종 신호 키가 존재할 때만 시작한다. R01~R05와 WSP 부품은 소비하지 않고 네트워크 결합을 기록하며, 키는 Day 50 Final Stage 1 오브젝트 생성 성공 때 별도 소비한다.
+`WSRCP-FINAL-KEY`는 Day 49부터 C29와 `RS-D49-CALIBRATION`을 완료한 뒤 `FAC-R01@READY`에서 180초 동안 제작한다. 입력·출력은 `RESOURCE-DATA-D50-001` §3을 따른다.
+
+`WSRCP-R06`은 Day 49부터 C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개와 유효한 최종 신호 키 보유를 확인한 뒤 시작한다. 키·R01~R05·WSP 부품은 소비하지 않고 네트워크 결합을 기록한다. Day 49의 조립 결과는 `READY_LOCKED`이며 키는 Day 50 이후 Final Stage 1 오브젝트 생성 성공을 커밋할 때 한 번 소비한다.
 
 | 프로필 | 금속 | 신호 | 전문 | 기반 |
 |---|---:|---:|---:|---|
@@ -467,6 +477,8 @@ RC 전문 재료는 곡괭이 CALIBRATED_LENS, 도끼 RESONANCE_COIL×2, 삽 PUR
 
 - 아이템 발견과 recipe 실행 권한은 별도다.
 - outputId를 최초 획득하면 그 아이템의 현재 리비전 recipe 3×3 위치, 정확 수량, 시설, 처리시간, 입력 원천과 결과 귀속을 도감에서 공개한다.
+- `RAW-NORMALIZATION-001` §5의 첫 곡괭이·무기는 Craft 해금 직후 현재 목표에서 배열을 열 수 있다. 이후 보스 호출품·필수 재건품은 해당 제작식의 발견과 Day 선행이 열릴 때 같은 읽기 화면을 제공한다. 준비 안내와 연결하되 미획득 도감의 해금 상태에는 영향을 주지 않는다.
+- 배열 안내는 회차에 고정된 recipe ID의 실제 3×3 칸·빈 칸, 칸별 재료·수량, 작업대 또는 휴대 대안과 별도 진행 조건을 표시한다. 안내에서 자원을 옮기거나 제출하지 않는다. 제작은 Craft 또는 해당 시설에서 수동으로 한다.
 - 연구·Day·시설·보스 선택 조건이 남아 있으면 recipe는 열람만 가능하고 실행 버튼에 잠금 이유를 표시한다.
 - 보스 후보는 선택해 완제품을 받은 템플릿만 최초 획득으로 처리한다. 선택하지 않은 후보는 이름 노출만으로 도감·조합 배열을 해금하지 않는다.
 - 시설 파괴는 이미 배운 recipe를 지우지 않지만 해당 시설이 없으면 작업 시작을 막는다.
@@ -480,13 +492,14 @@ RC 전문 재료는 곡괭이 CALIBRATED_LENS, 도끼 RESONANCE_COIL×2, 삽 PUR
 
 ## 11. 정적 검증
 
-- recipeId 316개 고유, outputId 고아 0
+- recipeId 318개 고유, outputId 고아 0
 - 기존 텍스트 output 0, 금지된 무자격 재료 별칭 0
 - 장비 198개 중 16개 기존 recipe + 182개 신규 recipe 정확히 1개
 - 상위 도구 16개 recipe 정확히 1개
 - WSI craftable 62개는 recipe 또는 의도된 alternate recipe 보유
-- `WSRCP-D31-S01`은 정확 6개 소비 슬롯·3개 EMPTY와 `RS-D33/FAC-S11 Lv4/minimumDay=33`을 모두 요구
-- `WSRCP-D31-S01` 선택 제작 뒤 Day40 호출·Final 최소 재건 ID별 진행 예비 음수 0
+- `WSRCP-D08-CLINIC`은 Day 8부터 C06·활성 FAC-C01·5개 소비 슬롯·4개 EMPTY를 확인한다. `WSRCP-D20-F03`은 Day 15부터 C11·기존 재료를 확인한다. 두 식과 배치가 같은 치료소 Lv1에 연결된다.
+- 코어 두 식은 각각 6개 소비 슬롯·3개 EMPTY, Day 21~30/Day 31+ 경계, C16, 부품 B 증명, 안전한 활성 FAC-S11 Lv1+를 요구한다.
+- 각 코어 선택 제작 뒤 Day 40 호출·Final 최소 재건의 ID별 진행 예비 음수 0
 - Craft 해금 전 production transaction 0
 - FAC-S16 전 다른 플레이어·공용 원장 무단 소비 0
 - grid 불일치·취소·서버 종료·출력 가득 참에서 복제·손실 0
@@ -497,6 +510,6 @@ RC 전문 재료는 곡괭이 CALIBRATED_LENS, 도끼 RESONANCE_COIL×2, 삽 PUR
 | 범주 | 수량 |
 |---|---:|
 | 기존 정규화 | 85 |
-| 신규 비장비·시설·상위 도구 | 49 |
+| 신규 비장비·시설·상위 도구 | 51 |
 | 신규 장비 | 182 |
-| 전체 | 316 |
+| 전체 | 318 |

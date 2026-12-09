@@ -91,15 +91,17 @@
 
 ## 4. 보스 테이블 4종
 
-| ID | source | 고정 결과 | 선택 결과 | 수량 결과 |
-|---|---|---|---|---|
-| `LOOT-BOSS-D10` | BOSS-D10 | WSP-BOSS-D10-CORE, WSP-REBUILD-PART-A | EQL-D10 후보 3→1, PAUG 1회차 | WSR-RESONANT_RESIDUE 6/7/8 |
-| `LOOT-BOSS-D20` | BOSS-D20 | WSP-REBUILD-PART-B | EQD20-LG 후보 3→1, PAUG 2회차 | WSR-NEURAL_RESIDUE 8/10/12 |
-| `LOOT-BOSS-D30` | BOSS-D30 | WSP-REBUILD-PART-C | EQD50-B30 후보 3→1, PAUG 3회차 | WSR-REFINED_MUTATION 8/10/12, WSR-PURIFY_MEDIUM 6/8/10 |
-| `LOOT-BOSS-D40` | BOSS-D40 | WSP-REBUILD-PART-D | EQD50-B40 후보 3→1, PAUG 4회차 | WSR-PATTERN_RESIDUE 10/13/16, WSR-HIGH_DENSITY_ALLOY 7/9/11 |
+| ID | source | 고정 결과 | 선택 결과 | 일반 수량 결과 | 고정 공용 수량 |
+|---|---|---|---|---|---|
+| `LOOT-BOSS-D10` | BOSS-D10 | WSP-BOSS-D10-CORE, WSP-REBUILD-PART-A | EQL-D10 유효 후보 1~3개 중 1개, PAUG 1회차 | WSR-RESONANT_RESIDUE 6/7/8 | `WSR-MEMORY_CRYSTAL×1` |
+| `LOOT-BOSS-D20` | BOSS-D20 | WSP-REBUILD-PART-B | EQD20-LG 유효 후보 1~3개 중 1개, PAUG 2회차 | WSR-NEURAL_RESIDUE 8/10/12 | `WSR-MEMORY_CRYSTAL×1` |
+| `LOOT-BOSS-D30` | BOSS-D30 | WSP-REBUILD-PART-C | EQD50-B30 유효 후보 1~3개 중 1개, PAUG 3회차 | WSR-REFINED_MUTATION 8/10/12, WSR-PURIFY_MEDIUM 6/8/10 | `WSR-MEMORY_CRYSTAL×1` |
+| `LOOT-BOSS-D40` | BOSS-D40 | WSP-REBUILD-PART-D | EQD50-B40 유효 후보 1~3개 중 1개, PAUG 4회차 | WSR-PATTERN_RESIDUE 10/13/16, WSR-HIGH_DENSITY_ALLOY 7/9/11 | `WSR-MEMORY_CRYSTAL×1` |
 
+- 고유 장비에 유효 후보가 없으면 `REWARD-001` §14.1에 따라 장비 선택만 대기한다. 보상 원장의 고정 진행·재료와 PAUG 정산은 별도로 진행한다.
 - 수량은 2/3/4인 순서이며 1인 잔존은 회차 시작 등록 인원의 고정 수량을 사용한다.
 - 고정 결과는 최초 완료 한 번만 기록한다. 재전투·복구·재시작으로 재건 부품·파티 증강·최초 장비 수량을 늘리지 않는다.
+- 기억의 결정은 회차당 각 보스의 최초 처치 공용 정산에서 파티 보상 대기함에 1개를 기록한다. FAC-S16 전에도 이 대기함에서 유료 재분배에 쓴다. 획득·차감과 배율 예외는 [REWARD-001 §11.6](<REWARD 통합 보상 시스템 상세 기획서.md>)을 따른다.
 - 후보 선택 transaction과 보스 완료 transaction을 분리하되 완료 ID를 부모로 묶는다. 결과 inbox가 남아 있어도 보스를 다시 생성하지 않는다.
 
 ## 5. 자원 노드 6종
@@ -145,7 +147,7 @@
 
 - loot table 62개 고유, entity source·entry item/resource 참조 고아 0
 - 전투 묶음 중복 roll·claim 0, 막타 독점 0
-- FAC-S16 전 공용 수량 자동 입금 0
+- FAC-S16 전 공용 물류고 자동 입금 0, 기억의 결정은 보스별 파티 보상 대기함에만 1개씩 기록
 - 전문·고유·보스·재건·Final 보너스 증식 0
 - 소환체·핵·Final 보조·훈련체 보상 0
 - 장비 후보 Day/희귀도/iLv/발견 상한 초과 0

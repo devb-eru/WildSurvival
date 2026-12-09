@@ -6,7 +6,7 @@
 |---|---|
 | 문서 ID | `AUGMENT-EFFECT-LIST-001` |
 | 상태 | `DATA_LOCKED` |
-| 적용 범위 | 개인 증강 50개·파티 증강 16개의 고유 effect opcode, 명시 trigger와 상태 범위 |
+| 적용 범위 | 개인 증강 50개·공통 파티 증강 16개·신규 1인 전용 4개의 고유 effect opcode, 명시 trigger와 상태 범위 |
 | 상위 기준 | `AUG-LIST-001`, `AUG-LIST-002`, `PARTY-SYNERGY-001` |
 | 데이터 리비전 | `augment-effect-s1-r2` |
 | 최종 수정일 | 2026-08-24 |
@@ -84,12 +84,12 @@
 | `AUG-P-013` | `HIGH_AP_HIT_REDUCE_OTHER_COOLDOWNS` | `SKILL_HIT_COMMITTED`, `COOLDOWN_COMMITTING` | `PLAYER_CAST` |
 | `AUG-P-014` | `OTHER_RESCUE_START_DAMAGE_REDUCE_AND_AP_ZERO` | `RESCUE_STARTED`, `RESCUE_COMPLETED`, `DAMAGE_TAKEN_QUERY` | `PLAYER_RESCUE` |
 
-## 5. 파티 증강 16개
+## 5. 파티 증강 20개
 
 | ID | effectOpcode | triggerIds | stateScope |
 |---|---|---|---|
 | `PAUG-001` | `FORMATION_MOBILITY_AND_DODGE_COST` | `PARTY_FORMATION_CHANGED`, `MOVEMENT_QUERY`, `DODGE_COST_QUERY` | `PARTY_PLAYER` |
-| `PAUG-002` | `ALTERNATING_GUARD_PARTY_DAMAGE_WINDOW` | `GUARD_RESOLVED`, `PARRY_RESOLVED`, `COMBAT_HIT_QUERY` | `PARTY_PLAYER` |
+| `PAUG-002` | `ALTERNATING_GUARD_PARTY_DAMAGE_WINDOW` | `GUARD_RESOLVED`, `PARRY_RESOLVED`, `COMBAT_HIT_QUERY`, `COMBAT_HIT_COMMITTED` | `PARTY_PLAYER` |
 | `PAUG-003` | `MULTI_CONTRIBUTOR_TARGET_BREAK_WINDOW` | `COMBAT_HIT_COMMITTED` | `PARTY_TARGET` |
 | `PAUG-004` | `RESCUE_COMPLETE_PARTY_RECOVERY` | `RESCUE_COMPLETED` | `PARTY_RESCUE` |
 | `PAUG-005` | `MULTI_CATEGORY_COMMON_RESOURCE_BONUS` | `DAY_RESOURCE_SETTLEMENT_COMMITTING` | `PARTY_DAY` |
@@ -98,12 +98,16 @@
 | `PAUG-008` | `PURIFY_HIGHEST_CORRUPTION_MEMBER` | `PLAYER_PURIFY_COMMITTED` | `PARTY` |
 | `PAUG-009` | `AMMO_CRAFT_OUTPUT_AND_COST_MODIFIERS` | `CRAFT_OUTPUT_QUERY`, `CRAFT_COST_QUERY` | `PARTY_CRAFT_TX` |
 | `PAUG-010` | `LOW_AP_MEMBER_OTHER_REGEN` | `PARTY_AP_STATE_CHANGED`, `AP_REGEN_QUERY` | `PARTY` |
-| `PAUG-011` | `PATTERN_RESPONSE_HANDOFF_REDUCTION` | `PATTERN_RESPONSE_COMMITTED`, `PATTERN_DAMAGE_QUERY` | `PARTY_PATTERN` |
+| `PAUG-011` | `PATTERN_RESPONSE_HANDOFF_REDUCTION` | `PATTERN_RESPONSE_COMMITTED`, `PATTERN_DAMAGE_QUERY`, `DAMAGE_TAKEN_COMMITTED` | `PARTY_PATTERN` |
 | `PAUG-012` | `LAST_MAJOR_ENEMY_BREAK_AND_CORRUPTION_REDUCE` | `ENCOUNTER_MAJOR_COUNT_CHANGED`, `BREAK_MAX_QUERY`, `CORRUPTION_GAIN_QUERY` | `PARTY_ENCOUNTER` |
 | `PAUG-013` | `FIRST_BOSS_EQUIPMENT_COMMON_COST_DISCOUNT` | `CRAFT_COST_QUERY`, `CRAFT_COMMITTED` | `PARTY_TEMPLATE` |
 | `PAUG-014` | `CONTRIBUTION_RECONSTRUCTION_SPEED` | `CONTRIBUTION_CATEGORY_COMMITTED`, `FACILITY_WORK_SPEED_QUERY` | `PARTY_DAY` |
 | `PAUG-015` | `HALF_SURVIVORS_MAX_HP_AND_AP_REGEN` | `LIFE_STATE_CHANGED`, `MAX_HP_QUERY`, `AP_REGEN_QUERY` | `PARTY` |
-| `PAUG-016` | `SPLIT_FRONT_PARTY_DAMAGE` | `PARTY_FORMATION_CHANGED`, `DAMAGE_OUTPUT_QUERY` | `PARTY_ENCOUNTER` |
+| `PAUG-016` | `SPLIT_FRONT_PARTY_DAMAGE` | `PARTY_FORMATION_CHANGED`, `COMBAT_HIT_COMMITTED`, `DAMAGE_OUTPUT_QUERY` | `PARTY_ENCOUNTER` |
+| `PAUG-017` | `SOLO_FIRST_ACTOR_BREAK_AP_RESTORE` | `BREAK_SUCCESS_COMMITTED` | `PLAYER_ENCOUNTER` |
+| `PAUG-018` | `SOLO_DIRECT_PATTERN_INTERRUPT_HEAL` | `PATTERN_RESPONSE_COMMITTED` | `PLAYER` |
+| `PAUG-019` | `SOLO_FIELD_REPAIR_KIT_WORK_DURATION` | `FACILITY_WORK_SPEED_QUERY` | `PLAYER_CRAFT_TX` |
+| `PAUG-020` | `SOLO_DODGE_NEXT_PAID_BASIC_AP_DISCOUNT` | `PRECISION_DODGE_COMMITTED`, `BASIC_ATTACK_COST_QUERY`, `BASIC_ATTACK_RESOLVED` | `PLAYER` |
 
 ## 6. 합계·검증
 
@@ -112,12 +116,13 @@
 | SILVER | 18 | 18 | 18 | 18 |
 | GOLD | 18 | 18 | 18 | 18 |
 | PRISM | 14 | 14 | 14 | 14 |
-| PARTY | 16 | 16 | 16 | 16 |
-| 전체 | 66 | 66 | 66 | 66 |
+| 공통 PARTY | 16 | 16 | 16 | 16 |
+| 신규 1인 전용 PARTY | 4 | 4 | 4 | 4 |
+| 전체 기획 정의 | 70 | 70 | 70 | 70 |
 
-L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그` 0을 검사한다. L1은 ID별 정상 발동·무효 조건·ICD·상한을 검사하고, L2는 같은 root event의 재귀 발동·보상 생성·재접속 ICD 초기화를 0으로 증명한다. 66개 중 하나라도 범용 태그 디스패치나 설명문 출력만 남으면 증강 도메인을 `VERIFIED`로 승격하지 않는다.
+L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그` 0을 검사한다. L1은 ID별 정상 발동·무효 조건·ICD·상한을 검사하고, L2는 같은 root event의 재귀 발동·보상 생성·재접속 ICD 초기화를 0으로 증명한다. 공통과 신규 1인 설계의 발행·실행 검증은 별도다. 한 ID라도 범용 태그 디스패치나 설명문 출력만 남으면 해당 리비전의 증강 도메인을 `VERIFIED`로 승격하지 않는다.
 
-## 7. 명시 효과 파라미터 66행
+## 7. 명시 효과 파라미터
 
 아래 `parameterPayload`와 `limitFallback`은 opcode가 읽는 유일한 수치 입력이다. 시간은 tick, 거리는 block, 비율은 소수다. 상태 저장 키는 §2~5의 `stateScope + sourceAugmentId + run/player/party/target/cast/action instance` 조합이며 설명문에서 숫자를 추출하지 않는다.
 
@@ -186,14 +191,14 @@ L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그
 | `AUG-P-013` | `skillApThreshold=50; otherCooldownReduceTicks=20; skillApFlat=15` | `icdTicks=160; selfCooldownExcluded=true` |
 | `AUG-P-014` | `rescuerAndTargetDamageTakenMultiplier=0.50; completionSelfAp=0` | `icdTicks=900; selfRescueExcluded=true` |
 
-### 7.4 PARTY 16행
+### 7.4 공통 PARTY 16행
 
 | ID | parameterPayload | limitFallback |
 |---|---|---|
 | `PAUG-001` | `nearbyRange=12; membersRequired=2; moveMultiplier=1.06; dodgeApFlat=-3; soloMoveMultiplier=1.03` | `downedAndDeadExcluded=true` |
 | `PAUG-002` | `handoffWindowTicks=60; otherPlayerDamageMultiplier=1.10` | `targetIcdTicks=80; samePlayer=false` |
 | `PAUG-003` | `contributorsRequired=2; contributionWindowTicks=80; breakTakenMultiplier=1.12; bossMultiplier=1.08; durationTicks=100` | `targetIcdTicks=160` |
-| `PAUG-004` | `allSurvivorAp=10; rescuerHealMaxHp=0.08; targetHealMaxHp=0.08` | `perRescueMax=1` |
+| `PAUG-004` | `allSurvivorAp=10; rescuerHealMaxHp=0.08; targetHealMaxHp=0.08` | `perRescueMax=1; actualTeammateRescueOnly=true; soloRegisteredAllowed=false` |
 | `PAUG-005` | `distinctContributorCategories=2; commonResourceOutputMultiplier=1.10` | `bossUniqueProfessionalReconstructionExcluded=true` |
 | `PAUG-006` | `distinctWeakStatusCategories=3; statusDamageMultiplier=1.15; durationTicks=100` | `targetIcdTicks=200; hardCcExcluded=true` |
 | `PAUG-007` | `trackingMoveDamageTakenMultiplier=0.94; facilitySiegeDamageTakenMultiplier=0.90` | `modeExclusive=true` |
@@ -204,12 +209,55 @@ L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그
 | `PAUG-012` | `lastMajorEnemyBreakMaxMultiplier=0.90; remainingCorruptionGainMultiplier=0.80` | `normalAssaultOnly=true` |
 | `PAUG-013` | `firstBossEquipmentCommonCostMultiplier=0.85` | `perTemplateMax=1; specialAndBossMaterialExcluded=true` |
 | `PAUG-014` | `distinctContributionCategories=3; reconstructionSpeedMultiplier=1.12; soloMultiplier=1.04` | `minimumDay=41` |
-| `PAUG-015` | `survivorRatioThreshold=0.50; maxHpMultiplier=1.10; apRegenMultiplier=1.10` | `rewardMultiplier=1.0; reversibleAtSafeRecount=true` |
+| `PAUG-015` | `minimumRegisteredSize=2; survivorRatioThreshold=0.50; maxHpMultiplier=1.10; apRegenMultiplier=1.10` | `thresholdCheck=2*survivableSize<=registeredSize; rewardMultiplier=1.0; reversibleAtSafeRecount=true; soloRegisteredAllowed=false` |
 | `PAUG-016` | `minimumSeparation=10; outgoingDamageMultiplier=1.06` | `bothInCombat=true; maxMultiplier=1.06; forcedSplitPatternDisabled=true` |
+
+신규 1인 분기는 `registeredSize == 1`과 유효한 수혜자를 확인한 뒤 실행한다. 다인 시작 회차에서 잔존 인원이 1명이면 기존 선택과 다인 잔존 파라미터를 계속 사용한다. `PAUG-004`는 실제 동료 구조 완료만 구독한다.
+
+| 공유 ID | 신규 1인 parameterPayload | 1인 실행 조건 |
+|---|---|---|
+| `PAUG-001` | `soloRegisteredMoveMultiplier=1.04; soloRegisteredDodgeApFlat=-2` | 본인 이동과 유효 회피 비용만. COMBAT 회피 비용 하한 적용 |
+| `PAUG-002` | `soloRegisteredDamageMultiplier=1.06; windowTicks=60; targetIcdTicks=80` | 본인 방어·패링 성공 후 다음 실제 공격 커밋에 1회 사용. 비용·피해 조회만으로 소비하지 않음 |
+| `PAUG-003` | `soloActionTags=2; contributionWindowTicks=80; soloRegisteredBreakTakenMultiplier=1.07; soloRegisteredBossMultiplier=1.05; durationTicks=100; targetIcdTicks=160` | 단일 실제 적, 본인의 서로 다른 `actionTag` 적중 |
+| `PAUG-005` | `soloContributionCategories=2; soloRegisteredCommonResourceOutputMultiplier=1.06` | 그 Day 본인의 유효 공용 기여. 일반 재료 및 기존 정산 상한만 적용 |
+| `PAUG-006` | `soloDistinctWeakStatusCategories=2; soloRegisteredStatusDamageMultiplier=1.09; durationTicks=100; targetIcdTicks=200` | 같은 실제 적에 본인이 적용한 약화. 강한 CC·파생 상태 제외 |
+| `PAUG-007` | `trackingMoveDamageTakenMultiplier=0.94; facilitySiegeDamageTakenMultiplier=0.90` | 기존 압박 모드 조건 유지 |
+| `PAUG-008` | `soloRegisteredExtraCorruptionDelta=-0.6; icdTicks=160` | 본인 정화로 실제 오염이 감소한 확정 사건만, 추가분은 기존 정화 상한 적용 |
+| `PAUG-009` | `normalAmmoOutputMultiplier=1.20; specialAmmoCostMultiplier=0.90` | 기존 제작 조건 및 고유·보스 탄약 제외 유지 |
+| `PAUG-010` | `lowApThreshold=0.20; soloRegisteredRegenPerSecond=1.2; soloRegenEndThreshold=0.40` | 본인 AP 20% 미만에서 시작, 40% 도달 종료. 중첩 없음 |
+| `PAUG-011` | `soloRegisteredSamePatternDamageTakenMultiplier=0.93; expiryTicks=600; patternIcdTicks=160; nextHitMax=1` | 자기 대응 성공 뒤 같은 전투의 같은 `patternId`에 맞는 다음 유효 피해 커밋에 1회. 피해 조회만으로 소비하지 않음 |
+| `PAUG-012` | `lastMajorEnemyBreakMaxMultiplier=0.90; remainingCorruptionGainMultiplier=0.80` | 일반 공세 잔존 상태 유지 |
+| `PAUG-013` | `firstBossEquipmentCommonCostMultiplier=0.85; perTemplateMax=1` | 기존 템플릿·재료·거래 조건 유지 |
+| `PAUG-014` | `soloDistinctContributionCategories=3; soloRegisteredReconstructionSpeedMultiplier=1.07; minimumDay=41` | 자신이 남긴 실제 기여 3범주, 작업 시작에서 확정 |
+| `PAUG-016` | `soloMajorTargetCount=2; hitWindowTicks=80; soloRegisteredOutgoingDamageMultiplier=1.04; durationTicks=80; icdTicks=160` | 자신의 적중이 서로 다른 주요 실제 적 두 체에서 커밋. 강제 분산 패턴 제외 |
+
+`PAUG-004`와 `PAUG-015`는 신규 1인 실행 프로필을 두지 않는다. 다인 잔존 폴백의 별도 입력은 다음과 같다. `PAUG-001`은 §7.4의 `soloMoveMultiplier`, `PAUG-007`·`009`·`012`·`013`은 기본 입력, `PAUG-014`는 §7.4의 `soloMultiplier`를 사용한다. `PAUG-004`의 실제 구조와 `PAUG-015`의 등록 명단 조건도 팀 선택의 일부다.
+
+| ID | `registeredSize >= 2`의 기존 잔존 파라미터 |
+|---|---|
+| `PAUG-002` | `remnantDamageMultiplier=1.04; windowTicks=80; perTriggerMax=1` |
+| `PAUG-003` | `remnantActionTags=2; remnantBreakTakenMultiplier=1.05; remnantBossMultiplier=1.04; targetIcdTicks=200` |
+| `PAUG-005` | `remnantDistinctContributionCategories=2; remnantCommonResourceOutputMultiplier=1.05` |
+| `PAUG-006` | `remnantDistinctWeakStatusCategories=3; remnantStatusDamageMultiplier=1.07; durationTicks=100; targetIcdTicks=240` |
+| `PAUG-008` | `remnantExtraCorruptionDelta=-0.5; icdTicks=200` |
+| `PAUG-010` | `remnantRegenPerSecond=1; lowApThreshold=0.20; remnantRegenEndThreshold=0.40` |
+| `PAUG-011` | `remnantSamePatternDamageTakenMultiplier=0.95; expiryTicks=80; nextHitMax=1` |
+| `PAUG-016` | `remnantMajorTargetCount=2; hitWindowTicks=80; remnantOutgoingDamageMultiplier=1.03; durationTicks=80; icdTicks=160` |
+
+### 7.5 신규 1인 전용 4행
+
+| ID | parameterPayload | limitFallback |
+|---|---|---|
+| `PAUG-017` | `registeredSizeRequired=1; selfAp=6; perEncounterMax=1` | `rootBreakActorSelf=true; forcedOrDerivedBreakExcluded=true; directApHardCap=true` |
+| `PAUG-018` | `registeredSizeRequired=1; selfHealMaxHp=0.05; icdTicks=900` | `actualInterruptRequired=true; actorSelf=true; breakAndDerivedInterruptExcluded=true; normalHealHardCap=true` |
+| `PAUG-019` | `registeredSizeRequired=1; recipeId=WSRCP-S02; facilityId=FAC-P01; workDurationMultiplier=0.90` | `timedWorkOnly=true; lockOnStart=true; roundUpTicks=true; perWorkMax=1; resumeSameDuration=true` |
+| `PAUG-020` | `registeredSizeRequired=1; basicAttackApFlat=-2; finalCostMin=1; expiryTicks=80; icdTicks=200` | `precisionDodgeRequired=true; allowedPaidBasicAttackOnly=true; consumeOnCostCommit=true; icdStartsOnConsume=true; sharedCostFloor=true; stacksMax=1` |
+
+`BASIC_ATTACK_COST_QUERY`는 서버가 허용된 기본 공격의 실제 AP 비용을 커밋하기 전의 조회다. PAUG-020은 플레이어별로 다음 공격 예약과 ICD를 보관한다. 허용된 공격과 비용의 같은 커밋에서 행동 ID로 예약을 한 번 소비하고 ICD를 시작한다. 미발사 입력이나 반복 조회는 예약과 ICD를 바꾸지 않는다. PAUG-019의 작업시간 질의는 기존 야전 수리 키트 작업에만 적용하며 정수 틱으로 올림한 값을 시작 거래에 저장한다. PAUG-017과 PAUG-018은 교육용·아군·소환체·보상 제외 전투에서 발생한 이벤트를 받지 않는다.
 
 ## 8. 파라미터 완료 검증
 
-- ID 66개가 §2~5 및 `AUG-LIST-001~002`와 1:1이고 `parameterPayload/limitFallback` 공백이 0이다.
+- 기획 ID 70개가 §2~5 및 `AUG-LIST-001~002`와 1:1이고 `parameterPayload/limitFallback` 공백이 0이다. 등록 명단 1명인 회차의 공통 14개와 전용 4개, 다인 잔존 및 기존 공유 ID 경계를 확인한다.
 - 확률은 `[0,1]`, multiplier는 양수, tick·거리·상한은 음수가 아니며 최종 전역 하드캡을 우회하지 않는다.
 - ICD·스택·패턴 학습·대상별 상태는 `stateScope`에 맞춰 저장하고 재접속·서버 재시작으로 초기화하지 않는다.
 - 모든 파생 피해·회복·자원 변화는 `NO_AUGMENT_RETRIGGER/NO_REWARD/NO_CONTRIBUTION`을 유지한다.

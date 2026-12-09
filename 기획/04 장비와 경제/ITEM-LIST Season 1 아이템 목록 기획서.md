@@ -64,7 +64,7 @@
 | 0115 | `WSI-AMMO-PURIFY_ARROW_BUNDLE` | 정화 화살 묶음 | 23 | TIPPED_ARROW | 32 | 활·석궁, 정화 취약 대상 PURIFY_EXPOSED 6초, 자원 생성 없음 | `WSRCP-D50-S01` |
 | 0116 | `WSI-AMMO-RESONANCE_BOLT_BUNDLE` | 공진 볼트 묶음 | 33 | FIREWORK_STAR | 32 | 석궁 전용, INTERRUPTIBLE 적중 최종 브레이크 ×1.50 | `WSRCP-D50-S02` |
 | 0117 | `WSI-AMMO-STABILIZER_DART_BUNDLE` | 안정화 다트 묶음 | 41 | WIND_CHARGE | 16 | 석궁 전용 32m 아군·시설 비피해, 약한 오염 압력 1단 완화, 대상별 20초 | `WSRCP-D50-S03` |
-| 0118 | `WSI-CONS-REVIVAL_CORE` | 재생 신호 코어 | 33 | ECHO_SHARD | 1 | FAC-S11 Lv4 안전 의식 전용, 대상당 회차 1회·전멸 후 사용 불가 | `WSRCP-D31-S01` |
+| 0118 | `WSI-CONS-REVIVAL_CORE` | 재생 신호 코어 | 21 | ECHO_SHARD | 1 | FAC-S11 Lv1 이상 안전 의식 전용. 대상당 회차 1회, 전멸 뒤 사용 불가 | 조기 `WSRCP-D21-REVIVAL` / 일반 `WSRCP-D31-S01` |
 
 소모품 사용은 `request→validate→reserve→apply→commit` 순서다. 대상·거리·상태·전투당 상한 검사가 실패하면 수량을 차감하지 않는다.
 
@@ -73,7 +73,7 @@
 | 필드 | 고정값 |
 |---|---|
 | `category/ownership/usePolicy` | `REVIVAL/PARTY_BOUND/FACILITY_REVIVAL_TRANSACTION` |
-| 시설·해금 | `FAC-S11 Lv4+`, `RS-D33-INTERRUPT`, `minimumDay=33` |
+| 시설·해금 | `FAC-S11 Lv1+`, C16 완료, Day 20 보스 처치와 부품 B 증명, `minimumDay=21` |
 | 대상 | 같은 회차의 `DEAD` 등록 플레이어 1명과 유효 `remainsId` |
 | 안전 조건 | 활성 encounter·보스·Final 없음, 시설 `ACTIVE`, 시전자 `ALIVE`, 전 등록 플레이어 전멸 아님 |
 | 채널 | 10초, 단일 시전자, 시작점 0.75블록 이내, 공격·스킬·회피·피격·CC·GUI 종료·시설 비활성·접속 종료 시 중단 |
@@ -97,8 +97,8 @@
 | 0120 | `WSI-PORTABLE-CRAFT_KIT` | FAC-P01 | 휴대 제작 꾸러미 | 1 | BUNDLE | 1 | CRAFT GUI 저효율 작업, 희귀 이상 불가 | `WSRCP-F01` |
 | 0121 | `WSI-PORTABLE-SAMPLE_EXTRACTOR` | FAC-P03 | 표본 채취기 | 5 | BRUSH | 1 | 피격·이동 시 채취 중단 | `WSRCP-F08` |
 | 0122 | `WSI-PORTABLE-ANALYZER` | FAC-P04 | 휴대 분석기 | 5 | COMPASS | 1 | 작업 1개, 시설 대비 150% 시간 | `WSRCP-F07` |
-| 0123 | `WSI-PORTABLE-PURIFIER` | FAC-P05 | 휴대 정화기 | 5 | BREWING_STAND | 1 | 0108 소비, 작은 반경 60초 | `WSRCP-F09` |
-| 0124 | `WSI-PORTABLE-SIGNAL_STAKE` | FAC-P06 | 신호 말뚝 | 6 | LIGHTNING_ROD | 8 | 설치한 인스턴스 회수 전 재사용 불가 | `WSRCP-G01` |
+| 0123 | `WSI-PORTABLE-PURIFIER` | FAC-P05 | 휴대 정화기 | 5 | BREWING_STAND | 1 | C05, FAC-C01 제작. 0108 소비, 작은 반경 60초 | `WSRCP-F09` |
+| 0124 | `WSI-PORTABLE-SIGNAL_STAKE` | FAC-P06 | 신호 말뚝 | 6 | LIGHTNING_ROD | 8 | C06 완료 후 제작, 설치한 인스턴스 회수 전 재사용 불가 | `WSRCP-G01` |
 | 0125 | `WSI-PORTABLE-RESCUE_BEACON` | FAC-P07 | 구조 신호기 | 8 | BELL | 2 | 전투당 1회, 자동 구조 아님 | `WSRCP-F10` |
 | 0126 | `WSI-PORTABLE-LEDGER` | FAC-P08 | 휴대 보관 원장 | 12 | WRITABLE_BOOK | 1 | FAC-S16 설치 뒤에만 조회·안전 상태 예약 가능 | `WSRCP-F11` |
 
@@ -129,10 +129,10 @@
 | 0147 | `WSI-FAC-S08-KIT` | FAC-S08 | 패턴 기록기 키트 | JUKEBOX | 21 | 2 | `WSRCP-FAC-S08` |
 | 0148 | `WSI-FAC-S09-KIT` | FAC-S09 | 증강 공명기 키트 | ENCHANTING_TABLE | 15 | 1 | `WSRCP-D20-F05` |
 | 0149 | `WSI-FAC-S10-KIT` | FAC-S10 | 훈련 단말 키트 | TARGET | 10 | 1 | `WSRCP-D20-F04` |
-| 0150 | `WSI-FAC-S11-KIT` | FAC-S11 | 치료소 키트 | RED_BED | 11 | 2 | `WSRCP-D20-F03` |
+| 0150 | `WSI-FAC-S11-KIT` | FAC-S11 | 치료소 키트 | RED_BED | 8 | 2 | 조기 `WSRCP-D08-CLINIC` / 일반 `WSRCP-D20-F03` |
 | 0151 | `WSI-FAC-S12-KIT` | FAC-S12 | 유품 회수대 키트 | SOUL_CAMPFIRE | 12 | 1 | `WSRCP-FAC-S12` |
-| 0152 | `WSI-FAC-S13-KIT` | FAC-S13 | 정화기 키트 | BEACON | 15 | 2 | `WSRCP-FAC-S13` |
-| 0153 | `WSI-FAC-S14-KIT` | FAC-S14 | 정화 중계기 키트 | END_ROD | 15 | 8 | `WSRCP-FAC-S14` |
+| 0152 | `WSI-FAC-S13-KIT` | FAC-S13 | 정화기 키트 | BEACON | 15 | 2 | `WSRCP-FAC-S13`, C15 |
+| 0153 | `WSI-FAC-S14-KIT` | FAC-S14 | 정화 중계기 키트 | END_ROD | 15 | 8 | `WSRCP-FAC-S14`, C17 |
 | 0154 | `WSI-FAC-S15-KIT` | FAC-S15 | 환경 차폐기 키트 | COPPER_BLOCK | 19 | 2 | `WSRCP-FAC-S15` |
 | 0155 | `WSI-FAC-S16-KIT` | FAC-S16 | 공용 물류고 키트 | ENDER_CHEST | 11 | 1 | `WSRCP-FAC-S16` |
 | 0156 | `WSI-FAC-S17-KIT` | FAC-S17 | 동력 분배기 키트 | REDSTONE_BLOCK | 18 | 4 | `WSRCP-FAC-S17` |
@@ -184,6 +184,8 @@ FAC-S16 ACTIVE
 - 휴대 보관 원장 FAC-P08은 FAC-S16이 한 번도 건설되지 않은 회차에서 공용 원장을 만들지 않는다.
 
 ## 9. 도감 표시 계약
+
+필수 첫 제작과 보스 호출·재건에 필요한 조합은 `RECIPE-LIST-001` §9에 따라 현재 목표에서 열람할 수 있다. 열람만으로 도감 획득을 기록하지 않는다.
 
 | 범위 | 탭 | 소유 문서 |
 |---|---|---|

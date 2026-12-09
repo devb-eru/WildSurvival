@@ -18,7 +18,7 @@
 - Challenge STANDARD의 야생 활동 EXP 예산은 난이도별 허용 범위 안에서 설계·선택할 수 있다.
 - Normal은 기준 대비 `±50%`, Hard는 `±100%`, `???`는 `±200%`까지 허용한다.
 - 예산은 음수가 될 수 없으므로 수학적 하한이 0% 아래로 내려가면 0%에서 제한한다.
-- Challenge Easy STANDARD는 별도 변동 요청이 없으므로 기준 예산 100%를 유지한다.
+- Story·Easy STANDARD는 복구 편성을 포함해 모든 도메인 배율을 `AUTHORED 1.00`으로 고정한다.
 - CHAOS는 모든 수치형 예산의 상한을 기준 예산 1000%, 즉 `×10.00`까지 확장한다.
 - “1000%까지”는 기준의 최대 10배이며 `+1000%`, 즉 11배를 뜻하지 않는다.
 - 예산 배율은 회차·Day 스냅샷에 먼저 고정한다. 보상 발생 순간마다 무작위로 다시 뽑지 않는다.
@@ -34,9 +34,18 @@
 | 확정 예산 `lockedBudget` | 기준 예산에 선택 배율을 적용하고 정수 분배한 회차·Day 값 |
 | 실제 지급 `actualPaid` | 유효 참여·개인 보너스·반복 감쇠까지 적용해 실제 원장에 기록된 값 |
 
-```text
-lockedBudget = floor(baseBudget × selectedMultiplier)
-```
+### 2.1 도메인별 정수 예산
+
+| 도메인 | 확정 예산과 분배 |
+|---|---|
+| `PROGRESS_EXP` | `floor(baseBudget × selectedMultiplier)`로 총량 확정 |
+| `WILD_ACTIVITY_EXP` | 총량을 내림으로 확정한 뒤 §4의 최대 나머지법으로 원천별 분배 |
+| `COMMON_RESOURCE` | 각 자원 그룹에 배율을 곱한다. 그룹의 원시 합계를 내림으로 확정하고 최대 나머지법으로 그룹별 정수량을 맞춘다. 동률은 회차 시드·Day·그룹 ID 순 |
+| `CRITICAL_PATH_SUPPLY` | 필수 공급을 일반 자원과 별도 그룹으로 계산하고 각 그룹에 `ceil(baseGroup × selectedMultiplier)` 적용 |
+| `PERSONAL_SUPPLY_VALUE` | 가치 총량만 내림으로 확정하고 품질·등급표는 그대로 사용 |
+| `ENCOUNTER_THREAT`, `ELITE_MUTATION`, `ENVIRONMENT_PRESSURE`, `FACILITY_PRESSURE`, `BOSS_PATTERN` | 정수 비용·토큰 예산에 배율을 적용해 내림한다. 강도·동시량 상한과 잔여 이월·단계 분할은 도메인 규칙 적용 |
+
+고유품·고유 보상 횟수·발견 결과는 배율과 정수화에서 제외하고 해당 콘텐츠가 정한 수량과 일회성 조건을 적용한다. 필수 공급은 같은 원천의 가치나 품목을 일반 자원과 중복 계산하지 않는다.
 
 - `lockedBudget`은 공급 가능한 원천 기본값의 합이고 반드시 모두 획득하는 보장량은 아니다.
 - 참여 실패, 선택 활동 미수행과 반복 처치 감쇠로 `actualPaid`가 확정 예산보다 낮아질 수 있다.
@@ -56,7 +65,7 @@ lockedBudget = floor(baseBudget × selectedMultiplier)
 - Hard와 `???`의 음수 수학 범위는 0에서 제한한다. 음수 EXP나 EXP 회수는 만들지 않는다.
 - `???`의 실제 선택 배율은 서버·완료 원장에는 저장하지만 시작 UI와 일반 진행 UI에는 공개하지 않는다.
 - Challenge라는 콘텐츠 분류 자체의 추가 배율은 없다. 표의 난이도 범위만 사용한다.
-- Story 콘텐츠의 Story STANDARD 활동 EXP 예산은 100% 고정이며 이 표를 사용하지 않는다.
+- Story STANDARD는 위 Challenge 변동 범위 대신 §1의 전 도메인 `1.00`을 사용한다.
 
 ### 3.1 야생 활동 EXP에 포함되는 원천
 
@@ -109,11 +118,12 @@ remainder = lockedBudget - sum(sourceBase)
 `gameMode == CHAOS`이면 각 수치형 예산 도메인의 최대 배율을 `10.00`으로 확장한다.
 
 ```text
-chaosAllowedMin[domain] = standardAllowedMin[domain]
+chaosAllowedMin[domain] = 0.50 if domain == CRITICAL_PATH_SUPPLY
+                          else standardAllowedMin[domain]
 chaosAllowedMax[domain] = 10.00
 ```
 
-- CHAOS는 상한 확장 규칙이다. 각 도메인의 기존 최소값을 자동으로 0으로 만들지 않는다.
+- `CRITICAL_PATH_SUPPLY`의 하한은 STANDARD `0.75`, CHAOS `0.50`이다. 나머지 CHAOS 도메인은 각자의 STANDARD 하한을 사용한다.
 - Challenge 야생 활동 EXP는 난이도별 하한을 유지하고 상한만 10.00으로 바꾼다.
 - Story CHAOS 또는 Easy CHAOS처럼 STANDARD 하한이 1.00인 도메인은 `1.00~10.00`을 사용한다.
 - 도메인별 선택 배율은 서로 다를 수 있으며 하나의 전역 10배를 무조건 곱하지 않는다.
@@ -125,6 +135,7 @@ chaosAllowedMax[domain] = 10.00
 | `PROGRESS_EXP` | Day·발견·공세·보스 진행 EXP 합 | 기준 합계의 10배까지, Day·발견 게이트는 미완료 상태 유지 |
 | `WILD_ACTIVITY_EXP` | 야생 전투·탐험 활동 EXP | 기준 공급 예산의 10배까지 |
 | `COMMON_RESOURCE` | 일반 공용 자원 가치 | 기준 원장 가치의 10배까지 |
+| `CRITICAL_PATH_SUPPLY` | 필수 시설·호출·Final의 소비·복구 재료 가치 | 도메인 하한 `0.50`, 상한 `10.00`, 해당 그룹별 올림. 고유품은 무배율 |
 | `PERSONAL_SUPPLY_VALUE` | 개인 기여품 총 동가치 | 후보 희귀도 상승 없이 총 가치 10배까지 |
 | `ENCOUNTER_THREAT` | 공세·사건 적 비용 합 | 동시 개체 상한을 지키며 웨이브·단계로 10배까지 |
 | `ELITE_MUTATION` | 정예·변이·적 증강 비용 합 | 조합 금지표와 슬롯 상한 안에서 사건 수·단계로 10배까지 |
@@ -153,7 +164,7 @@ chaosAllowedMax[domain] = 10.00
 |---|---|
 | 회차 생성 | `budgetPolicyRevision`, 허용 범위와 회차 공통 프로필 저장 |
 | Day 시작 | Day·도메인별 선택 배율, 확정 예산, 분배 시드 저장 |
-| 사건 생성 | 저장된 확정 예산 일부를 예약하고 중복 소비 차단 |
+| 사건 생성·복구 예약 | 저장된 확정 배율과 도메인 예산 안에서 승인된 원천 일부를 예약하고 중복 소비 차단 |
 | 정산 | 예약·소비·잔여·실제 지급을 원장에 기록 |
 | 재접속·재시작 | 저장된 배율·예산 재사용, 재추첨 금지 |
 | 콘텐츠 리로드 | 활성 회차의 정책·배율 불변, 새 회차만 새 리비전 사용 |
@@ -165,7 +176,7 @@ chaosAllowedMax[domain] = 10.00
 - `SEASONAL`: 시즌 규칙이 범위 안의 프로필을 지정
 - `ADMIN_QA`: 개발·QA 회차에서만 명시값 지정, 감사 로그 필수
 
-라이브 일반 회차에서 운영자가 진행 중 배율을 즉석 변경할 수 없다.
+라이브 일반 회차에서 운영자가 진행 중 배율을 즉석 변경할 수 없다. 고정 난이도의 복구 후보와 그 예약은 `BUDGET-PROFILE-001` §6.1을 따른다. 스냅샷 확정 뒤에는 같은 프로필, 배율, 정수 예산과 예약·정산 기록을 사용한다.
 
 ## 7. 저장 계약
 
@@ -191,7 +202,7 @@ budget-profile:
 ```
 
 - 배율은 소수점 네 자리, 예산·지급량은 0 이상의 정수로 저장한다.
-- `selectedMultiplier`가 허용 범위를 벗어나거나 `locked != floor(base × selectedMultiplier)`이면 회차 시작·Day 전환을 거부한다.
+- 회차·Day를 새로 확정할 때 `selectedMultiplier` 허용 범위와 §2.1의 도메인별 정수 예산을 검증한다. 실패하면 새 스냅샷을 커밋하지 않는다. 이미 잠근 회차의 복원에는 저장된 정책 리비전과 실제 확정값을 사용한다.
 - `UNKNOWN`도 서버 원장에는 실제 값을 저장하며 일반 UI 직렬화에서만 숨긴다.
 - BigNumber가 필요한 CHAOS 전투량과 달리 현재 EXP·자원 예산은 정수 오버플로 검사를 먼저 통과해야 한다.
 
@@ -223,11 +234,11 @@ budget-profile:
 
 - Normal `0.50~1.50`, Hard `0.00~2.00`, UNKNOWN `0.00~3.00` 경계값
 - 음수 입력, NaN, Infinity, 네 자리 초과 배율 거부
-- Easy·Story STANDARD 1.00 고정
+- Easy·Story STANDARD에서 일반 편성과 복구 편성 모두 전 도메인 `1.00`, 복구 전후 도메인 총량 동일
 - CHAOS 모든 등록 예산 도메인 최대 10.00과 미등록 도메인 거부
 - `1000% == ×10.00`, `+1000% == ×11.00` 오해 차단
 - 기준 846·4,170·10,470·19,770·32,070 산술 범위
-- Day 원천 정수 분배 합이 확정 예산과 정확히 일치
+- Day 원천 정수 분배 합이 확정 예산과 정확히 일치. 필수 공급 기준 5에 `0.75`를 적용하면 올림 4, 고유품 수량은 동일
 - EXP 개인 보너스·반복 감쇠와 예산 배율 중복 적용 없음
 - UNKNOWN 값의 서버 저장·UI 비공개 동시 성립
 - 재접속·재시작·리로드 뒤 배율과 잔여 예산 불변

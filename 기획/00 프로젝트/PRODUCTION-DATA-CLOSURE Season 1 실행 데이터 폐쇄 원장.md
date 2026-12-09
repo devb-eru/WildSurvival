@@ -115,18 +115,36 @@ AP 자극제의 남은 펄스 수와 다음 펄스까지 남은 서버 틱은 �
 - 시험은 자연 날씨·특정 생물군계·고정 좌표를 기다리지 않는다. 시설 GUI가 결정론적 시험 펄스를 제공한다.
 - 각 성공 증거는 `proof:{facilityInstanceId}:{testId}:{revision}`으로 한 번만 커밋한다.
 - 청크 언로드·서버 중단은 진행 시간을 정지한다. 실패는 투입 고유 부품을 소각하지 않는다.
+- C28-A~D는 각각 해당 재건 시설이 조립 후 시험을 통과해 `READY`를 확정할 때 완료한다. 시험 성공 증거는 조립한 시설의 시험 커밋에서만 발행한다.
+- 네 하위 노드와 `RS-D47-SYNTHESIS`가 모두 확정되면 C28을 완료한다. 결합 연구와 시설 시험은 어느 쪽부터 완료해도 된다.
 
 | 시설 | 시작 조건 | 성공 증거 | 실패 조건·재시도 |
 |---|---|---|---|
-| `FAC-R03` | `ASSEMBLED`, R02 READY, 동일 96블록 네트워크 | 시험 생성 시 동·서·남·북 중 중복 없는 3방향과 방향별 정수 보정값을 잠근다. GUI의 세 행에 방향·수치를 입력하고 방향 집합과 각 수치가 모두 정확히 같을 때 `R03-DIRECTION-MATCH:{direction}` 3개를 커밋해 `READY` | 15초마다 다음 입력 행 하나를 평가한다. 선택되지 않은 방향은 `NEGATIVE:DIRECTION`, 유효 방향은 `SIGNED_RESIDUAL=target-input`을 제공한다. 제출 실패는 자원·완료 증거를 소비하지 않음 |
-| `FAC-R04` | `ASSEMBLED`, R02 READY | 회차 방문 환경 원장에서 서로 다른 환경 ID 2개를 GUI로 선택한다. 각 선택을 10초 검사해 `R04-ENV-REACTION:{environmentId}` 두 증거 뒤 `READY` | 같은 환경 중복, 미방문 환경, 동력·네트워크 단절은 거부·정지한다. 먼저 성공한 환경은 보존 |
-| `FAC-R05` | R03 READY, 말뚝 3기 `PLACED` | R03에서 잠긴 세 방향의 각 방위 구간에 말뚝을 하나씩 배치하고 해당 방향·해답 수치를 GUI에 입력해 5초 교정한다. 세 `R05-STAKE-CALIBRATED:{direction}` 뒤 `CALIBRATED` | 같은 방향 중복, 거리·방위·높이·네트워크 실패 시 해당 말뚝만 재배치·재교정. 제작 재료 추가 소각·복제·자동 환불 없음 |
+| `FAC-R01` | `ASSEMBLED` | 구조 결합 120초와 GUI 시험 펄스의 손상·수리 사이클 1회를 마친 뒤 `R01-STRUCTURAL-CYCLE`을 커밋해 `READY` | 시험 펄스는 GUI의 시험용 체력에 적용한다. 실패한 사이클은 같은 시설에서 다시 시험한다. |
+| `FAC-R02` | `ASSEMBLED` | 실제 시설의 유효 출력을 과부하 없이 연속 60초 유지하면 `R02-POWER-OUTPUT`을 커밋해 `READY` | 시험 중 출력이 끊기거나 과부하가 발생하면 60초를 다시 센다. |
+| `FAC-R03` | `ASSEMBLED`, R02 READY, 동일 96블록 네트워크 | §6.2의 세 방향 배치 계획과 방향별 보정값을 잠근다. GUI 세 행의 방향과 수치가 모두 맞고 최신 배치 계획이 유효하면 `R03-DIRECTION-MATCH:{direction}` 3개를 커밋해 `READY` | 15초마다 다음 입력 행 하나를 평가한다. 선택되지 않은 방향은 `NEGATIVE:DIRECTION`, 유효 방향은 `SIGNED_RESIDUAL=target-input`을 제공한다. 계획이 달라지면 영향받은 행만 다시 검증하며 자원과 유효 증거는 보존 |
+| `FAC-R04` | `ASSEMBLED`, R02 READY | §6.3에 따라 실제 방문 환경 둘 또는 실제 방문 환경 하나와 승인된 모의 반응 하나를 선택한다. 두 시험을 각각 10초 완료하면 서로 다른 `R04-ENV-REACTION` 증거를 커밋해 `READY` | 중복·미방문 실제 환경·승인 조건을 잃은 모의 반응은 거부한다. 동력·네트워크 단절 시 진행을 정지하고 먼저 확정한 증거를 보존 |
+| `FAC-R05` | C29 시험 진입, R03 READY, 비용을 지불한 말뚝 3기 `PLACED` | 잠긴 세 방향에 말뚝을 하나씩 설치하거나 §6.2의 임시 관측점에 연결한다. 해당 방향·해답 수치를 입력해 각각 5초 교정하고 세 `R05-STAKE-CALIBRATED:{direction}`을 커밋해 `CALIBRATED` | 물리 배치 조건 위반·중복 연결은 거부한다. 변경된 결합만 재검사하며 기존 말뚝과 유효 증거는 보존 |
 
-R03 보정값은 시설 시험 시드로 각 방향마다 정수 `-20~+20`에서 독립 결정한다. GUI는 1단위 증감을 사용하고 세 입력 행의 방향 중복을 거부한다. 시드는 `runId+facilityInstanceId+contentRevision`으로 결정론적으로 만들고 선택 방향·값·현재 입력·평가 순서·마지막 단서 틱을 회차에 저장한다. 파티원이 동시에 수정할 때는 GUI가 연 `revision`과 현재 `revision`이 같을 때만 커밋하며, 불일치는 새로고침한다.
+### 6.2 R03 방향 계획과 R05 배치
 
-R04 환경 ID는 Bukkit 레지스트리 키를 사용한 `dimensionKey|biomeKey`다. 등록 플레이어가 해당 환경에 실제 진입한 첫 틱에 `visitedEnvironment(environmentId, playerUuid, firstVisitedTick)`을 회차 원장에 추가하며, 시험 GUI는 이 원장만 보여 준다. 지형의 위험도·온도·오염 단계는 선택 자격에 영향을 주지 않고 두 ID가 서로 다르기만 하면 된다.
+R05 실물은 R03과 같은 월드·96블록 네트워크에서 수평거리 `16~48m`, 절대 방위 중심선 `±22.5°`, 높이 차 `≤12m`, 다른 실물 말뚝과 거리 `≥16m`를 만족해야 한다. `BASE-001` §3과 `RULES-001` §7에 따라 현재 보더 안의 충돌 없는 지면과 허용된 접근 경로를 확인한다. 보호 구역, 포탈, 활성 보스 전장 및 설치를 금지한 위치는 거부한다. 미확인 지형은 검증을 마칠 때까지 유효 후보나 후보 부재의 근거로 세지 않는다.
 
-R05 말뚝은 R03 중심과 같은 월드·96블록 네트워크에서 수평거리 `16~48m`, 해당 절대 방위 중심선 `±22.5°`, 높이 차 `≤12m`, 말뚝 상호 거리 `≥16m`를 만족해야 한다. 세 방향은 어떤 순서로든 교정할 수 있고, 이동한 말뚝의 증거만 무효화한다. 이 범위에 설치 가능한 지면이 없으면 같은 방향 구간 안의 가장 가까운 유효 블록 후보 5개를 GUI가 제시하며 강제 블록 생성은 하지 않는다.
+R03이 방향 집합을 처음 잠그거나 교정을 확정하기 전에 서로 다른 세 방향에 실물 위치를 하나씩 배정할 수 있는지 확인한다. 각 후보가 개별 조건과 상호 이격을 모두 만족해야 한다. GUI에는 방향마다 가까운 유효 후보를 최대 5개 보여 주고, 조합 판정에는 해당 구간의 유효 후보 전체를 사용한다. 최초 방향 조합에서 세 위치를 얻지 못하면 남은 방향 조합을 비용 없이 검토한다.
+
+재계산은 새로 뽑지 않고 기존 `runId+facilityInstanceId+contentRevision` 시드의 방향 순서를 쓴다. 여전히 유효한 방향·정수 보정값·결합은 고정하고 남은 방향에서 실물 위치 수가 가장 많은 조합을 택한다. 동률이면 시드 방향 순서, R03까지의 거리, 좌표 순으로 정한다. 보정값은 기존 시드로 각 방향마다 정수 `-20~+20`에서 독립적으로 정한다. GUI는 1단위 증감을 사용하며 방향 중복을 거부한다. 잠근 방향·값과 배치 계획, 현재 입력·평가 순서·마지막 단서 틱을 회차에 저장한다. 제출 시 `revision`과 지형·권한을 다시 확인하고 불일치하면 영향받은 축만 재계산·재교정한다. 기존의 유효 증거와 말뚝 원장은 보존한다.
+
+유효한 기존 결합을 유지한 채 조합을 바꿔도 실물 위치가 셋 미만임을 확인한 경우에만 R03 계획에 빈 방향을 기록한다. C29 진입 후 그 방향에 이미 비용을 낸 실제 R05 인스턴스 하나를 R03 GUI의 임시 관측점에 연결해 `PLACED`로 기록한다. 방향별로 서로 다른 말뚝 인스턴스를 요구하고 배치 또는 연결 시점과 교정 확정 시 계획과 인스턴스가 유효한지 확인한다. 방향·보정값 제출과 5초 교정 및 증거 커밋은 실물 배치와 같다. 관측점은 논리 연결이며 실물 배치는 계속 기존 승인 조건을 검사한다. 시험 중 계획 변경과 재연결에는 기존 말뚝을 재사용하며 제작·환급·재료 지급은 발생하지 않는다.
+
+Final에는 준비 기록의 말뚝 인스턴스와 교정 증거만 넘긴다. 전투용 말뚝 세 개는 `FINAL-001` §5의 전장 배치 조건을 충족해야 하며 임시 관측점은 전장 Manifest, 전투 판정과 출력에 포함하지 않는다.
+
+### 6.3 R04 실제 환경과 모의 반응
+
+실제 환경 ID는 Bukkit 레지스트리의 `dimensionKey|biomeKey`다. 등록 플레이어가 실제로 진입한 첫 틱에만 `visitedEnvironment(environmentId, playerUuid, firstVisitedTick)`을 회차 원장에 추가한다. 서로 다른 실제 방문 환경 두 곳을 시험할 수 있다면 이 경로를 쓴다. 환경의 위험도·온도·오염 단계는 실제 방문 기록의 자격을 바꾸지 않는다.
+
+실제 방문 환경이 한 종류이고 현재 회차의 허용 월드·보더와 개방된 합법 이동 경로를 기준으로 접근 가능한 두 번째 유효 환경이 없음을 서버가 확인한 경우, R04 GUI에서 기존 물·광물·생체 중 승인된 범주의 모의 반응 한 건을 고를 수 있다. 이 판정은 회차의 월드 접근 규칙과 검증한 환경 목록을 기준으로 한다. 단순 미방문, 미탐색·미확인 구간 또는 탐색 실패만으로는 열리지 않는다. 시험 시작과 커밋 때 자격을 검사한다. 시험 중 두 번째 실제 환경에 접근할 수 있게 되면 미확정 모의 시험을 닫고 확정된 실제 반응을 보존한다.
+
+실제 환경과 모의 반응은 각각 10초를 시험한다. 실제 증거 `R04-ENV-REACTION:{environmentId}`의 문맥과 모의 증거 `R04-ENV-REACTION:SIMULATED:{category}`의 문맥은 구분하고, 모의 반응은 방문 원장에 쓰지 않는다. 모의 증거는 최대 하나만 인정하며 같은 범주를 반복 시험해도 추가 문맥으로 세지 않는다. 완료된 증거는 유효한 자격으로 확정된 시험 결과로 보존한다.
 
 ## 7. 연구 25노드 기계 판독 계약
 
@@ -137,16 +155,21 @@ R05 말뚝은 R03 중심과 같은 월드·96블록 네트워크에서 수평거
 | `general` | `CONSTRUCTION` | `WSR-WOOD:1`, `WSR-STONE:1`, `WSR-HARD_AGGREGATE:4`, `WSR-STABILIZED_FRAME:8` |
 | `metal` | `METAL` | `WSR-IRON:1`, `WSR-METAL_PLATE:1`, `WSR-REFINED_ALLOY:2`, `WSR-REINFORCED_ALLOY:3`, `WSR-HIGH_DENSITY_ALLOY:6` |
 | `signal` | `SIGNAL` | `WSR-REDSTONE:1`, `WSR-COPPER_COIL:2`, `WSR-NEURAL_CIRCUIT:4`, `WSR-RESONANCE_COIL:6` |
-| `specialist` | `SPECIAL` | `WSR-MAGIC_CRYSTAL:2`, `WSR-PURIFY_CATALYST:3`, `WSR-PATTERN_RESIDUE:5`, `WSR-INTERRUPT_CORE:8` |
+| `specialist` | `SPECIAL` | `WSR-MAGIC_CRYSTAL:1`, `WSR-PURIFY_CATALYST:3`, `WSR-PATTERN_RESIDUE:5`, `WSR-INTERRUPT_CORE:8` |
 
-인원 배율은 1/2/3/4인에서 `0.70/0.85/1.00/1.15`이며 0이 아닌 각 축에 `ceil(base×multiplier)`를 적용한다. 서버는 정확한 가치 합 조합 중 아이템 수가 가장 적은 조합을 선택하고, 동률이면 위 표의 오른쪽 고가 ID부터 선택한다. 정확 합이 불가능하면 GUI가 부족한 축을 표시하고 예약하지 않는다. `FAC-S16` 전에는 시작 플레이어 개인 원장, 이후에는 GUI에서 명시 선택한 개인/공용 한 원장만 사용하며 두 원장을 자동 혼합하지 않는다.
+위 표는 연구 결제에 적용한다. 마력 결정 1개의 연구 `SPECIAL` 가치는 1이다. 시설 키트 비용의 가치는 [RECIPE-LIST-001 §6](<../04 장비와 경제/RECIPE-LIST Season 1 조합법 목록 기획서.md>)을 따른다. 인원 배율은 1/2/3/4인에서 `0.70/0.85/1.00/1.15`이며 0이 아닌 각 축에서 기본값에 배율을 곱한 뒤 소수점을 올린다(`ceil(base×multiplier)`). 서버는 승인된 재료에서 각 축의 목표 가치와 정확히 일치하는 조합 중 아이템 수가 가장 적은 것을 선택하고, 동률이면 위 표의 오른쪽 고가 ID부터 선택한다. 같은 ID의 재료를 여러 명이 승인했다면 요청자, 기여 승인 순서에 따라 배정한다.
+
+- 개인 결제는 요청자 개인 원장·인벤토리와 해당 요청의 `CONTRIBUTE`에서 각 팀원이 승인한 자기 재료를 사용한다. `FAC-S16` 설치 전후에 같은 방식을 쓸 수 있다. 승인은 작업·비용 축·재료 ID·최대 수량별로 받으며 실제 값과 소유자별 차감 수량을 `QUEUED` 예약 전에 표시한다.
+- 공용 결제는 `FAC-S16 ACTIVE` 이후 권한 있는 요청자가 GUI에서 선택한 지급 원장의 공용 물류고 잔액 한 곳에서만 처리한다. 개인 결제와 공용 결제는 따로 처리한다. 개인 보상은 수령이 확정된 뒤 소유자의 승인으로 쓸 수 있고, 공용 재료는 승인된 입금이 확정된 뒤 공용 결제에 쓸 수 있다. [REWARD-001 §4](<../04 장비와 경제/REWARD 통합 보상 시스템 상세 기획서.md>)
+- 정확한 합을 만들 수 없으면 예약하지 않는다. GUI에 비용 축의 목표 가치, 현재 승인 조합으로 낼 수 있는 목표 이하 최대 가치, 추가로 필요한 재료 ID·수량의 후보를 표시한다. 예를 들어 `SPECIAL` 10에 중단 코어(8)와 안정 정화 촉매(3)만 있다면 마력 결정(각 1)을 두 개 더 확보해 8+1+1로 낼 수 있다. 패턴 잔재(각 5) 두 개가 가용하면 5+5도 가능하다. 마력 결정은 Day 6+에 C05의 `WSRCP-P08`로 휴대 분석기에서 가공하거나 엘리트 보상으로 얻는 등록 실물 `WSR-MAGIC_CRYSTAL`이다. [CRAFT-001 §3](<../04 장비와 경제/CRAFT 제작·가공 레시피 매트릭스 기획서.md>), [MATERIAL-LIST-001](<../04 장비와 경제/MATERIAL-LIST Season 1 재료 목록 기획서.md>)
+- 예약·소비 확정·해제·환불은 `analysisJobId`와 소유 원장별로 기록한다. 처리 전 승인 철회와 취소는 원래 원장에 예약을 풀고, 처리에 들어가면 [RESEARCH-001 §7](<../05 세계와 생존/RESEARCH 연구·분석·대응책 시스템 상세 기획서.md>)의 취소와 환불을 적용한다.
 
 ### 7.2 증거 원자
 
 - 표본 원자는 `SAMPLE(type,tags,sourceId,sourceInstance,context,quality)`이며 제출 시 `consumedByJob`으로 예약한다.
-- 관측 원자는 `OBS(code,subjectId,contextId,result,sourceChainId)`이며 동일 `sourceChainId+code+result`는 한 번만 센다.
+- 관측 원자는 `OBS(code,subjectId,contextId,result,sourceChainId)`이며 동일 `sourceChainId+code+result`는 한 번만 센다. `BREAK_DAMAGE_COMMITTED`에서 대응 수단을 비교할 때는 브레이크 피해가 양수로 확정된 실행에 기록된 `actionTag` 하나를 사용한다.
 - 진행 증명은 `PROOF(id)`이며 존재만 검사하고 연구에 소각하지 않는다.
-- `DISTINCT_SOURCE n`, `DISTINCT_ROLE n`, `DISTINCT_CONTEXT n`, `BEFORE_AFTER n`, `SUCCESS_FAILURE n`은 `RESEARCH-001` 비교 규칙을 그대로 기계 연산한다.
+- `DISTINCT_SOURCE n`, `DISTINCT_ROLE n`, `DISTINCT_CONTEXT n`, `DISTINCT_ACTION_TAG n`, `BEFORE_AFTER n`, `SUCCESS_FAILURE n`은 `RESEARCH-001` 비교 규칙을 그대로 기계 연산한다.
 
 ### 7.3 노드별 술어
 
@@ -156,7 +179,7 @@ R05 말뚝은 R03 중심과 같은 월드·96블록 네트워크에서 수평거
 | `RS-D03-SEPARATION` | `BEFORE_AFTER(CORRUPTION_PURIFY) 1 + SAMPLE type MINERAL 1` |
 | `RS-D05-DOCTRINE-I` | `OBS ENEMY_ROLE_SEEN DISTINCT_ROLE 2 + OBS PATTERN_RESOLVED DISTINCT_SOURCE 2` |
 | `RS-D07-FIELD-REPAIR` | `SUCCESS_FAILURE(EQUIPMENT_REPAIR) 1`, 같은 장비 등급 축 |
-| `RS-D09-RESONANCE` | `SAMPLE tag RESONANCE DISTINCT_SOURCE 2` |
+| `RS-D09-RESONANCE` | 최소 Day 9, 선행 `DISC-C06`, `SAMPLE tag RESONANCE DISTINCT_SOURCE 2` |
 | `RS-D11-NEURAL` | `SAMPLE type BIOLOGICAL DISTINCT_ROLE 2 + OBS STATUS_APPLIED:SILENCE 1` |
 | `RS-D13-TOXIN` | `BEFORE_AFTER(POISON_CLEANSE) 1 + BEFORE_AFTER(BLEED_CLEANSE) 1` |
 | `RS-D15-DOCTRINE-II` | `OBS STRATEGY_SEEN DISTINCT_SOURCE 4 + OBS ELITE_DEFEATED 1` |
@@ -167,7 +190,7 @@ R05 말뚝은 R03 중심과 같은 월드·96블록 네트워크에서 수평거
 | `RS-D25-AUGMENT-RESONANCE` | `OBS PERSONAL_AUGMENT_TRIGGER DISTINCT_CONTEXT 3`, augment tag 서로 다름 |
 | `RS-D27-RIFT-STABILITY` | `OBS RIFT_STABILIZED DISTINCT_CONTEXT 2 + BEFORE_AFTER(RIFT_PURIFY) 1` |
 | `RS-D29-CORE-SIGNAL` | `OBS RESONANCE_BEARING DISTINCT_CONTEXT 3 + SAMPLE tag MUTATION 1` |
-| `RS-D31-BREAK-TELEMETRY` | `OBS BREAK_DAMAGE_COMMITTED DISTINCT_SOURCE 3`, weaponClass 서로 다름 |
+| `RS-D31-BREAK-TELEMETRY` | `OBS BREAK_DAMAGE_COMMITTED DISTINCT_ACTION_TAG 3`. 승인 태그 `PARRY`, `COUNTER`, `STATUS_CONVERT` 각각 1개. 무기군 구분 없이 `EV50-D31-BREAK-TELEMETRY`와 같은 관측을 사용 |
 | `RS-D33-INTERRUPT` | `SUCCESS_FAILURE(PATTERN_INTERRUPT) 1 + OBS INTERRUPTIBLE_CHANNEL_SEEN DISTINCT_SOURCE 2` |
 | `RS-D36-PHASE-ARMOR` | `BEFORE_AFTER(PHASE_ARMOR) 1 + OBS STATUS_TRANSFORMED DISTINCT_SOURCE 2` |
 | `RS-D39-RESONANT-BREAKER` | `OBS BOSS_PATTERN_SEEN DISTINCT_SOURCE 4 + SAMPLE tag RESONANCE DISTINCT_SOURCE 3` |
@@ -176,9 +199,22 @@ R05 말뚝은 R03 중심과 같은 월드·96블록 네트워크에서 수평거
 | `RS-D43-REBUILD-C` | `PROOF WSP-REBUILD-PART-C + OBS RESONANCE_BEARING DISTINCT_CONTEXT 5` |
 | `RS-D44-REBUILD-D` | `PROOF WSP-REBUILD-PART-D + OBS PURIFY_REACTION DISTINCT_CONTEXT 3` |
 | `RS-D47-SYNTHESIS` | 앞선 A~D 연구 `UNLOCKED` + `OBS PORTABLE_FALLBACK_SUCCESS 1` |
-| `RS-D49-CALIBRATION` | `OBS R03_DIRECTION_MATCH DISTINCT_CONTEXT 3 + OBS R04_ENV_REACTION DISTINCT_CONTEXT 2 + OBS R05_STAKE_CALIBRATED DISTINCT_CONTEXT 3` |
+| `RS-D49-CALIBRATION` | `OBS R03_DIRECTION_MATCH DISTINCT_CONTEXT 3 + OBS R04_ENV_REACTION DISTINCT_CONTEXT 2 + OBS R05_STAKE_CALIBRATED DISTINCT_CONTEXT 3`. R04는 §6.3에서 확정한 실제 두 문맥 또는 실제와 승인된 모의 문맥 각 하나를 인정한다. |
 
 선행 발견·연구는 문자열에서 추론하지 않고 다음 데이터 리비전의 `prerequisiteDiscoveryIds[]`, `prerequisiteResearchIds[]`, `minimumDay` 필드로 분리한다. 위 술어는 `evidenceExpression` 구조체로 이동하며 `comparisonInput`은 표시 전용으로 남긴다.
+
+### 7.4 C28 사전 관측의 출처
+
+`RS-D41-REBUILD-A`부터 `RS-D44-REBUILD-D`까지의 선행 발견은 C27이다. 각 연구의 Day 하한, 비용과 증거 개수는 §7.1 및 `RESEARCH-001` §8을 따른다. 다음 관측은 해당 재건 시설이 없을 때도 받을 수 있다.
+
+| 코드 | 유효 출처와 중복 판정 |
+|---|---|
+| `STRUCTURAL_TEST` | 앞선 시설의 손상·수리 시험이나 C27 현장 분석 배열의 구조 시편 시험을 기록한다. C27 현장 분석에는 1인이 순차로 시험할 수 있는 독립 시편 3개를 제공한다. 같은 시설 또는 시편의 재시도는 출처 1개로 센다. |
+| `POWER_OUTPUT_TEST` | 균열 에너지를 포집한 세 지점 또는 Day 42 임시 시험 프레임의 세 측정 지점을 기록한다. 시험 프레임은 60초 중 유효 출력 45초 조건을 쓴다. 같은 지점을 다시 시험해도 한 출처로 센다. |
+| `RESONANCE_BEARING` | 관측 배열 또는 휴대 분석기로 판독한 공명 신호를 기록한다. 이전의 유효 관측을 소급 인정한다. 부족하면 C27 분석에서 네 부품의 공명과 현장 신호를 독립 문맥으로 하나씩 순차 측정한다. 방향만 바꿔 같은 신호를 반복 측정해도 문맥 하나로 센다. |
+| `PURIFY_REACTION` | 정착 정화기 또는 휴대 정화기로 물·광물·생체 표본의 반응을 기록한다. 동일 범주의 반응을 반복해도 문맥 하나로 센다. |
+
+`PORTABLE_FALLBACK_SUCCESS`는 Day 47 이동 중계 사건 또는 그 대체 후보의 휴대 분기를 완료할 때 발행한다. `RS-D47-SYNTHESIS`는 A~D 연구의 `UNLOCKED`와 이 관측 한 건을 확인해 시작한다. 시설 조립 전에도 착수할 수 있다. C28을 완료할 때는 §6의 시설 시험 증거도 함께 확인한다.
 
 ## 8. 사용자·서사 결정 게이트
 

@@ -85,7 +85,7 @@
 
 | ID | 이름 | 대표 블록 | 기능 | 기본 작업 슬롯 | 위협값 |
 |---|---|---|---|---:|---:|
-| FAC-S01 | 정밀 제작대 | 대장장이 작업대+구리 | 희귀 이상 장비·시설 부품 제작 | 2 | 8 |
+| FAC-S01 | 정밀 제작대 | 대장장이 작업대+구리 | 희귀 이상 장비·시설 부품·재건 가공품 제작 | 2 | 8 |
 | FAC-S02 | 강화 단조대 | 모루+용광로 | 100% 확정 강화, BROKEN 완전 수리 | 1 | 10 |
 | FAC-S03 | 재련 조율기 | 숫돌+자수정 | 옵션 잠금·재련, 천장 진행 저장 | 1 | 12 |
 | FAC-S04 | 분해·회수기 | 석재 절단기+호퍼 | 장비 분해, 부산물·제작식 연구 | 2 | 7 |
@@ -107,11 +107,15 @@
 
 | ID | 이름 | 대표 블록 | 기능 | 기본 작업 슬롯 | 위협값 |
 |---|---|---|---|---:|---:|
-| FAC-S11 | 치료소 | 양조기+침대 | 부상 회복, 해독, 구조 보조 | 2 | 10 |
+| FAC-S11 | 치료소 | 양조기+침대 | 부상 회복, 해독, 구조 보조, 재생 신호 코어 제작·시설 의식 | 2 | 10 |
 | FAC-S12 | 유품 회수대 | 영혼 모닥불+상자 | 접근 불가 유품 복구 요청·귀속 확인 | 1 | 8 |
 | FAC-S13 | 정화기 | 비콘+자수정 표현 | 시설망·플레이어·지역 오염 정화 | 1 | 16 |
 | FAC-S14 | 정화 중계기 | 피뢰침+엔드 막대 | 정화 출력 범위 전달 | 해당 없음 | 6 |
 | FAC-S15 | 환경 차폐기 | 구리 블록+철창 | 낙뢰·오염 파동 등 특정 환경 위험 완화 | 1 | 9 |
+
+치료소는 Day 8부터 C06을 완료하면 간이 작업대의 `WSRCP-D08-CLINIC`으로 마련할 수 있다. Day 15부터 C11을 완료하면 일반 식 `WSRCP-D20-F03`도 열린다. 두 키트는 같은 Lv1 치료소를 배치한다. 일반 정착 해금 전에는 조기 식의 확정 기록을 가진 치료소 키트만 배치할 수 있다. 주변 정착 시설이 없다면 치료소 한 채로 독립 시설망을 시작할 수 있다. Lv2~5는 [FACILITY-DATA-D50 §2](<FACILITY-DATA Day 11-50 시설 실행 데이터 기획서.md>)의 기존 Day·연구 조건을 적용한다.
+
+Lv1 이상이 활성 상태이고 안전 조건을 충족하면 Day 21~30의 조기 코어 식 또는 Day 31 이후의 일반 코어 식을 사용할 수 있다. 두 식 모두 C16과 Day 20 보스 완료 증명을 검사한다. 실제 시설 의식의 대상·안전·비용은 `DEATH-003` §12를 따른다.
 
 정화기 블록 표현에 비콘을 사용해도 바닐라 비콘 효과는 차단한다. 실제 범위와 효과는 CORR 시스템이 계산한다.
 
@@ -146,28 +150,30 @@
 
 재건 시설은 Day 41 이후 발견과 재건 부품 A~D를 통해 단계적으로 조립한다. 하나의 고정 위치를 요구하지 않지만, 조립을 시작한 시설망에 귀속된다.
 
+R01~R04에는 C27, 해당 계통의 사전 관측 증거, 연구 완료와 부품 증명이 필요하다. 각 시설은 조립 후 시험을 통과하면 `READY`가 되고 대응하는 C28 하위 노드를 완료한다.
+
 | ID | 이름 | 대표 블록 | 기능 | 필수 선행 | 위협값 |
 |---|---|---|---|---|---:|
-| FAC-R01 | 재건 조립 프레임 | 철·구리·석영 다중 블록 | 하위 계통 결합·시설 본체 | C27, 부품 A | 18 |
-| FAC-R02 | 안정 동력 핵 | 레드스톤 램프+자수정 | 최종 장치 동력·과부하 시험 | C28-B, 부품 B | 22 |
-| FAC-R03 | 신호 렌즈 배열 | 비콘 유리+피뢰침 | 세계 붕괴 핵 신호 교정 | C28-C, 부품 C | 20 |
-| FAC-R04 | 정화 매질실 | 유리+물+자수정 | 최종 정화 매질 저장·순환 | C28-D, 부품 D | 22 |
-| FAC-R05 | 교정 말뚝 | 자석석/엔드 막대 | 세 방향 오차 측정·안정화 | C29, 3개 | 8 |
-| FAC-R06 | 첫 재건 장치 | R01~R05 결합 상태 | Day 50+ 최종 신호와 정화 유지 | C29, R01~R05 READY, 최종 신호 키 | 30 |
+| FAC-R01 | 재건 조립 프레임 | 철·구리·석영 다중 블록 | 하위 계통 결합·시설 본체, `READY` 상태에서 최종 신호 키 제작 | A 사전 관측, `RS-D41-REBUILD-A`, 부품 A | 18 |
+| FAC-R02 | 안정 동력 핵 | 레드스톤 램프+자수정 | 최종 장치 동력·과부하 시험 | B 사전 관측, `RS-D42-REBUILD-B`, 부품 B | 22 |
+| FAC-R03 | 신호 렌즈 배열 | 비콘 유리+피뢰침 | 세계 붕괴 핵 신호 교정 | C 사전 관측, `RS-D43-REBUILD-C`, 부품 C | 20 |
+| FAC-R04 | 정화 매질실 | 유리+물+자수정 | 최종 정화 매질 저장·순환 | D 사전 관측, `RS-D44-REBUILD-D`, 부품 D | 22 |
+| FAC-R05 | 교정 말뚝 | 자석석/엔드 막대 | 세 방향 오차 측정·안정화 | C29 시험 진입(C28 완료, R03 `READY`), 3개 | 8 |
+| FAC-R06 | 첫 재건 장치 | R01~R05 결합 상태 | Day 50+ 최종 신호와 정화 유지 | Day 49+, C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개, 유효한 최종 신호 키 보유 | 30 |
 
 ### 6.1 재건 시설 실제 투입
 
 | 시설 | 실제 투입·시험 |
 |---|---|
-| R01 | 안정 프레임 6, 경화 골재 10, 부품 A 원장 결합 |
-| R02 | 동력 행렬 3, 공진 코일 4, 부품 B 원장 결합, 60초 출력 시험 |
-| R03 | 교정 렌즈 3, 패턴 잔재 4, 부품 C 원장 결합, 동·서·남·북 중 무작위 3방향과 정수 보정값을 GUI에서 추론 |
-| R04 | 정화 행렬 3, 정화 촉매 6, 부품 D 원장 결합, 방문 원장에서 서로 다른 환경 2개를 GUI로 선택·검사 |
-| R05 | 말뚝마다 고밀도 합금 1, 교정 렌즈 1, 공진 코일 1, R03 세 방향 구간에 총 3개 배치·교정 |
-| R06 | R01~R05 결합, 최종 신호 키 존재 확인, Day 50 전 `READY_LOCKED` 유지 |
+| R01 | 안정 프레임 6, 경화 골재 10, 부품 A 원장 결합. 구조 결합 120초와 GUI에서 진행하는 손상·수리 모의 시험 1회 뒤 C28-A 완료 |
+| R02 | 동력 행렬 3, 공진 코일 4, 부품 B 원장 결합. 유효 출력을 60초 연속 유지하면 C28-B 완료 |
+| R03 | 교정 렌즈 3, 패턴 잔재 4, 부품 C 원장 결합. R05 배치 조합을 확인한 뒤 GUI에서 잠근 세 방향과 각 정수 보정값을 모두 맞히면 C28-C 완료 |
+| R04 | 정화 행렬 3, 정화 촉매 6, 부품 D 원장 결합. 실제 방문 환경 2개를 각 10초간 시험한다. 접근 가능한 두 번째 유효 환경이 없음을 확인하면 실제 환경 1개와 승인된 모의 반응 1개로 시험한다. |
+| R05 | 말뚝마다 고밀도 합금 1, 교정 렌즈 1, 공진 코일 1. 실물 배치를 우선한다. 방향을 비용 없이 다시 맞춰도 배치할 수 없는 방향은 이미 제작한 말뚝을 임시 관측점에 연결한다. 세 말뚝을 모두 교정해야 C29를 완료한다. |
+| R06 | R01~R05 결합, 최종 신호 키 보유 확인. Day 49 조립 결과는 `READY_LOCKED`이며 키는 Final Stage 1 오브젝트 생성 성공을 커밋할 때 소비한다. |
 
 - 재건 부품 A~D는 시설 귀속을 증명하지만 소각하지 않는다.
-- 실제 자원 ID와 제작식은 `CONTENT-DATA-D50-001 §6~7`, 활성화와 출력 계산은 `FINAL-001`을 따른다.
+- 실제 자원 ID와 제작식은 `CONTENT-DATA-D50-001` §6~7, 지형 확인과 준비 시험은 `PRODUCTION-DATA-CLOSURE-001` §6을 따른다. Final은 `FINAL-001`의 전장 배치와 출력 규칙에 따라 실제 말뚝 세 개를 전개한다.
 - C30은 R06 제작 선행이 아니라 최종 목표 완료 트랜잭션의 결과다.
 
 ### 6.2 최종 실행 기능
@@ -208,9 +214,9 @@
 
 - 서로 다른 시설망이 거리 조건으로 합쳐질 때 양쪽 소유 파티와 병합 확인을 검사한다.
 - 단일 파티 콘텐츠이므로 소유권 분쟁 대신 실수 병합 방지 확인을 제공한다.
-- 연결 그래프는 시설 설치·철거·중계 손상 때만 재계산한다.
-- 한 네트워크의 기본 시설 상한은 32개, 방어 블록은 별도 64개로 시작한다.
-- 상한 초과 시설은 설치를 거부하고 가장 가까운 네트워크 분리 방법을 안내한다.
+- 설치·철거·이전·병합과 중계 손상·복구 때 연결 그래프를 갱신한다.
+- 설치는 시설망당 32기까지 받는다. 일반 방어 블록 64기는 별도로 센다. 설치 한도를 넘으면 배치나 병합을 보류하고 분리 방법을 안내한다.
+- 설치된 시설 가운데 최대 24기가 가동할 수 있다. HP, 정지 상태, 가동 우선순위와 작업 복구는 `FACILITY-DATA-D50-001` §6을 따른다.
 
 ## 9. 시설 위협도
 
@@ -306,7 +312,7 @@ portable-fallback: ws.item.portable_analyzer
 | `FAC-S08` | SETTLEMENT | `WSI-FAC-S08-KIT` | `WSRCP-FAC-S08` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S09` | SETTLEMENT | `WSI-FAC-S09-KIT` | `WSRCP-D20-F05` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S10` | SETTLEMENT | `WSI-FAC-S10-KIT` | `WSRCP-D20-F04` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
-| `FAC-S11` | SETTLEMENT | `WSI-FAC-S11-KIT` | `WSRCP-D20-F03` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
+| `FAC-S11` | SETTLEMENT | `WSI-FAC-S11-KIT` | `WSRCP-D08-CLINIC` 또는 `WSRCP-D20-F03` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S12` | SETTLEMENT | `WSI-FAC-S12-KIT` | `WSRCP-FAC-S12` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S13` | SETTLEMENT | `WSI-FAC-S13-KIT` | `WSRCP-FAC-S13` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S14` | SETTLEMENT | `WSI-FAC-S14-KIT` | `WSRCP-FAC-S14` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
@@ -324,8 +330,8 @@ portable-fallback: ws.item.portable_analyzer
 | `FAC-R02` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R02` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R03` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R03` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R04` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R04` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
-| `FAC-R05` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R05` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
-| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
+| `FAC-R05` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R05` | PLANNED→PLACED→CALIBRATED |
+| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | `PLANNED→READY_LOCKED→READY→ACTIVE`. 조립 뒤 준비 검증과 개시는 `FINAL-001 §2·§4` |
 
 - 키트는 배치 Manifest와 facilityInstance 저장이 성공한 commit에서만 소비한다. 위치·권한·다중 블록·청크 저장 실패는 같은 instance item을 반환한다.
 - R01~R06은 휴대 아이템을 만들지 않는다. 가상 조합 결과가 회차 시설 원장과 다중 블록 Manifest를 직접 만든다.

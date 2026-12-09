@@ -49,9 +49,9 @@ scene:
 | Scene ID | 트리거 | 페이로드 | 종료·폴백 |
 |---|---|---|---|
 | `ST0-PROLOGUE-WAKE` | `RUN_STATE_CHANGED:ACTIVE` | 검은 화면→월드 페이드, “세계 기록을 찾을 수 없습니다.” | 연출 실패 시 채팅 4줄 |
-| `ST0-PROLOGUE-SIGNALS` | `REGISTERED_MEMBERS_SPAWNED` | 파티 방향 5초, 생존 신호 수 등록 | 순간이동·자원 지급 없음 |
+| `ST0-PROLOGUE-SIGNALS` | `REGISTERED_MEMBERS_SPAWNED` | 실제 생존 신호 수 등록. 2~4인에서만 다른 멤버 방향 5초 | 순간이동·자원 지급 없음 |
 | `ST0-PROLOGUE-ARK0` | `ITEM_VIEWED:ARK0_COMPASS` | ARK-0 목적·첫 목표 | 나침반 없어도 `/ws story`에서 재생 |
-| `ST0-PROLOGUE-END` | `LEDGER_FIRST_SHARED_SURVIVAL_MATERIAL` | C01 표시, “살아 있는 신호가 하나가 아닙니다.” | 장비·EXP 없음 |
+| `ST0-PROLOGUE-END` | 첫 개인 등록 생존 자원 획득 커밋 또는 `LEDGER_FIRST_SHARED_SURVIVAL_MATERIAL` 중 먼저 확정된 사건 | C01 표시. 시작 1인은 신호 수와 개인 목표, 2~4인은 기존 분기 | 회차당 한 번. 장비·EXP 없음 |
 
 ## 4. Day 1~10 장면 원장
 
@@ -152,7 +152,8 @@ scene:
 | `ST5-FINAL-COMPLETE` | `FINAL_COMPLETION_STEP:F50-TX-05` | STORY_MAJOR, C30·첫 송신 | 텍스트 true/월드 false |
 | `ST5-EPILOGUE-FIRST-EMBER` | `RUN_STATE:COMPLETED` | 결과 책·타이틀·응답 헤더 3개 | true |
 
-- `ST5-FINAL-COMPLETE`는 `F50-TX-05` 성공 전 절대 실행하지 않는다.
+- `ST5-FINAL-COMPLETE`, 결과 책, 에필로그와 `seasonBridgeSnapshot`은 모두 `F50-TX-05`에서 저장한 `COMPLETED`와 `completionId`를 확인한다. `F50-TX-06` 재시도에서는 기존 완료 ID를 사용한다.
+- `EMPTY`나 Story 오류도 같은 완료 장부에서 성공 사실과 결과 기록을 읽는다. 본문·연출이 비어 있으면 시스템 완료 표시와 읽기 전용 결과 보관함을 제공한다.
 - 마지막 선택 버튼은 Story가 아니라 Final 상태 머신에 명령을 제출한다. Story 스킵은 확정을 대신하지 않는다.
 - 응답은 `CIVITAS-0`, `TIDE-12`, `MIRROR-NULL` 헤더만 저장하고 정체·선악·진위를 확정하지 않는다.
 
@@ -259,8 +260,8 @@ season-bridge-snapshot:
 - `T-STORY-004`: 전투 중 2줄 상한·큐 우선순위·안전 재생
 - `T-STORY-005`: 재접속·Day 스킵·다시 보기에서 진행·보상 중복 없음
 - `T-STORY-006`: FULL/REDUCED의 사실·판정·대사·난이도 동일
-- `T-STORY-007`: `EMPTY`와 Story 오류에서 회차 정상 완주
-- `T-STORY-008`: `F50-TX-05` 전 성공 연출 없음, TX-06 실패 독립
+- `T-STORY-007`: `EMPTY`와 Story 오류에서 회차 정상 완주. 신규 1인과 팀 출발 후 1인 완주를 각각 검증하고 구조·증강 이력이 없으면 해당 기록을 생성하지 않음
+- `T-STORY-008`: `F50-TX-03/04` 이후 저장에 실패하면 성공 연출·결과 책·연결 스냅샷 비공개. `F50-TX-05` 재시도 성공 뒤 같은 완료 ID로 한 번 공개, TX-06과 EMPTY에서도 완료 결과 조회
 - `T-STORY-009`: seasonBridgeSnapshot 재생성·체크섬·전투력 미이관
 - `T-STORY-010`: 응답 헤더 3개가 미확정 상태로 보존
 
