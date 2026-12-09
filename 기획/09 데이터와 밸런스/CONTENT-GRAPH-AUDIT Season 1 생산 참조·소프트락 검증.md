@@ -82,7 +82,7 @@ Day8 조기 / Day15 일반 치료소 제작 및 배치
 | `GRAPH-FIX-004` | RC 도구가 Day44 안정 프레임을 요구해 Day41 T6 진입이 잠김 | 시설 가공 가능한 Day41 동력 행렬 기반으로 변경 |
 | `GRAPH-FIX-005` | R06 조합 ID가 없어 46번째 시설 output이 고아 | `WSRCP-R06→FAC-R06@READY_LOCKED` 추가 |
 | `GRAPH-FIX-006` | 자원 노드 entity가 LOOT-NONE을 참조 | 노드 6종을 LOOT-NODE 6종에 연결 |
-| `GRAPH-FIX-007` | Craft 해금 원목이 없는 spawn seed 가능성 | 시작 후보 12회 검증+회차당 원목4 폴백 Manifest |
+| `GRAPH-FIX-007` | 시작 후보의 Craft 해금·첫 장비 자원 부족 | 후보 최대 12회 확인. 부족하면 시작 `N`명의 원목 `4+8N`·섬유 `4N`·석재류 `8N` 기준으로 야전 회수함을 회차당 한 번 채움 |
 
 ## 4. 인원·사망 소프트락
 
