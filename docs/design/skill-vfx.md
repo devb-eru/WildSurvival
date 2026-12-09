@@ -4,7 +4,7 @@
 
 S1의 기존 플레이어 스킬 64개에 Paper 파티클과 사운드를 연결했다. 부채꼴, 원, 직선, 연결선, 시전자 주변 효과를 스킬의 범위·대상·속성에 맞게 쓴다. 투사체는 발사할 때와 충돌할 때 각각 연출을 재생한다. 근접 공격은 실제 판정 결과에 맞춰 적중 효과를 낸다. 기본 공격 10개, 무기 액티브 40개, 공용 액티브 10개, 상황형 스킬 4개가 대상이다.
 
-전용 리소스팩 샘플은 기존 검 스킬 **받아치기 베기**(`ws.sword.guard_cut.v1`)다. 밝은 금빛 날과 붉은 몸통을 붙여 검격의 진행 방향이 멀리서도 보이게 했다. 검격 모델은 서버에서 이 팩을 정상 적용한 플레이어에게만 보인다. 바닐라 파티클과 소리는 팩 적용 여부와 관계없이 나온다.
+전용 리소스팩 샘플은 기존 검 스킬 **받아치기 베기**(`ws.sword.guard_cut.v1`)다. 밝은 금빛 날과 붉은 몸통을 붙여 검격의 진행 방향이 멀리서도 보이게 했다. 서버 리소스팩은 접속할 때 필수로 적용한다. 검격 모델을 재생하는 동안 시전음이 나고 적중한 대상 위치에는 타격 효과가 표시된다.
 
 ## 리소스 제작
 
@@ -47,19 +47,19 @@ Get-FileHash -Algorithm SHA1 .\build\distributions\ws-skill-vfx-26.2.zip
 
 ## 인게임 테스트
 
-1. Paper 26.2 개발 서버에 새 플러그인 JAR을 설치한다. `build/distributions/ws-skill-vfx-26.2.zip`은 접속하는 클라이언트가 다운로드할 수 있는 주소에 올린다. 같은 PC에서만 시험할 때는 루프백 HTTP 주소를 써도 된다.
-2. 개발 서버의 `server.properties`에 아래 값을 넣고 재시작한다. 배포하는 ZIP을 바꿀 때마다 SHA-1도 바꾼다.
+1. Paper 26.2 개발 서버에 새 플러그인 JAR을 설치한다. 배포용 리소스팩은 [`ws-skill-vfx-26.2.zip`](../../plugins/wsplugin/resourcepacks/releases/ws-skill-vfx-26.2.zip)이다.
+2. 서버의 `server.properties`에 아래 값을 넣고 재시작한다. ZIP을 새로 배포하면 고정 다운로드 주소와 SHA-1을 함께 갱신한다.
 
    ```properties
-   resource-pack=https://example.com/ws-skill-vfx-26.2.zip
-   resource-pack-sha1=<ZIP의 SHA-1 소문자 40자리>
+   resource-pack=https://raw.githubusercontent.com/devb-eru/WildSurvival/cfe2d3894ed39c2b92da947ae8f3a077ba1fbd97/plugins/wsplugin/resourcepacks/releases/ws-skill-vfx-26.2.zip
+   resource-pack-sha1=5bdac5c63994c700b328585305b87ef919ead30e
    resource-pack-id=d6b84e5f-2a97-4bc8-833a-4f5810861cee
-   require-resource-pack=false
+   require-resource-pack=true
    ```
 
 3. 단독 시전 검증에는 개발 서버의 `plugins/wsplugin/config.yml`에서 `test-lab.enabled`를 켜고 `/ws test enter`로 입장한다. `/ws test item equipment equip SWORD`로 검을 장비한다. `/ws skills`에서 받아치기 베기를 W1에 넣고 첫 핫바 슬롯의 검을 든 채 우클릭한다. 다른 슬롯에 넣었다면 W2는 Shift+좌클릭, W3는 Shift+우클릭으로 발동한다.
 4. 허공을 한 번 베고 `/ws test mob spawn EN-D4-01 1`로 시험 대상을 생성해 가까운 전방에서 다시 벤다. 같은 스킬은 5초 쿨타임 뒤 반복할 수 있다. 영상으로 시전 순간부터 잔상이 사라질 때까지 확인한다. `/ws test exit VFX_COMPLETE --confirm`으로 시험 회차를 종료한다.
-5. 두 플레이어가 보는 차이는 개발 서버의 일반 파티 회차에서 확인한다. 한 클라이언트에서 서버 팩을 수락하고 다른 클라이언트에서는 거절한다. 두 플레이어를 같은 장소에 둔 뒤 좌우에서 적중과 빗나감을 관찰한다. 팩이 있는 화면에는 붉은 검격이 보이고 두 화면 모두 기본 파티클과 소리를 받아야 한다.
+5. 서버 팩을 수락한 클라이언트에서 정상 접속을 확인한다. 서버 팩 설정을 묻기로 바꾸고 다시 접속했을 때 다운로드를 거절하면 접속이 차단돼야 한다. 일반 파티 회차에서는 팩을 적용한 두 플레이어를 같은 장소에 두고 시전자와 관전자 양쪽에서 검격을 확인한다.
 6. 스킬 종류마다 정상 조작으로 한 번 이상 확인한다. 특히 상황형 스킬은 구조 성공, 현장 수리 성공, 표본 추출 완료, 파티 탄약 전달 성공에서 효과를 확인한다. 실패하거나 취소했을 때 성공 연출이 나오는지도 함께 점검한다.
 
    - **표본 채취** · 표본 채취기로 채취 가능한 광물, 적 또는 오염 지점을 가까이에서 우클릭한다. 제자리에 있으면 진행 표시가 완료되고 표본이 회차에 기록된다. 채취 도중 이동하거나 피해를 받으면 채취가 끊긴다. 이미 기록한 대상을 다시 채취하면 중복 등록을 거절한다.

@@ -4,15 +4,11 @@ import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog.SkillEntry;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 /** Bounded vanilla cues driven by accepted skill actions and their existing hit results. */
@@ -47,7 +43,7 @@ public final class SkillVfx {
         SkillVfxProfile profile = profiles.get(skillId);
         if (profile == null) return;
         switch (profile.shape()) {
-            case ARC -> arc(origin, range, arcDegrees, position -> point(position, profile));
+            case ARC -> arc(origin, range, arcDegrees, profile);
             case RING -> ring(origin, range, profile);
             case LINE -> line(origin, endpoint(origin, range, target), profile);
             case LINK -> context(skillId, origin, target);
@@ -56,18 +52,9 @@ public final class SkillVfx {
         if (profile.shape() != SkillVfxProfile.Shape.LINK) playCastSound(skillId, origin, profile);
     }
 
-    void guardCut(Player caster, Location origin, double range, double arcDegrees, Set<UUID> customViewers) {
+    void guardCut(Location origin) {
         SkillVfxProfile profile = profiles.get(GUARD_CUT);
-        if (profile == null) return;
-        var vanillaViewers = origin.getWorld().getNearbyPlayers(origin, 24.0,
-                viewer -> !customViewers.contains(viewer.getUniqueId()) && viewer.canSee(caster));
-        if (!vanillaViewers.isEmpty()) {
-            Particle.DustOptions color = colors.get(profile.tone());
-            arc(origin, range, arcDegrees, position -> {
-                for (Player viewer : vanillaViewers) viewer.spawnParticle(Particle.DUST, position, 1, color);
-            });
-        }
-        playCastSound(GUARD_CUT, origin, profile);
+        if (profile != null) playCastSound(GUARD_CUT, origin, profile);
     }
 
     void projectileLaunch(String skillId, Location origin) {
@@ -109,7 +96,7 @@ public final class SkillVfx {
         playCastSound(SAMPLE, origin, profile);
     }
 
-    private static void arc(Location origin, double range, double arcDegrees, Consumer<Location> emit) {
+    private void arc(Location origin, double range, double arcDegrees, SkillVfxProfile profile) {
         double radius = Math.min(range, 5.0);
         double aimX = origin.getDirection().getX();
         double aimZ = origin.getDirection().getZ();
@@ -117,7 +104,7 @@ public final class SkillVfx {
         double half = Math.toRadians(Math.min(180.0, arcDegrees) / 2.0);
         for (int step = 0; step <= LINE_STEPS; step++) {
             double direction = bearing - half + 2.0 * half * step / LINE_STEPS;
-            emit.accept(origin.clone().add(radius * Math.cos(direction), 0, radius * Math.sin(direction)));
+            point(origin.clone().add(radius * Math.cos(direction), 0, radius * Math.sin(direction)), profile);
         }
     }
 

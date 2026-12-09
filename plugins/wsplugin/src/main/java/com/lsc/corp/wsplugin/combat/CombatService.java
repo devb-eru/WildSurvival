@@ -1654,9 +1654,10 @@ public final class CombatService implements Listener {
         }
         double visualRange = "ws.staff.purifying_field.v1".equals(skill.id()) ? 5.0 : skill.range();
         if (isGuardCut) {
-            Set<UUID> customViewers = slashHits == null ? Set.of()
-                    : swordSlashVfx.play(player, castOrigin, castOrigin.getDirection(), skill.range(), skill.arcDegrees(), slashHits);
-            skillVfx.guardCut(player, castOrigin, visualRange, skill.arcDegrees(), customViewers);
+            if (slashHits != null) {
+                swordSlashVfx.play(player, castOrigin, castOrigin.getDirection(), skill.range(), skill.arcDegrees(), slashHits);
+            }
+            skillVfx.guardCut(castOrigin);
         } else {
             skillVfx.cast(skill.id(), castOrigin, visualRange, skill.arcDegrees(), endpoint);
         }

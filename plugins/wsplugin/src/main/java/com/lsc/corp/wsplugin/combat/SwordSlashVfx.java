@@ -35,7 +35,7 @@ import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/** Plays the optional resource-pack animation for the existing guard cut. */
+/** Plays the server resource-pack animation for the existing guard cut. */
 public final class SwordSlashVfx implements Listener {
     public static final UUID PACK_ID = UUID.fromString("d6b84e5f-2a97-4bc8-833a-4f5810861cee");
     private static final int FRAME_COUNT = 8;
@@ -56,19 +56,19 @@ public final class SwordSlashVfx implements Listener {
         this.frames = IntStream.rangeClosed(1, FRAME_COUNT).mapToObj(SwordSlashVfx::createFrame).toList();
     }
 
-    public Set<UUID> play(Player caster, Location origin, Vector direction, double range, double arcDegrees,
-                          List<? extends LivingEntity> hitTargets) {
+    public void play(Player caster, Location origin, Vector direction, double range, double arcDegrees,
+                     List<? extends LivingEntity> hitTargets) {
         World world = caster.getWorld();
         if (loadedPack.isEmpty() || !world.equals(origin.getWorld()) || active.size() >= MAX_ACTIVE
                 || direction.isZero() || !Double.isFinite(range) || range <= 0.0
                 || !Double.isFinite(arcDegrees) || arcDegrees <= 0.0 || arcDegrees >= 180.0) {
-            return Set.of();
+            return;
         }
         var viewers = world.getNearbyPlayers(origin, VIEW_DISTANCE, viewer ->
                 loadedPack.contains(viewer.getUniqueId())
                         && viewer.getLocation().distanceSquared(origin) <= VIEW_DISTANCE * VIEW_DISTANCE
                         && viewer.canSee(caster));
-        if (viewers.isEmpty()) return Set.of();
+        if (viewers.isEmpty()) return;
 
         Location anchor = origin.clone();
         anchor.setYaw(0.0f);
@@ -92,7 +92,6 @@ public final class SwordSlashVfx implements Listener {
             Location impact = target.getLocation().add(0, target.getHeight() * 0.62, 0);
             for (Player viewer : viewers) viewer.spawnParticle(Particle.FLASH, impact, 1, IMPACT_COLOR);
         }
-        return Set.copyOf(viewers.stream().map(Player::getUniqueId).toList());
     }
 
     @EventHandler
@@ -106,11 +105,11 @@ public final class SwordSlashVfx implements Listener {
         try {
             info = ResourcePackInfo.resourcePackInfo(PACK_ID, URI.create(serverPack.getUrl()), serverPack.getHash());
         } catch (IllegalArgumentException invalid) {
-            plugin.getLogger().warning("Invalid Skill VFX resource pack URL or SHA-1. Using vanilla skill effects.");
+            plugin.getLogger().warning("Cannot confirm the Skill VFX pack: invalid resource pack URL or SHA-1.");
             return;
         }
         ResourcePackRequest request = ResourcePackRequest.resourcePackRequest().packs(info)
-                .required(false).replace(false).build();
+                .required(true).replace(false).build();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (player.isOnline()) player.sendResourcePacks(request);
         });
