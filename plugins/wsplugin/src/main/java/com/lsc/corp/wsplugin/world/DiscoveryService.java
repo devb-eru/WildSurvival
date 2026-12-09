@@ -2,6 +2,8 @@ package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
+import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
+import com.lsc.corp.wsplugin.facility.ReconstructionState;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.ArrayList;
@@ -40,8 +42,7 @@ public final class DiscoveryService implements Listener {
     };
     private static final Map<String, String> BOSS_DISCOVERIES = Map.of(
             "BOSS-D10", "C07", "BOSS-D20", "C13", "BOSS-D30", "C20", "BOSS-D40", "C26");
-    private static final Map<String, String> RECONSTRUCTION_DISCOVERIES = Map.of(
-            "FAC-R01", "C28-A", "FAC-R02", "C28-B", "FAC-R03", "C28-C", "FAC-R04", "C28-D");
+    private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
 
     private final RunService runs;
     private final ProductionContentCatalog production;
@@ -206,18 +207,95 @@ public final class DiscoveryService implements Listener {
                 recordEvidence(entry.getValue(), entry.getKey() + "_DEFEATED", null, true);
             }
         }
-        if (run.reconstructionPartIds.containsAll(Set.of("A", "B", "C", "D"))) {
+        var survival = SurvivalProgressionRules.standard();
+        if (run.day >= 31 && run.discoveryIds.contains("C20") && survival.hasInterruptProof(run, 2)) {
+            recordEvidence("C21", "DISTINCT_BREAK_RESPONSES", null, true);
+        }
+        if (run.day >= 35 && run.discoveryIds.contains("C23") && survival.hasDistinctChannelInterrupts(run)) {
+            recordEvidence("C24", survival.resonanceEvidenceId("C24"), null, true);
+        }
+        if (run.reconstructionPartIds.containsAll(Set.of("A", "B", "C", "D"))
+                && run.reconstruction.observationsOf("C27_PART_SCAN") == 4) {
             recordEvidence("C27", "RECONSTRUCTION_PARTS_A_TO_D_REGISTERED", null, true);
         }
-        for (Map.Entry<String, String> entry : RECONSTRUCTION_DISCOVERIES.entrySet()) {
-            boolean ready = run.facilities.values().stream().anyMatch(instance -> entry.getKey().equals(instance.facilityType)
-                    && "READY".equals(instance.state));
-            if (ready) recordEvidence(entry.getValue(), entry.getKey() + "_READY", null, true);
+        for (Map.Entry<String, ReconstructionPolicy.Assembly> entry : reconstruction.assembly().entrySet()) {
+            RunSnapshot.FacilityInstanceState facility = ReconstructionPolicy.readyFacility(run, entry.getKey());
+            if (facility != null && commissioningComplete(run, facility, entry.getValue())) {
+                recordEvidence(entry.getValue().discovery(), entry.getValue().test(), null, true);
+            }
         }
-        long calibrated = run.facilities.values().stream().filter(instance -> "FAC-R05".equals(instance.facilityType)
-                && "CALIBRATED".equals(instance.state)).count();
-        if (calibrated >= 3) recordEvidence("C29", "THREE_SIGNAL_STAKES_CALIBRATED", null, true);
+        if (run.discoveryIds.containsAll(Set.of("C28-A", "C28-B", "C28-C", "C28-D"))
+                && ReconstructionPolicy.researchComplete(run, ReconstructionPolicy.SYNTHESIS)) {
+            recordEvidence("C28", "RECONSTRUCTION_COMMISSIONED_AND_SYNTHESIZED", null, true);
+        }
+        if (run.discoveryIds.contains("C28") && calibratedStakes(run)) {
+            recordEvidence("C29", "THREE_SIGNAL_STAKES_CALIBRATED", null, true);
+        }
         if (run.finalObjective != null && run.finalObjective.completionCommitted) recordFinalCompletion();
+    }
+
+    public void registerSurvivalPatternObservations(Player actor, RunSnapshot.FacilityInstanceState facility) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !runs.isRunningMember(actor) || run.day < 34 || !run.discoveryIds.contains("C21")
+                || !"FAC-S08".equals(facility.facilityType) || !"ACTIVE".equals(facility.state)
+                || facility.hp <= 0.0 || !activeActor(run, actor)) return;
+        if (SurvivalProgressionRules.standard().observedPatterns(run) >= 3) {
+            recordEvidence("C23", "THREE_LIVE_TELEGRAPHS_AT_PATTERN_STATION", actor, true);
+        }
+    }
+
+    public boolean registerSurvivalCallSignal(Player actor, RunSnapshot.FacilityInstanceState facility) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !runs.isRunningMember(actor) || run.day < 39 || run.day > 40
+                || run.discoveryIds.contains("C26")
+                || !run.discoveryIds.containsAll(Set.of("C22", "C24", "C25"))
+                || !"FAC-P06".equals(facility.facilityType) || !"ACTIVE".equals(facility.state)
+                || facility.hp <= 0.0 || !activeActor(run, actor)) return false;
+        var survival = SurvivalProgressionRules.standard();
+        if (!survival.hasInterruptProof(run, 3) || !survival.hasResonanceSources(run)) return false;
+        recordEvidence("C26", "AUTHENTICATED_INTERRUPT_SIGNAL", actor, true);
+        actor.sendMessage(ChatColor.GREEN + "공진 말뚝에 중단과 안정화 기록을 등록했습니다.");
+        return true;
+    }
+
+    private static boolean activeActor(RunSnapshot run, Player actor) {
+        RunSnapshot.PlayerState player = run.players.get(actor.getUniqueId().toString());
+        return player != null && "ACTIVE".equals(player.lifeState);
+    }
+
+    private boolean commissioningComplete(RunSnapshot run, RunSnapshot.FacilityInstanceState facility,
+                                          ReconstructionPolicy.Assembly definition) {
+        String test = definition.test();
+        if ("FAC-R03".equals(facility.facilityType)) {
+            ReconstructionState.CalibrationPlan plan = run.reconstruction.plans.get(facility.instanceId);
+            return plan != null && plan.directions.size() == reconstruction.stakes().count()
+                    && plan.directions.entrySet().stream().allMatch(direction -> direction.getValue().validated
+                    && run.committedKeys.contains(reconstruction.proofKey(facility.instanceId, test + ":" + direction.getKey())));
+        }
+        if ("FAC-R04".equals(facility.facilityType)) {
+            String prefix = facility.instanceId + "|";
+            return run.reconstruction.observations.getOrDefault("R04_ENV_REACTION", Set.of()).stream()
+                    .filter(context -> context.startsWith(prefix) && run.committedKeys.contains(
+                            reconstruction.proofKey(facility.instanceId, test + ":" + context.substring(prefix.length()))))
+                    .count() >= 2;
+        }
+        return run.committedKeys.contains(reconstruction.proofKey(facility.instanceId, test));
+    }
+
+    private boolean calibratedStakes(RunSnapshot run) {
+        RunSnapshot.FacilityInstanceState lens = ReconstructionPolicy.readyFacility(run, "FAC-R03");
+        ReconstructionState.CalibrationPlan plan = lens == null ? null : run.reconstruction.plans.get(lens.instanceId);
+        if (plan == null || plan.directions.size() != reconstruction.stakes().count()) return false;
+        Set<String> instances = new LinkedHashSet<>();
+        for (Map.Entry<String, ReconstructionState.DirectionTrial> direction : plan.directions.entrySet()) {
+            String stakeId = direction.getValue().stakeId;
+            RunSnapshot.FacilityInstanceState stake = stakeId == null ? null : run.facilities.get(stakeId);
+            if (!direction.getValue().validated || stake == null || !"FAC-R05".equals(stake.facilityType)
+                    || !"CALIBRATED".equals(stake.state) || !instances.add(stakeId)
+                    || !run.committedKeys.contains(reconstruction.proofKey(stakeId,
+                    reconstruction.stakes().test() + ":" + direction.getKey()))) return false;
+        }
+        return true;
     }
 
     private void refreshStates() {
@@ -245,15 +323,6 @@ public final class DiscoveryService implements Listener {
                         current.unlockCommitted = true;
                         if (run.discoveryIds.add(definition.id())) newlyDiscovered.add(definition.id());
                     }
-                    changed = true;
-                }
-                if (run.discoveryIds.containsAll(Set.of("C28-A", "C28-B", "C28-C", "C28-D"))
-                        && run.day >= 42 && run.discoveryIds.add("C28")) {
-                    RunSnapshot.DiscoveryNodeState aggregate = node(run, "C28");
-                    aggregate.state = "DISCOVERED";
-                    aggregate.discoveredAtEpochMs = runs.clockNowMillis();
-                    aggregate.unlockCommitted = true;
-                    newlyDiscovered.add("C28");
                     changed = true;
                 }
             } while (changed);

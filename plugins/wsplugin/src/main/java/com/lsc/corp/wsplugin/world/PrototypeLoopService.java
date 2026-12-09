@@ -5,6 +5,8 @@ import com.lsc.corp.wsplugin.boss.BossRewardPolicy;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.combat.DeathRuntimePolicy;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.finale.FinalKeyService;
+import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.death.GraveService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.facility.FacilityPolicy;
@@ -107,6 +109,12 @@ public final class PrototypeLoopService implements Listener {
         this.resourceNodes = java.util.Objects.requireNonNull(resourceNodes);
     }
 
+    private Runnable finalRecoveryTick = () -> { };
+
+    public void setFinalRecoveryTick(Runnable recoveryTick) {
+        this.finalRecoveryTick = java.util.Objects.requireNonNull(recoveryTick);
+    }
+
     public RunSnapshot.StartSiteState prepareStartSite() {
         return startSite.select();
     }
@@ -173,7 +181,8 @@ public final class PrototypeLoopService implements Listener {
                 startSite.clearGuidance();
                 return;
             }
-            if (snapshot.seasonDay != null && snapshot.seasonDay.pausedAtEpochMs > 0L) {
+            if (snapshot.seasonDay != null && snapshot.seasonDay.pausedAtEpochMs > 0L
+                    && !FinalKeyService.active(snapshot.finalObjective.state)) {
                 long pausedMillis = Math.max(0L, wallNow - snapshot.seasonDay.pausedAtEpochMs);
                 runs.mutate(run -> DayClockPolicy.resume(run.seasonDay, wallNow));
                 runs.broadcast(ChatColor.GREEN + "Day 시계 재개 — 접속자 0명 동안의 "
@@ -188,6 +197,9 @@ public final class PrototypeLoopService implements Listener {
         startSite.tickGuidance();
         snapshot = runs.current().orElseThrow();
         if (!"RUNNING".equals(snapshot.state)) return;
+        if (FinalKeyService.active(snapshot.finalObjective.state)) return;
+        finalRecoveryTick.run();
+        snapshot = runs.current().orElseThrow();
         ProductionContentCatalog.DayEntry day = requireDay(snapshot.day);
         long now = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
         syncSeasonWorldTime(snapshot, runs.clockNowMillis());
@@ -237,10 +249,12 @@ public final class PrototypeLoopService implements Listener {
             tickEncounter(snapshot, day);
         }
         tickResidualEncounters();
+        finalRecoveryTick.run();
         snapshot = runs.current().orElse(null);
         if (snapshot == null || !"RUNNING".equals(snapshot.state)) return;
-        if ("COMPLETED".equals(snapshot.seasonDay.state) && snapshot.day < 50
+        if ("COMPLETED".equals(snapshot.seasonDay.state) && canAdvance(snapshot)
                 && now >= snapshot.seasonDay.startedAtEpochMs + dayDurationMillis(snapshot)) {
+            checkpointEndlessRotation(snapshot);
             beginDay(snapshot.day + 1);
         }
         if (++tickCounter % 10 == 0) tickCorruption();
@@ -249,13 +263,15 @@ public final class PrototypeLoopService implements Listener {
     public void forceAdvance() {
         RunSnapshot snapshot = runs.current().orElseThrow();
         if (!"RUNNING".equals(snapshot.state)) throw new IllegalStateException("Run is not running");
+        if (FinalKeyService.active(snapshot.finalObjective.state)) throw new IllegalStateException("Final is active");
         ProductionContentCatalog.DayEntry day = requireDay(snapshot.day);
         if ("PREPARING".equals(snapshot.seasonDay.state)) {
             startPressure(day);
             return;
         }
         if ("COMPLETED".equals(snapshot.seasonDay.state)) {
-            if (snapshot.day >= 50) throw new IllegalStateException("Day 50 requires the Final objective");
+            if (!canAdvance(snapshot)) throw new IllegalStateException("The test Day is at its final boundary");
+            checkpointEndlessRotation(snapshot);
             beginDay(snapshot.day + 1);
             return;
         }
@@ -264,6 +280,17 @@ public final class PrototypeLoopService implements Listener {
         }
         if (isCombatActive()) throw new IllegalStateException("Active combat must be resolved before advancing");
         if (!day.bossDay()) tickEncounter(snapshot, day);
+    }
+
+    private static boolean canAdvance(RunSnapshot run) {
+        return run.day < Integer.MAX_VALUE && (run.day < FinalProgressionRules.S1.finalDay()
+                || "SEASON_1".equals(run.runType));
+    }
+
+    private void checkpointEndlessRotation(RunSnapshot run) {
+        if (run.day <= FinalProgressionRules.S1.finalDay() || run.day % 5 != 0) return;
+        runs.commitOnceAtomically("endless-checkpoint:" + run.day, "ENDLESS_ROTATION_CHECKPOINT",
+                "{\"day\":" + run.day + "}", snapshot -> snapshot.finalObjective.lastEndlessCheckpointDay = run.day);
     }
 
     public boolean isCombatActive() {
@@ -302,7 +329,8 @@ public final class PrototypeLoopService implements Listener {
         ProductionContentCatalog.DayEntry day = requireDay(dayNumber);
         RunSnapshot before = runs.current().orElseThrow();
         int lockedPartySize = runs.effectivePartySize();
-        int threat = "SEASON_1".equals(before.runType) && EarlyPressurePolicy.authoritativeDay(dayNumber)
+        int threat = dayNumber > FinalProgressionRules.S1.finalDay() ? day.threatBudget3()
+                : "SEASON_1".equals(before.runType) && EarlyPressurePolicy.authoritativeDay(dayNumber)
                 ? EarlyPressurePolicy.plan(dayNumber, lockedPartySize, production.enemiesById()).budget()
                 : SeasonDayPolicy.threatForParty(day, production.eventsById(), lockedPartySize);
         long now = runs.clockNowMillis();
@@ -336,7 +364,7 @@ public final class PrototypeLoopService implements Listener {
                 });
         if (!committed) return;
         syncSeasonWorldTime(runs.current().orElseThrow(), now);
-        if (!(day.bossDay() && day.day() == 10)) {
+        if (day.progressExp() > 0 && !(day.bossDay() && day.day() == 10)) {
             growth.awardSeasonExp(day.progressExp(), "day-" + dayNumber + "-progress", false);
             runs.mutate(run -> run.seasonDay.progressionExpCommitted = true);
         }
@@ -401,7 +429,7 @@ public final class PrototypeLoopService implements Listener {
                 ? SeasonDayPolicy.enemyPlan(production.enemiesById(), day.day(),
                 snapshot.seasonDay.lockedThreatBudget3, snapshot.seed)
                 : earlyPlan.flattenedEnemyIds();
-        int cap = SeasonDayPolicy.activeCap(day.day(), pressurePartySize);
+        int cap = waveCap(day.day(), pressurePartySize, plan.size());
         PartyCentroid initialCentroid = activePartyCentroid();
         org.bukkit.util.Vector initialHeading = activePartyHeading();
         runs.commitOnce("encounter-plan:day" + day.day(), "ENCOUNTER_PLANNED",
@@ -536,8 +564,9 @@ public final class PrototypeLoopService implements Listener {
             else closePressureWithResidual(encounterId, day, "SURVIVED_RESIDUAL");
             return;
         }
-        int cap = SeasonDayPolicy.activeCap(day.day(), encounter.scheduledWaveEnds.isEmpty()
-                ? runs.effectivePartySize() : Math.max(1, snapshot.seasonDay.lockedPressurePartySize));
+        int cap = waveCap(day.day(), encounter.scheduledWaveEnds.isEmpty()
+                ? runs.effectivePartySize() : Math.max(1, snapshot.seasonDay.lockedPressurePartySize),
+                encounter.plannedEnemyIds.size());
         if (!encounter.scheduledWaveEnds.isEmpty()) {
             tickScheduledWave(encounterId, encounter, cap, snapshot.seasonDay);
             return;
@@ -1389,12 +1418,9 @@ public final class PrototypeLoopService implements Listener {
                                     .contains(player.lifeState))
                             .forEach(player -> player.injuryStacks = DeathRuntimePolicy.injuryAfterDayEnd(
                                     player.injuryStacks, false, false));
-                    if (day.day() == 50) run.finalObjective.state = "AVAILABLE";
                 });
         if (!committed) return;
-        runs.broadcast(day.day() == 50 ? ChatColor.LIGHT_PURPLE
-                + "Day 50 일일 압박 해소 — 인류 재건을 위한 첫 신호를 활성화할 수 있습니다."
-                : ChatColor.GREEN + "Day " + day.day() + " 사건 해결");
+        runs.broadcast(ChatColor.GREEN + "Day " + day.day() + " 사건 해결");
         telemetry.event(runs.current().orElseThrow().runId, "DAY_RESOLVED", "{\"day\":" + day.day() + "}");
     }
 
@@ -1611,7 +1637,22 @@ public final class PrototypeLoopService implements Listener {
 
     private ProductionContentCatalog.DayEntry requireDay(int day) {
         ProductionContentCatalog.DayEntry result = production.daysByNumber().get(day);
+        if (result == null && day > FinalProgressionRules.S1.finalDay()) {
+            FinalProgressionRules rules = FinalProgressionRules.S1;
+            FinalProgressionRules.EndlessProfile profile = rules.profile(day);
+            ProductionContentCatalog.DayEntry last = production.daysByNumber().get(rules.finalDay());
+            return new ProductionContentCatalog.DayEntry("DAY-" + day, "CONTENT-DATA-D50-001", day,
+                    0, 0, 0, last.cumulativeExp(), 50, last.endLevelText(), rules.threatBudget(day),
+                    last.resourceBudgetAuthority(), last.resourceBudgetTotals(), List.of(profile.eventId()), "",
+                    profile.name(), true, true, last.stateMachine());
+        }
         if (result == null) throw new IllegalArgumentException("Unknown Season 1 Day " + day);
         return result;
+    }
+
+    private static int waveCap(int day, int partySize, int planSize) {
+        int cap = SeasonDayPolicy.activeCap(day, partySize);
+        if (day <= FinalProgressionRules.S1.finalDay()) return cap;
+        return Math.min(cap, Math.max(1, planSize / FinalProgressionRules.S1.minimumEndlessWaves()));
     }
 }

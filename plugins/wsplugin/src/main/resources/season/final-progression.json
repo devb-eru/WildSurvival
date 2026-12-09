@@ -1,0 +1,39 @@
+{
+  "finalDay": 50,
+  "keyDay": 49,
+  "keyResearchId": "RS-D49-CALIBRATION",
+  "keyFacilityId": "FAC-R01",
+  "keyProcessTicks": 3600,
+  "stageOneRetrySeconds": 600,
+  "firstWithdrawalReturnsKey": true,
+  "completionTitle": "첫불씨 기록",
+  "responseHeaders": ["CIVITAS-0", "TIDE-12", "MIRROR-NULL"],
+  "minimumEndlessWaves": 3,
+  "recoveryDeadlineDays": 2,
+  "recoveryReserve": 8,
+  "endlessProfiles": [
+    {"name": "자원 불안정", "baseBudget": 90, "budgetCap": 110, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    {"name": "변이 이동", "baseBudget": 94, "budgetCap": 112, "eventId": "EV50-D50-READINESS"},
+    {"name": "시설 분산 압박", "baseBudget": 98, "budgetCap": 114, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    {"name": "정예 공명", "baseBudget": 102, "budgetCap": 116, "eventId": "EV50-D49-THREE-CALIBRATIONS"},
+    {"name": "붕괴 파동", "baseBudget": 108, "budgetCap": 120, "eventId": "EV50-D49-THREE-CALIBRATIONS"}
+  ],
+  "keyInputs": {
+    "WSR-STABILIZED_FRAME": 1,
+    "WSR-POWER_MATRIX": 1,
+    "WSR-CALIBRATED_LENS": 1,
+    "WSR-PURIFY_MATRIX": 1
+  },
+  "materials": {
+    "WSR-STABILIZED_FRAME": {"value": 9, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-POWER_MATRIX": {"value": 8, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-CALIBRATED_LENS": {"value": 8, "eventId": "EV50-D49-THREE-CALIBRATIONS"},
+    "WSR-PURIFY_MATRIX": {"value": 9, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-HARD_AGGREGATE": {"value": 2, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-RESONANCE_COIL": {"value": 4, "eventId": "EV50-D49-THREE-CALIBRATIONS"},
+    "WSR-PATTERN_RESIDUE": {"value": 3, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-PURIFY_CATALYST": {"value": 2, "eventId": "EV50-D48-FOUR-SYSTEMS"},
+    "WSR-HIGH_DENSITY_ALLOY": {"value": 5, "eventId": "EV50-D49-THREE-CALIBRATIONS"}
+  },
+  "keyRecoveryEventId": "EV50-D50-READINESS"
+}

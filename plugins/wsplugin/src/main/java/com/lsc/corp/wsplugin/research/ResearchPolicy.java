@@ -1,5 +1,7 @@
 package com.lsc.corp.wsplugin.research;
 
+import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
+import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -17,6 +19,12 @@ public final class ResearchPolicy {
         if (currentDay < minimumDay) return "HIDDEN";
         if (!referencesSatisfied(prerequisiteText, discoveries, completedResearch)) return "OBSERVABLE";
         return executableInputContract ? "READY" : "HYPOTHESIZED";
+    }
+
+    public static String reconstructionAvailability(RunSnapshot run, ReconstructionPolicy.Research definition) {
+        if (run.day < definition.minimumDay()) return "HIDDEN";
+        if (!ReconstructionPolicy.prerequisitesSatisfied(run, definition)) return "OBSERVABLE";
+        return ReconstructionPolicy.evidenceSatisfied(run, definition) ? "READY" : "HYPOTHESIZED";
     }
 
     /**

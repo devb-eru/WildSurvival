@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import org.bukkit.Bukkit;
@@ -79,6 +80,13 @@ public final class FacilityService implements Listener {
     private Consumer<Player> statsOpener = ignored -> { };
     private Consumer<Player> researchOpener = ignored -> { };
     private Consumer<Player> augmentOpener = ignored -> { };
+    private java.util.function.BiConsumer<Player, CraftStation> craftStationOpener = (player, ignored) -> craftOpener.accept(player);
+    private java.util.function.BiConsumer<Player, String> revivalOpener = (player, ignored) -> { };
+    private java.util.function.BiConsumer<Player, RunSnapshot.FacilityInstanceState> patternObservation = (player, ignored) -> { };
+    private java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> survivalCallSignal = (player, ignored) -> false;
+    private SurvivalBenchTrials survivalBenchTrials;
+    private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
+    private ReconstructionTrials reconstructionTrials;
     private CombatService combat;
     private final Map<UUID, PendingVirtualBuild> pendingVirtualBuilds = new HashMap<>();
     private final Map<String, UUID> storageSessions = new HashMap<>();
@@ -95,6 +103,7 @@ public final class FacilityService implements Listener {
         this.telemetry = telemetry;
         this.instanceKey = new NamespacedKey(plugin, "facility_instance_id");
         this.portableInstanceKey = new NamespacedKey(plugin, "portable_instance_id");
+        this.reconstruction.validateAgainst(production);
         production.facilitiesById().values().stream().filter(value -> !value.itemId().isBlank())
                 .forEach(value -> facilityByItem.put(value.itemId(), value));
     }
@@ -112,6 +121,31 @@ public final class FacilityService implements Listener {
 
     public void setCombatService(CombatService combat) {
         this.combat = Objects.requireNonNull(combat);
+    }
+
+    public record CraftStation(String type, String id) { }
+
+    public void setCraftStationOpener(java.util.function.BiConsumer<Player, CraftStation> opener) {
+        craftStationOpener = Objects.requireNonNull(opener);
+    }
+
+    public void setRevivalOpener(java.util.function.BiConsumer<Player, String> opener) {
+        revivalOpener = Objects.requireNonNull(opener);
+    }
+
+    public void setSurvivalObservationHandlers(
+            java.util.function.BiConsumer<Player, RunSnapshot.FacilityInstanceState> pattern,
+            java.util.function.BiPredicate<Player, RunSnapshot.FacilityInstanceState> signal) {
+        patternObservation = Objects.requireNonNull(pattern);
+        survivalCallSignal = Objects.requireNonNull(signal);
+    }
+
+    public void setSurvivalBenchTrials(SurvivalBenchTrials trials) {
+        survivalBenchTrials = Objects.requireNonNull(trials);
+    }
+
+    public void setReconstructionTrials(ReconstructionTrials trials) {
+        reconstructionTrials = Objects.requireNonNull(trials);
     }
 
     public void restore() {
@@ -305,6 +339,7 @@ public final class FacilityService implements Listener {
         if (instance == null) return;
         event.setCancelled(true);
         if ("FAC-P06".equals(instance.facilityType)) {
+            if (event.getPlayer().isSneaking() && survivalCallSignal.test(event.getPlayer(), instance)) return;
             recoverSignalStake(event.getPlayer(), instance);
             return;
         }
@@ -351,10 +386,28 @@ public final class FacilityService implements Listener {
         }
         if (!(event.getView().getTopInventory().getHolder() instanceof FacilityHolder holder)) return;
         event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
+        if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())
+                || !runs.isRunningMember(player)) return;
         RunSnapshot.FacilityInstanceState instance = FacilityStateAccess.instances(runs.current().orElseThrow()).get(holder.instanceId);
         if (instance == null) { player.closeInventory(); return; }
         if (event.getRawSlot() == 20) executeFacility(player, instance);
+        else if (event.getRawSlot() == 27 && "FAC-S10".equals(instance.facilityType) && combat != null) {
+            Bukkit.getScheduler().runTask(plugin, () -> combat.startInterruptPractice(player, instance));
+            return;
+        }
+        else if ((event.getRawSlot() == 26 || event.getRawSlot() == 27) && "FAC-S08".equals(instance.facilityType)
+                && survivalBenchTrials != null) {
+            survivalBenchTrials.start(player, instance.instanceId, event.getRawSlot() == 26 ? "C22" : "C25");
+            return;
+        }
+        else if (event.getRawSlot() == 23 && "FAC-S11".equals(instance.facilityType)) {
+            Bukkit.getScheduler().runTask(plugin, () -> revivalOpener.accept(player, instance.instanceId));
+            return;
+        }
+        else if (event.getRawSlot() == 28 && canCraftAt(instance)) {
+            craftStationOpener.accept(player, new CraftStation(instance.facilityType, instance.instanceId));
+        }
+        else if (event.getRawSlot() == 29 && reconstructionTrials != null) reconstructionTrials.openStation(player, instance);
         else if (event.getRawSlot() == 22) upgrade(player, instance,
                 event.isRightClick() ? ResourceLedger.Scope.SHARED : ResourceLedger.Scope.PERSONAL);
         else if (event.getRawSlot() == 24) {
@@ -409,6 +462,20 @@ public final class FacilityService implements Listener {
         String workText = activeWorkText(instance);
         if (workText != null) functionLore.add(ChatColor.YELLOW + workText);
         inventory.setItem(20, named(Material.LIME_DYE, ChatColor.GREEN + "기능 실행", functionLore));
+        if ("FAC-S11".equals(instance.facilityType)) {
+            inventory.setItem(23, named(Material.ECHO_SHARD, ChatColor.AQUA + "재생 신호 의식",
+                    List.of("Day 21+ · 코어 1개", "완전 사망 동료 선택")));
+        }
+        if ("FAC-S08".equals(instance.facilityType) && survivalBenchTrials != null) {
+            inventory.setItem(26, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "공진 충격 시험",
+                    List.of("Day 32+ · C21", "경화 골재·강화 합금·공명 잔류 패턴 각 1개 보유")));
+            inventory.setItem(27, named(Material.IRON_INGOT, ChatColor.AQUA + "고밀도 안정화 시험",
+                    List.of("Day 37+ · C19·C22", "안정화 코어·고밀도 합금·패턴 잔재 각 1개 보유")));
+        }
+        if ("FAC-S10".equals(instance.facilityType)) {
+            inventory.setItem(27, named(Material.TARGET, ChatColor.AQUA + "패턴 중단 훈련",
+                    List.of("Day 31+ · 실제 패링, 반격, 상태 변환과 브레이크 입력", "재료와 보상을 사용하지 않습니다.")));
+        }
         if (instance.level < profile.maxLevel() && profile.costProfile().startsWith("FP-")) {
             int target = instance.level + 1;
             ProductionContentCatalog.FacilityCostEntry cost = levelCost(profile, target);
@@ -418,6 +485,12 @@ public final class FacilityService implements Listener {
         } else inventory.setItem(22, named(Material.GRAY_DYE, ChatColor.GRAY + "업그레이드 없음", List.of()));
         inventory.setItem(24, named(Material.COMPASS, ChatColor.YELLOW + "네트워크 재검사",
                 List.of(ChatColor.GRAY + "설치·철거 시 자동 계산되며 수동 갱신도 가능합니다.")));
+        if (reconstructionTrials != null && reconstructionTrials.hasObservationScreen(instance.facilityType)) {
+            inventory.setItem(29, named(Material.SPYGLASS, ChatColor.AQUA + "재건 관측", List.of()));
+        }
+        if (canCraftAt(instance)) {
+            inventory.setItem(28, named(Material.CRAFTING_TABLE, ChatColor.GREEN + "등록 레시피 가공", List.of()));
+        }
         inventory.setItem(31, named(Material.STRUCTURE_VOID, ChatColor.RED + "안전 철거",
                 List.of(ChatColor.YELLOW + "Shift+클릭 필요", ChatColor.GRAY + "키트는 복구 원장에 보존됩니다.")));
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
@@ -468,6 +541,10 @@ public final class FacilityService implements Listener {
             player.sendMessage(ChatColor.RED + "Day " + profile.firstDay() + "부터 조립할 수 있습니다.");
             return false;
         }
+        if (!reconstruction.canAssemble(run, facilityType)) {
+            player.sendMessage(ChatColor.RED + "재건 조립의 사전 관측·연구 또는 말뚝 시험의 선행 조건을 확인하세요.");
+            return false;
+        }
         int count = "FAC-R05".equals(facilityType) ? 3 : 1;
         long existing = FacilityStateAccess.instances(run).values().stream()
                 .filter(value -> facilityType.equals(value.facilityType)).count();
@@ -475,7 +552,8 @@ public final class FacilityService implements Listener {
             player.sendMessage(ChatColor.RED + "이미 필요한 수량의 " + profile.name() + "이 회차에 등록되어 있습니다.");
             return false;
         }
-        List<Location> targets = virtualBuildTargets(player, count);
+        List<Location> targets = "FAC-R05".equals(facilityType) && reconstructionTrials != null
+                ? reconstructionTrials.stakePlacementTargets(player) : virtualBuildTargets(player, count);
         if (targets.size() != count) {
             player.sendMessage(ChatColor.RED + "주변에 재건 시설을 배치할 안전한 빈 공간이 부족합니다.");
             return false;
@@ -492,6 +570,9 @@ public final class FacilityService implements Listener {
         String facilityType = facilityType(outputId);
         ProductionContentCatalog.FacilityEntry profile = production.facilitiesById().get(facilityType);
         RunSnapshot run = runs.current().orElseThrow();
+        if (!reconstruction.canAssemble(run, facilityType)) {
+            throw new IllegalStateException("재건 시설 조립 조건이 변경되었습니다.");
+        }
         List<RunSnapshot.FacilityInstanceState> created = new ArrayList<>();
         for (Location target : pending.targets) {
             String instanceId = "facility:" + run.runId + ":" + UUID.randomUUID();
@@ -509,6 +590,7 @@ public final class FacilityService implements Listener {
             snapshot.committedKeys.add("proof:" + outputId);
         });
         recomputeNetworks();
+        if ("FAC-R05".equals(facilityType) && reconstructionTrials != null) reconstructionTrials.bindStakes(created);
         telemetry.event(run.runId, "RECONSTRUCTION_ASSEMBLED", "{\"facilityType\":\""
                 + facilityType + "\",\"count\":" + created.size() + "}");
     }
@@ -518,14 +600,20 @@ public final class FacilityService implements Listener {
         String portableInstanceId = "FAC-P06".equals(profile.id())
                 ? null : ensurePortableInstanceId(sourceItem);
         switch (profile.effectOpcode()) {
-            case "CRAFT_PORTABLE" -> craftOpener.accept(player);
+            case "CRAFT_PORTABLE" -> craftStationOpener.accept(player, new CraftStation(profile.id(), portableInstanceId));
             case "REPAIR_FIELD" -> {
                 if (!equipment.canRepairEquipped(player)) { player.sendMessage(ChatColor.YELLOW + "수리가 필요한 장비가 없습니다."); return; }
                 if (!codex.takeItem(player, profile.itemId(), 1)) return;
                 if (!equipment.repairMostDamagedWithConsumedKit(player)) codex.grantItem(player, profile.itemId(), 1);
             }
             case "SAMPLE_EXTRACT" -> player.sendMessage(ChatColor.AQUA + "표본 채취 모드: 적·오염·광물 상호작용 데이터가 도감에 기록됩니다.");
-            case "ANALYZE_PORTABLE" -> showAnalysis(player);
+            case "ANALYZE_PORTABLE" -> {
+                if (player.isSneaking()) {
+                    craftStationOpener.accept(player, new CraftStation(profile.id(), portableInstanceId));
+                } else if (reconstructionTrials != null && runs.current().orElseThrow().day >= 41) {
+                    reconstructionTrials.openPortableAnalyzer(player);
+                } else showAnalysis(player);
+            }
             case "PURIFY_PORTABLE" -> activateTimedPortable(player, profile, portableInstanceId, 60_000L, 5.0);
             case "SIGNAL_STAKE" -> placeSignalStake(player, profile, clicked, face);
             case "RESCUE_BEACON" -> activateTimedPortable(player, profile, portableInstanceId, 300_000L, 12.0);
@@ -541,23 +629,26 @@ public final class FacilityService implements Listener {
         }
         runs.mutate(run -> FacilityStateAccess.instances(run).get(instance.instanceId).lastUsedAtEpochMs = runs.clockNowMillis());
         switch (profile.effectOpcode()) {
-            case "CRAFT_BASIC", "CRAFT_ADVANCED", "SMELT", "AMMO_BASIC", "AMMO_ADVANCED" -> craftOpener.accept(player);
+            case "CRAFT_ADVANCED" -> craftStationOpener.accept(player, new CraftStation(profile.id(), instance.instanceId));
+            case "CRAFT_BASIC", "SMELT", "AMMO_BASIC", "AMMO_ADVANCED" -> craftOpener.accept(player);
             case "REPAIR_FULL" -> {
                 if (!equipment.repairMostDamagedFull(player)) player.sendMessage(ChatColor.YELLOW + "완전 수리할 장비가 없습니다.");
             }
             case "RESEARCH" -> researchOpener.accept(player);
-            case "PATTERN_ANALYZE", "SALVAGE" -> codexOpener.accept(player);
+            case "PATTERN_ANALYZE" -> {
+                patternObservation.accept(player, instance);
+                codexOpener.accept(player);
+            }
+            case "SALVAGE" -> codexOpener.accept(player);
             case "TRAINING" -> statsOpener.accept(player);
             case "SHARED_LEDGER" -> ledgerOpener.accept(player);
             case "REST", "MEDICAL_BASIC", "MEDICAL", "PURIFY" -> treat(player, profile.effectOpcode());
             case "FORECAST", "ALERT", "ASSAULT_OBSERVE" -> showAnalysis(player);
             case "TRAVEL" -> travel(player, instance);
             case "SESSION_RELAY" -> player.sendMessage(ChatColor.AQUA + "안전 중단·체크포인트는 /ws 명령에서 파티 투표로 요청합니다.");
-            case "REBUILD_POWER" -> startTimedReconstruction(player, instance);
-            case "REBUILD_LENS" -> requireReconstructionEvidence(player, instance,
-                    "세 방향 오차 시험 결과가 아직 연결되지 않았습니다.");
-            case "REBUILD_PURIFY" -> requireReconstructionEvidence(player, instance,
-                    "환경 2종 반응 시험 결과가 아직 연결되지 않았습니다.");
+            case "REBUILD_POWER", "REBUILD_LENS", "REBUILD_PURIFY", "REBUILD_FRAME", "REBUILD_STAKES" -> {
+                if (reconstructionTrials != null) reconstructionTrials.openStation(player, instance);
+            }
             case "REBUILD_FINAL" -> activateFinalFacility(player, instance);
             case "PURIFY_RELAY", "ENVIRONMENT_SHIELD" -> player.sendMessage(ChatColor.GREEN
                     + profile.name() + " 보호 범위가 시설망에 적용 중입니다.");
@@ -565,9 +656,6 @@ public final class FacilityService implements Listener {
             case "STORAGE" -> openStorage(player, instance);
             case "SLOW_TRAP", "IMPACT_TRAP" -> player.sendMessage(ChatColor.GREEN + profile.name()
                     + " 잔여 발동 " + instance.triggerCharges + "회");
-            case "REBUILD_FRAME" -> startTimedReconstruction(player, instance);
-            case "REBUILD_STAKES" -> requireReconstructionEvidence(player, instance,
-                    "세 말뚝 순차 교정 결과가 아직 연결되지 않았습니다.");
             case "REFORGE", "GRAVE_RECOVERY", "POWER_DISTRIBUTE", "BARRICADE", "WALL_REGISTER",
                     "TAUNT_BEACON" -> player.sendMessage(ChatColor.RED + profile.name()
                     + "은(는) 구체 자원 ID 또는 대상 등록 계약이 미확정되어 BLOCKED_DATA 상태입니다.");
@@ -577,10 +665,30 @@ public final class FacilityService implements Listener {
                 + instance.instanceId + "\",\"opcode\":\"" + profile.effectOpcode() + "\"}");
     }
 
+    private static boolean canCraftAt(RunSnapshot.FacilityInstanceState instance) {
+        return "FAC-R01".equals(instance.facilityType) && "READY".equals(instance.state)
+                || Set.of("FAC-S08", "FAC-S11", "FAC-C01").contains(instance.facilityType)
+                && "ACTIVE".equals(instance.state);
+    }
+
     private void placeFromKit(Player player, ProductionContentCatalog.FacilityEntry profile,
                               Block clicked, org.bukkit.block.BlockFace face) {
         RunSnapshot run = runs.current().orElseThrow();
-        if (run.day < profile.firstDay()) { player.sendMessage(ChatColor.RED + "Day " + profile.firstDay() + "부터 설치할 수 있습니다."); return; }
+        int firstDay = profile.firstDay();
+        if ("FAC-S11".equals(profile.id())) {
+            var clinic = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().clinic();
+            var early = clinic.variants().stream().filter(variant -> !variant.preserveBundleSlots()).findFirst().orElseThrow();
+            boolean earlyCrafted = run.discoveryIds.contains(early.requiredDiscovery())
+                    && run.resourceTransactions.values().stream().anyMatch(tx -> "COMMITTED".equals(tx.state)
+                    && early.recipeId().equals(tx.costId) && clinic.itemId().equals(tx.outputId));
+            var regular = clinic.variants().stream().filter(variant -> variant.preserveBundleSlots()).findFirst().orElseThrow();
+            if (!earlyCrafted && !run.discoveryIds.contains(regular.requiredDiscovery())) {
+                player.sendMessage(ChatColor.RED + "조기 치료소 제작 기록 또는 C11 발견이 필요합니다.");
+                return;
+            }
+            firstDay = earlyCrafted ? early.minimumDay() : regular.minimumDay();
+        }
+        if (run.day < firstDay) { player.sendMessage(ChatColor.RED + "Day " + firstDay + "부터 설치할 수 있습니다."); return; }
         if (!safeForFacilityAction(player)) { player.sendMessage(ChatColor.RED + "최근 피격·보스 전투 중에는 시설을 설치할 수 없습니다."); return; }
         if (clicked == null || face == null) { player.sendMessage(ChatColor.RED + "설치할 블록 면을 우클릭하세요."); return; }
         Block target = clicked.getRelative(face);
@@ -628,46 +736,6 @@ public final class FacilityService implements Listener {
             codex.grantItem(player, profile.itemId(), 1);
             throw exception;
         }
-    }
-
-    private void startTimedReconstruction(Player player, RunSnapshot.FacilityInstanceState instance) {
-        if ("READY".equals(instance.state)) {
-            player.sendMessage(ChatColor.GREEN + profile(instance).name() + " 작업은 이미 완료되었습니다.");
-            return;
-        }
-        long duration = FacilityPolicy.reconstructionDurationMillis(instance.facilityType);
-        if (duration <= 0L) {
-            requireReconstructionEvidence(player, instance, "자동 시간 작업이 정의되지 않았습니다.");
-            return;
-        }
-        RunSnapshot.FacilityWorkState existing = instance.queue == null ? null : instance.queue.stream()
-                .filter(work -> work.operation.equals(profile(instance).effectOpcode())
-                        && !List.of("COMPLETED", "CLAIMED", "CANCELLED").contains(work.state))
-                .findFirst().orElse(null);
-        if (existing != null) {
-            player.sendMessage(ChatColor.YELLOW + "작업 진행 " + existing.processedMillis / 1000 + "/"
-                    + existing.durationMillis / 1000 + "초");
-            return;
-        }
-        RunSnapshot.FacilityWorkState work = new RunSnapshot.FacilityWorkState();
-        work.workId = "facility-work:" + runs.current().orElseThrow().runId + ":" + UUID.randomUUID();
-        work.operation = profile(instance).effectOpcode();
-        work.ownerUuid = player.getUniqueId().toString();
-        work.state = "PROCESSING";
-        work.queuedAtEpochMs = runs.clockNowMillis();
-        work.processingStartedAtEpochMs = work.queuedAtEpochMs;
-        work.durationMillis = duration;
-        runs.mutate(run -> {
-            RunSnapshot.FacilityInstanceState current = FacilityStateAccess.instances(run).get(instance.instanceId);
-            if (current.queue == null) current.queue = new ArrayList<>();
-            current.queue.add(work);
-            current.state = "FAC-R01".equals(current.facilityType) ? "ASSEMBLED" : "TESTING";
-        });
-        player.sendMessage(ChatColor.GREEN + profile(instance).name() + " 작업 시작 · " + duration / 1000 + "초");
-    }
-
-    private void requireReconstructionEvidence(Player player, RunSnapshot.FacilityInstanceState instance, String reason) {
-        player.sendMessage(ChatColor.RED + profile(instance).name() + " BLOCKED_EVIDENCE · " + reason);
     }
 
     private void activateFinalFacility(Player player, RunSnapshot.FacilityInstanceState instance) {
@@ -1054,6 +1122,10 @@ public final class FacilityService implements Listener {
                 if (instance.queue == null) continue;
                 for (RunSnapshot.FacilityWorkState work : instance.queue) {
                     if (!"PROCESSING".equals(work.state)) continue;
+                    if (work.operation.startsWith("REBUILD_")) {
+                        work.state = "CANCELLED";
+                        continue;
+                    }
                     work.processedMillis = Math.min(work.durationMillis, work.processedMillis + deltaMillis);
                     if (work.processedMillis < work.durationMillis) continue;
                     work.state = "COMPLETED";

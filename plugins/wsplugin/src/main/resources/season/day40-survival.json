@@ -1,0 +1,163 @@
+{
+  "purpose": "P0 #30 r2.1 bundle projection and runtime acceptance inputs",
+  "references": [
+    "RECIPE-LIST-001 §§5–6",
+    "RESOURCE-DATA-D20-001 §5",
+    "RESOURCE-DATA-D50-001 §§3–4",
+    "EVENT-DATA-D50-001 §5.2",
+    "RESEARCH-001 §8",
+    "BOSS-004 §2",
+    "DEATH-003 §§12, 14, 18"
+  ],
+  "interruptCore": {
+    "recipeId": "WSRCP-D50-P10",
+    "minimumDay": 39,
+    "requiredResearchId": "RS-D39-RESONANT-BREAKER",
+    "researchInputs": {
+      "requiredDiscovery": "C26",
+      "distinctPatternCount": 4,
+      "distinctResonanceSources": 3,
+      "resonanceEvidence": {
+        "C22": "RESONANT_TOOL_VERIFIED",
+        "C24": "DISTINCT_BREAK_AND_PARRY_INTERRUPTS",
+        "C25": "DENSE_STABILIZATION_VERIFIED"
+      },
+      "durationSeconds": 180
+    },
+    "proof": {
+      "id": "INTERRUPT_METHOD",
+      "distinctCount": 3,
+      "confirmedCombatActionTags": ["PARRY", "COUNTER", "STATUS_CONVERT"],
+      "consumed": false
+    },
+    "items": { "WSR-RESONANCE_COIL": 2, "WSR-PATTERN_RESIDUE": 3 },
+    "output": { "WSR-INTERRUPT_CORE": 1 },
+    "processingSecondsByFacility": { "FAC-S08": 150, "FAC-P04": 225 },
+    "day40Call": {
+      "recipeId": "WSRCP-D40-CALL",
+      "itemId": "WSI-CALL-D40",
+      "items": {
+        "WSR-INTERRUPT_CORE": 2,
+        "WSR-HIGH_DENSITY_ALLOY": 4,
+        "WSR-PATTERN_RESIDUE": 6,
+        "WSR-RESONANCE_COIL": 4
+      }
+    }
+  },
+  "clinic": {
+    "facilityId": "FAC-S11",
+    "itemId": "WSI-FAC-S11-KIT",
+    "firstDay": 8,
+    "variants": [
+      {
+        "recipeId": "WSRCP-D08-CLINIC",
+        "minimumDay": 8,
+        "requiredDiscovery": "C06",
+        "requiredFacility": "FAC-C01",
+        "slots": {
+          "0": { "WSR-WOOD": 12 },
+          "2": { "WSR-STONE": 8 },
+          "4": { "WSR-IRON": 12 },
+          "6": { "WSR-REINFORCED_CLOTH": 6 },
+          "8": { "WSR-MAGIC_CRYSTAL": 2 }
+        }
+      },
+      {
+        "recipeId": "WSRCP-D20-F03",
+        "minimumDay": 15,
+        "requiredDiscovery": "C11",
+        "preserveBundleSlots": true
+      }
+    ]
+  },
+  "benchTrials": {
+    "C22": {
+      "minimumDay": 32,
+      "prerequisites": ["C21"],
+      "facilityId": "FAC-S08",
+      "items": { "WSR-HARD_AGGREGATE": 1, "WSR-REINFORCED_ALLOY": 1, "WSR-RESONANT_RESIDUE": 1 },
+      "durationSeconds": 3,
+      "movementLimitBlocks": 0.75
+    },
+    "C25": {
+      "minimumDay": 37,
+      "prerequisites": ["C19", "C22"],
+      "facilityId": "FAC-S08",
+      "items": { "WSR-STABLE_CORE": 1, "WSR-HIGH_DENSITY_ALLOY": 1, "WSR-PATTERN_RESIDUE": 1 },
+      "durationSeconds": 3,
+      "movementLimitBlocks": 0.75
+    }
+  },
+  "training": {
+    "facilityId": "FAC-S10",
+    "minimumDay": 31,
+    "enemyTemplateId": "EN-D38-E01",
+    "patterns": ["ED50-HEAVY-CHANNEL", "ED50-FACILITY-BORE"],
+    "telegraphTicks": 26,
+    "betweenPatternsTicks": 36,
+    "initialBreak": 200,
+    "durationSeconds": 45,
+    "maximumDistanceBlocks": 6,
+    "statusTargetGrade": "BOSS"
+  },
+  "revivalCore": {
+    "itemId": "WSI-CONS-REVIVAL_CORE",
+    "firstDay": 21,
+    "category": "REVIVAL",
+    "ownership": "PARTY_BOUND",
+    "usePolicy": "FACILITY_REVIVAL_TRANSACTION",
+    "requiredDiscovery": "C16",
+    "requiredProof": "WSP-REBUILD-PART-B",
+    "requiredFacility": "FAC-S11",
+    "requiredFacilityLevel": 1,
+    "durationSeconds": 60,
+    "progressionReservePolicy": "PROGRESSION_RESERVE_DAY40_FINAL",
+    "variants": [
+      {
+        "recipeId": "WSRCP-D21-REVIVAL",
+        "minimumDay": 21,
+        "maximumDay": 30,
+        "slots": {
+          "0": { "WSR-PURIFY_CATALYST": 2 },
+          "2": { "WSR-PURIFY_CATALYST": 2 },
+          "3": { "WSR-BIO_MEDIUM": 2 },
+          "4": { "WSR-STATUS_PLATE": 1 },
+          "5": { "WSR-BIO_MEDIUM": 2 },
+          "7": { "WSR-NEURAL_CIRCUIT": 3 }
+        }
+      },
+      {
+        "recipeId": "WSRCP-D31-S01",
+        "minimumDay": 31,
+        "slots": {
+          "0": { "WSR-PURIFY_CATALYST": 1 },
+          "2": { "WSR-PURIFY_CATALYST": 1 },
+          "3": { "WSR-BIO_MEDIUM": 1 },
+          "4": { "WSR-HARD_AGGREGATE": 1 },
+          "5": { "WSR-BIO_MEDIUM": 1 },
+          "7": { "WSR-NEURAL_CIRCUIT": 1 }
+        }
+      }
+    ]
+  },
+  "revivalRitual": {
+    "minimumDay": 21,
+    "requiredEncounterResult": "BOSS-D20",
+    "requiredDiscovery": "C16",
+    "requiredProof": "WSP-REBUILD-PART-B",
+    "facilityId": "FAC-S11",
+    "minimumFacilityLevel": 1,
+    "durationSeconds": 10,
+    "maximumCasters": 1,
+    "maximumUsesPerTargetPerRun": 1,
+    "casterAp": 0,
+    "minimumInterruptDamage": 1,
+    "maximumMovementBlocks": 0.75,
+    "coreCount": 1,
+    "consumeCoreOnCompletionCommit": true,
+    "returnedHealthFraction": 0.25,
+    "returnedAp": 0,
+    "returnedInjuryStacks": 3,
+    "protectionSeconds": 5
+  }
+}

@@ -2,6 +2,8 @@ package com.lsc.corp.wsplugin.economy;
 
 import com.lsc.corp.wsplugin.content.PrototypeContent;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.finale.FinalKeyService;
+import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.content.RecipeTagCatalog;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.growth.GrowthService;
@@ -10,6 +12,10 @@ import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.facility.FacilityPolicy;
+import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
+import com.lsc.corp.wsplugin.facility.ReconstructionState;
+import com.lsc.corp.wsplugin.world.SurvivalProgressionRules;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -71,8 +77,14 @@ public final class EconomyService implements Listener {
     private final EquipmentService equipment;
     private final GrowthService growth;
     private final ItemCodexService codex;
+    private final FinalKeyService finalKeys;
+    private final List<ProductionContentCatalog.RecipeEntry> productionRecipes;
     private final RawNormalizationService rawNormalization;
     private final NamespacedKey facilityKey;
+    private final NamespacedKey portableStationKey;
+    private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
+    private final SurvivalProgressionRules survival = SurvivalProgressionRules.standard();
+    private long lastTimedCraftTick;
     private BiPredicate<Player, String> virtualPreflight = (player, outputId) -> true;
     private BiConsumer<Player, String> virtualCommit;
 
@@ -86,8 +98,11 @@ public final class EconomyService implements Listener {
         this.equipment = equipment;
         this.growth = growth;
         this.codex = codex;
+        this.finalKeys = new FinalKeyService(runs, codex);
+        this.productionRecipes = survival.recipes(production.recipes()).stream().map(FinalProgressionRules.S1::keyRecipe).toList();
         this.rawNormalization = new RawNormalizationService(runs, codex);
         this.facilityKey = new NamespacedKey(plugin, "facility_id");
+        this.portableStationKey = new NamespacedKey(plugin, "portable_instance_id");
         this.virtualCommit = (player, outputId) -> runs.commitOnce("virtual-output:" + outputId,
                 "VIRTUAL_RECIPE_COMMITTED", "{\"outputId\":\"" + outputId + "\"}",
                 run -> run.committedKeys.add("proof:" + outputId));
@@ -100,6 +115,10 @@ public final class EconomyService implements Listener {
     }
 
     public void openCraft(Player player) {
+        openCraftAt(player, null, null);
+    }
+
+    public void openCraftAt(Player player, String stationType, String stationId) {
         if (!runs.isRunningMember(player)) {
             player.sendMessage(ChatColor.RED + "진행 중인 회차에서만 제작할 수 있습니다.");
             return;
@@ -113,7 +132,7 @@ public final class EconomyService implements Listener {
             player.openInventory(inventory);
             return;
         }
-        CraftHolder holder = new CraftHolder(player.getUniqueId());
+        CraftHolder holder = new CraftHolder(player.getUniqueId(), stationType, stationId);
         Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "WildSurvival Craft");
         ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
         for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, border);
@@ -684,6 +703,39 @@ public final class EconomyService implements Listener {
             player.sendMessage(ChatColor.RED + "이 조합법은 Day " + firstDay + "부터 실행할 수 있습니다.");
             return;
         }
+        if (!survival.matchesGate(snapshot, recipe)) {
+            player.sendMessage(ChatColor.RED + "이 제작의 선행 발견·부품·연구를 확인하세요.");
+            return;
+        }
+        if (!recipe.progressionReservePolicy().isBlank()) {
+            Map<String, Integer> shortages = revivalReserveShortages(snapshot, recipe);
+            if (!shortages.isEmpty()) {
+                player.sendMessage(ChatColor.RED + "진행 예비가 부족합니다 · " + shortages);
+                return;
+            }
+        }
+        if (FinalProgressionRules.KEY_RECIPE.equals(recipe.id())) {
+            if (!snapshot.discoveryIds.contains("C29")
+                    || !ReconstructionPolicy.researchComplete(snapshot, FinalProgressionRules.S1.keyResearchId())) {
+                player.sendMessage(ChatColor.RED + "세 말뚝의 교정과 Day 49 연구를 먼저 완료하세요.");
+                return;
+            }
+            if (!FinalKeyService.canIssue(snapshot, null)) {
+                player.sendMessage(ChatColor.RED + "회차에 유효한 최종 신호 키나 제작 예약이 있습니다.");
+                return;
+            }
+        }
+        ReconstructionPolicy.Processing processing = reconstruction.processing().get(recipe.id());
+        if (processing == null) processing = survival.processing(recipe.id());
+        if (FinalProgressionRules.KEY_RECIPE.equals(recipe.id())) {
+            processing = new ReconstructionPolicy.Processing(recipe.requiredResearchId(),
+                    Map.of(recipe.requiredFacilityId(), recipe.processTicks() / 20));
+        }
+        ReconstructionState.TimedCraft timedCraft = null;
+        if (processing != null) {
+            timedCraft = reconstructionCraft(player, (CraftHolder) inventory.getHolder(), snapshot, processing);
+            if (timedCraft == null) return;
+        }
         ProductionContentCatalog.CatalogEntry output = production.itemsById().get(recipe.outputId());
         if (output == null && !virtualPreflight.test(player, recipe.outputId())) return;
         if (output != null && output.equipment() && !equipment.canGrantEquipment(player)) {
@@ -702,13 +754,56 @@ public final class EconomyService implements Listener {
         String outputType = output == null ? "VIRTUAL" : output.equipment() ? "EQUIPMENT"
                 : "MATERIAL".equals(output.domain()) ? "MATERIAL" : "ITEM";
         executeCraftTransaction(player, inventory, recipe.id(), outputType, recipe.outputId(),
-                recipe.outputAmount(), match.consumedBySlot(), baseEquipment);
+                recipe.outputAmount(), match.consumedBySlot(), baseEquipment, timedCraft);
+    }
+
+    private Map<String, Integer> revivalReserveShortages(RunSnapshot run, ProductionContentCatalog.RecipeEntry recipe) {
+        Map<String, Integer> stock = new java.util.LinkedHashMap<>();
+        if (run.sharedLedgerUnlocked && FacilityStateAccess.active(run, "FAC-S16")) stock.putAll(run.resources);
+        for (Player member : runs.onlineMembers()) {
+            RunSnapshot.PlayerState state = run.players.get(member.getUniqueId().toString());
+            if (state == null || !"ACTIVE".equals(state.lifeState)) continue;
+            state.personalResources.forEach((id, count) -> stock.merge(id, count, Integer::sum));
+            int kitCount = codex.countItem(member, "WSI-CALL-D40");
+            if (kitCount > 0) stock.merge("WSI-CALL-D40", kitCount, Integer::sum);
+        }
+        for (var tx : run.resourceTransactions.values()) {
+            if ("PROCESSING".equals(tx.state) && "MATERIAL".equals(tx.outputType)) {
+                stock.merge(tx.outputId, tx.outputAmount, Integer::sum);
+            }
+        }
+        for (var node : run.resourceNodes.values()) {
+            if (node.rewardCommitted || !("COMPLETED".equals(node.state)
+                    || node.day == run.day && "ACTIVE".equals(node.state))) continue;
+            var event = production.eventsById().get(node.eventId);
+            if (event == null || event.payload() == null || !event.payload().has("capacityText")) continue;
+            com.lsc.corp.wsplugin.world.ResourceNodePolicy.capacity(event.payload().get("capacityText").getAsString())
+                    .forEach((id, count) -> {
+                        if (!run.committedKeys.contains("resource-node-reward:" + node.nodeInstanceId + ":" + id)) {
+                            stock.merge(id, count, Integer::sum);
+                        }
+                    });
+        }
+        Map<String, Integer> costs = new java.util.LinkedHashMap<>();
+        recipe.ingredients().stream().filter(input -> input.consume() && "ITEM".equals(input.kind()))
+                .forEach(input -> costs.merge(input.key(), input.amount(), Integer::sum));
+        Map<String, ProductionContentCatalog.RecipeEntry> byId = productionRecipes.stream().collect(
+                java.util.stream.Collectors.toUnmodifiableMap(ProductionContentCatalog.RecipeEntry::id, value -> value));
+        return ProgressionCraftReserve.addedShortages(run, byId::get, stock, costs);
     }
 
     private void executeCraftTransaction(Player player, Inventory inventory, String recipeId,
                                          String outputType, String outputId, int outputAmount,
                                          Map<Integer, Integer> consumedByGridSlot,
                                          ItemStack baseEquipment) {
+        executeCraftTransaction(player, inventory, recipeId, outputType, outputId, outputAmount,
+                consumedByGridSlot, baseEquipment, null);
+    }
+
+    private void executeCraftTransaction(Player player, Inventory inventory, String recipeId,
+                                         String outputType, String outputId, int outputAmount,
+                                         Map<Integer, Integer> consumedByGridSlot, ItemStack baseEquipment,
+                                         ReconstructionState.TimedCraft timedCraft) {
         Map<String, Integer> resourceCosts = new java.util.LinkedHashMap<>();
         for (Map.Entry<Integer, Integer> consumed : consumedByGridSlot.entrySet()) {
             ItemStack item = inventory.getItem(INPUTS[consumed.getKey()]);
@@ -750,6 +845,7 @@ public final class EconomyService implements Listener {
                     RunSnapshot.ResourceTransactionState transaction = run.resourceTransactions.get(transactionId);
                     CraftTransactionPolicy.stamp(transaction, inputSignature, outputType, outputId,
                             outputAmount, outputInstanceId, baseInstanceId, savedDurabilityRatio);
+                    if (timedCraft != null) run.reconstruction.crafting.put(transactionId, timedCraft);
                 });
         if (reserved != ResourceLedger.ReserveResult.RESERVED) {
             player.sendMessage(ChatColor.RED + "제작 재료 예약 실패: " + reserved);
@@ -759,6 +855,10 @@ public final class EconomyService implements Listener {
         player.saveData();
         if (!runs.beginResourceTransaction(transactionId)) {
             player.sendMessage(ChatColor.YELLOW + "제작 재료가 예약되었습니다. 재접속 시 같은 출력으로 재개됩니다.");
+            return;
+        }
+        if (timedCraft != null) {
+            player.sendMessage(ChatColor.GREEN + recipeId + " 가공 예약 · " + timedCraft.durationMillis / 1_000L + "초");
             return;
         }
         RunSnapshot.ResourceTransactionState transaction = runs.current().orElseThrow()
@@ -774,6 +874,9 @@ public final class EconomyService implements Listener {
             return true;
         }
         if (!"PROCESSING".equals(transaction.state)) return false;
+        ReconstructionState.TimedCraft timedCraft = runs.current().orElseThrow()
+                .reconstruction.crafting.get(transaction.transactionId);
+        if (timedCraft != null && timedCraft.processedMillis < timedCraft.durationMillis) return false;
         if ("VIRTUAL".equals(transaction.outputType)) {
             RunSnapshot run = runs.current().orElseThrow();
             if (!run.committedKeys.contains("proof:" + transaction.outputId)) {
@@ -796,8 +899,13 @@ public final class EconomyService implements Listener {
                         + "\",\"outputSignature\":\"" + transaction.outputSignature + "\"}", run -> {
                     RunSnapshot.ResourceTransactionState candidateTransaction = run.resourceTransactions
                             .get(transaction.transactionId);
-                    CraftTransactionPolicy.applyOutput(run.players.get(candidateTransaction.ownerUuid),
-                            candidateTransaction, physicalBefore, equipmentOutput);
+                    if (FinalProgressionRules.KEY_RECIPE.equals(candidateTransaction.costId)) {
+                        FinalKeyService.issue(run, candidateTransaction);
+                    } else {
+                        CraftTransactionPolicy.applyOutput(run.players.get(candidateTransaction.ownerUuid),
+                                candidateTransaction, physicalBefore, equipmentOutput);
+                    }
+                    run.reconstruction.crafting.remove(candidateTransaction.transactionId);
                 });
         if (!committed) {
             player.sendMessage(ChatColor.YELLOW + "제작 출력이 처리 중입니다. 재접속 시 자동 복구됩니다.");
@@ -815,7 +923,108 @@ public final class EconomyService implements Listener {
         return true;
     }
 
+    private ReconstructionState.TimedCraft reconstructionCraft(Player player, CraftHolder holder, RunSnapshot run,
+                                                                 ReconstructionPolicy.Processing processing) {
+        Integer seconds = holder.stationType == null ? null : processing.stations().get(holder.stationType);
+        if (seconds == null || !validCraftStation(run, player, holder.stationType, holder.stationId, true)) {
+            player.sendMessage(ChatColor.RED + "가공 작업대를 확인하세요. " + String.join(", ", processing.stations().keySet()));
+            return null;
+        }
+        if (!processing.research().isBlank() && !ReconstructionPolicy.researchComplete(run, processing.research())) {
+            player.sendMessage(ChatColor.RED + "선행 연구가 필요합니다. " + processing.research());
+            return null;
+        }
+        int slots = craftSlots(run, holder.stationType, holder.stationId);
+        long queued = run.reconstruction.crafting.entrySet().stream()
+                .filter(work -> holder.stationId.equals(work.getValue().stationId))
+                .filter(work -> work.getValue().processedMillis < work.getValue().durationMillis)
+                .filter(work -> {
+                    RunSnapshot.ResourceTransactionState row = run.resourceTransactions.get(work.getKey());
+                    return row != null && Set.of("RESERVED", "PROCESSING").contains(row.state);
+                }).count();
+        int waitingLimit = "FAC-P01".equals(holder.stationType) || "FAC-P04".equals(holder.stationType)
+                || "FAC-R01".equals(holder.stationType) ? 4 : 24;
+        if (queued >= slots + waitingLimit) {
+            player.sendMessage(ChatColor.RED + "가공 작업대의 예약 칸이 모두 찼습니다.");
+            return null;
+        }
+        ReconstructionState.TimedCraft work = new ReconstructionState.TimedCraft();
+        work.stationType = holder.stationType;
+        work.stationId = holder.stationId;
+        work.durationMillis = seconds * 1_000L;
+        return work;
+    }
+
+    private int craftSlots(RunSnapshot run, String type, String stationId) {
+        if ("FAC-P01".equals(type) || "FAC-P04".equals(type) || "FAC-R01".equals(type)) return 1;
+        RunSnapshot.FacilityInstanceState station = run.facilities.get(stationId);
+        if (station == null) return 0;
+        return FacilityPolicy.workSlots(production.facilitiesById().get(type).workSlots(), station.level);
+    }
+
+    private boolean validCraftStation(RunSnapshot run, Player player, String type, String stationId, boolean starting) {
+        if (stationId == null) return false;
+        if ("FAC-P01".equals(type) || "FAC-P04".equals(type)) {
+            if (player == null || !player.isOnline() || !runs.isRunningMember(player)) return false;
+            RunSnapshot.PlayerState owner = run.players.get(player.getUniqueId().toString());
+            if (owner == null || !"ACTIVE".equals(owner.lifeState)) return false;
+            String itemId = production.facilitiesById().get(type).itemId();
+            for (ItemStack item : player.getInventory().getContents()) {
+                if (item == null || !itemId.equals(codex.itemId(item))) continue;
+                String identity = item.getItemMeta().getPersistentDataContainer().get(portableStationKey, PersistentDataType.STRING);
+                if (stationId.equals(identity)) return true;
+            }
+            return false;
+        }
+        RunSnapshot.FacilityInstanceState station = run.facilities.get(stationId);
+        if (station == null || !type.equals(station.facilityType) || station.hp <= 0.0
+                || !("FAC-R01".equals(type) ? "READY" : "ACTIVE").equals(station.state)) return false;
+        org.bukkit.World world = Bukkit.getWorld(station.world);
+        if (world == null || !world.isChunkLoaded(station.x >> 4, station.z >> 4)) return false;
+        return !starting || world.equals(player.getWorld()) && player.getLocation().distanceSquared(
+                new org.bukkit.Location(world, station.x + 0.5, station.y + 0.5, station.z + 0.5)) <= 64.0;
+    }
+
+    public void tickReconstructionCraft() {
+        RunSnapshot run = runs.current().orElse(null);
+        long now = runs.clockNowMillis();
+        long delta = lastTimedCraftTick == 0L ? 0L : Math.max(0L, Math.min(2_000L, now - lastTimedCraftTick));
+        lastTimedCraftTick = now;
+        if (run == null || !"RUNNING".equals(run.state) || delta == 0L || run.reconstruction.crafting.isEmpty()) return;
+        Map<String, Integer> occupied = new java.util.HashMap<>();
+        List<String> advance = new ArrayList<>();
+        List<String> ready = new ArrayList<>();
+        for (Map.Entry<String, ReconstructionState.TimedCraft> entry : run.reconstruction.crafting.entrySet()) {
+            RunSnapshot.ResourceTransactionState transaction = run.resourceTransactions.get(entry.getKey());
+            if (transaction == null || !"PROCESSING".equals(transaction.state)) continue;
+            ReconstructionState.TimedCraft work = entry.getValue();
+            if (work.processedMillis >= work.durationMillis) {
+                ready.add(entry.getKey());
+            } else if (validCraftStation(run, Bukkit.getPlayer(UUID.fromString(transaction.ownerUuid)),
+                    work.stationType, work.stationId, false)
+                    && occupied.merge(work.stationId, 1, Integer::sum) <= craftSlots(run, work.stationType, work.stationId)) {
+                advance.add(entry.getKey());
+                if (work.processedMillis + delta >= work.durationMillis) ready.add(entry.getKey());
+            }
+        }
+        if (!advance.isEmpty()) runs.mutateAtomically(snapshot -> {
+            for (String id : advance) {
+                ReconstructionState.TimedCraft work = snapshot.reconstruction.crafting.get(id);
+                work.processedMillis = Math.min(work.durationMillis, work.processedMillis + delta);
+            }
+        });
+        for (String id : ready) {
+            RunSnapshot.ResourceTransactionState transaction = runs.current().orElseThrow().resourceTransactions.get(id);
+            Player player = Bukkit.getPlayer(UUID.fromString(transaction.ownerUuid));
+            if (player != null && player.isOnline()) commitCraftOutput(player, transaction);
+        }
+    }
+
     private void materializeCommittedCraftOutput(Player player, RunSnapshot.ResourceTransactionState transaction) {
+        if (FinalProgressionRules.KEY_RECIPE.equals(transaction.costId)) {
+            finalKeys.reconcile(player);
+            return;
+        }
         switch (transaction.outputType) {
             case "MATERIAL" -> codex.materializeCommittedResource(player, transaction.outputId);
             case "ITEM" -> codex.flushPending(player);
@@ -847,7 +1056,7 @@ public final class EconomyService implements Listener {
             holder.selectedRecipeId = null;
         }
         int selected = holder == null ? 0 : holder.selectedRecipeIndex;
-        java.util.Optional<ProductionRecipePolicy.Match> result = ProductionRecipePolicy.match(production.recipes(), grid,
+        java.util.Optional<ProductionRecipePolicy.Match> result = ProductionRecipePolicy.match(productionRecipes, grid,
                 this::tagValue, (proof, amount) -> proofPresent(player, proof, amount),
                 holder == null ? null : holder.selectedRecipeId, selected);
         if (holder != null) result.ifPresent(match -> holder.selectedRecipeId = match.recipe().id());
@@ -870,6 +1079,10 @@ public final class EconomyService implements Listener {
 
     private boolean proofPresent(Player player, String proof, int amount) {
         RunSnapshot snapshot = runs.current().orElseThrow();
+        if (FinalProgressionRules.KEY.equals(proof)) return amount == 1 && finalKeys.holds(player, snapshot);
+        if (survival.interruptCore().proof().id().equals(proof)) return survival.hasInterruptProof(snapshot, amount);
+        if ("VALID_OBSERVATION".equals(proof)) return survival.observedPatterns(snapshot) >= amount;
+        if ("THREE_CATEGORY_RECORD".equals(proof)) return snapshot.reconstruction.observationsOf("PURIFY_REACTION") >= 3;
         if (codex.countItem(player, proof) >= amount || snapshot.resources.getOrDefault(proof, 0) >= amount) return true;
         if (snapshot.committedKeys.contains("proof:" + proof) || snapshot.committedKeys.contains(proof)) return true;
         if (proof.endsWith("_ACTIVE")) {
@@ -881,7 +1094,9 @@ public final class EconomyService implements Listener {
     }
 
     private int recipeFirstDay(ProductionContentCatalog.RecipeEntry recipe) {
+        if (FinalProgressionRules.KEY_RECIPE.equals(recipe.id())) return FinalProgressionRules.S1.keyDay();
         ProductionContentCatalog.CatalogEntry output = production.itemsById().get(recipe.outputId());
+        if (survival.overridesRecipe(recipe.id())) return recipe.minimumDay();
         if (output != null) return output.firstDay();
         String facilityType = recipe.outputId().contains("@")
                 ? recipe.outputId().substring(0, recipe.outputId().indexOf('@')) : recipe.outputId();
@@ -1137,10 +1352,16 @@ public final class EconomyService implements Listener {
 
     static final class CraftHolder implements InventoryHolder {
         private final UUID owner;
+        private final String stationType;
+        private final String stationId;
         private int selectedRecipeIndex;
         private String selectedRecipeId;
         private String gridFingerprint = "";
-        private CraftHolder(UUID owner) { this.owner = owner; }
+        private CraftHolder(UUID owner, String stationType, String stationId) {
+            this.owner = owner;
+            this.stationType = stationType;
+            this.stationId = stationId;
+        }
         @Override public Inventory getInventory() { return null; }
     }
     private static final class RawHolder implements InventoryHolder {

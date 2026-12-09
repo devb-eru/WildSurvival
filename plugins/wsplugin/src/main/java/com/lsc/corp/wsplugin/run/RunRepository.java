@@ -169,6 +169,7 @@ public final class RunRepository {
         if (snapshot.players == null) snapshot.players = new LinkedHashMap<>();
         if (snapshot.resources == null) snapshot.resources = new LinkedHashMap<>();
         if (snapshot.resourceTransactions == null) snapshot.resourceTransactions = new LinkedHashMap<>();
+        if (snapshot.revivalRituals == null) snapshot.revivalRituals = new LinkedHashMap<>();
         if (snapshot.committedKeys == null) snapshot.committedKeys = new LinkedHashSet<>();
         if (snapshot.outbox == null) snapshot.outbox = new ArrayList<>();
         if (snapshot.milestoneLocks == null) snapshot.milestoneLocks = new LinkedHashMap<>();
@@ -191,6 +192,7 @@ public final class RunRepository {
         if (snapshot.remains == null) snapshot.remains = new LinkedHashMap<>();
         if (snapshot.daylightRulesBeforeRun == null) snapshot.daylightRulesBeforeRun = new LinkedHashMap<>();
         if (snapshot.researchNodes == null) snapshot.researchNodes = new LinkedHashMap<>();
+        if (snapshot.reconstruction == null) snapshot.reconstruction = new com.lsc.corp.wsplugin.facility.ReconstructionState();
         if (snapshot.discoveryNodes == null) snapshot.discoveryNodes = new LinkedHashMap<>();
         if (snapshot.defeatedBossIds == null) snapshot.defeatedBossIds = new LinkedHashSet<>();
         if (snapshot.reconstructionPartIds == null) snapshot.reconstructionPartIds = new LinkedHashSet<>();
@@ -209,7 +211,7 @@ public final class RunRepository {
         snapshot.seasonDay.pausedAtEpochMs = Math.max(0L, snapshot.seasonDay.pausedAtEpochMs);
         snapshot.seasonDay.totalPausedMillis = Math.max(0L, snapshot.seasonDay.totalPausedMillis);
         snapshot.seasonDay.lastActiveAtEpochMs = Math.max(0L, snapshot.seasonDay.lastActiveAtEpochMs);
-        snapshot.seasonDay.day = Math.max(1, Math.min(50, snapshot.day));
+        snapshot.seasonDay.day = Math.max(1, snapshot.day);
         snapshot.seasonDay.dayId = "DAY-%02d".formatted(snapshot.seasonDay.day);
         if (snapshot.seasonDay.state == null || snapshot.seasonDay.state.isBlank()) {
             snapshot.seasonDay.state = "PREPARING";

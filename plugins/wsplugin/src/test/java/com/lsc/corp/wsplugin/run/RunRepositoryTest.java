@@ -79,6 +79,33 @@ class RunRepositoryTest {
     }
 
     @Test
+    void restoresTheCurrentEndlessDayAndItsRecoveryReservation(@TempDir Path temporary) throws Exception {
+        RunRepository repository = RunRepository.season1(temporary);
+        RunSnapshot snapshot = snapshot();
+        snapshot.runId = "s1-endless";
+        snapshot.runType = "SEASON_1";
+        snapshot.contentRevision = "ws-content-r2.1";
+        snapshot.day = 57;
+        snapshot.seasonDay.day = 57;
+        snapshot.finalObjective.lastEndlessCheckpointDay = 55;
+        snapshot.finalObjective.recovery = new RunSnapshot.FinalRecoveryState();
+        snapshot.finalObjective.recovery.targetId = "WSR-POWER_MATRIX";
+        snapshot.finalObjective.recovery.reservedDay = 57;
+        snapshot.finalObjective.recovery.reservedValue = 8;
+
+        repository.save(snapshot);
+
+        RunSnapshot restored = repository.load().orElseThrow();
+        assertEquals(57, restored.day);
+        assertEquals(57, restored.seasonDay.day);
+        assertEquals("DAY-57", restored.seasonDay.dayId);
+        assertEquals(55, restored.finalObjective.lastEndlessCheckpointDay);
+        assertEquals("WSR-POWER_MATRIX", restored.finalObjective.recovery.targetId);
+        assertEquals(57, restored.finalObjective.recovery.reservedDay);
+        assertEquals(8, restored.finalObjective.recovery.reservedValue);
+    }
+
+    @Test
     void testLabAcceptsLegacyRestoreAndNewProductionRevision(@TempDir Path temporary) throws Exception {
         RunRepository repository = RunRepository.testLab(temporary);
         RunSnapshot snapshot = snapshot();

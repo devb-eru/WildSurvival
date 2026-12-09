@@ -35,6 +35,7 @@ public final class ResourceNodeService implements Listener {
     private final ProductionContentCatalog production;
     private final ItemCodexService codex;
     private final NamespacedKey nodeKey;
+    private final LateReconstructionNodes late;
 
     public ResourceNodeService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                                ItemCodexService codex) {
@@ -42,10 +43,14 @@ public final class ResourceNodeService implements Listener {
         this.production = production;
         this.codex = codex;
         this.nodeKey = new NamespacedKey(plugin, "resource_node_instance");
+        this.late = new LateReconstructionNodes(plugin, runs, codex, nodeKey);
     }
 
     public void beginDay(ProductionContentCatalog.DayEntry day) {
-        if (day.day() > 10) return;
+        if (day.day() > 10) {
+            late.beginDay();
+            return;
+        }
         expireOldNodes(day.day());
         RunSnapshot run = runs.current().orElseThrow();
         String instanceId = "resource-node:day" + day.day();
@@ -91,6 +96,7 @@ public final class ResourceNodeService implements Listener {
     public void tick() {
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || !"RUNNING".equals(run.state) || run.seasonDay == null) return;
+        late.tick();
         long now = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
         for (RunSnapshot.ResourceNodeState state : new ArrayList<>(run.resourceNodes.values())) {
             if (state.day != run.day) continue;
@@ -110,6 +116,10 @@ public final class ResourceNodeService implements Listener {
         String instanceId = stand.getPersistentDataContainer().get(nodeKey, PersistentDataType.STRING);
         if (instanceId == null || !runs.isRunningMember(event.getPlayer())) return;
         event.setCancelled(true);
+        if (late.owns(instanceId)) {
+            late.interact(event.getPlayer(), instanceId);
+            return;
+        }
         interact(event.getPlayer(), instanceId);
     }
 

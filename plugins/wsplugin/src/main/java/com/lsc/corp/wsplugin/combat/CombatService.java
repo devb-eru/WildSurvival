@@ -158,6 +158,10 @@ public final class CombatService implements Listener {
     private final Map<PlayerMobHitPermit, Double> permittedNaturalMobHits = new HashMap<>();
     private final Map<UUID, QuickUseChannel> quickUseChannels = new HashMap<>();
     private final Map<UUID, ShortGuardPolicy.State> shortGuards = new HashMap<>();
+    private final Map<UUID, CounterWindow> counterWindows = new HashMap<>();
+    private final Map<UUID, InterruptPractice> interruptPractice = new HashMap<>();
+    private java.util.function.Predicate<Player> ritualAction = ignored -> false;
+    private java.util.function.ObjDoubleConsumer<Player> ritualDamage = (ignored, amount) -> { };
     private final Map<UUID, Long> parryReadyAtTicks = new HashMap<>();
     private long guardInputSequence;
     private BossDamageHandler bossDamageHandler;
@@ -214,6 +218,12 @@ public final class CombatService implements Listener {
 
     public void setBossDamageHandler(BossDamageHandler bossDamageHandler) {
         this.bossDamageHandler = bossDamageHandler;
+    }
+
+    public void setRevivalRitual(java.util.function.Predicate<Player> action,
+                                java.util.function.ObjDoubleConsumer<Player> damage) {
+        ritualAction = Objects.requireNonNull(action);
+        ritualDamage = Objects.requireNonNull(damage);
     }
 
     public void setProductionLootHandler(ProductionLootHandler productionLootHandler) {
@@ -472,6 +482,7 @@ public final class CombatService implements Listener {
         processShortGuards();
         processQuickUseChannels();
         processProductionEnemyActions();
+        tickInterruptPractice();
         processRevives(now);
         processLifeStates(now);
         processTridents(now);
@@ -527,11 +538,19 @@ public final class CombatService implements Listener {
         permittedNaturalMobHits.clear();
         shortGuards.clear();
         parryReadyAtTicks.clear();
+        counterWindows.clear();
+        interruptPractice.clear();
         breakBars.values().forEach(BossBar::removeAll);
         breakBars.clear();
     }
 
     public double damageCombatEntity(Player attacker, LivingEntity target, double rawAttack, double breakDamage, String executionId) {
+        InterruptPractice practice = interruptPractice.get(target.getUniqueId());
+        if (practice != null) {
+            if (attacker == null || !practice.caster().equals(attacker.getUniqueId())) return 0.0;
+            applyBreak(target, breakDamage);
+            return rawAttack;
+        }
         boolean registeredEnemy = isCombatEntity(target);
         if (!registeredEnemy && !isNaturalMobTarget(target)) {
             return 0.0;
@@ -638,6 +657,8 @@ public final class CombatService implements Listener {
         updateBreakBar(target, current, max);
         if (current >= max) {
             pdc.set(breakKey, PersistentDataType.DOUBLE, 0.0);
+            interruptProductionChannel(target);
+            if (interruptPractice.containsKey(target.getUniqueId())) return;
             pdc.set(groggyUntilKey, PersistentDataType.LONG, Instant.now().plusMillis(5000).toEpochMilli());
             target.setAI(false);
             Bukkit.getScheduler().runTaskLater(plugin, () -> {
@@ -848,6 +869,10 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onVanillaPlayerDamage(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof Player player && runs.isRunningMember(player)) {
+            if (ritualAction.test(player) || ritualReturnProtected(player)) {
+                event.setCancelled(true);
+                return;
+            }
             if (rejoinProtected(player)) {
                 event.setCancelled(true);
                 return;
@@ -945,6 +970,13 @@ public final class CombatService implements Listener {
                 * (100.0 / (100.0 + Math.max(0.0, equipmentDefence)))
                 * (1.0 + Math.max(0.0, statuses.strength(player, "VULNERABLE"))));
         long now = Instant.now().toEpochMilli();
+        if (playerState.ritualProtectionUntilEpochMs > now && event.getCause() != EntityDamageEvent.DamageCause.VOID) {
+            if (isDamageOverTime(event.getCause())) {
+                event.setCancelled(true);
+                return;
+            }
+            event.setDamage(event.getDamage() * 0.20);
+        }
         if ("DOWNED_GRACE".equals(playerState.lifeState)) {
             event.setCancelled(true);
             return;
@@ -976,6 +1008,7 @@ public final class CombatService implements Listener {
                 playerState.reviveProtectionUntilEpochMs, playerState.reviveTailProtectionUntilEpochMs));
         if (reviveProtected(player)) event.setDamage(event.getDamage() * 0.50);
         interruptReviveContributionOnDamage(player, event.getFinalDamage());
+        ritualDamage.accept(player, event.getFinalDamage() * PLAYER_HP_SCALE);
         growth.onIncomingDamage(player, event.getFinalDamage());
         switch (PlayerLifePolicy.evaluate(playerState.lifeState, player.getHealth(), event.getFinalDamage())) {
             case BLOCK -> event.setCancelled(true);
@@ -1545,9 +1578,18 @@ public final class CombatService implements Listener {
         startSkillCooldown(player, skill);
         List<LivingEntity> targets = coneTargets(player, skill.range(), skill.arcDegrees(), skill.maxTargets());
         String executionId = "skill:" + skill.id() + ":" + UUID.randomUUID();
+        CounterWindow counter = counterWindows.get(player.getUniqueId());
+        boolean guardCounter = "ws.sword.guard_cut.v1".equals(skill.id()) && counter != null
+                && counter.runId().equals(runs.current().orElseThrow().runId)
+                && runs.clockTick() <= counter.expiresAtTick();
         for (LivingEntity target : targets) {
-            damageCombatEntity(player, target, 100.0 * skill.damageCoefficient(), skill.breakDamage(),
+            double damage = damageCombatEntity(player, target,
+                    100.0 * skill.damageCoefficient() * (guardCounter ? 1.20 : 1.0), skill.breakDamage(),
                     executionId + ":" + target.getUniqueId());
+            if (guardCounter && damage > 0.0 && skill.breakDamage() > 0.0) {
+                recordInterruptMethod("COUNTER", target);
+                counterWindows.remove(player.getUniqueId());
+            }
             applySkillEffect(player, target, skill, executionId);
         }
         applyCasterSkillEffect(player, skill, targets);
@@ -2075,7 +2117,14 @@ public final class CombatService implements Listener {
             context.outcome = HitOutcome.PARRIED;
             shortGuards.put(player.getUniqueId(), succeeded);
             parryReadyAtTicks.put(player.getUniqueId(), succeeded.parryReadyAtTick());
-            applyBreak(attacker, ShortGuardPolicy.normalizedGuardImpact(context.guardImpact, context.tags));
+            double breakDamage = ShortGuardPolicy.normalizedGuardImpact(context.guardImpact, context.tags);
+            applyBreak(attacker, breakDamage);
+            counterWindows.put(player.getUniqueId(), new CounterWindow(runs.current().orElseThrow().runId, tick + 20L));
+            if (breakDamage > 0.0) recordInterruptMethod("PARRY", attacker);
+            if (context.tags.contains("INTERRUPTIBLE") && validInterruptEvidenceTarget(attacker)) {
+                String pattern = context.executionId.split(":", 2)[0];
+                recordChannelInterrupt("PARRY", pattern);
+            }
             player.getWorld().spawnParticle(Particle.CRIT, player.getEyeLocation(), 18, 0.45, 0.45, 0.45, 0.08);
             player.getWorld().playSound(player.getLocation(), Sound.ITEM_SHIELD_BLOCK, 1.0f, 1.8f);
             ActionBarService.critical(player, Component.text("패링 성공 · AP +5", NamedTextColor.GOLD), 35);
@@ -2958,6 +3007,7 @@ public final class CombatService implements Listener {
                     * (1.0 + Math.max(0.0, equipment.activeStat(attacker, "BREAK_DAMAGE")) / 100.0);
             applyBreak(target, maximum * result.breakFraction() * multiplier);
             if (attacker != null) {
+                if (maximum * result.breakFraction() * multiplier > 0.0) recordInterruptMethod("STATUS_CONVERT", target);
                 ActionBarService.notice(attacker, Component.text(statusId + " → BREAK 변환", NamedTextColor.YELLOW), 28);
             }
         }
@@ -2965,6 +3015,10 @@ public final class CombatService implements Listener {
     }
 
     private StatusService.TargetGrade statusTargetGrade(LivingEntity target) {
+        if (interruptPractice.containsKey(target.getUniqueId())) {
+            return StatusService.TargetGrade.valueOf(
+                    com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().training().statusTargetGrade());
+        }
         if (target instanceof Player) return StatusService.TargetGrade.PLAYER;
         String id = enemyId(target);
         if (id.startsWith("BOSS-") || production.bossesById().containsKey(id)) return StatusService.TargetGrade.BOSS;
@@ -3284,6 +3338,12 @@ public final class CombatService implements Listener {
     private void telegraphEnemyAction(LivingEntity enemy, Player target,
                                       ProductionContentCatalog.ActionEntry action) {
         if (target == null || !target.isOnline() || !target.getWorld().equals(enemy.getWorld())) return;
+        if (validInterruptEvidenceTarget(enemy) && runs.isRunningMember(target)
+                && runs.playerState(target.getUniqueId()).map(player -> "ACTIVE".equals(player.lifeState)).orElse(false)) {
+            String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().patternKey(action.id());
+            runs.commitOnceAtomically(key, "INTERRUPT_PATTERN_OBSERVED", "{\"actionId\":\"" + action.id() + "\"}",
+                    candidate -> { });
+        }
         enemy.getWorld().spawnParticle(Particle.ENCHANTED_HIT, enemy.getEyeLocation(), 8, 0.35, 0.35, 0.35, 0.01);
         enemy.getWorld().spawnParticle(Particle.DUST_PLUME, target.getLocation().add(0, 0.1, 0),
                 5, 0.45, 0.02, 0.45, 0.0);
@@ -3292,6 +3352,142 @@ public final class CombatService implements Listener {
             ActionBarService.critical(target, Component.text(action.name() + " 전조", NamedTextColor.RED), 12);
         }
     }
+
+    private void recordInterruptMethod(String tag, LivingEntity target) {
+        if (!validInterruptEvidenceTarget(target) || target.getPersistentDataContainer()
+                .getOrDefault(breakMaxKey, PersistentDataType.DOUBLE, 0.0) <= 0.0) return;
+        String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().methodKey(tag);
+        runs.commitOnceAtomically(key, "INTERRUPT_METHOD_OBSERVED", "{\"actionTag\":\"" + tag + "\"}",
+                candidate -> { });
+    }
+
+    private void interruptProductionChannel(LivingEntity target) {
+        if (!validInterruptEvidenceTarget(target)) return;
+        InterruptPractice practice = interruptPractice.get(target.getUniqueId());
+        if (practice != null) {
+            if (practice.announced() && runs.clockTick() < practice.executeAt()) {
+                recordChannelInterrupt("BREAK", activePracticePattern(practice));
+                advanceInterruptPractice(target.getUniqueId(), practice);
+            }
+            return;
+        }
+        EnemyActionState state = productionActionStates.get(target.getUniqueId());
+        long tick = runs.clockTick();
+        if (state == null || state.targetUuid == null || tick >= state.executeAtTick) return;
+        var enemy = production.enemiesById().get(enemyId(target));
+        var bundle = production.actionBundlesById().get(enemy.actionBundleId());
+        if (bundle == null || bundle.actions().isEmpty()) return;
+        var action = bundle.actions().getFirst();
+        if (!action.tags().contains("INTERRUPTIBLE")) return;
+        state.targetUuid = null;
+        state.executeAtTick = 0L;
+        state.nextReadyTick = tick + action.cooldownTicks();
+        recordChannelInterrupt("BREAK", action.id());
+    }
+
+    private void recordChannelInterrupt(String method, String patternId) {
+        String key = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard()
+                .channelInterruptedKey(method, patternId);
+        runs.commitOnceAtomically(key, "PATTERN_CHANNEL_INTERRUPTED", "{}", candidate -> { });
+    }
+
+    private boolean validInterruptEvidenceTarget(LivingEntity target) {
+        RunSnapshot run = runs.current().orElse(null);
+        ProductionContentCatalog.EnemyEntry definition = production.enemiesById().get(enemyId(target));
+        return run != null && "RUNNING".equals(run.state) && "SEASON_1".equals(run.runType) && run.day >= 31
+                && definition != null && definition.firstDay() >= 31 && definition.firstDay() < 40
+                && run.runId.equals(target.getPersistentDataContainer().get(enemyRunIdKey, PersistentDataType.STRING));
+    }
+
+    private record CounterWindow(String runId, long expiresAtTick) { }
+
+    public void startInterruptPractice(Player player, RunSnapshot.FacilityInstanceState facility) {
+        var rule = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().training();
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !"SEASON_1".equals(run.runType) || !runs.isRunningMember(player)
+                || run.day < rule.minimumDay() || !requireActiveAction(player)
+                || !rule.facilityId().equals(facility.facilityType) || !"ACTIVE".equals(facility.state)
+                || facility.hp <= 0 || !player.getWorld().getName().equals(facility.world) || hasActiveEnemies()) {
+            player.sendMessage(ChatColor.YELLOW + "Day 31 이후 안전하게 가동 중인 훈련 단말에서 시작하세요.");
+            return;
+        }
+        Location terminal = new Location(player.getWorld(), facility.x + .5, facility.y + .5, facility.z + .5);
+        if (player.getLocation().distanceSquared(terminal) > 4.5 * 4.5) return;
+        Vector toward = player.getLocation().getDirection().setY(0);
+        if (toward.lengthSquared() < 0.01) return;
+        Location spawn = player.getLocation().clone().add(toward.normalize().multiply(2.5));
+        if (!spawn.getBlock().isPassable() || spawn.getBlock().isLiquid()
+                || !spawn.clone().add(0, 1, 0).getBlock().isPassable()
+                || !spawn.clone().subtract(0, 1, 0).getBlock().getType().isSolid()) {
+            player.sendMessage(ChatColor.YELLOW + "바닥이 있는 빈 공간을 바라보고 훈련을 시작하세요.");
+            return;
+        }
+        LivingEntity target = spawnProductionEnemy(rule.enemyTemplateId(), spawn, 1.0,
+                "interrupt-practice:" + run.runId, 0);
+        target.setAI(false);
+        target.setPersistent(false);
+        target.setCustomName(ChatColor.AQUA + "중단 훈련 표적");
+        target.getPersistentDataContainer().set(breakMaxKey, PersistentDataType.DOUBLE, rule.initialBreak());
+        long tick = runs.clockTick();
+        interruptPractice.put(target.getUniqueId(), new InterruptPractice(run.runId, player.getUniqueId(),
+                facility.instanceId, tick + rule.durationSeconds() * 20L, 0, tick + 10L, false));
+        player.closeInventory();
+        player.sendMessage(ChatColor.AQUA + "표적의 전조에 맞춰 패링하거나 브레이크를 채우세요. 유효 반격과 상태 변환도 기록합니다.");
+    }
+
+    private void tickInterruptPractice() {
+        if (interruptPractice.isEmpty()) return;
+        var rule = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().training();
+        RunSnapshot run = runs.current().orElse(null);
+        long tick = runs.clockTick();
+        for (var entry : new ArrayList<>(interruptPractice.entrySet())) {
+            UUID targetId = entry.getKey();
+            InterruptPractice practice = entry.getValue();
+            Entity entity = Bukkit.getEntity(targetId);
+            Player caster = Bukkit.getPlayer(practice.caster());
+            RunSnapshot.FacilityInstanceState station = run == null ? null : run.facilities.get(practice.facilityId());
+            if (!(entity instanceof LivingEntity target) || caster == null || !caster.isOnline()
+                    || run == null || !practice.runId().equals(run.runId) || !"RUNNING".equals(run.state)
+                    || station == null || !"ACTIVE".equals(station.state) || station.hp <= 0
+                    || tick >= practice.expiresAt() || !caster.getWorld().equals(target.getWorld())
+                    || caster.getLocation().distanceSquared(target.getLocation())
+                    > rule.maximumDistanceBlocks() * rule.maximumDistanceBlocks()
+                    || !runs.playerState(caster.getUniqueId()).map(actor -> "ACTIVE".equals(actor.lifeState)).orElse(false)) {
+                interruptPractice.remove(targetId);
+                if (entity != null) entity.remove();
+                continue;
+            }
+            if (tick < practice.executeAt()) continue;
+            String pattern = activePracticePattern(practice);
+            if (!practice.announced()) {
+                ActionBarService.critical(caster, Component.text("훈련 전조 · 패링 또는 브레이크", NamedTextColor.GOLD),
+                        rule.telegraphTicks());
+                caster.playSound(caster.getLocation(), Sound.BLOCK_NOTE_BLOCK_HAT, .7f, .8f);
+                interruptPractice.put(targetId, new InterruptPractice(practice.runId(), practice.caster(),
+                        practice.facilityId(), practice.expiresAt(), practice.pattern(), tick + rule.telegraphTicks(), true));
+            } else {
+                if (caster.getHealth() > 2.0 && target.hasLineOfSight(caster)) {
+                    damagePlayerFromPattern(target, caster, 1.0, 25.0, List.of("INTERRUPTIBLE", "CHANNEL"),
+                            List.of("PARRY", "GUARD"), pattern + ":" + tick);
+                }
+                advanceInterruptPractice(targetId, practice);
+            }
+        }
+    }
+
+    private String activePracticePattern(InterruptPractice practice) {
+        var patterns = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().training().patterns();
+        return patterns.get(Math.floorMod(practice.pattern(), patterns.size()));
+    }
+
+    private void advanceInterruptPractice(UUID targetId, InterruptPractice practice) {
+        var rule = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard().training();
+        interruptPractice.put(targetId, new InterruptPractice(practice.runId(), practice.caster(), practice.facilityId(),
+                practice.expiresAt(), practice.pattern() + 1, runs.clockTick() + rule.betweenPatternsTicks(), false));
+    }
+
+    private record InterruptPractice(String runId, UUID caster, String facilityId, long expiresAt,
+                                     int pattern, long executeAt, boolean announced) { }
 
     private void executeProductionEnemyAction(LivingEntity enemy, Player target,
                                               ProductionContentCatalog.ActionEntry action,
@@ -3426,9 +3622,20 @@ public final class CombatService implements Listener {
     }
 
     private boolean requireActiveAction(Player player) {
+        if (ritualAction.test(player)) return false;
+        if (ritualReturnProtected(player)) {
+            ActionBarService.notice(player, Component.text("부활 보호 상태에서는 전투 행동을 할 수 없습니다.", NamedTextColor.RED), 25);
+            return false;
+        }
         if (!isActionRestricted(player)) return true;
         showRestrictedAction(player);
         return false;
+    }
+
+    private boolean ritualReturnProtected(Player player) {
+        long now = runs.clockNowMillis();
+        return runs.playerState(player.getUniqueId()).map(state -> state.ritualProtectionUntilEpochMs > now
+                || "FACILITY_RITUAL".equals(state.pendingResurrectionType)).orElse(false);
     }
 
     private boolean requireUsableWeapon(Player player) {

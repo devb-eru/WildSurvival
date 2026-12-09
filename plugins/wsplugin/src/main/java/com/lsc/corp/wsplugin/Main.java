@@ -11,6 +11,7 @@ import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.economy.LootService;
 import com.lsc.corp.wsplugin.death.GraveService;
 import com.lsc.corp.wsplugin.facility.FacilityService;
+import com.lsc.corp.wsplugin.facility.ReconstructionTrials;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.ops.PrototypeCommand;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
@@ -82,8 +83,12 @@ public final class Main extends JavaPlugin {
             FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry);
             AmmoService ammo = new AmmoService(this, runService, content.productionCatalog(), codex, telemetry);
             ResearchService research = new ResearchService(runService, content.productionCatalog());
+            research.setPortableAnalyzer(player -> codex.countItem(player, "WSI-PORTABLE-ANALYZER") > 0);
             facility.setOpeners(economy::openCraft, economy::openLedger, codex::open, stats::open,
                     research::open, growth::openAugments);
+            facility.setCraftStationOpener((player, station) -> economy.openCraftAt(player, station.type(), station.id()));
+            ReconstructionTrials reconstructionTrials = new ReconstructionTrials(runService, codex);
+            facility.setReconstructionTrials(reconstructionTrials);
             economy.setVirtualFacilityHandler(facility::canAssembleVirtual, facility::assembleVirtual);
             DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex);
             EarlyActivityService activities = new EarlyActivityService(this, runService,
@@ -116,6 +121,16 @@ public final class Main extends JavaPlugin {
                     statuses);
             loop.setActivityService(activities);
             loop.setResourceNodeService(resourceNodes);
+            loop.setFinalRecoveryTick(finale::tickRecovery);
+            var revival = new com.lsc.corp.wsplugin.death.RevivalRitualService(
+                    runService, codex, loop::isCombatActive, statuses);
+            facility.setRevivalOpener(revival::open);
+            facility.setSurvivalObservationHandlers(discoveries::registerSurvivalPatternObservations,
+                    discoveries::registerSurvivalCallSignal);
+            var survivalTrials = new com.lsc.corp.wsplugin.facility.SurvivalBenchTrials(
+                    runService, codex, discoveries, statuses, loop::isCombatActive);
+            facility.setSurvivalBenchTrials(survivalTrials);
+            combat.setRevivalRitual(revival::interruptCombatAction, revival::onDamage);
 
             TestLabRepository testLabRepository = new TestLabRepository(getDataFolder().toPath());
             TestLabService testLab = new TestLabService(this, runService, testLabRepository, content.content(),
@@ -126,29 +141,37 @@ public final class Main extends JavaPlugin {
             TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat, runService);
 
             runService.attach(loop, equipment, growth);
-            registerListeners(equipment, skills, statuses, combat, graves, economy, facility, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
-                    research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui);
+            registerListeners(equipment, skills, statuses, combat, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
+                    research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
+                    revival);
 
             PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss, telemetry, testLabCommand, menu);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setExecutor(command);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setTabCompleter(command);
 
             runService.restore();
+            revival.restore();
             activities.restore();
             resourceNodes.restore();
             bossCalls.restore();
             economy.restore();
             facility.restore();
+            reconstructionTrials.restore();
             graves.restore();
             research.restore();
             finale.restore();
             getServer().getScheduler().runTaskTimer(this, facility::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, reconstructionTrials::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, reconstructionTrials::surveyEnvironment, 1L, 1L);
+            getServer().getScheduler().runTaskTimer(this, economy::tickReconstructionCraft, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, discoveries::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, activities::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, resourceNodes::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, story::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, research::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, finale::tick, 40L, 1L);
+            getServer().getScheduler().runTaskTimer(this, revival::tick, 1L, 1L);
+            getServer().getScheduler().runTaskTimer(this, survivalTrials::tick, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, statuses::tick, 1L, 1L);
             tutorial.start();
             for (org.bukkit.entity.Player player : runService.onlineMembers()) {

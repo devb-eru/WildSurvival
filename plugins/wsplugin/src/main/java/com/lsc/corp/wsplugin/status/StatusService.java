@@ -88,7 +88,8 @@ public final class StatusService implements Listener {
         if (state.allStatusImmunityUntilEpochMs > now) return ApplyResult.rejected("ALL_STATUS_IMMUNE");
         if (target instanceof Player player) {
             long protectedUntil = runs.playerState(player.getUniqueId())
-                    .map(value -> value.reviveProtectionUntilEpochMs).orElse(0L);
+                    .map(value -> Math.max(value.reviveProtectionUntilEpochMs, value.ritualProtectionUntilEpochMs))
+                    .orElse(0L);
             if (protectedUntil > now && (definition.tags().contains("HARD_CC")
                     || definition.tags().contains("ACTION_LOCK") || definition.tags().contains("DOT"))) {
                 return ApplyResult.rejected("REVIVE_PROTECTION");

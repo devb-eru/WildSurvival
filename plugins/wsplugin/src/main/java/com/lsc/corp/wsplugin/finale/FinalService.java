@@ -9,6 +9,7 @@ import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.story.StoryService;
+import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.world.DiscoveryService;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -39,6 +40,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -62,6 +66,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private final CombatService combat;
     private final DiscoveryService discoveries;
     private final StoryService story;
+    private final FinalKeyService keys;
+    private final FinalRecoveryService recovery;
     private final Set<String> activeChannels = new HashSet<>();
     private BossBar bossBar;
 
@@ -75,6 +81,12 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         this.combat = combat;
         this.discoveries = discoveries;
         this.story = story;
+        this.keys = new FinalKeyService(runs, codex);
+        this.recovery = new FinalRecoveryService(runs, codex, production);
+    }
+
+    public void tickRecovery() {
+        recovery.tick();
     }
 
     public boolean handles(LivingEntity entity) {
@@ -86,6 +98,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     public void restore() {
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || run.finalObjective == null) return;
+        withdrawEntities(run.finalObjective.withdrawnEntityUuids);
+        if (!"RUNNING".equals(run.state)) return;
         if ("ACTIVE_STAGE_2".equals(run.finalObjective.state) && !run.finalObjective.coreSubdued) {
             LivingEntity existing = finalBossEntity(run.finalObjective);
             if (existing == null) spawnFinalBoss(true);
@@ -95,7 +109,17 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     public void tick() {
         RunSnapshot run = runs.current().orElse(null);
-        if (run == null || !"RUNNING".equals(run.state) || run.finalObjective == null) return;
+        if (run == null || run.finalObjective == null) return;
+        if (!"RUNNING".equals(run.state)) return;
+        if (run.finalObjective.signalKeyId == null && run.day >= FinalProgressionRules.S1.keyDay()) {
+            keys.recoverLegacyKey(run);
+            run = runs.current().orElseThrow();
+        }
+        if (run.finalObjective.signalKeyDeliveryPending || !run.finalObjective.signalKeyAvailable) {
+            for (Player player : runs.onlineMembers()) keys.reconcile(player);
+            run = runs.current().orElseThrow();
+        }
+        if (run.finalObjective.state.startsWith("ACTIVE_STAGE_") && activePlayers().isEmpty()) return;
         switch (run.finalObjective.state) {
             case "LOCKED", "AVAILABLE" -> refreshAvailability(run);
             case "ACTIVATING" -> startStageOne();
@@ -126,32 +150,54 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
                         : missing.stream().map(value -> ChatColor.RED + "- " + value).toList()));
         inventory.setItem(22, named(Material.RESPAWN_ANCHOR, ChatColor.LIGHT_PURPLE + "진행 상태",
                 progressLore(run.finalObjective)));
+        if (activePlayers().contains(player) && keys.mayReproject(player, run)) {
+            inventory.setItem(24, named(Material.TRIPWIRE_HOOK, ChatColor.YELLOW + "서명 키 복구",
+                    List.of(ChatColor.GRAY + "같은 제작 기록의 키를 확인합니다.")));
+        }
         int requiredVotes = FinalPolicy.majority(runs.survivableCount());
         inventory.setItem(31, named(missing.isEmpty() ? Material.LIME_DYE : Material.GRAY_DYE,
                 missing.isEmpty() ? ChatColor.GREEN + "활성 준비 투표" : ChatColor.GRAY + "활성 불가", List.of(
                         ChatColor.WHITE + "준비 " + run.finalObjective.activationVotes.size() + "/" + requiredVotes,
                         ChatColor.GRAY + "과반 준비 후 전장 Manifest를 만들고 키를 소비합니다.")));
+        if ("ACTIVE_STAGE_1".equals(run.finalObjective.state) && activePlayers().contains(player)) {
+            inventory.setItem(33, named(Material.RED_WOOL, ChatColor.RED + "Stage 1 중단",
+                    List.of(run.finalObjective.stageOneWithdrawals == 0 ? ChatColor.YELLOW + "첫 중단은 같은 키를 반환합니다."
+                            : ChatColor.GRAY + "중단하면 다음 시도에 새 키가 필요합니다.")));
+        }
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
         player.openInventory(inventory);
     }
 
     public List<String> missingRequirements(RunSnapshot run) {
         Set<String> readyFacilityTypes = run.facilities.values().stream()
-                .filter(value -> "READY".equals(value.state)).map(value -> value.facilityType)
+                .filter(value -> "READY".equals(value.state)
+                        || ("FAC-R06".equals(value.facilityType) && "READY_LOCKED".equals(value.state)))
+                .map(value -> value.facilityType)
                 .collect(java.util.stream.Collectors.toSet());
         long stakes = run.facilities.values().stream().filter(value -> "FAC-R05".equals(value.facilityType)
                 && "CALIBRATED".equals(value.state)).count();
-        boolean keyOnline = runs.onlineMembers().stream()
-                .anyMatch(player -> codex.countItem(player, "WSR-FINAL_SIGNAL_KEY") > 0);
+        boolean keyOnline = activePlayers().stream().anyMatch(player -> keys.holds(player, run));
         boolean activeEncounter = run.encounters.values().stream()
-                .anyMatch(value -> Set.of("SPAWNING", "ACTIVE").contains(value.state));
-        return FinalReadinessPolicy.missing(new FinalReadinessPolicy.State(run.day, run.defeatedBossIds,
+                .anyMatch(value -> Set.of("SPAWNING", "ACTIVE").contains(value.state) || ("RESIDUAL".equals(value.state)
+                        && (!value.spawnedEntityUuids.isEmpty() || !value.unspawnedResidualSlots.isEmpty()
+                        || value.pendingWaveEndIndex > value.pendingWaveFromIndex)));
+        var missing = new ArrayList<>(FinalReadinessPolicy.missing(new FinalReadinessPolicy.State(run.day, run.defeatedBossIds,
                 run.reconstructionPartIds, run.discoveryIds, readyFacilityTypes, stakes, keyOnline,
-                run.boss != null && "ACTIVE".equals(run.boss.state), activeEncounter));
+                run.boss != null && "ACTIVE".equals(run.boss.state), activeEncounter)));
+        if (run.day >= FinalProgressionRules.S1.finalDay() && run.finalObjective.activationAttempt == 0
+                && !recovery.hasRecoveryReserve(run)) {
+            missing.add("최초 개시 복구 예비 가치 " + FinalProgressionRules.S1.recoveryReserve());
+        }
+        if (run.finalObjective.retryAtEpochMs > runs.clockNowMillis()) {
+            missing.add("자발 중단 뒤 대기 "
+                    + ((run.finalObjective.retryAtEpochMs - runs.clockNowMillis() + 999) / 1000) + "초");
+        }
+        return List.copyOf(missing);
     }
 
     public void vote(Player player) {
         RunSnapshot run = runs.current().orElseThrow();
+        if (!"RUNNING".equals(run.state) || !activePlayers().contains(player)) return;
         if (!"AVAILABLE".equals(run.finalObjective.state) || !missingRequirements(run).isEmpty()) {
             player.sendMessage(ChatColor.RED + "Final 활성 조건이 아직 충족되지 않았습니다.");
             return;
@@ -165,18 +211,21 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         int required = FinalPolicy.majority(runs.survivableCount());
         runs.broadcast(ChatColor.LIGHT_PURPLE + "[Final 준비] " + run.finalObjective.activationVotes.size() + "/" + required);
         if (run.finalObjective.activationVotes.size() < required) return;
-        Player keyOwner = runs.onlineMembers().stream().filter(value -> codex.countItem(value, "WSR-FINAL_SIGNAL_KEY") > 0)
+        RunSnapshot approvedRun = run;
+        Player keyOwner = activePlayers().stream().filter(value -> keys.holds(value, approvedRun))
                 .findFirst().orElse(null);
         if (keyOwner == null) return;
         RunSnapshot.FacilityInstanceState r06 = facility(run, "FAC-R06", "READY").stream().findFirst().orElse(null);
         if (r06 == null || Bukkit.getWorld(r06.world) == null) return;
-        runs.commitOnce("final-activate:" + run.runId, "FINAL_ACTIVATION_MANIFEST_COMMITTED",
+        int attempt = run.finalObjective.activationAttempt + 1;
+        runs.commitOnceAtomically("final-activate:" + run.runId + ":" + attempt, "FINAL_ACTIVATION_MANIFEST_COMMITTED",
                 "{\"objectiveId\":\"" + OBJECTIVE_ID + "\",\"partySize\":" + runs.effectivePartySize() + "}", snapshot -> {
                     RunSnapshot.FinalState state = snapshot.finalObjective;
                     state.state = "ACTIVATING";
+                    state.activationAttempt = attempt;
                     state.lockedPartySize = runs.effectivePartySize();
                     state.uniqueInputOwnerUuid = keyOwner.getUniqueId().toString();
-                    state.arenaManifestId = "final-arena:" + snapshot.runId;
+                    state.arenaManifestId = "final-arena:" + snapshot.runId + ":" + attempt;
                     state.arenaWorld = r06.world;
                     state.arenaX = r06.x + 0.5;
                     state.arenaY = r06.y + 1.0;
@@ -214,12 +263,19 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     }
 
     private void refreshAvailability(RunSnapshot run) {
+        if (!"RUNNING".equals(run.state) || (!"LOCKED".equals(run.finalObjective.state)
+                && !"AVAILABLE".equals(run.finalObjective.state))) return;
         boolean available = missingRequirements(run).isEmpty();
         String desired = available ? "AVAILABLE" : "LOCKED";
-        if (desired.equals(run.finalObjective.state)) return;
-        runs.mutate(snapshot -> {
+        boolean deviceStateChanged = run.facilities.values().stream().anyMatch(device ->
+                "FAC-R06".equals(device.facilityType) && (available ? "READY_LOCKED" : "READY").equals(device.state));
+        if (desired.equals(run.finalObjective.state) && !deviceStateChanged) return;
+        runs.mutateAtomically(snapshot -> {
             snapshot.finalObjective.state = desired;
             if (!available) snapshot.finalObjective.activationVotes.clear();
+            snapshot.facilities.values().stream().filter(value -> "FAC-R06".equals(value.facilityType)
+                            && Set.of("READY", "READY_LOCKED").contains(value.state))
+                    .forEach(value -> value.state = available ? "READY" : "READY_LOCKED");
         });
         if (available) {
             runs.broadcast(ChatColor.GOLD + "[Final] 첫 재건 신호를 활성화할 수 있습니다.");
@@ -231,7 +287,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         RunSnapshot run = runs.current().orElseThrow();
         RunSnapshot.FinalState state = run.finalObjective;
         Player owner = state.uniqueInputOwnerUuid == null ? null : Bukkit.getPlayer(UUID.fromString(state.uniqueInputOwnerUuid));
-        if (owner == null || codex.countItem(owner, "WSR-FINAL_SIGNAL_KEY") < 1) {
+        if (owner == null || !activePlayers().contains(owner) || !keys.holds(owner, run)) {
             rollbackActivation("FINAL_SIGNAL_KEY_MISSING");
             return;
         }
@@ -241,13 +297,12 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             return;
         }
         List<Integer> budgets = stageOneBudgets(state.lockedPartySize);
-        if (!codex.takeItem(owner, "WSR-FINAL_SIGNAL_KEY", 1)) {
-            rollbackActivation("FINAL_SIGNAL_KEY_COMMIT_FAILED");
-            return;
-        }
-        runs.commitOnce("final-stage1:" + run.runId, "FINAL_STAGE_STARTED", "{\"stage\":1}", snapshot -> {
+        runs.commitOnceAtomically("final-stage1:" + run.runId + ":" + state.activationAttempt,
+                "FINAL_STAGE_STARTED", "{\"stage\":1}", snapshot -> {
             RunSnapshot.FinalState current = snapshot.finalObjective;
             current.uniqueInputReserved = true;
+            current.signalKeyAvailable = false;
+            current.signalKeyDeliveryPending = false;
             current.state = "ACTIVE_STAGE_1";
             current.stage = 1;
             current.stage1WaveBudgets.clear();
@@ -257,7 +312,12 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             stakes.stream().limit(3).forEach(value -> current.componentProgress.put("F50-STAKE:" + value.instanceId, 0));
             current.componentProgress.put("FAC-R06-OUTPUT", 0);
             current.activeEntityUuids.clear();
+            for (RunSnapshot.FacilityInstanceState device : facility(snapshot, "FAC-R06", "READY")) {
+                device.state = "ACTIVE";
+            }
+            DayClockPolicy.pause(snapshot.seasonDay, runs.clockNowMillis());
         });
+        keys.reconcile(owner);
         story.trigger("FINAL_STATE", "ACTIVE_STAGE_1");
         spawnNextStageOneWave();
     }
@@ -521,7 +581,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private void startChannel(Player player, String component, long ticks, int gain) {
         RunSnapshot run = runs.current().orElseThrow();
         if (!run.finalObjective.componentProgress.containsKey(component)) return;
-        String key = player.getUniqueId() + ":" + component;
+        int attempt = run.finalObjective.activationAttempt;
+        String key = player.getUniqueId() + ":" + attempt + ":" + component;
         if (!activeChannels.add(key)) return;
         long damageAt = runs.playerState(player.getUniqueId()).orElseThrow().lastDamageAtEpochMs;
         player.sendMessage(ChatColor.AQUA + "채널 시작 · 움직이거나 피격되면 취소됩니다.");
@@ -531,6 +592,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             RunSnapshot.PlayerState playerState = runs.playerState(player.getUniqueId()).orElse(null);
             RunSnapshot current = runs.current().orElse(null);
             if (playerState == null || current == null || !"ACTIVE_STAGE_1".equals(current.finalObjective.state)
+                    || current.finalObjective.activationAttempt != attempt
+                    || !run.runId.equals(current.runId) || !"ACTIVE".equals(playerState.lifeState)
                     || !player.isOnline() || playerState.lastDamageAtEpochMs != damageAt
                     || !player.getWorld().equals(origin.getWorld()) || player.getLocation().distanceSquared(origin) > 2.25) {
                 player.sendMessage(ChatColor.RED + "Final 채널이 취소되었습니다.");
@@ -559,21 +622,112 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
+        if (event.getWhoClicked() instanceof Player player
+                && (keys.isSignedKey(event.getCurrentItem()) || keys.isSignedKey(event.getCursor())
+                || (event.getHotbarButton() >= 0 && keys.isSignedKey(player.getInventory().getItem(event.getHotbarButton()))))) {
+            if (event.getClickedInventory() != player.getInventory() || event.isShiftClick()
+                    || event.getClick() == org.bukkit.event.inventory.ClickType.SWAP_OFFHAND
+                    || event.getClick() == org.bukkit.event.inventory.ClickType.DOUBLE_CLICK
+                    || event.getSlot() > 35) {
+                event.setCancelled(true);
+                return;
+            }
+        }
         if (!(event.getView().getTopInventory().getHolder() instanceof FinalHolder holder)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
         if (event.getRawSlot() == 31) { vote(player); open(player); }
+        else if (event.getRawSlot() == 24 && activePlayers().contains(player)) { keys.requestReprojection(player); open(player); }
+        else if (event.getRawSlot() == 33) { withdrawStageOne(player); open(player); }
         else if (event.getRawSlot() == 49) player.closeInventory();
     }
 
     @EventHandler
     public void onDrag(InventoryDragEvent event) {
+        if (keys.isSignedKey(event.getOldCursor())) {
+            event.setCancelled(true);
+            return;
+        }
         if (event.getView().getTopInventory().getHolder() instanceof FinalHolder) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onDrop(PlayerDropItemEvent event) {
+        if (keys.isSignedKey(event.getItemDrop().getItemStack())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onSwap(PlayerSwapHandItemsEvent event) {
+        if (keys.isSignedKey(event.getMainHandItem()) || keys.isSignedKey(event.getOffHandItem())) event.setCancelled(true);
     }
 
     public void cleanup() {
         activeChannels.clear();
         cleanupBossBar();
+    }
+
+    private void withdrawStageOne(Player player) {
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.FinalState state = run.finalObjective;
+        if (!"RUNNING".equals(run.state) || !"ACTIVE_STAGE_1".equals(state.state) || !activePlayers().contains(player)) return;
+        long now = runs.clockNowMillis();
+        FinalProgressionRules rules = FinalProgressionRules.S1;
+        boolean legacyConsumed = state.activationAttempt == 0 && run.committedKeys.contains("final-stage1:" + run.runId);
+        boolean recordedConsumption = state.signalKeyId != null && state.activationAttempt > 0
+                && run.committedKeys.contains("final-stage1:" + run.runId + ":" + state.activationAttempt);
+        if (!state.uniqueInputReserved || state.signalKeyAvailable || !(recordedConsumption || legacyConsumed)) {
+            player.sendMessage(ChatColor.RED + "사용한 신호 키의 기록을 확인할 수 없어 중단을 완료할 수 없습니다.");
+            return;
+        }
+        boolean returnKey = rules.firstWithdrawalReturnsKey() && state.stageOneWithdrawals == 0;
+        boolean originalOwnerPresent = activePlayers().stream().anyMatch(member ->
+                member.getUniqueId().toString().equals(state.signalKeyOwnerUuid));
+        if (!runs.commitOnceAtomically("final-withdraw:" + run.runId + ":" + state.activationAttempt,
+                "FINAL_STAGE_ONE_WITHDRAWN", "{\"keyReturned\":" + returnKey + "}", snapshot -> {
+                    RunSnapshot.FinalState finalState = snapshot.finalObjective;
+                    finalState.stageOneWithdrawals++;
+                    finalState.retryAtEpochMs = now + rules.stageOneRetrySeconds() * 1_000L;
+                    if (returnKey && finalState.signalKeyId == null) finalState.signalKeyId = "legacy-activation:" + snapshot.runId;
+                    if (returnKey && !originalOwnerPresent) {
+                        finalState.signalKeyOwnerUuid = player.getUniqueId().toString();
+                    }
+                    finalState.signalKeyAvailable = returnKey;
+                    finalState.signalKeyDeliveryPending = returnKey;
+                    finalState.uniqueInputReserved = false;
+                    finalState.withdrawnEntityUuids.addAll(finalState.activeEntityUuids);
+                    finalState.activeEntityUuids.clear();
+                    finalState.componentProgress.clear();
+                    finalState.stage1WaveBudgets.clear();
+                    finalState.activationVotes.clear();
+                    finalState.activationVoteStartedAtEpochMs = 0L;
+                    finalState.stage1WaveIndex = 0;
+                    finalState.stage = 0;
+                    finalState.arenaManifestId = null;
+                    finalState.state = "LOCKED";
+                    facility(snapshot, "FAC-R06", "ACTIVE").forEach(device -> device.state = "READY_LOCKED");
+                    DayClockPolicy.resume(snapshot.seasonDay, now);
+                })) return;
+        cleanup();
+        withdrawEntities(runs.current().orElseThrow().finalObjective.withdrawnEntityUuids);
+        for (Player member : runs.onlineMembers()) keys.reconcile(member);
+        runs.broadcast(ChatColor.YELLOW + "[Final] Stage 1이 중단됐습니다. "
+                + (returnKey ? "사용했던 키를 반환합니다." : "다음 시도에 새 키가 필요합니다."));
+    }
+
+    private void withdrawEntities(Set<String> ids) {
+        for (String id : ids) {
+            Entity entity = Bukkit.getEntity(UUID.fromString(id));
+            if (entity != null) entity.remove();
+        }
+    }
+
+    @EventHandler
+    public void onWithdrawnEntitiesLoad(EntitiesLoadEvent event) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null) return;
+        for (Entity entity : event.getEntities()) {
+            if (run.finalObjective.withdrawnEntityUuids.contains(entity.getUniqueId().toString())) entity.remove();
+        }
     }
 
     private void rollbackActivation(String reason) {

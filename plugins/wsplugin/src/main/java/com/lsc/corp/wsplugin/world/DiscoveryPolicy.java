@@ -12,7 +12,7 @@ public final class DiscoveryPolicy {
         if (run.discoveryIds.contains(definition.id()) || "MASTERED".equals(state.state)) {
             return "MASTERED".equals(state.state) ? "MASTERED" : "DISCOVERED";
         }
-        boolean prerequisites = definition.prerequisiteIds().stream().allMatch(run.discoveryIds::contains);
+        boolean prerequisites = prerequisites(definition, run);
         if (!prerequisites || run.day < definition.recommendedDayMin()) return "HIDDEN";
         if (state.evidence.stream().anyMatch(value -> value.startsWith("COMPLETE:"))) return "DISCOVERED";
         int evidenceCount = state.evidence.size();
@@ -24,7 +24,12 @@ public final class DiscoveryPolicy {
     public static boolean mayComplete(ProductionContentCatalog.DiscoveryEntry definition,
                                       RunSnapshot run, Set<String> evidence) {
         return run.day >= definition.recommendedDayMin()
-                && definition.prerequisiteIds().stream().allMatch(run.discoveryIds::contains)
+                && prerequisites(definition, run)
                 && evidence.stream().anyMatch(value -> value.startsWith("COMPLETE:"));
+    }
+
+    private static boolean prerequisites(ProductionContentCatalog.DiscoveryEntry definition, RunSnapshot run) {
+        return definition.prerequisiteIds().stream().allMatch(run.discoveryIds::contains)
+                && (!"C29".equals(definition.id()) || run.discoveryIds.contains("C28"));
     }
 }

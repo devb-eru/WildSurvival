@@ -1,0 +1,34 @@
+{
+  "revision": "s1-reconstruction-1",
+  "research": {
+    "RS-D41-REBUILD-A": {"minimumDay": 41, "discoveries": ["C27"], "prerequisites": [], "part": "A", "observations": {"STRUCTURAL_TEST": 3}},
+    "RS-D42-REBUILD-B": {"minimumDay": 42, "discoveries": ["C27"], "prerequisites": [], "part": "B", "observations": {"POWER_OUTPUT_TEST": 3}},
+    "RS-D43-REBUILD-C": {"minimumDay": 43, "discoveries": ["C27"], "prerequisites": [], "part": "C", "observations": {"RESONANCE_BEARING": 5}},
+    "RS-D44-REBUILD-D": {"minimumDay": 44, "discoveries": ["C27"], "prerequisites": [], "part": "D", "observations": {"PURIFY_REACTION": 3}},
+    "RS-D47-SYNTHESIS": {"minimumDay": 47, "discoveries": ["C27"], "prerequisites": ["RS-D41-REBUILD-A", "RS-D42-REBUILD-B", "RS-D43-REBUILD-C", "RS-D44-REBUILD-D"], "part": "", "observations": {"PORTABLE_FALLBACK_SUCCESS": 1}},
+    "RS-D49-CALIBRATION": {"minimumDay": 49, "discoveries": ["C29"], "prerequisites": [], "part": "", "observations": {"R03_DIRECTION_MATCH": 3, "R04_ENV_REACTION": 2, "R05_STAKE_CALIBRATED": 3}}
+  },
+  "processing": {
+    "WSRCP-D50-P11": {"research": "RS-D42-REBUILD-B", "stations": {"FAC-S01": 140, "FAC-P01": 210}},
+    "WSRCP-D50-P12": {"research": "RS-D43-REBUILD-C", "stations": {"FAC-S01": 140, "FAC-P01": 210}},
+    "WSRCP-D50-P13": {"research": "RS-D44-REBUILD-D", "stations": {"FAC-S01": 150, "FAC-P01": 225}},
+    "WSRCP-D50-P14": {"research": "RS-D41-REBUILD-A", "stations": {"FAC-S01": 150, "FAC-P01": 225}}
+  },
+  "assembly": {
+    "FAC-R01": {"discovery": "C28-A", "research": "RS-D41-REBUILD-A", "test": "R01-STRUCTURAL-CYCLE", "seconds": 120},
+    "FAC-R02": {"discovery": "C28-B", "research": "RS-D42-REBUILD-B", "test": "R02-POWER-OUTPUT", "seconds": 60},
+    "FAC-R03": {"discovery": "C28-C", "research": "RS-D43-REBUILD-C", "test": "R03-DIRECTION-MATCH", "seconds": 15},
+    "FAC-R04": {"discovery": "C28-D", "research": "RS-D44-REBUILD-D", "test": "R04-ENV-REACTION", "seconds": 10}
+  },
+  "stakes": {"minimumDay": 47, "test": "R05-STAKE-CALIBRATED", "seconds": 5, "count": 3, "minimumDistance": 16, "maximumDistance": 48, "maximumElevation": 12, "sectorDegrees": 22.5, "minimumSpacing": 16, "networkDistance": 96, "minimumOffset": -20, "maximumOffset": 20},
+  "nodes": {
+    "NODE-D50-POWER-RIFT": {"firstDay": 41, "lastDay": 50, "item": "WSR-POWER_MATRIX", "budget": 8, "steps": 3, "seconds": 8},
+    "NODE-D50-CALIBRATION": {"firstDay": 42, "lastDay": 50, "item": "WSR-CALIBRATED_LENS", "budget": 8, "steps": 3, "seconds": 8},
+    "NODE-D50-PURIFY-TRIAD": {"firstDay": 43, "lastDay": 50, "item": "WSR-PURIFY_MATRIX", "budget": 9, "steps": 3, "seconds": 4},
+    "NODE-D50-FRAME-RECOVERY": {"firstDay": 44, "lastDay": 50, "item": "WSR-STABILIZED_FRAME", "budget": 9, "steps": 1, "seconds": 12}
+  },
+  "fieldEvidence": {
+    "EV50-D42-POWER-TEST": {"firstDay": 42, "steps": 3, "seconds": 60, "requiredValidSeconds": 45},
+    "EV50-D47-RELAY-LINE": {"firstDay": 47, "steps": 3, "seconds": 60, "requiredValidSeconds": 60}
+  }
+}

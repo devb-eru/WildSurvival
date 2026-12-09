@@ -4,6 +4,7 @@ import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.CostValuePolicy;
 import com.lsc.corp.wsplugin.economy.ResourceLedger;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
+import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.ArrayList;
@@ -13,6 +14,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.HashMap;
+import java.util.function.Predicate;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -31,6 +34,8 @@ public final class ResearchService implements Listener {
     private final RunService runs;
     private final Map<String, ProductionContentCatalog.ResearchEntry> researchById;
     private final List<ProductionContentCatalog.ResearchEntry> ordered;
+    private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
+    private Predicate<Player> portableAnalyzer = ignored -> false;
     private long lastWorkTick;
 
     public ResearchService(RunService runs, ProductionContentCatalog production) {
@@ -40,6 +45,10 @@ public final class ResearchService implements Listener {
                 .sorted(Comparator.comparingInt(ProductionContentCatalog.ResearchEntry::minimumDay)
                         .thenComparing(ProductionContentCatalog.ResearchEntry::id))
                 .toList();
+    }
+
+    public void setPortableAnalyzer(Predicate<Player> predicate) {
+        portableAnalyzer = java.util.Objects.requireNonNull(predicate);
     }
 
     public void restore() {
@@ -126,6 +135,7 @@ public final class ResearchService implements Listener {
         }
         if (!"READY".equals(state.state)) {
             if (Set.of("QUEUED", "PROCESSING", "PAUSED", "ANALYZED").contains(state.state)) {
+                if (resumeAtAvailableStation(player, entry, state)) return;
                 player.sendMessage(ChatColor.YELLOW + entry.id() + " 진행 " + progress(state) + "% · " + state.state);
             } else if (Set.of("UNLOCKED", "MASTERED").contains(state.state)) {
                 player.sendMessage(ChatColor.GREEN + entry.id() + " 연구 완료");
@@ -154,14 +164,26 @@ public final class ResearchService implements Listener {
         for (ProductionContentCatalog.ResearchEntry entry : ordered) {
             RunSnapshot.ResearchNodeState state = run.researchNodes.get(entry.id());
             if (state == null || !ResearchPolicy.refreshableState(state.state)) continue;
-            state.state = ResearchPolicy.availability(run.day, entry.minimumDay(), entry.prerequisiteText(),
-                    discoveries, completed, false);
+            state.state = availability(run, entry, discoveries, completed);
         }
     }
 
     private void startResearch(Player player, ProductionContentCatalog.ResearchEntry entry, ResourceLedger.Scope scope) {
         RunSnapshot run = runs.current().orElseThrow();
+        ReconstructionPolicy.Research definition = reconstruction.research().get(entry.id());
+        if (definition != null && !"READY".equals(ResearchPolicy.reconstructionAvailability(run, definition))) {
+            player.sendMessage(ChatColor.RED + "재건 연구의 선행 조건과 비교 증거를 확인하세요.");
+            return;
+        }
         String owner = player.getUniqueId().toString();
+        if (!runs.isRunningMember(player) || !"ACTIVE".equals(run.players.get(owner).lifeState)) return;
+        String station = definition == null ? null : chooseStation(run, player);
+        if (definition != null && station == null) {
+            player.sendMessage(ChatColor.RED + "가동 중인 연구 단말에 접근하거나 휴대 분석기를 보유하세요.");
+            return;
+        }
+        long baseDuration = entry.durationSeconds() * 1_000L;
+        long duration = portable(station) ? baseDuration * 3 / 2 : baseDuration;
         if (scope == ResourceLedger.Scope.SHARED && (!run.sharedLedgerUnlocked
                 || !FacilityStateAccess.active(run, "FAC-S16"))) {
             player.sendMessage(ChatColor.RED + "공용 결제에는 활성 FAC-S16이 필요합니다.");
@@ -181,7 +203,8 @@ public final class ResearchService implements Listener {
                     state.state = "QUEUED";
                     state.startedByUuid = owner;
                     state.startedAtEpochMs = runs.clockNowMillis();
-                    state.durationMillis = entry.durationSeconds() * 1_000L;
+                    state.durationMillis = duration;
+                    if (station != null) snapshot.reconstruction.researchStations.put(entry.id(), station);
                     state.processedMillis = 0L;
                     state.reservedCost.clear();
                     state.reservedCost.putAll(planned);
@@ -200,7 +223,7 @@ public final class ResearchService implements Listener {
             state.completesAtEpochMs = 0L;
         });
         if (processingStarted) {
-            player.sendMessage(ChatColor.GREEN + entry.id() + " 연구 시작 · " + entry.durationSeconds() + "초");
+            player.sendMessage(ChatColor.GREEN + entry.id() + " 연구 시작 · " + duration / 1_000L + "초");
         } else {
             player.sendMessage(ChatColor.YELLOW + entry.id()
                     + " 연구 비용이 예약되었습니다. 처리 재개를 기다리는 중입니다.");
@@ -209,6 +232,7 @@ public final class ResearchService implements Listener {
 
     private void processResearch(long deltaMillis, long now) {
         List<String> completed = new ArrayList<>();
+        Map<String, Integer> occupied = new HashMap<>();
         runs.mutateTransient(run -> {
             for (ProductionContentCatalog.ResearchEntry entry : ordered) {
                 RunSnapshot.ResearchNodeState state = run.researchNodes.get(entry.id());
@@ -217,6 +241,8 @@ public final class ResearchService implements Listener {
                         .filter(value -> entry.id().equals(value.targetId) && "PROCESSING".equals(value.state))
                         .findFirst().orElse(null);
                 if (transaction == null) continue;
+                String station = run.reconstruction.researchStations.get(entry.id());
+                if (station != null && !availableResearchSlot(run, station, occupied)) continue;
                 state.processedMillis = Math.min(state.durationMillis, state.processedMillis + deltaMillis);
                 if (state.processedMillis >= state.durationMillis) completed.add(entry.id());
             }
@@ -231,9 +257,63 @@ public final class ResearchService implements Listener {
                         state.state = "UNLOCKED";
                         state.completedAtEpochMs = now;
                         state.unlockCommitted = true;
+                        run.reconstruction.researchStations.remove(researchId);
                     });
             if (committed) runs.broadcast(ChatColor.GREEN + "연구 완료: " + researchId);
         }
+    }
+
+    private String chooseStation(RunSnapshot run, Player player) {
+        for (RunSnapshot.FacilityInstanceState station : run.facilities.values()) {
+            if (!usableTerminal(station) || !station.world.equals(player.getWorld().getName())) continue;
+            if (player.getLocation().distanceSquared(new org.bukkit.Location(
+                    player.getWorld(), station.x + 0.5, station.y + 0.5, station.z + 0.5)) <= 64.0) return station.instanceId;
+        }
+        return portableAnalyzer.test(player) ? "portable:" + player.getUniqueId() : null;
+    }
+
+    private boolean availableResearchSlot(RunSnapshot run, String station, Map<String, Integer> occupied) {
+        if (portable(station)) {
+            String owner = station.substring("portable:".length());
+            Player player = Bukkit.getPlayer(UUID.fromString(owner));
+            RunSnapshot.PlayerState state = run.players.get(owner);
+            return player != null && state != null && "ACTIVE".equals(state.lifeState) && portableAnalyzer.test(player)
+                    && occupied.merge(station, 1, Integer::sum) <= 1;
+        }
+        RunSnapshot.FacilityInstanceState terminal = run.facilities.get(station);
+        return usableTerminal(terminal) && occupied.merge(station, 1, Integer::sum)
+                <= com.lsc.corp.wsplugin.facility.FacilityPolicy.workSlots(2, terminal.level);
+    }
+
+    private boolean resumeAtAvailableStation(Player player, ProductionContentCatalog.ResearchEntry entry,
+                                             RunSnapshot.ResearchNodeState state) {
+        if (!reconstruction.research().containsKey(entry.id())
+                || !player.getUniqueId().toString().equals(state.startedByUuid)) return false;
+        RunSnapshot run = runs.current().orElseThrow();
+        String original = run.reconstruction.researchStations.get(entry.id());
+        if (original != null && availableResearchSlot(run, original, new HashMap<>())) return false;
+        String candidateStation = chooseStation(run, player);
+        if (candidateStation == null) return false;
+        long baseDuration = entry.durationSeconds() * 1_000L;
+        long newDuration = portable(candidateStation) ? baseDuration * 3 / 2 : baseDuration;
+        runs.mutateAtomically(candidate -> {
+            RunSnapshot.ResearchNodeState work = candidate.researchNodes.get(entry.id());
+            if (work.durationMillis > 0) work.processedMillis = work.processedMillis * newDuration / work.durationMillis;
+            work.durationMillis = newDuration;
+            candidate.reconstruction.researchStations.put(entry.id(), candidateStation);
+        });
+        player.sendMessage(ChatColor.GREEN + "가용한 연구 장치에서 기존 비용과 진행률로 재개합니다.");
+        return true;
+    }
+
+    private static boolean portable(String station) {
+        return station != null && station.startsWith("portable:");
+    }
+
+    private static boolean usableTerminal(RunSnapshot.FacilityInstanceState station) {
+        if (station == null || !"FAC-S06".equals(station.facilityType) || !"ACTIVE".equals(station.state)) return false;
+        org.bukkit.World world = Bukkit.getWorld(station.world);
+        return world != null && world.isChunkLoaded(station.x >> 4, station.z >> 4);
     }
 
     private static int progress(RunSnapshot.ResearchNodeState state) {
@@ -254,11 +334,24 @@ public final class ResearchService implements Listener {
             RunSnapshot.ResearchNodeState state = run.researchNodes.get(entry.id());
             if (state == null) return true;
             if (!ResearchPolicy.refreshableState(state.state)) continue;
-            String expected = ResearchPolicy.availability(run.day, entry.minimumDay(), entry.prerequisiteText(),
-                    discoveries, completed, false);
+            String expected = availability(run, entry, discoveries, completed);
             if (!expected.equals(state.state)) return true;
         }
         return false;
+    }
+
+    private String availability(RunSnapshot run, ProductionContentCatalog.ResearchEntry entry,
+                                Set<String> discoveries, Set<String> completed) {
+        var survival = com.lsc.corp.wsplugin.world.SurvivalProgressionRules.standard();
+        if (survival.interruptCore().requiredResearchId().equals(entry.id())) {
+            return ResearchPolicy.availability(run.day, survival.interruptCore().minimumDay(),
+                    survival.interruptCore().researchInputs().requiredDiscovery(), discoveries, completed,
+                    survival.dayThirtyNineObserved(run));
+        }
+        ReconstructionPolicy.Research definition = reconstruction.research().get(entry.id());
+        return definition == null
+                ? ResearchPolicy.availability(run.day, entry.minimumDay(), entry.prerequisiteText(), discoveries, completed, false)
+                : ResearchPolicy.reconstructionAvailability(run, definition);
     }
 
     private static ItemStack icon(ProductionContentCatalog.ResearchEntry entry, String state) {

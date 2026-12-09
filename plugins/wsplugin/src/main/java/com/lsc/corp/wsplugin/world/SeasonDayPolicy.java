@@ -36,10 +36,11 @@ public final class SeasonDayPolicy {
 
     public static List<String> enemyPlan(Map<String, ProductionContentCatalog.EnemyEntry> enemiesById,
                                          int day, int threatBudget, long seed) {
-        if (day < 1 || day > 50 || threatBudget < 1) return List.of();
-        int earliestDay = Math.max(1, day - 9);
+        if (day < 1 || threatBudget < 1) return List.of();
+        int catalogDay = Math.min(day, 50);
+        int earliestDay = Math.max(1, catalogDay - 9);
         List<ProductionContentCatalog.EnemyEntry> pool = enemiesById.values().stream()
-                .filter(enemy -> enemy.firstDay() >= earliestDay && enemy.firstDay() <= day)
+                .filter(enemy -> enemy.firstDay() >= earliestDay && enemy.firstDay() <= catalogDay)
                 .filter(enemy -> enemy.budgetCost() > 0 && enemy.parentId().isBlank())
                 .filter(enemy -> !enemy.flags().contains("NO_REWARD"))
                 .sorted(Comparator.comparingInt(ProductionContentCatalog.EnemyEntry::firstDay).reversed()

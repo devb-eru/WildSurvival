@@ -1,5 +1,6 @@
 package com.lsc.corp.wsplugin.run;
 
+import com.lsc.corp.wsplugin.facility.ReconstructionState;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -24,6 +25,7 @@ public final class RunSnapshot {
     public Map<String, Integer> resources = new LinkedHashMap<>();
     /** Persisted validate/reserve/process/commit records for personal and shared resource costs. */
     public Map<String, ResourceTransactionState> resourceTransactions = new LinkedHashMap<>();
+    public Map<String, RevivalRitualState> revivalRituals = new LinkedHashMap<>();
     public Set<String> committedKeys = new LinkedHashSet<>();
     public List<OutboxEvent> outbox = new ArrayList<>();
     public Map<String, MilestoneLock> milestoneLocks = new LinkedHashMap<>();
@@ -58,6 +60,7 @@ public final class RunSnapshot {
     public Map<String, DiscoveryNodeState> discoveryNodes = new LinkedHashMap<>();
     public Map<String, ActivityState> activities = new LinkedHashMap<>();
     public Map<String, ResourceNodeState> resourceNodes = new LinkedHashMap<>();
+    public ReconstructionState reconstruction = new ReconstructionState();
     public StoryState story = new StoryState();
     public Set<String> defeatedBossIds = new LinkedHashSet<>();
     public Set<String> reconstructionPartIds = new LinkedHashSet<>();
@@ -199,6 +202,7 @@ public final class RunSnapshot {
         public Map<String, PendingRemainsDeliveryState> pendingRemainsDeliveries = new LinkedHashMap<>();
         public int resurrectionUsedCount;
         public String pendingResurrectionType;
+        public long ritualProtectionUntilEpochMs;
         public double testDamageDealtMultiplier = 1.0;
         public double testBreakMultiplier = 1.0;
         public double testDamageTakenMultiplier = 1.0;
@@ -409,6 +413,21 @@ public final class RunSnapshot {
         public long processedMillis;
         public Map<String, Integer> reservedInputs = new LinkedHashMap<>();
         public Map<String, Integer> outputs = new LinkedHashMap<>();
+    }
+
+    public static final class RevivalRitualState {
+        public String id;
+        public String casterUuid;
+        public String targetUuid;
+        public String remainsId;
+        public String facilityId;
+        public String scope;
+        public String state;
+        public long completionAt;
+        public String world;
+        public double x;
+        public double y;
+        public double z;
     }
 
     public static final class ResourceTransactionState {
@@ -661,6 +680,16 @@ public final class RunSnapshot {
         public long resolvedAtEpochMs;
         public boolean uniqueInputReserved;
         public boolean completionCommitted;
+        public int activationAttempt;
+        public int stageOneWithdrawals;
+        public long retryAtEpochMs;
+        public int lastEndlessCheckpointDay;
+        public String signalKeyId;
+        public String signalKeyOwnerUuid;
+        public boolean signalKeyAvailable;
+        public boolean signalKeyDeliveryPending;
+        public Set<String> withdrawnEntityUuids = new LinkedHashSet<>();
+        public FinalRecoveryState recovery;
         public String failureReason;
         public int lockedPartySize;
         public Set<String> activationVotes = new LinkedHashSet<>();
@@ -685,6 +714,18 @@ public final class RunSnapshot {
         public int purificationCheckpointSeconds;
         public Set<String> confirmationUuids = new LinkedHashSet<>();
         public long confirmationOpenedAtEpochMs;
+    }
+
+    public static final class FinalRecoveryState {
+        public String targetId;
+        public String eventId;
+        public String targetKind;
+        public int registeredDay;
+        public int lastEligibleDay;
+        public int eligibleDays;
+        public int reservedDay;
+        public int reservedValue;
+        public String priorEventId;
     }
 
     public static final class TestState {

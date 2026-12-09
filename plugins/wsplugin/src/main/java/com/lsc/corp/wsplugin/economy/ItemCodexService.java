@@ -185,12 +185,18 @@ public final class ItemCodexService implements Listener {
     }
 
     public boolean grantResourceOnce(Player player, String resourceId, int amount, String idempotencyKey) {
+        return grantResourceOnceAtomically(player, resourceId, amount, idempotencyKey, ignored -> { });
+    }
+
+    public boolean grantResourceOnceAtomically(Player player, String resourceId, int amount, String idempotencyKey,
+                                               java.util.function.Consumer<RunSnapshot> settleSource) {
         if (amount <= 0) return false;
         String normalized = production.item(resourceId.toUpperCase(java.util.Locale.ROOT)).id();
         int physicalBefore = countPhysicalResource(player, normalized);
         Map<String, Integer> observed = physicalResourceCounts(player);
-        boolean committed = runs.commitOnce(idempotencyKey, "PERSONAL_RESOURCE_REWARD_COMMITTED",
+        boolean committed = runs.commitOnceAtomically(idempotencyKey, "PERSONAL_RESOURCE_REWARD_COMMITTED",
                 "{\"resourceId\":\"" + normalized + "\",\"amount\":" + amount + "}", run -> {
+                    settleSource.accept(run);
                     RunSnapshot.PlayerState state = run.players.get(player.getUniqueId().toString());
                     PersonalResourcePolicy.credit(state, normalized, amount,
                             physicalBefore + amount, observed);
@@ -210,6 +216,7 @@ public final class ItemCodexService implements Listener {
     }
 
     private int countPhysicalResource(Player player, String normalized) {
+        if (com.lsc.corp.wsplugin.finale.FinalProgressionRules.KEY.equals(normalized)) return 0;
         int count = 0;
         for (int slot = 1; slot <= 35; slot++) {
             ItemStack item = player.getInventory().getItem(slot);
@@ -270,6 +277,7 @@ public final class ItemCodexService implements Listener {
 
     public void materializeCommittedResource(Player player, String rawId) {
         String id = rawId.toUpperCase(java.util.Locale.ROOT);
+        if (com.lsc.corp.wsplugin.finale.FinalProgressionRules.KEY.equals(id)) return;
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
         if (state == null) return;
         Integer expected = state.pendingPhysicalItemCounts.get(resourceCheckpoint(id));
@@ -296,6 +304,7 @@ public final class ItemCodexService implements Listener {
         Map<String, Integer> checkpoints = currentState == null || currentState.pendingPhysicalItemCounts == null
                 ? Map.of() : currentState.pendingPhysicalItemCounts;
         for (String id : production.materialsById().keySet()) {
+            if (com.lsc.corp.wsplugin.finale.FinalProgressionRules.KEY.equals(id)) continue;
             if (runs.isTestCraftOutputPaused(player.getUniqueId().toString(), "MATERIAL", id, null)) continue;
             int target = Math.max(0, authoritative.getOrDefault(id, 0));
             int physical = countPhysicalResource(player, id);
@@ -477,6 +486,7 @@ public final class ItemCodexService implements Listener {
 
     public boolean isResourceItem(ItemStack item) {
         String id = itemId(item);
+        if (com.lsc.corp.wsplugin.finale.FinalProgressionRules.KEY.equals(id)) return false;
         ProductionContentCatalog.CatalogEntry entry = id == null ? null : production.itemsById().get(id);
         return entry != null && "MATERIAL".equals(entry.domain()) && id.startsWith("WSR-");
     }
