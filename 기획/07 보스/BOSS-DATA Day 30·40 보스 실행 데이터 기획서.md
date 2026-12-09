@@ -110,7 +110,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B30-RW-MATERIAL` | 정제 변이/정화 매질 | 2인 8/6, 3인 10/8, 4인 12/10 |
 | `B30-RW-EXP` | 진행 EXP | 2,200/인 + Day·C20 2,350 |
 | `B30-RW-PERSONAL-AUG` | Lv30 개인 증강 자격 판정 | 실제 지급 EXP 반영 뒤 등록 플레이어별 `GRANTED`·`PENDING`·`NOT_APPLICABLE` |
-| `B30-RW-ABYSSAL` | `EQD50-B30-*` 후보 3→1 | 파티 최초 1개 |
+| `B30-RW-ABYSSAL` | `EQD50-B30-*` 유효 후보 1~3개 중 1개, 0개면 장비 선택 보류 | 파티 최초 1개 |
 | `B30-RW-PARTY-AUG` | 파티 증강 3회차 | 1회 |
 
 ## 4. Day 40 — 공진 파괴자
@@ -183,7 +183,7 @@ LOCKED → CALL_READY → ARENA_VALIDATING → SPAWNING → ACTIVE
 | `B40-RW-MATERIAL` | 패턴 잔재/고밀도 합금 | 2인10/7, 3인13/9, 4인16/11 |
 | `B40-RW-EXP` | 진행 EXP | 4,000/인 + Day·C26 4,330 |
 | `B40-RW-PERSONAL-AUG` | Lv40 개인 증강 자격 판정 | 실제 지급 EXP 반영 뒤 등록 플레이어별 `GRANTED`·`PENDING`·`NOT_APPLICABLE` |
-| `B40-RW-ABYSSAL` | `EQD50-B40-*` 후보 3→1 | 파티 최초 1개 |
+| `B40-RW-ABYSSAL` | `EQD50-B40-*` 유효 후보 1~3개 중 1개, 0개면 장비 선택 보류 | 파티 최초 1개 |
 | `B40-RW-PARTY-AUG` | 네 번째·마지막 파티 증강 | 1회 |
 
 ## 5. 저장 계약
