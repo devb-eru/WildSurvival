@@ -66,7 +66,7 @@
 | `WSR-PURIFY_MEDIUM` | 정화 매질 | T5 | 28 | PRISMARINE_CRYSTALS | D50-P05·운전 기록 | D30·행렬 |
 | `WSR-HARD_AGGREGATE` | 고강도 구조 골재 | T4 | 31 | TUFF | 중장 잔해·D50-P06 | 합금·재건 구조 |
 | `WSR-RESONANCE_COIL` | 공진 코일 | T5 | 32 | COPPER_BULB | D50-P07·공진 문맥 | 중단·동력 |
-| `WSR-PATTERN_RESIDUE` | 패턴 잔재 | T5 | 34 | MUSIC_DISC_5 | 전조 기록·D50-P08 | 중단·렌즈 |
+| `WSR-PATTERN_RESIDUE` | 패턴 잔재 | T5 | 34 | MUSIC_DISC_5 | 전조 기록·D50-P08·Day 40 보스 | 중단·렌즈·+10 강화 |
 | `WSR-HIGH_DENSITY_ALLOY` | 고밀도 합금 | T5 | 37 | NETHERITE_SCRAP | D50-P09·균열 보상 | 심연·프레임 |
 | `WSR-INTERRUPT_CORE` | 중단 코어 | T6 | 39 | RECOVERY_COMPASS | D50-P10·수단 기록 | D40 호출 |
 | `WSR-POWER_MATRIX` | 동력 행렬 | T6 | 41 | REDSTONE_BLOCK | D50-P11·동력 기록 | FAC-R02·Final |
@@ -109,10 +109,10 @@
 | ID | 표시명 | 유형 | 최초 Day | 등록 단위 | 획득 권위 ID | 획득·수량 | 소비·검사 |
 |---|---|---|---:|---:|---|---|---|
 | `WSR-RESONANT_RESIDUE` | 공명 잔류 패턴 | PARTY_RESOURCE | 10 | 1 | `LOOT-BOSS-D10` | 보스 완료 시 1/2/3~4인 6/7/8 | D10 영웅 추가 제작·강화 |
-| `WSR-NEURAL_RESIDUE` | 신경 보스 잔류물 | PARTY_RESOURCE | 20 | 1 | `LOOT-BOSS-D20` | 보스 완료 시 1/2/3~4인 8/10/12 | D20 전설 추가 제작 |
+| `WSR-NEURAL_RESIDUE` | 신경 보스 잔류물 | PARTY_RESOURCE | 20 | 1 | `LOOT-BOSS-D20` | Easy STANDARD 보스 완료 시 1/2/3/4인 6/8/10/12 | D20 전설 추가 제작·+8/+9 강화 |
 | `WSR-BOSS_SIGNAL_CORE` | 보스 신호 코어 | PARTY_RESOURCE | 1 | 1 | `WSRCP-G02` | 제작 출력 1 | `WSRCP-G03` Day 10 호출 |
 | `WSR-MEMORY_CRYSTAL` | 기억의 결정 | PARTY_RESOURCE | 10 | 1 | `LOOT-BOSS-D10`, `LOOT-BOSS-D20`, `LOOT-BOSS-D30`, `LOOT-BOSS-D40` | 회차당 각 보스의 최초 처치 공용 정산에서 1개, 합계 최대 4개 | `PROG-002` §12 유료 재분배 비용 1개 |
-| `WSP-BOSS-D10-CORE` | 공명 추적체 핵 증명 | BOUND_PROOF | 10 | 1 | `LOOT-BOSS-D10` | 최초 완료 TX에서 1회 설정 | D20 호출 존재 검사, 소각 금지 |
+| `WSP-BOSS-D10-CORE` | 공명 추적체 핵 증명 | BOUND_PROOF | 10 | 1 | `LOOT-BOSS-D10` | 최초 완료 TX에서 1회 설정 | D20 호출·+10 강화 존재 검사, 예약과 소각 금지 |
 | `WSP-REBUILD-PART-A` | 재건 안정화 부품 A | BOUND_PROOF | 10 | 1 | `LOOT-BOSS-D10` | 최초 완료 TX에서 1회 설정 | D20+, FAC-R01 증명 |
 | `WSP-REBUILD-PART-B` | 재건 생체 부품 B | BOUND_PROOF | 20 | 1 | `LOOT-BOSS-D20` | 최초 완료 TX에서 1회 설정 | D30+, FAC-R02 증명 |
 | `WSP-REBUILD-PART-C` | 재건 정화 부품 C | BOUND_PROOF | 30 | 1 | `LOOT-BOSS-D30` | 최초 완료 TX에서 1회 설정 | D40+, FAC-R03 증명 |
