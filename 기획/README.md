@@ -157,6 +157,7 @@ WildSurvival의 기획 문서를 책임 영역별로 분류한 색인이다. 문
 - [BALANCE-D50 후반 세션 통합 원장 시뮬레이션](<09 데이터와 밸런스/BALANCE-D50 후반 세션 통합 원장 시뮬레이션.md>)
 - [BALANCE-MATRIX 난이도·인원·사망·TPS 통합 검증 원장](<09 데이터와 밸런스/BALANCE-MATRIX 난이도·인원·사망·TPS 통합 검증 원장.md>)
 - [CONTENT-GRAPH-AUDIT Season 1 생산 참조·소프트락 검증](<09 데이터와 밸런스/CONTENT-GRAPH-AUDIT Season 1 생산 참조·소프트락 검증.md>)
+- [ART-INDEX Season 1 아트 리소스 목록](<09 데이터와 밸런스/ART-INDEX Season 1 아트 리소스 목록.md>)
 
 ## 10 기술과 운영
 
