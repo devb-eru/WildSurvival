@@ -52,8 +52,9 @@
 선택형 협동 복구 분기는 핵심 진행의 선행이 아니다.
 
 ```text
-Day33 + RS-D33-INTERRUPT + FAC-S11 Lv4
-→ WSRCP-D31-S01
+Day8 조기 / Day15 일반 치료소 제작 및 배치
+→ FAC-S11 Lv1+ + Day20 보스 처치·부품 B + C16 완료
+→ Day21~30 WSRCP-D21-REVIVAL / Day31+ WSRCP-D31-S01
 → WSI-CONS-REVIVAL_CORE
 → 안전 상태 10초 의식
 → DEAD 1명 ALIVE 복귀

@@ -107,11 +107,15 @@
 
 | ID | 이름 | 대표 블록 | 기능 | 기본 작업 슬롯 | 위협값 |
 |---|---|---|---|---:|---:|
-| FAC-S11 | 치료소 | 양조기+침대 | 부상 회복, 해독, 구조 보조 | 2 | 10 |
+| FAC-S11 | 치료소 | 양조기+침대 | 부상 회복, 해독, 구조 보조, 재생 신호 코어 제작·시설 의식 | 2 | 10 |
 | FAC-S12 | 유품 회수대 | 영혼 모닥불+상자 | 접근 불가 유품 복구 요청·귀속 확인 | 1 | 8 |
 | FAC-S13 | 정화기 | 비콘+자수정 표현 | 시설망·플레이어·지역 오염 정화 | 1 | 16 |
 | FAC-S14 | 정화 중계기 | 피뢰침+엔드 막대 | 정화 출력 범위 전달 | 해당 없음 | 6 |
 | FAC-S15 | 환경 차폐기 | 구리 블록+철창 | 낙뢰·오염 파동 등 특정 환경 위험 완화 | 1 | 9 |
+
+치료소는 Day 8부터 C06을 완료하면 간이 작업대의 `WSRCP-D08-CLINIC`으로 마련할 수 있다. Day 15부터 C11을 완료하면 일반 식 `WSRCP-D20-F03`도 열린다. 두 키트는 같은 Lv1 치료소를 배치한다. 일반 정착 해금 전에는 조기 식의 확정 기록을 가진 치료소 키트만 배치할 수 있다. 주변 정착 시설이 없다면 치료소 한 채로 독립 시설망을 시작할 수 있다. Lv2~5는 [FACILITY-DATA-D50 §2](<FACILITY-DATA Day 11-50 시설 실행 데이터 기획서.md>)의 기존 Day·연구 조건을 적용한다.
+
+Lv1 이상이 활성 상태이고 안전 조건을 충족하면 Day 21~30의 조기 코어 식 또는 Day 31 이후의 일반 코어 식을 사용할 수 있다. 두 식 모두 C16과 Day 20 보스 완료 증명을 검사한다. 실제 시설 의식의 대상·안전·비용은 `DEATH-003` §12를 따른다.
 
 정화기 블록 표현에 비콘을 사용해도 바닐라 비콘 효과는 차단한다. 실제 범위와 효과는 CORR 시스템이 계산한다.
 
@@ -308,7 +312,7 @@ portable-fallback: ws.item.portable_analyzer
 | `FAC-S08` | SETTLEMENT | `WSI-FAC-S08-KIT` | `WSRCP-FAC-S08` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S09` | SETTLEMENT | `WSI-FAC-S09-KIT` | `WSRCP-D20-F05` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S10` | SETTLEMENT | `WSI-FAC-S10-KIT` | `WSRCP-D20-F04` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
-| `FAC-S11` | SETTLEMENT | `WSI-FAC-S11-KIT` | `WSRCP-D20-F03` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
+| `FAC-S11` | SETTLEMENT | `WSI-FAC-S11-KIT` | `WSRCP-D08-CLINIC` 또는 `WSRCP-D20-F03` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S12` | SETTLEMENT | `WSI-FAC-S12-KIT` | `WSRCP-FAC-S12` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S13` | SETTLEMENT | `WSI-FAC-S13-KIT` | `WSRCP-FAC-S13` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |
 | `FAC-S14` | SETTLEMENT | `WSI-FAC-S14-KIT` | `WSRCP-FAC-S14` | PLANNED→PLACING→ACTIVE↔DEGRADED↔DISABLED |

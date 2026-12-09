@@ -64,7 +64,7 @@
 | 0115 | `WSI-AMMO-PURIFY_ARROW_BUNDLE` | 정화 화살 묶음 | 23 | TIPPED_ARROW | 32 | 활·석궁, 정화 취약 대상 PURIFY_EXPOSED 6초, 자원 생성 없음 | `WSRCP-D50-S01` |
 | 0116 | `WSI-AMMO-RESONANCE_BOLT_BUNDLE` | 공진 볼트 묶음 | 33 | FIREWORK_STAR | 32 | 석궁 전용, INTERRUPTIBLE 적중 최종 브레이크 ×1.50 | `WSRCP-D50-S02` |
 | 0117 | `WSI-AMMO-STABILIZER_DART_BUNDLE` | 안정화 다트 묶음 | 41 | WIND_CHARGE | 16 | 석궁 전용 32m 아군·시설 비피해, 약한 오염 압력 1단 완화, 대상별 20초 | `WSRCP-D50-S03` |
-| 0118 | `WSI-CONS-REVIVAL_CORE` | 재생 신호 코어 | 33 | ECHO_SHARD | 1 | FAC-S11 Lv4 안전 의식 전용, 대상당 회차 1회·전멸 후 사용 불가 | `WSRCP-D31-S01` |
+| 0118 | `WSI-CONS-REVIVAL_CORE` | 재생 신호 코어 | 21 | ECHO_SHARD | 1 | FAC-S11 Lv1 이상 안전 의식 전용. 대상당 회차 1회, 전멸 뒤 사용 불가 | 조기 `WSRCP-D21-REVIVAL` / 일반 `WSRCP-D31-S01` |
 
 소모품 사용은 `request→validate→reserve→apply→commit` 순서다. 대상·거리·상태·전투당 상한 검사가 실패하면 수량을 차감하지 않는다.
 
@@ -73,7 +73,7 @@
 | 필드 | 고정값 |
 |---|---|
 | `category/ownership/usePolicy` | `REVIVAL/PARTY_BOUND/FACILITY_REVIVAL_TRANSACTION` |
-| 시설·해금 | `FAC-S11 Lv4+`, `RS-D33-INTERRUPT`, `minimumDay=33` |
+| 시설·해금 | `FAC-S11 Lv1+`, C16 완료, Day 20 보스 처치와 부품 B 증명, `minimumDay=21` |
 | 대상 | 같은 회차의 `DEAD` 등록 플레이어 1명과 유효 `remainsId` |
 | 안전 조건 | 활성 encounter·보스·Final 없음, 시설 `ACTIVE`, 시전자 `ALIVE`, 전 등록 플레이어 전멸 아님 |
 | 채널 | 10초, 단일 시전자, 시작점 0.75블록 이내, 공격·스킬·회피·피격·CC·GUI 종료·시설 비활성·접속 종료 시 중단 |
@@ -129,7 +129,7 @@
 | 0147 | `WSI-FAC-S08-KIT` | FAC-S08 | 패턴 기록기 키트 | JUKEBOX | 21 | 2 | `WSRCP-FAC-S08` |
 | 0148 | `WSI-FAC-S09-KIT` | FAC-S09 | 증강 공명기 키트 | ENCHANTING_TABLE | 15 | 1 | `WSRCP-D20-F05` |
 | 0149 | `WSI-FAC-S10-KIT` | FAC-S10 | 훈련 단말 키트 | TARGET | 10 | 1 | `WSRCP-D20-F04` |
-| 0150 | `WSI-FAC-S11-KIT` | FAC-S11 | 치료소 키트 | RED_BED | 11 | 2 | `WSRCP-D20-F03` |
+| 0150 | `WSI-FAC-S11-KIT` | FAC-S11 | 치료소 키트 | RED_BED | 8 | 2 | 조기 `WSRCP-D08-CLINIC` / 일반 `WSRCP-D20-F03` |
 | 0151 | `WSI-FAC-S12-KIT` | FAC-S12 | 유품 회수대 키트 | SOUL_CAMPFIRE | 12 | 1 | `WSRCP-FAC-S12` |
 | 0152 | `WSI-FAC-S13-KIT` | FAC-S13 | 정화기 키트 | BEACON | 15 | 2 | `WSRCP-FAC-S13` |
 | 0153 | `WSI-FAC-S14-KIT` | FAC-S14 | 정화 중계기 키트 | END_ROD | 15 | 8 | `WSRCP-FAC-S14` |

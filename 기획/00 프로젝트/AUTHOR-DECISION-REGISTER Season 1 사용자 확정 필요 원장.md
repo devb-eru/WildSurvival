@@ -58,10 +58,10 @@ Day 40 과부하는 1인이 서로 다른 말뚝 3개를 미리 충전하고, �
 |---|---|
 | 신규 ID | `WSI-CONS-REVIVAL_CORE` |
 | codexIndex | `0118` 예약 |
-| 최초 Day | 33 (`Day 31+` 범위 안에서 `RS-D33-INTERRUPT`와 실제 사용 가능일 일치) |
+| 최초 Day | 치료소 Day 8부터 조기 제작, 일반 Day 15. 코어 Day 21부터 고비용 제작, 일반 Day 31. |
 | 소유 | `PARTY_BOUND`, 스택 1 |
-| 제작 | `FAC-S11 Lv4+`, `RS-D33-INTERRUPT` 완료 |
-| 레시피 입력 | `WSR-INTERRUPT_CORE×1`, `WSR-BIO_MEDIUM×2`, `WSR-PURIFY_CATALYST×2`, `WSR-NEURAL_CIRCUIT×1` |
+| 제작 | 안전 상태의 `FAC-S11 Lv1+`, C16 완료, Day 20 보스 처치와 부품 B 증명 확인 |
+| 레시피 입력 | `RECIPE-LIST §5`의 조기 `WSRCP-D21-REVIVAL`과 일반 `WSRCP-D31-S01` |
 | 사용 | 안전 상태의 FAC-S11에서 생존자 1명이 10초 채널, 대상 유품 `remainsId` 선택 |
 | 제한 | 대상 플레이어당 회차 1회, 파티 전체 전멸 뒤 사용 불가 |
 | 복귀 | `ALIVE`, 부상 3, HP 25%, AP 0, 개인 오염 보존, 5초 비공격 보호 |

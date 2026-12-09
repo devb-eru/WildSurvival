@@ -969,7 +969,7 @@ statistics:
 
 | 유형 | 발동 시점 | 실행 주체 | 기본 희귀도 |
 |---|---|---|---|
-| `FACILITY_RITUAL` | 완전 사망 후 안전 상태 | 살아 있는 동료 + `WSI-CONS-REVIVAL_CORE` + FAC-S11 Lv4 | Season 1 유일 활성 방식 |
+| `FACILITY_RITUAL` | 완전 사망 후 안전 상태 | 살아 있는 동료 + `WSI-CONS-REVIVAL_CORE` + FAC-S11 Lv1 이상, Day 21부터 | Season 1 유일 활성 방식 |
 | `AUTO` | 완전 사망 확정 직전 또는 직후 | 장비·부적 | Season 1 등록 source 없음, 비활성 |
 | `SESSION` | 보스 정산 | 파티 공용 선택 | Season 1 등록 source 없음, 비활성 |
 
@@ -1016,7 +1016,7 @@ Season 1은 사용자 확정 `REVIVAL_ITEM`에 따라 §12의 시설 의식으�
 
 ## 12. FAC-S11 재생 신호 의식
 
-Season 1 부활은 살아 있는 동료가 안전 상태의 FAC-S11 Lv4에서 `WSI-CONS-REVIVAL_CORE`를 예약해 완전 사망자를 복귀시키는 방식만 제공한다.
+Season 1 부활은 Day 21부터 살아 있는 동료가 안전 상태의 FAC-S11 Lv1 이상에서 `WSI-CONS-REVIVAL_CORE`를 예약해 완전 사망자를 복귀시키는 시설 의식이다.
 
 ### 사용 조건
 
@@ -1025,7 +1025,7 @@ Season 1 부활은 살아 있는 동료가 안전 상태의 FAC-S11 Lv4에서 `W
 - 사용자가 `ALIVE` 상태다.
 - 회차가 실패 또는 완료 상태가 아니다.
 - 같은 회차의 유효 `remainsId`를 FAC-S11 GUI에서 선택할 수 있다.
-- `minimumDay=33`, `RS-D33-INTERRUPT`, FAC-S11 Lv4+, 활성 encounter·보스·Final 없음 조건을 모두 만족한다.
+- Day 21 이상, C16 완료, Day 20 보스 처치와 부품 B 증명, 안전하게 활성화된 FAC-S11 Lv1 이상을 확인한다. 전투·보스·Final 중에는 의식을 열 수 없다.
 - 시전자 개인 인벤토리 또는 명시 선택한 활성 FAC-S16 공용 원장에 재생 신호 코어 1개가 있다.
 - 전 등록 플레이어가 완전 사망한 상태가 아니며 대상의 회차 부활 성공 횟수가 0이다.
 
@@ -1057,7 +1057,7 @@ Season 1 부활은 살아 있는 동료가 안전 상태의 FAC-S11 Lv4에서 `W
 | 보호 시간 | 5초 |
 | 유품 | 그대로 유지, 직접 회수 필요 |
 
-코어는 `WSRCP-D31-S01`로만 제작하며 `WSR-INTERRUPT_CORE×1`, `WSR-BIO_MEDIUM×2`, `WSR-PURIFY_CATALYST×2`, `WSR-NEURAL_CIRCUIT×1`을 소비한다. 유품은 자동 회수하지 않고 원소유자의 회수 권한만 복원한다.
+코어 제작은 RECIPE-LIST §5의 조기 `WSRCP-D21-REVIVAL`과 일반 `WSRCP-D31-S01`을 따른다. Day 21~30에는 고비용 입력을 마련하면 제작할 수 있고, Day 31부터 일반 레시피를 이용할 수 있다. 의식으로 유품 원소유자의 회수 권한을 복원한다.
 
 ## 13. 세션 부활 — Season 1 비활성
 
