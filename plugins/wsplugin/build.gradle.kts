@@ -83,6 +83,16 @@ tasks {
         jvmArgs("-Xms2G", "-Xmx2G")
     }
 
+    register<Zip>("skillVfxPack") {
+        group = "build"
+        description = "Packages the optional Minecraft 26.2 skill VFX resource pack."
+        from(layout.projectDirectory.dir("resourcepacks/skill-vfx"))
+        archiveFileName.set("ws-skill-vfx-26.2.zip")
+        destinationDirectory.set(layout.buildDirectory.dir("distributions"))
+        isPreserveFileTimestamps = false
+        isReproducibleFileOrder = true
+    }
+
     processResources {
         val props = mapOf("version" to version )
         filesMatching("plugin.yml") {

@@ -1,0 +1,14 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "ribbon": "wildsurvival:item/vfx/guard_cut"
+  },
+  "elements": [
+    {"from":[9.34517,7.816,21.45357],"to":[11.00556,8.184,22.81357],"rotation":{"origin":[10.17536,8,22.13357],"axis":"y","angle":8.75},"shade":false,"light_emission":15,"faces":{"up":{"uv":[0.0,16,3.2,0],"texture":"#ribbon"},"down":{"uv":[0.0,16,3.2,0],"texture":"#ribbon"},"south":{"uv":[0.0,3,3.2,9],"texture":"#ribbon"},"north":{"uv":[3.2,6,0.0,12],"texture":"#ribbon"}}},
+    {"from":[10.77038,7.816,21.15929],"to":[12.43076,8.184,22.51929],"rotation":{"origin":[11.60057,8,21.83929],"axis":"y","angle":14.58333},"shade":false,"light_emission":15,"faces":{"up":{"uv":[3.2,16,6.4,0],"texture":"#ribbon"},"down":{"uv":[3.2,16,6.4,0],"texture":"#ribbon"},"south":{"uv":[3.2,3,6.4,9],"texture":"#ribbon"},"north":{"uv":[6.4,6,3.2,12],"texture":"#ribbon"}}},
+    {"from":[12.15829,7.816,20.72168],"to":[13.81867,8.184,22.08168],"rotation":{"origin":[12.98848,8,21.40168],"axis":"y","angle":20.41667},"shade":false,"light_emission":15,"faces":{"up":{"uv":[6.4,16,9.6,0],"texture":"#ribbon"},"down":{"uv":[6.4,16,9.6,0],"texture":"#ribbon"},"south":{"uv":[6.4,3,9.6,9],"texture":"#ribbon"},"north":{"uv":[9.6,6,6.4,12],"texture":"#ribbon"}}},
+    {"from":[13.49454,7.816,20.14528],"to":[15.15492,8.184,21.50528],"rotation":{"origin":[14.32473,8,20.82528],"axis":"y","angle":26.25},"shade":false,"light_emission":15,"faces":{"up":{"uv":[9.6,16,12.8,0],"texture":"#ribbon"},"down":{"uv":[9.6,16,12.8,0],"texture":"#ribbon"},"south":{"uv":[9.6,3,12.8,9],"texture":"#ribbon"},"north":{"uv":[12.8,6,9.6,12],"texture":"#ribbon"}}},
+    {"from":[14.76528,7.816,19.43605],"to":[16.42567,8.184,20.79605],"rotation":{"origin":[15.59548,8,20.11605],"axis":"y","angle":32.08333},"shade":false,"light_emission":15,"faces":{"up":{"uv":[12.8,16,16.0,0],"texture":"#ribbon"},"down":{"uv":[12.8,16,16.0,0],"texture":"#ribbon"},"south":{"uv":[12.8,3,16.0,9],"texture":"#ribbon"},"north":{"uv":[16.0,6,12.8,12],"texture":"#ribbon"}}}
+  ]
+}
