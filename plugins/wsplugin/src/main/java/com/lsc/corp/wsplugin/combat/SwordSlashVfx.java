@@ -1,5 +1,6 @@
 package com.lsc.corp.wsplugin.combat;
 
+import java.net.URI;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -8,6 +9,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.IntStream;
+import net.kyori.adventure.resource.ResourcePackInfo;
+import net.kyori.adventure.resource.ResourcePackRequest;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -21,6 +24,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerResourcePackStatusEvent;
 import org.bukkit.inventory.ItemStack;
@@ -89,6 +93,27 @@ public final class SwordSlashVfx implements Listener {
             for (Player viewer : viewers) viewer.spawnParticle(Particle.FLASH, impact, 1, IMPACT_COLOR);
         }
         return Set.copyOf(viewers.stream().map(Player::getUniqueId).toList());
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        var serverPack = plugin.getServer().getServerResourcePack();
+        if (serverPack == null || !PACK_ID.equals(serverPack.getId()) || !player.hasResourcePack()) return;
+
+        // Paper copies CONFIG pack status to the player but emits the UUID-specific event only in GAME.
+        ResourcePackInfo info;
+        try {
+            info = ResourcePackInfo.resourcePackInfo(PACK_ID, URI.create(serverPack.getUrl()), serverPack.getHash());
+        } catch (IllegalArgumentException invalid) {
+            plugin.getLogger().warning("Invalid Skill VFX resource pack URL or SHA-1. Using vanilla skill effects.");
+            return;
+        }
+        ResourcePackRequest request = ResourcePackRequest.resourcePackRequest().packs(info)
+                .required(false).replace(false).build();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline()) player.sendResourcePacks(request);
+        });
     }
 
     @EventHandler
