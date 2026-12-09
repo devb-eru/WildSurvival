@@ -46,6 +46,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -67,6 +68,8 @@ public final class PrototypeLoopService implements Listener {
     private final StatusService statuses;
     private final NamespacedKey riftEncounterKey;
     private final NamespacedKey riftGroupKey;
+    private final NamespacedKey pressureEncounterKey;
+    private final NamespacedKey enemyRunIdKey;
     private final Map<UUID, RiftChannel> riftChannels = new HashMap<>();
     private EarlyActivityService activities;
     private ResourceNodeService resourceNodes;
@@ -92,6 +95,8 @@ public final class PrototypeLoopService implements Listener {
         this.statuses = statuses;
         this.riftEncounterKey = new NamespacedKey(plugin, "pressure_rift_encounter");
         this.riftGroupKey = new NamespacedKey(plugin, "pressure_rift_group");
+        this.pressureEncounterKey = new NamespacedKey(plugin, "pressure_encounter");
+        this.enemyRunIdKey = new NamespacedKey(plugin, "enemy_run_id");
     }
 
     public void setActivityService(EarlyActivityService activities) {
@@ -143,6 +148,9 @@ public final class PrototypeLoopService implements Listener {
                 .filter(encounter -> "RIFT_PRESSURE".equals(encounter.pressureMode)
                         && Set.of("SPAWNING", "ACTIVE", "RESIDUAL").contains(encounter.state))
                 .forEach(encounter -> restoreRiftMarkers(encounter.encounterId));
+        snapshot.encounters.values().stream()
+                .filter(encounter -> PressureResidualPolicy.closedDuringDayTenPrep(snapshot, encounter))
+                .forEach(this::withdrawDayTenResidual);
         syncSeasonWorldTime(runs.current().orElseThrow(), runs.clockNowMillis());
     }
 
@@ -356,10 +364,22 @@ public final class PrototypeLoopService implements Listener {
         RunSnapshot snapshot = runs.current().orElseThrow();
         if (!"PREPARING".equals(snapshot.seasonDay.state)) return;
         if (day.bossDay()) {
+            long openedAt = DayClockPolicy.effectiveNow(snapshot.seasonDay, runs.clockNowMillis());
             runs.commitOnceAtomically("boss-call-window:day" + day.day(), "BOSS_CALL_WINDOW_OPENED",
-                    "{\"day\":" + day.day() + "}", run -> run.seasonDay.state = "PRESSURE");
+                    "{\"day\":" + day.day() + "}", run -> {
+                        run.seasonDay.state = "PRESSURE";
+                        if (PressureResidualPolicy.isDayTenPrepDay(day.day())) {
+                            run.seasonDay.pressureStartedAtEpochMs = openedAt;
+                        }
+                    });
             runs.broadcast(ChatColor.DARK_RED + "[Day " + day.day()
                     + "] 일반 공세가 중지되었습니다. 신호 말뚝 3개와 호출 세트를 사용해 보스를 호출하세요.");
+            if (PressureResidualPolicy.isDayTenPrepDay(day.day()) && snapshot.encounters.values().stream()
+                    .anyMatch(encounter -> "RESIDUAL".equals(encounter.state)
+                            && PressureResidualPolicy.isDayTenResidual(encounter))) {
+                runs.broadcast(ChatColor.YELLOW + "Day 9 잔존 정리 시간 "
+                        + PressureResidualPolicy.dayTenPrepCleanupSeconds() + "초. 정리하면서 보스 호출을 준비할 수 있습니다.");
+            }
             return;
         }
         lockPressureMode(snapshot, day);
@@ -1118,11 +1138,16 @@ public final class PrototypeLoopService implements Listener {
     private void tickResidualEncounters() {
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || !"RUNNING".equals(run.state)) return;
+        boolean dayTenPrepDay = PressureResidualPolicy.isDayTenPrepDay(run.day);
         for (RunSnapshot.EncounterState encounter : run.encounters.values()) {
             if (!"RESIDUAL".equals(encounter.state) || encounter.day >= run.day) continue;
+            if (dayTenPrepDay && PressureResidualPolicy.isDayTenResidual(encounter)) {
+                tickDayTenResidual(run, encounter);
+                continue;
+            }
             String encounterId = encounter.encounterId;
             if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) {
-                if (!"PRESSURE".equals(run.seasonDay.state)) continue;
+                if (dayTenPrepDay || !"PRESSURE".equals(run.seasonDay.state)) continue;
                 resumePendingWave(encounterId);
                 encounter = runs.current().orElseThrow().encounters.get(encounterId);
                 if (encounter.pendingWaveEndIndex > encounter.pendingWaveFromIndex) continue;
@@ -1137,7 +1162,7 @@ public final class PrototypeLoopService implements Listener {
                 });
             }
             if (encounter.nextEnemyIndex < encounter.plannedEnemyIds.size()) {
-                if ("PRESSURE".equals(run.seasonDay.state)) {
+                if (!dayTenPrepDay && "PRESSURE".equals(run.seasonDay.state)) {
                     int partySize = Math.max(1, run.seasonDay.lockedPressurePartySize);
                     int cap = SeasonDayPolicy.activeCap(run.day, partySize);
                     int active = runs.current().orElseThrow().encounters.values().stream()
@@ -1162,7 +1187,7 @@ public final class PrototypeLoopService implements Listener {
             }
             if (!PressureResidualPolicy.readyForReward(encounter, !live.isEmpty())) continue;
             ProductionContentCatalog.DayEntry day = requireDay(encounter.day);
-            boolean committed = runs.commitOnce("residual-reward:day" + day.day(), "PRESSURE_RESIDUAL_RESOLVED",
+            boolean committed = runs.commitOnce(PressureResidualPolicy.rewardKey(day.day()), "PRESSURE_RESIDUAL_RESOLVED",
                     "{\"day\":" + day.day() + "}", snapshot -> {
                         RunSnapshot.EncounterState stored = snapshot.encounters.get(encounterId);
                         stored.state = "RESOLVED";
@@ -1170,6 +1195,65 @@ public final class PrototypeLoopService implements Listener {
                     });
             if (committed) {
                 runs.broadcast(ChatColor.GREEN + "Day " + day.day() + " 잔존 압박 해결 · 보상 확정");
+            }
+        }
+    }
+
+    private void tickDayTenResidual(RunSnapshot run, RunSnapshot.EncounterState encounter) {
+        if (!PressureResidualPolicy.isDayTenPrepOpen(run.seasonDay)) return;
+        long logicalNow = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
+        boolean expired = PressureResidualPolicy.dayTenPrepExpired(run.seasonDay, logicalNow);
+        boolean completed = false;
+        if (!expired) {
+            updateControlledPressureSlots(encounter.encounterId, encounter, logicalNow);
+            run = runs.current().orElseThrow();
+            encounter = run.encounters.get(encounter.encounterId);
+            if (objectivePressureMode(encounter.pressureMode)) {
+                completed = pressureObjective(run, encounter, logicalNow).outcome()
+                        == PressureObjectivePolicy.Outcome.FULL_CLEAR;
+            } else {
+                boolean live = encounter.spawnedEntityUuids.stream().anyMatch(this::isLiveEntity);
+                completed = PressureResidualPolicy.readyForReward(encounter, live);
+            }
+            if (!completed) return;
+        }
+        closeDayTenResidual(encounter, logicalNow, completed);
+    }
+
+    private void closeDayTenResidual(RunSnapshot.EncounterState encounter, long logicalNow, boolean completed) {
+        String encounterId = encounter.encounterId;
+        String key = completed ? PressureResidualPolicy.rewardKey(encounter.day)
+                : PressureResidualPolicy.dayTenPrepExpiryKey(encounterId);
+        String event = completed ? "PRESSURE_RESIDUAL_RESOLVED" : "PRESSURE_RESIDUAL_EXPIRED";
+        boolean committed = runs.commitOnceAtomically(key, event,
+                "{\"day\":" + encounter.day + ",\"encounterId\":\"" + encounterId + "\"}",
+                snapshot -> PressureResidualPolicy.finishDayTenPrep(snapshot.encounters.get(encounterId),
+                        logicalNow, completed));
+        if (!committed) return;
+        withdrawDayTenResidual(runs.current().orElseThrow().encounters.get(encounterId));
+        runs.broadcast(completed ? ChatColor.GREEN + "Day 9 잔존 압박 해결 · 보상 확정"
+                : ChatColor.YELLOW + "Day 9 잔존 정리 시간이 끝났습니다. Day 10 보스 호출을 계속할 수 있습니다.");
+    }
+
+    private void withdrawDayTenResidual(RunSnapshot.EncounterState encounter) {
+        combat.withdrawPressureEncounter(encounter.encounterId);
+        riftChannels.values().removeIf(channel -> encounter.encounterId.equals(channel.encounterId()));
+        encounter.riftMarkerUuids.values().stream().map(this::findEntity)
+                .filter(java.util.Objects::nonNull).forEach(Entity::remove);
+    }
+
+    @EventHandler
+    public void onRetiredDayTenResidualEntitiesLoad(EntitiesLoadEvent event) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || run.day < 10) return;
+        for (RunSnapshot.EncounterState encounter : run.encounters.values()) {
+            if (!PressureResidualPolicy.closedDuringDayTenPrep(run, encounter)) continue;
+            for (Entity entity : event.getEntities()) {
+                var data = entity.getPersistentDataContainer();
+                boolean isPressureEnemy = run.runId.equals(data.get(enemyRunIdKey, PersistentDataType.STRING))
+                        && encounter.encounterId.equals(data.get(pressureEncounterKey, PersistentDataType.STRING));
+                boolean isRiftMarker = encounter.riftMarkerUuids.containsValue(entity.getUniqueId().toString());
+                if (isPressureEnemy || isRiftMarker) entity.remove();
             }
         }
     }
