@@ -167,9 +167,9 @@ Final에는 준비 기록의 말뚝 인스턴스와 교정 증거만 넘긴다. 
 ### 7.2 증거 원자
 
 - 표본 원자는 `SAMPLE(type,tags,sourceId,sourceInstance,context,quality)`이며 제출 시 `consumedByJob`으로 예약한다.
-- 관측 원자는 `OBS(code,subjectId,contextId,result,sourceChainId)`이며 동일 `sourceChainId+code+result`는 한 번만 센다.
+- 관측 원자는 `OBS(code,subjectId,contextId,result,sourceChainId)`이며 동일 `sourceChainId+code+result`는 한 번만 센다. `BREAK_DAMAGE_COMMITTED`에서 대응 수단을 비교할 때는 브레이크 피해가 양수로 확정된 실행에 기록된 `actionTag` 하나를 사용한다.
 - 진행 증명은 `PROOF(id)`이며 존재만 검사하고 연구에 소각하지 않는다.
-- `DISTINCT_SOURCE n`, `DISTINCT_ROLE n`, `DISTINCT_CONTEXT n`, `BEFORE_AFTER n`, `SUCCESS_FAILURE n`은 `RESEARCH-001` 비교 규칙을 그대로 기계 연산한다.
+- `DISTINCT_SOURCE n`, `DISTINCT_ROLE n`, `DISTINCT_CONTEXT n`, `DISTINCT_ACTION_TAG n`, `BEFORE_AFTER n`, `SUCCESS_FAILURE n`은 `RESEARCH-001` 비교 규칙을 그대로 기계 연산한다.
 
 ### 7.3 노드별 술어
 
@@ -190,7 +190,7 @@ Final에는 준비 기록의 말뚝 인스턴스와 교정 증거만 넘긴다. 
 | `RS-D25-AUGMENT-RESONANCE` | `OBS PERSONAL_AUGMENT_TRIGGER DISTINCT_CONTEXT 3`, augment tag 서로 다름 |
 | `RS-D27-RIFT-STABILITY` | `OBS RIFT_STABILIZED DISTINCT_CONTEXT 2 + BEFORE_AFTER(RIFT_PURIFY) 1` |
 | `RS-D29-CORE-SIGNAL` | `OBS RESONANCE_BEARING DISTINCT_CONTEXT 3 + SAMPLE tag MUTATION 1` |
-| `RS-D31-BREAK-TELEMETRY` | `OBS BREAK_DAMAGE_COMMITTED DISTINCT_SOURCE 3`, weaponClass 서로 다름 |
+| `RS-D31-BREAK-TELEMETRY` | `OBS BREAK_DAMAGE_COMMITTED DISTINCT_ACTION_TAG 3`. 승인 태그 `PARRY`, `COUNTER`, `STATUS_CONVERT` 각각 1개. 무기군 구분 없이 `EV50-D31-BREAK-TELEMETRY`와 같은 관측을 사용 |
 | `RS-D33-INTERRUPT` | `SUCCESS_FAILURE(PATTERN_INTERRUPT) 1 + OBS INTERRUPTIBLE_CHANNEL_SEEN DISTINCT_SOURCE 2` |
 | `RS-D36-PHASE-ARMOR` | `BEFORE_AFTER(PHASE_ARMOR) 1 + OBS STATUS_TRANSFORMED DISTINCT_SOURCE 2` |
 | `RS-D39-RESONANT-BREAKER` | `OBS BOSS_PATTERN_SEEN DISTINCT_SOURCE 4 + SAMPLE tag RESONANCE DISTINCT_SOURCE 3` |
