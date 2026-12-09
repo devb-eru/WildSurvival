@@ -97,7 +97,7 @@
 | 0120 | `WSI-PORTABLE-CRAFT_KIT` | FAC-P01 | 휴대 제작 꾸러미 | 1 | BUNDLE | 1 | CRAFT GUI 저효율 작업, 희귀 이상 불가 | `WSRCP-F01` |
 | 0121 | `WSI-PORTABLE-SAMPLE_EXTRACTOR` | FAC-P03 | 표본 채취기 | 5 | BRUSH | 1 | 피격·이동 시 채취 중단 | `WSRCP-F08` |
 | 0122 | `WSI-PORTABLE-ANALYZER` | FAC-P04 | 휴대 분석기 | 5 | COMPASS | 1 | 작업 1개, 시설 대비 150% 시간 | `WSRCP-F07` |
-| 0123 | `WSI-PORTABLE-PURIFIER` | FAC-P05 | 휴대 정화기 | 5 | BREWING_STAND | 1 | 0108 소비, 작은 반경 60초 | `WSRCP-F09` |
+| 0123 | `WSI-PORTABLE-PURIFIER` | FAC-P05 | 휴대 정화기 | 5 | BREWING_STAND | 1 | C05, FAC-C01 제작. 0108 소비, 작은 반경 60초 | `WSRCP-F09` |
 | 0124 | `WSI-PORTABLE-SIGNAL_STAKE` | FAC-P06 | 신호 말뚝 | 6 | LIGHTNING_ROD | 8 | 설치한 인스턴스 회수 전 재사용 불가 | `WSRCP-G01` |
 | 0125 | `WSI-PORTABLE-RESCUE_BEACON` | FAC-P07 | 구조 신호기 | 8 | BELL | 2 | 전투당 1회, 자동 구조 아님 | `WSRCP-F10` |
 | 0126 | `WSI-PORTABLE-LEDGER` | FAC-P08 | 휴대 보관 원장 | 12 | WRITABLE_BOOK | 1 | FAC-S16 설치 뒤에만 조회·안전 상태 예약 가능 | `WSRCP-F11` |
@@ -131,8 +131,8 @@
 | 0149 | `WSI-FAC-S10-KIT` | FAC-S10 | 훈련 단말 키트 | TARGET | 10 | 1 | `WSRCP-D20-F04` |
 | 0150 | `WSI-FAC-S11-KIT` | FAC-S11 | 치료소 키트 | RED_BED | 8 | 2 | 조기 `WSRCP-D08-CLINIC` / 일반 `WSRCP-D20-F03` |
 | 0151 | `WSI-FAC-S12-KIT` | FAC-S12 | 유품 회수대 키트 | SOUL_CAMPFIRE | 12 | 1 | `WSRCP-FAC-S12` |
-| 0152 | `WSI-FAC-S13-KIT` | FAC-S13 | 정화기 키트 | BEACON | 15 | 2 | `WSRCP-FAC-S13` |
-| 0153 | `WSI-FAC-S14-KIT` | FAC-S14 | 정화 중계기 키트 | END_ROD | 15 | 8 | `WSRCP-FAC-S14` |
+| 0152 | `WSI-FAC-S13-KIT` | FAC-S13 | 정화기 키트 | BEACON | 15 | 2 | `WSRCP-FAC-S13`, C15 |
+| 0153 | `WSI-FAC-S14-KIT` | FAC-S14 | 정화 중계기 키트 | END_ROD | 15 | 8 | `WSRCP-FAC-S14`, C17 |
 | 0154 | `WSI-FAC-S15-KIT` | FAC-S15 | 환경 차폐기 키트 | COPPER_BLOCK | 19 | 2 | `WSRCP-FAC-S15` |
 | 0155 | `WSI-FAC-S16-KIT` | FAC-S16 | 공용 물류고 키트 | ENDER_CHEST | 11 | 1 | `WSRCP-FAC-S16` |
 | 0156 | `WSI-FAC-S17-KIT` | FAC-S17 | 동력 분배기 키트 | REDSTONE_BLOCK | 18 | 4 | `WSRCP-FAC-S17` |
