@@ -2,6 +2,5 @@
   "model": {
     "type": "minecraft:model",
     "model": "wildsurvival:item/vfx/guard_cut_07"
-  },
-  "swap_animation_scale": false
+  }
 }

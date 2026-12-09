@@ -56,8 +56,7 @@ def main():
     model_dir.mkdir(parents=True, exist_ok=True)
     for frame, (start, end, width) in enumerate(FRAMES, start=1):
         name = f"guard_cut_{frame:02d}"
-        item = {"model": {"type": "minecraft:model", "model": f"wildsurvival:item/vfx/{name}"},
-                "swap_animation_scale": False}
+        item = {"model": {"type": "minecraft:model", "model": f"wildsurvival:item/vfx/{name}"}}
         (item_dir / f"{name}.json").write_text(json.dumps(item, indent=2) + "\n", encoding="utf-8")
         header = {"ambientocclusion": False, "gui_light": "front", "textures": {"ribbon": TEXTURE}}
         elements = [json.dumps(segment(index, start, end, width), separators=(",", ":"))
