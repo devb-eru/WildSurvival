@@ -24,6 +24,8 @@
 
 런타임에서는 활성 회차가 잠근 `contentRevision`, `storyRevision`, `budgetPolicyRevision`이 최신 문서보다 우선한다. 문서 갱신은 진행 중 회차를 소급 변경하지 않는다.
 
+2026-12-09 완주 조건 개정. `VISION-001`과 `GAME-003`은 1인 정규 시작과 2~4인 협동을 허용한다. 전원 빈사와 등록 효과 예외는 `DEATH-003 §8`이 소유한다. Day 20 준비까지 이어지는 C10 모의 구조는 `DISC-LIST C10`과 `EVENT-DATA-D20 §3.1`을 따른다. C29 진입과 완료, 최종 신호 키 제작, R06 조립과 Final 키 소비는 각각 `DISC-LIST C29`, `RESOURCE-DATA-D50 §3`, `RECIPE-LIST §8`, `FINAL §4`가 소유한다. 발행 번들과 진행 중 회차에는 기존에 잠근 리비전을 적용한다.
+
 ## 2. 상태 값
 
 | 상태 | 의미 | 구현 사용 |

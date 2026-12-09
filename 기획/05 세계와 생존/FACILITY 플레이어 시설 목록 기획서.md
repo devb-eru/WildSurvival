@@ -148,12 +148,12 @@
 
 | ID | 이름 | 대표 블록 | 기능 | 필수 선행 | 위협값 |
 |---|---|---|---|---|---:|
-| FAC-R01 | 재건 조립 프레임 | 철·구리·석영 다중 블록 | 하위 계통 결합·시설 본체 | C27, 부품 A | 18 |
+| FAC-R01 | 재건 조립 프레임 | 철·구리·석영 다중 블록 | 하위 계통 결합·시설 본체, `READY` 상태에서 최종 신호 키 제작 | C27, 부품 A | 18 |
 | FAC-R02 | 안정 동력 핵 | 레드스톤 램프+자수정 | 최종 장치 동력·과부하 시험 | C28-B, 부품 B | 22 |
 | FAC-R03 | 신호 렌즈 배열 | 비콘 유리+피뢰침 | 세계 붕괴 핵 신호 교정 | C28-C, 부품 C | 20 |
 | FAC-R04 | 정화 매질실 | 유리+물+자수정 | 최종 정화 매질 저장·순환 | C28-D, 부품 D | 22 |
-| FAC-R05 | 교정 말뚝 | 자석석/엔드 막대 | 세 방향 오차 측정·안정화 | C29, 3개 | 8 |
-| FAC-R06 | 첫 재건 장치 | R01~R05 결합 상태 | Day 50+ 최종 신호와 정화 유지 | C29, R01~R05 READY, 최종 신호 키 | 30 |
+| FAC-R05 | 교정 말뚝 | 자석석/엔드 막대 | 세 방향 오차 측정·안정화 | C29 시험 진입(C28-A~D 완료, R03 `READY`), 3개 | 8 |
+| FAC-R06 | 첫 재건 장치 | R01~R05 결합 상태 | Day 50+ 최종 신호와 정화 유지 | Day 49+, C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개, 유효한 최종 신호 키 보유 | 30 |
 
 ### 6.1 재건 시설 실제 투입
 
@@ -163,8 +163,8 @@
 | R02 | 동력 행렬 3, 공진 코일 4, 부품 B 원장 결합, 60초 출력 시험 |
 | R03 | 교정 렌즈 3, 패턴 잔재 4, 부품 C 원장 결합, 동·서·남·북 중 무작위 3방향과 정수 보정값을 GUI에서 추론 |
 | R04 | 정화 행렬 3, 정화 촉매 6, 부품 D 원장 결합, 방문 원장에서 서로 다른 환경 2개를 GUI로 선택·검사 |
-| R05 | 말뚝마다 고밀도 합금 1, 교정 렌즈 1, 공진 코일 1, R03 세 방향 구간에 총 3개 배치·교정 |
-| R06 | R01~R05 결합, 최종 신호 키 존재 확인, Day 50 전 `READY_LOCKED` 유지 |
+| R05 | 말뚝마다 고밀도 합금 1, 교정 렌즈 1, 공진 코일 1. C29 시험에 들어가면 R03 세 방향에 하나씩 제작·배치할 수 있으며 세 말뚝을 교정해야 C29를 완료한다. |
+| R06 | R01~R05 결합, 최종 신호 키 보유 확인. Day 49 조립 결과는 `READY_LOCKED`이며 키는 Final Stage 1 오브젝트 생성 성공을 커밋할 때 소비한다. |
 
 - 재건 부품 A~D는 시설 귀속을 증명하지만 소각하지 않는다.
 - 실제 자원 ID와 제작식은 `CONTENT-DATA-D50-001 §6~7`, 활성화와 출력 계산은 `FINAL-001`을 따른다.
@@ -324,8 +324,8 @@ portable-fallback: ws.item.portable_analyzer
 | `FAC-R02` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R02` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R03` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R03` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R04` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R04` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
-| `FAC-R05` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R05` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
-| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
+| `FAC-R05` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R05` | PLANNED→PLACED→CALIBRATED |
+| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | PLANNED→READY_LOCKED(조립), Day 50+ READY 전환은 FACILITY-DATA-D50-001 §2 참조 |
 
 - 키트는 배치 Manifest와 facilityInstance 저장이 성공한 commit에서만 소비한다. 위치·권한·다중 블록·청크 저장 실패는 같은 instance item을 반환한다.
 - R01~R06은 휴대 아이템을 만들지 않는다. 가상 조합 결과가 회차 시설 원장과 다중 블록 Manifest를 직접 만든다.

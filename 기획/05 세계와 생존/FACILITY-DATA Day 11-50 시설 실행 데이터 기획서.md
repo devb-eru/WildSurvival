@@ -108,12 +108,12 @@ RECONSTRUCTION 기본 HP = §5 확정값
 
 | ID | 설치 입력 | HP | 작업·시험 | 상태 |
 |---|---|---:|---|---|
-| `FAC-R01` 재건 조립 프레임 | 안정 프레임 6, 골재 10, 부품 A 증명 | 18,000 | 구조 결합 120초, 작업 슬롯 2 | `ASSEMBLED→READY` |
+| `FAC-R01` 재건 조립 프레임 | 안정 프레임 6, 골재 10, 부품 A 증명 | 18,000 | 구조 결합 120초, 작업 슬롯 2. `READY`에서 `WSRCP-FINAL-KEY` 180초 | `ASSEMBLED→READY` |
 | `FAC-R02` 안정 동력 핵 | 동력 행렬 3, 코일 4, 부품 B 증명 | 16,000 | 유효 출력 60초 | `ASSEMBLED→TESTING→READY` |
 | `FAC-R03` 신호 렌즈 배열 | 렌즈 3, 잔재 4, 부품 C 증명 | 14,000 | 무작위 3방향·정수 보정값을 GUI 단서로 정확히 일치 | `ASSEMBLED→CALIBRATING→READY` |
 | `FAC-R04` 정화 매질실 | 정화 행렬 3, 촉매 6, 부품 D 증명 | 16,000 | 회차에서 방문한 서로 다른 환경 2개를 GUI 선택·각 10초 검사 | `ASSEMBLED→TESTING→READY` |
-| `FAC-R05` 교정 말뚝 | 각 합금 1, 렌즈 1, 코일 1 | 5,000/개 | R03 세 방향 구간에 하나씩 배치·해답값으로 각 5초 교정 | `PLACED→CALIBRATED` |
-| `FAC-R06` 첫 재건 장치 | R01~R05 결합, 키 존재 | 30,000 | Final 활성화·출력 | D49 `READY_LOCKED`, D50+ `READY` |
+| `FAC-R05` 교정 말뚝 | 각 합금 1, 렌즈 1, 코일 1. C28-A~D 완료와 R03 `READY` 뒤 C29 시험 진입 | 5,000/개 | R03 세 방향 구간에 하나씩 배치·해답값으로 각 5초 교정 | `PLACED→CALIBRATED`, 3개 교정 뒤 C29 완료 |
+| `FAC-R06` 첫 재건 장치 | D49+, C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개, 유효 키 보유 | 30,000 | 하위 시설 결합과 Final 출력. 키는 Stage 1 생성 성공을 확정할 때 소비 | D49 `READY_LOCKED`, D50+ `READY` |
 
 - R01~R04는 같은 96블록 네트워크 또는 이동 중계 경로로 연결한다. 고정 기지나 특정 좌표는 요구하지 않는다.
 - R03·R04·R05의 기계 판독 시험 조건과 증거 키는 `PRODUCTION-DATA-CLOSURE-001` 6장을 따른다.

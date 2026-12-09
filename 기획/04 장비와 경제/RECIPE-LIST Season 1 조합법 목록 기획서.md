@@ -451,7 +451,9 @@ RC 전문 재료는 곡괭이 CALIBRATED_LENS, 도끼 RESONANCE_COIL×2, 삽 PUR
 - D10/D20/D30/D40 최초 보상 1개는 reward로 생성한다. 같은 템플릿의 추가 제작만 해당 장비 recipe를 사용하며 보스 잔류물과 완료 증명을 검사한다.
 - 결과 장비는 기반 instance의 강화, 내구 비율, 귀속, 허용 재련 옵션과 원본 UUID 계보를 원자적으로 계승한다.
 
-`WSRCP-R06`은 FAC-R01~R05가 모두 READY/CALIBRATED이고 최종 신호 키가 존재할 때만 시작한다. R01~R05와 WSP 부품은 소비하지 않고 네트워크 결합을 기록하며, 키는 Day 50 Final Stage 1 오브젝트 생성 성공 때 별도 소비한다.
+`WSRCP-FINAL-KEY`는 Day 49부터 C29와 `RS-D49-CALIBRATION`을 완료한 뒤 `FAC-R01@READY`에서 180초 동안 제작한다. 입력·출력은 `RESOURCE-DATA-D50-001` §3을 따른다.
+
+`WSRCP-R06`은 Day 49부터 C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개와 유효한 최종 신호 키 보유를 확인한 뒤 시작한다. 키·R01~R05·WSP 부품은 소비하지 않고 네트워크 결합을 기록한다. Day 49의 조립 결과는 `READY_LOCKED`이며 키는 Day 50 이후 Final Stage 1 오브젝트 생성 성공을 커밋할 때 한 번 소비한다.
 
 | 프로필 | 금속 | 신호 | 전문 | 기반 |
 |---|---:|---:|---:|---|
