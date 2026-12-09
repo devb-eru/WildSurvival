@@ -29,34 +29,22 @@
 
 ## 2. 준비 조건
 
-```text
-currentDay >= 50
-AND boss.day10.state == CLEARED
-AND boss.day20.state == CLEARED
-AND boss.day30.state == CLEARED
-AND boss.day40.state == CLEARED
-AND reconstruction.parts[A,B,C,D] == BOUND
-AND discovery.C27 == DISCOVERED
-AND discovery.C28A == COMPLETE
-AND discovery.C28B == COMPLETE
-AND discovery.C28C == COMPLETE
-AND discovery.C28D == COMPLETE
-AND discovery.C29 == COMPLETE
-AND facility.R01 == READY
-AND facility.R02 == READY
-AND facility.R03 == READY
-AND facility.R04 == READY
-AND facility.R05.count == 3
-AND facility.R06 == READY_LOCKED
-AND inventoryOrLedger.finalSignalKey >= 1
-AND activeBoss == NONE
-AND activeSiege == NONE
-AND blockingTransaction == NONE
-```
+| 범주 | 준비 원장 검사 |
+|---|---|
+| `DAY` | `currentDay >= 50` |
+| `BOSS` | Day 10·20·30·40 보스 `CLEARED` |
+| `PART` | 재건 부품 A~D `BOUND` |
+| `DISCOVERY` | C27 `DISCOVERED`, C28-A~D와 C29 `COMPLETE` |
+| `FACILITY` | R01~R04 모두 `READY`이며 R06 조립 기록이 현재 R01~R05 결합 상태와 일치 |
+| `CALIBRATION` | R05 3기가 각기 다른 R03 교정 방향에서 `CALIBRATED`이며 교정 증거가 유효함 |
+| `KEY` | 인벤토리 또는 원장에서 해당 회차의 유효한 최종 신호 키(`WSR-FINAL_SIGNAL_KEY`)를 확인 |
 
-- C30은 최종 목표 자체이므로 시작 선행이 아니라 완료 결과다.
+- R06 조립은 Day 49부터 가능하며 `READY_LOCKED`로 기록한다. 표의 조건을 모두 충족하면 준비 기록에 현재 증거와 시설·키 식별자를 저장하고 `READY`로 전환한다.
+- R06이 `READY`이고 저장한 준비 기록이 현재 원장과 일치하면 활성 콘텐츠를 검사한다. 다른 보스·공세·차단 트랜잭션이 없으면 최종 목표를 `AVAILABLE`로 전환한다. 충돌이 있으면 `ACTIVE_CONTENT`를 표시한다.
+- 시작 전 준비 조건이 깨지면 준비 기록을 무효화한다. 조립된 R06이 남아 있으면 `READY_LOCKED`로 돌아가 준비를 다시 검증한다.
+- C30 완료는 §15의 완료 트랜잭션에서 확정한다.
 - 세계 오염 수치, 특정 무기, 특정 장비·증강, 정착 정화기, 전원 Lv50은 선행 조건이 아니다.
-- 조건이 하나라도 없으면 `LOCKED`를 유지하고 `DAY`, `BOSS`, `PART`, `DISCOVERY`, `FACILITY`, `CALIBRATION`, `KEY`, `ACTIVE_CONTENT` 범주만 공개한다.
+- 개시 전 조건이 누락되면 `LOCKED`로 표시하고 누락 범주만 공개한다.
 - 관리자 Day 복구 명령도 위 독립 원장을 대신할 수 없다.
 
 ## 3. 상태 전이
@@ -77,7 +65,7 @@ LOCKED
 | `LOCKED` | 준비 조건 미충족 | Day 정상 진행 |
 | `AVAILABLE` | 시작 가능 | Day 정상 진행 |
 | `ACTIVATING` | 투표·최종 전장 검사·TX 준비 | 일시 정지, 60초 내 실패 시 복귀 |
-| `ACTIVE_STAGE_1~3` | 최종 실행 | Day 타이머·일반 공세·스킵 정지 |
+| `ACTIVE_STAGE_1~3` | 최종 실행, R06 `ACTIVE` | Day 타이머·일반 공세·스킵 정지 |
 | `RESOLVING` | 세계 상태·C30·완료 기록 원자 확정 | 정지 |
 | `COMPLETED` | 읽기 전용 성공 회차 | 재개 불가 |
 
@@ -92,7 +80,7 @@ LOCKED
 4. 가결 뒤 전장 후보를 검사하되 최종 신호 키를 아직 소비하지 않는다.
 5. `FinalArenaManifest`, 플레이어·시설·자원 스냅샷을 저장한다.
 6. 최종 신호 키를 예약하고 `ACTIVATING`을 커밋한다.
-7. Stage 1 오브젝트 생성 성공 뒤 키를 소비 확정하고 `ACTIVE_STAGE_1`로 전환한다.
+7. Stage 1 오브젝트 생성에 성공하면 키 소비와 R06 `ACTIVE` 및 `ACTIVE_STAGE_1` 전환을 한 번에 커밋한다.
 
 - 투표권자는 요청 시점 생존·빈사 등록 멤버다. 완전 사망자는 투표권이 없다.
 - 동률은 실패이며 Day는 계속된다. 60초 뒤 재요청할 수 있다.
@@ -301,7 +289,7 @@ PREPARED
   purificationSeconds = 180
   survivorConfirmations = requiredCount
   completionRevision = final-d50-r1
-→ validate independent ledgers
+→ validate committed activation and completion ledgers
 → write C30 COMPLETE
 → write finalObjectiveState RESOLVING
 → write worldStabilizationState FIRST_SIGNAL_SENT

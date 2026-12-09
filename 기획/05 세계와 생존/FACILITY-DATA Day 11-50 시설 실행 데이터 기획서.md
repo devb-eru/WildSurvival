@@ -57,7 +57,7 @@ RECONSTRUCTION 기본 HP = §5 확정값
 - HP가 최대치의 50% 미만이면 `DEGRADED`, 25% 이하이면 `DISABLED`, 그 외에는 `ACTIVE`다.
 - 레벨 HP 배율은 §2의 100/115/130/145/160%를 사용한다.
 - 대표 기준인 `FAC-S06`은 위협 9이므로 Lv1 HP 4,200이다.
-- `FAC-R06`은 Day 49에 조립해 `READY_LOCKED`까지 만들 수 있고 Day 50부터만 `READY` 전환과 최종 출력을 허용한다.
+- `FAC-R06`은 Day 49부터 `READY_LOCKED`로 조립한다. Day 50 이후 준비 검증과 `READY` 전환은 `FINAL-001 §2`, Stage 1 개시 커밋과 `ACTIVE` 전환은 §4를 따른다.
 
 ## 3. 업그레이드 비용 프로필
 
@@ -113,7 +113,7 @@ RECONSTRUCTION 기본 HP = §5 확정값
 | `FAC-R03` 신호 렌즈 배열 | 렌즈 3, 잔재 4, 부품 C 증명 | 14,000 | 무작위 3방향·정수 보정값을 GUI 단서로 정확히 일치 | `ASSEMBLED→CALIBRATING→READY`, C28-C 완료 |
 | `FAC-R04` 정화 매질실 | 정화 행렬 3, 촉매 6, 부품 D 증명 | 16,000 | 회차에서 방문한 서로 다른 환경 2개를 GUI 선택·각 10초 검사 | `ASSEMBLED→TESTING→READY`, C28-D 완료 |
 | `FAC-R05` 교정 말뚝 | 각 합금 1, 렌즈 1, 코일 1. C28 완료와 R03 `READY` 뒤 C29 시험 진입 | 5,000/개 | R03 세 방향 구간에 하나씩 배치·해답값으로 각 5초 교정 | `PLACED→CALIBRATED`, 3개 교정 뒤 C29 완료 |
-| `FAC-R06` 첫 재건 장치 | D49+, C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개, 유효 키 보유 | 30,000 | 하위 시설 결합과 Final 출력. 키는 Stage 1 생성 성공을 확정할 때 소비 | D49 `READY_LOCKED`, D50+ `READY` |
+| `FAC-R06` 첫 재건 장치 | D49+, C29 완료, R01~R04 `READY`, R05 `CALIBRATED` 3개, 유효 키 보유 | 30,000 | 하위 시설 결합과 Final 출력. 키는 Stage 1 생성 성공을 확정할 때 소비 | `READY_LOCKED→READY→ACTIVE`, `FINAL-001 §2·§4` |
 
 - R01~R04는 같은 96블록 네트워크 또는 이동 중계 경로로 연결한다. 고정 기지나 특정 좌표는 요구하지 않는다.
 - R01~R04 조립에는 C27 확인, 대응 계통의 사전 관측 증거 및 연구 완료(`RS-D41-REBUILD-A`~`RS-D44-REBUILD-D`), 표의 재료와 부품 증명이 필요하다. 사전 관측은 시설 조립 전 시험으로 확보한다. 각 시설에서 조립 후 시험을 통과하면 해당 C28 하위 노드를 완료한다.

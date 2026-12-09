@@ -155,28 +155,9 @@ Day당 기본 7분은 유지한다.
 
 ## 8. Day 50+ 최종 잠금
 
-다음 조건을 모두 만족해야 최종 정화가 시작된다.
+최종 목표의 준비 판정과 개시 조건은 `FINAL-001` §2를 따른다.
 
-```text
-currentDay >= 50
-AND boss.day10.cleared
-AND boss.day20.cleared
-AND boss.day30.cleared
-AND boss.day40.cleared
-AND reconstruction.parts[A,B,C,D] == BOUND
-AND discovery.C27 == DISCOVERED
-AND discovery.C28[A,B,C,D] == COMPLETE
-AND discovery.C29 == COMPLETE
-AND facility.R01..R04 == READY
-AND facility.R05.count == 3
-AND facility.R06 == READY_LOCKED
-AND inventoryOrLedger.finalSignalKey >= 1
-AND activeBoss == NONE
-AND activeSiege == NONE
-AND blockingTransaction == NONE
-```
-
-- C30은 시작 선행이 아니라 `FINAL-001` 완료 트랜잭션의 결과다.
+- C30 완료는 `FINAL-001` §15의 완료 트랜잭션에서 확정한다.
 - 조건을 만족하지 못하면 Day 50부터 누락 원인을 범주형으로 표시하고 다음 Day 진행을 허용한다.
 - Day 49에는 최종 신호 키 제작까지 허용하지만 `currentDay < 50`이면 활성화·보스 생성·최종 정화를 거부한다.
 - 운영자 복구 외에는 저장 데이터의 Day·보스·발견 플래그를 클라이언트 아이템으로 대체할 수 없다.

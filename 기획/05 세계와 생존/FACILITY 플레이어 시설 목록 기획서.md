@@ -327,7 +327,7 @@ portable-fallback: ws.item.portable_analyzer
 | `FAC-R03` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R03` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R04` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R04` | PLANNED→ASSEMBLED→TESTING/CALIBRATING→READY |
 | `FAC-R05` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R05` | PLANNED→PLACED→CALIBRATED |
-| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | PLANNED→READY_LOCKED(조립), Day 50+ READY 전환은 FACILITY-DATA-D50-001 §2 참조 |
+| `FAC-R06` | RECONSTRUCTION | `VIRTUAL_BUILD` | `WSRCP-R06` | `PLANNED→READY_LOCKED→READY→ACTIVE`. 조립 뒤 준비 검증과 개시는 `FINAL-001 §2·§4` |
 
 - 키트는 배치 Manifest와 facilityInstance 저장이 성공한 commit에서만 소비한다. 위치·권한·다중 블록·청크 저장 실패는 같은 instance item을 반환한다.
 - R01~R06은 휴대 아이템을 만들지 않는다. 가상 조합 결과가 회차 시설 원장과 다중 블록 Manifest를 직접 만든다.

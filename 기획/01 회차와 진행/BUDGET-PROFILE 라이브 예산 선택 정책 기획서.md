@@ -95,7 +95,7 @@ criticalExpected + guaranteedRecovery >= criticalNeed
 | `BP-C03` | `environmentPressure > 5.00`이면 정화 대체 사건 1개 예약 |
 | `BP-C04` | `facilityPressure > 3.00`이면 같은 Day 영구 파괴·철거 잠금 |
 | `BP-C05` | `bossPattern > 6.00`이면 보스 HP·피해 난이도 배율 외 추가 증가 금지 |
-| `BP-C06` | 남은 Day로 A~D·C01~C30·최종 시설 확보 불가능하면 `STD-RECOVERY` 또는 CHAOS 구조 사건 강제 |
+| `BP-C06` | 남은 Day 동안 `FINAL-001` §2의 누락 준비 범주를 채울 수 없으면 `STD-RECOVERY` 또는 CHAOS 구조 사건 강제 |
 | `BP-C07` | 활성 개체 예상 p95가 GAME-003 상한을 넘으면 단계 수를 늘리고 동시량을 줄임 |
 
 ## 6. 선택·잠금 알고리즘

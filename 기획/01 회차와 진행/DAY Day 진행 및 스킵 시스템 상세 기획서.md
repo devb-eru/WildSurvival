@@ -75,22 +75,7 @@ Day 51 이후는 새로운 핵심 성장 계층을 무한 추가하지 않는다
 
 ### 최종 목표 준비 조건
 
-```text
-currentDay >= 50
-AND boss.day10/20/30/40.state == CLEARED
-AND reconstruction.parts[A,B,C,D] == BOUND
-AND discovery.C27 == DISCOVERED
-AND discovery.C28A/C28B/C28C/C28D/C29 == COMPLETE
-AND facility.R01/R02/R03/R04 == READY
-AND facility.R05.count == 3
-AND facility.R06 == READY_LOCKED
-AND inventoryOrLedger.finalSignalKey >= 1
-AND activeBoss == NONE
-AND activeSiege == NONE
-AND blockingTransaction == NONE
-```
-
-조건이 충족되면 `finalObjectiveState`를 `AVAILABLE`로 전환한다. C30은 선행 조건이 아니라 완료 결과이며 시작은 FAC-R06 GUI의 명시적 상호작용과 생존·빈사 등록 인원의 과반수 찬성으로만 승인한다. 세부 전장·전투·정화는 `FINAL-001`이 담당한다.
+준비 판정과 `finalObjectiveState`의 `AVAILABLE` 전환은 `FINAL-001` §2를 따른다. 명시적 시작 요청과 과반수 승인은 `FINAL-001` §4를 따른다.
 
 ### 상태 전이
 

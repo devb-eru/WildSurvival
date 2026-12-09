@@ -15,24 +15,8 @@
 
 ## 1. 시작 검증 데이터
 
-```yaml
-activation-requirements:
-  minimum-day: 50
-  cleared-bosses: [BOSS-001, BOSS-002, BOSS-003, BOSS-004]
-  bound-parts: [A, B, C, D]
-  discoveries: [C27, C28-A, C28-B, C28-C, C28-D, C29]
-  facilities:
-    FAC-R01: READY
-    FAC-R02: READY
-    FAC-R03: READY
-    FAC-R04: READY
-    FAC-R05: {state: CALIBRATED, count: 3}
-    FAC-R06: READY
-  unique-input: WSR-FINAL_SIGNAL_KEY
-  forbidden-active: [BOSS, SIEGE, BLOCKING_TRANSACTION]
-```
+준비 판정과 개시 검증은 `FINAL-001` §2를 사용한다. 준비 기록은 FAC-R06이 `READY_LOCKED`에서 `READY`로 전환할 때 저장하고 시작 요청에서 현재 원장과 다시 대조한다.
 
-- `C30`, 세계 오염 수치, 특정 무기·증강, 정착 정화기, 전원 Lv50은 시작 조건이 아니다.
 - Day 49 이하는 아이템·GUI·명령·일반 관리자 권한 어디서 호출해도 `FINAL_DAY_LOCK`으로 거부한다.
 - 전장 Manifest 저장 전 키를 소비하지 않고, Stage 1 오브젝트 생성 성공 뒤 소비를 확정한다.
 
@@ -41,9 +25,9 @@ activation-requirements:
 | 상태 | 진입 이벤트 | 저장 체크포인트 | 실패 복귀 |
 |---|---|---|---|
 | `LOCKED` | 조건 미충족 | 누락 범주 | 해당 없음 |
-| `AVAILABLE` | 모든 조건 충족 | 준비 해시 | Day 계속 |
+| `AVAILABLE` | `FINAL-001` §2의 개시 조건 충족 | 저장된 준비 기록의 해시 | Day 계속 |
 | `ACTIVATING` | 과반 투표+전장 후보 | 투표·Manifest·키 예약 | 60초/오류 시 AVAILABLE, 키 반환 |
-| `ACTIVE_STAGE_1` | 오브젝트 생성·키 소비 | 말뚝·출력·웨이브 | 자발 중단 규칙 또는 재개 |
+| `ACTIVE_STAGE_1` | 오브젝트 생성 성공 후 키 소비·FAC-R06 `ACTIVE`와 함께 커밋 | 말뚝·출력·웨이브 | 자발 중단 규칙 또는 재개 |
 | `ACTIVE_STAGE_2` | 말뚝3+출력100 | 보스 전체 상태 | 재개, 자동 초기화 금지 |
 | `ACTIVE_STAGE_3` | `CORE_SUBDUED` | 정화 초·체크포인트·웨이브 | 보스 부활 없이 재개 |
 | `RESOLVING` | 180초+확정 충족 | 완료 TX 단계 | 다음 미완 단계 재시도 |
