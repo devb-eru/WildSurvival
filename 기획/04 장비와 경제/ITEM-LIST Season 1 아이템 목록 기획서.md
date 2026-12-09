@@ -98,7 +98,7 @@
 | 0121 | `WSI-PORTABLE-SAMPLE_EXTRACTOR` | FAC-P03 | 표본 채취기 | 5 | BRUSH | 1 | 피격·이동 시 채취 중단 | `WSRCP-F08` |
 | 0122 | `WSI-PORTABLE-ANALYZER` | FAC-P04 | 휴대 분석기 | 5 | COMPASS | 1 | 작업 1개, 시설 대비 150% 시간 | `WSRCP-F07` |
 | 0123 | `WSI-PORTABLE-PURIFIER` | FAC-P05 | 휴대 정화기 | 5 | BREWING_STAND | 1 | C05, FAC-C01 제작. 0108 소비, 작은 반경 60초 | `WSRCP-F09` |
-| 0124 | `WSI-PORTABLE-SIGNAL_STAKE` | FAC-P06 | 신호 말뚝 | 6 | LIGHTNING_ROD | 8 | 설치한 인스턴스 회수 전 재사용 불가 | `WSRCP-G01` |
+| 0124 | `WSI-PORTABLE-SIGNAL_STAKE` | FAC-P06 | 신호 말뚝 | 6 | LIGHTNING_ROD | 8 | C06 완료 후 제작, 설치한 인스턴스 회수 전 재사용 불가 | `WSRCP-G01` |
 | 0125 | `WSI-PORTABLE-RESCUE_BEACON` | FAC-P07 | 구조 신호기 | 8 | BELL | 2 | 전투당 1회, 자동 구조 아님 | `WSRCP-F10` |
 | 0126 | `WSI-PORTABLE-LEDGER` | FAC-P08 | 휴대 보관 원장 | 12 | WRITABLE_BOOK | 1 | FAC-S16 설치 뒤에만 조회·안전 상태 예약 가능 | `WSRCP-F11` |
 
