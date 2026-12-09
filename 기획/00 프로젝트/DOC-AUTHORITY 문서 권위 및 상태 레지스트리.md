@@ -60,7 +60,7 @@
 | `PRODUCTION-DATA-CLOSURE-001` | `ACTIVE_CONTROL` | 목록의 미확정 실행 수치·비용·연구 증거 폐쇄와 사용자 결정 분리 | DEV-300~800 |
 | `AUTHOR-DECISION-REGISTER-001` | `USER_LOCKED_WITH_DEFERRED_STORY_CONTENT` | `REVIVAL_ITEM` 정책과 `CHAPTER_REVIEW` 방식; Story 본문은 플레이 가능 판정 뒤 최종 단계 | P0·P8 |
 | `PRODUCTION-DESIGN-GATE-001` | `P0_PASSED_P0_5_READY` | P0 비저작 기획 완결과 P0.5 투영 착수 경계 | 현재 활성 목표 |
-| `CONTENT-GRAPH-AUDIT-001` | `VALIDATED_STATIC` | 335 도감·316 레시피·64/66/69 실행 목록·92 엔티티·75% 수급 참조 그래프 | P0·P0.5 L0/L2 입력 |
+| `CONTENT-GRAPH-AUDIT-001` | `VALIDATED_STATIC` | P0 합계의 검증 이력과 후속 기획의 생산·수급 참조 그래프 | P0·P0.5 L0/L2 입력 |
 | `DATA-REVISION-002` | `IMPLEMENTATION_CONTRACT` | `s1-plan-20260824-r1`에서 `ws-content-r2.1`을 만들고 r1/r2를 보존하는 번들 계약 | P0.5 |
 | `IMPLEMENTATION-HANDOFF-001` | `IMPLEMENTATION_CONTRACT` | IMP-001~017과 E2E-01~60 인계·승격 증거 | P0.5~P9 |
 | `CONTENT-MASTER-001` | `BASELINE_LOCKED` | Day 1~50+ 상위 진행 | G0 |
@@ -97,9 +97,10 @@
 | `ECONOMY-001` | `BASELINE_LOCKED` | 공급·소비·강화·재련 | G0 |
 | `CRAFT-001` | `DATA_LOCKED` | 제작·가공 레시피 | G0 |
 | `ITEM-LIST-001` | `DATA_LOCKED` | 비장비 아이템 62개 ID·도감 위치·기본 효과; 재생 신호 코어 포함 | DEV-300~400 |
-| `MATERIAL-LIST-001` | `DATA_LOCKED` | 재료 59개 ID·등급·획득·용도 | DEV-300~400 |
+| `MATERIAL-LIST-001` | `DATA_LOCKED` | 재료 ID·등급·획득·용도 | DEV-300~400 |
 | `RAW-NORMALIZATION-001` | `IMPLEMENTATION_CONTRACT` | MATERIAL의 원장 1단위를 PDC 없는 바닐라 원자재에서 Craft 전용 탭으로 개인 등록, Day 1 활동 4분 비용·환경 보장·장애 복구 | P2·E2E-17/20 |
-| `RECIPE-LIST-001` | `DATA_LOCKED` | 제작식 316개 ID·출력·소유 권위 | DEV-300~400 |
+| `RECIPE-LIST-001` | `DATA_LOCKED` | 제작식 ID·출력·소유 권위 | DEV-300~400 |
+| `RESOURCE-REQUIREMENT-LIST-001` | `DATA_LOCKED` | 작업 폴더의 아이템 리소스 요구 명세. 등록 ID·도감 순서는 MATERIAL·ITEM·TOOL에서 관리 | 리소스 제작 |
 | `TOOL-LIST-001` | `DATA_LOCKED` | 장비·도구 214개 ID·장착 분류 | DEV-300~500 |
 | `WEAPON-EQUIPMENT-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 주무기108·보조무기11 분리 투영 | DEV-300~500 |
 | `ARMOR-ACCESSORY-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 방어구45·장신구24·부적10 분리 투영 | DEV-300~500 |
@@ -179,6 +180,9 @@
 G1~G4와 재개 P0 기획은 완료됐다. G3·그래프의 `VALIDATED_STATIC`은 공식·참조·경계값 검증 상태이며 구현 후 L1~L5 플레이테스트 승인을 뜻하지 않는다. 기존 `ws-content-r2`는 L0 상태로 보존하고, 새 후보 `ws-content-r2.1-contract-r1`은 `CONTRACT_READY`다. 실제 r2.1 번들 빌드는 P0.5 `IMP-001`이다.
 
 ## 5. 대체·보존 규칙
+
+- [기본 기획서 PDF](<../../WildSurvival 기본 기획서.pdf>)는 초판 이력으로 보존한다. 회차 범위는 [VISION](<VISION 콘텐츠 핵심 방향 기획서.md>)과 [DAY](<../01 회차와 진행/DAY Day 진행 및 스킵 시스템 상세 기획서.md>), Day 10 보스는 [공명 추적체](<../07 보스/BOSS Day 10 공명 추적체 기획서.md>)를 적용한다.
+- 작업 폴더의 [스킬 정합성 추적표](<../10 기술과 운영/SKILL-REMEDIATION 스킬 시스템 정합성 및 구현 수정 추적.md>)는 변경 내역과 검증 증거를 소유한다. 전투 판정은 SKILL-EFFECT-LIST와 CORE를 따른다.
 
 - `DATA-REVISION-002`는 `DATA-REVISION-001`이나 기존 r2 파일을 삭제·수정하지 않는다. r2.1 승인 뒤 신규 회차 기본값만 바꾸고 활성 r1/r2 회차는 잠긴 리비전을 계속 사용한다.
 - G2 도메인 문서는 `CONTENT-DATA-D50-001`의 상위 합계를 대체하지 않는다. 개별 ID·수치의 세부 원장 역할을 맡는다.
