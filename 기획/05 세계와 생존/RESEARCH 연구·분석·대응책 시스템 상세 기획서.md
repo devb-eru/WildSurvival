@@ -100,11 +100,13 @@ HIDDEN
 1. GUI가 노드, 시설, 후보 입력과 예상 결과를 읽기 전용으로 표시한다.
 2. 서버가 노드 리비전·최소 Day·선행·입력 소유권·시설 상태를 재검사한다.
 3. `analysisJobId = hash(runId, nodeId, attemptSequence)`를 만든다.
-4. 표본에는 `consumedByJob`, 공용 자원에는 예약 원장을 기록하고 한 트랜잭션으로 `QUEUED`를 커밋한다.
-5. 작업 슬롯이 열리면 표본·촉매를 소비 확정하고 `PROCESSING`으로 전환한다.
+4. 각 비용 축의 정확한 가치와 각 소유자의 승인 수량을 확인한다. 표본의 `consumedByJob`과 소유자별 재료 예약을 한 트랜잭션으로 기록해 `QUEUED`를 커밋한다.
+5. 작업 슬롯이 열리면 예약한 표본·재료를 한 번만 소비 확정하고 `PROCESSING`으로 전환한다.
 6. 실제 서버 경과 시간만 누적한다. Day 스킵·서버 중단 시간·관리자 시간 변경으로 진행도를 늘리지 않는다.
 7. 완료 시 결과를 가상 출력함과 노드 원장에 먼저 저장한 뒤 해금 액션을 적용한다.
 8. 파티 알림·Story·통계 소비자가 실패해도 연구 결과는 유지한다.
+
+개인 결제에서 팀원은 `CONTRIBUTE` 화면으로 해당 연구 요청과 비용 축, 자기 재료 ID·수량을 확인해 승인한다. 요청자와 다른 팀원의 재료도 같은 정확 합에 포함할 수 있다. 승인 이후 대상 노드나 입력이 바뀌면 해당 승인을 다시 받는다. 공용 결제는 `FAC-S16 ACTIVE` 이후 명시 선택한 지급 원장의 공용 물류고 가용 잔액으로 처리하며 개인 기여와 합산하지 않는다. 정확 합 계산과 부족 품목 안내는 [PRODUCTION-DATA-CLOSURE §7.1](<../00 프로젝트/PRODUCTION-DATA-CLOSURE Season 1 실행 데이터 폐쇄 원장.md>)을 따른다.
 
 ### 5.1 비교 인정 규칙
 
@@ -136,7 +138,7 @@ HIDDEN
 
 | 상황 | 처리 |
 |---|---|
-| `QUEUED` 취소 | 표본·자원 예약 100% 해제 |
+| `QUEUED` 취소·기여 승인 철회 | 해당 작업의 표본·자원 예약 100% 해제. 계속하려면 남은 승인과 가용량으로 정확 합을 다시 확인한 뒤 새로 예약 |
 | `PROCESSING` 25% 미만 자진 취소 | 일반 촉매 75%, 미소비 고유 기록 100% 반환 |
 | `PROCESSING` 25% 이상 자진 취소 | 일반 촉매 50%, 표본은 분석 잔재로 전환; 핵심 진행은 다시 획득 가능한 복구 표본 보장 |
 | 시설 정지 | `PAUSED`, 손실 없음 |
@@ -146,9 +148,11 @@ HIDDEN
 | 중복 완료 콜백 | `analysisJobId`가 이미 완료면 무시 |
 | 리비전에서 노드 삭제 | 활성 회차는 잠긴 구버전 유지, 신규 회차에서만 제거 |
 
+취소 때 반환하는 재료는 각 재료를 지불한 개인 원장·인벤토리 또는 공용 원장에 기존 환불 규칙에 따라 되돌린다. 인벤토리로 반납할 수 없는 경우 해당 소유자의 지급 대기함에 보존한다. 승인·예약·차감·반환 기록을 같은 작업 ID에 연결해 재접속·재시작 후에도 재료를 이중 차감하거나 반환하지 않는다.
+
 ## 8. Day 1~50 연구 노드 원장
 
-비용의 `일반/금속/신호/전문`은 공용 자원 동가치다. 표본 수와 관측 수는 별도 입력이며, 아래 비용은 3인 Easy STANDARD 기준이다. 2·4인 요구량은 자원만 `0.85/1.15`, 표본·관측 수와 핵심 고유품은 고정한다.
+아래 `일반/금속/신호/전문` 비용은 3인 Easy STANDARD의 연구 자원 가치다. 1/2/3/4인의 `0.70/0.85/1.00/1.15`를 적용한 뒤 0이 아닌 축별로 올린다. 전문 비용에서 마력 결정은 1개당 가치 1로 계산한다. 자원 입력은 §5의 개인 기여 또는 공용 결제 절차를 적용한다. 표본·관측 수와 핵심 고유품은 고정한다. [PRODUCTION-DATA-CLOSURE §7.1](<../00 프로젝트/PRODUCTION-DATA-CLOSURE Season 1 실행 데이터 폐쇄 원장.md>)
 
 정확한 허용 자원 ID·가치, 1인 `0.70` 배율, 개인/공용 원장 선택, 25개 노드의 기계 판독 `evidenceExpression`은 `PRODUCTION-DATA-CLOSURE-001` 7장이 소유한다. 이 값을 r2 명시 필드로 옮기기 전에는 본문의 비교 입력 문장을 런타임이 직접 파싱하지 않는다.
 
@@ -224,6 +228,10 @@ research-run:
       progress-ticks: 1280
       facility-id: "facility-uuid"
       reserved-samples: ["sample:run-01:184", "sample:run-01:201"]
+      funding-source: PERSONAL
+      resource-reservations:
+        - {owner-ledger: "personal:uuid-a", resource-id: WSR-IRON, axis: metal, quantity: 3}
+        - {owner-ledger: "personal:uuid-b", resource-id: WSR-IRON, axis: metal, quantity: 2, consent-id: "consent:run-01:17"}
       unlock-actions-applied: []
   doctrine-level: 3
   codex-entries: ["enemy:EN-D21-01", "pattern:CORRUPTION_TRAIL"]

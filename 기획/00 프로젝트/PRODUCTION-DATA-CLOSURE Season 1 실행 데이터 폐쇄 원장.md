@@ -155,9 +155,14 @@ Final에는 준비 기록의 말뚝 인스턴스와 교정 증거만 넘긴다. 
 | `general` | `CONSTRUCTION` | `WSR-WOOD:1`, `WSR-STONE:1`, `WSR-HARD_AGGREGATE:4`, `WSR-STABILIZED_FRAME:8` |
 | `metal` | `METAL` | `WSR-IRON:1`, `WSR-METAL_PLATE:1`, `WSR-REFINED_ALLOY:2`, `WSR-REINFORCED_ALLOY:3`, `WSR-HIGH_DENSITY_ALLOY:6` |
 | `signal` | `SIGNAL` | `WSR-REDSTONE:1`, `WSR-COPPER_COIL:2`, `WSR-NEURAL_CIRCUIT:4`, `WSR-RESONANCE_COIL:6` |
-| `specialist` | `SPECIAL` | `WSR-MAGIC_CRYSTAL:2`, `WSR-PURIFY_CATALYST:3`, `WSR-PATTERN_RESIDUE:5`, `WSR-INTERRUPT_CORE:8` |
+| `specialist` | `SPECIAL` | `WSR-MAGIC_CRYSTAL:1`, `WSR-PURIFY_CATALYST:3`, `WSR-PATTERN_RESIDUE:5`, `WSR-INTERRUPT_CORE:8` |
 
-인원 배율은 1/2/3/4인에서 `0.70/0.85/1.00/1.15`이며 0이 아닌 각 축에 `ceil(base×multiplier)`를 적용한다. 서버는 정확한 가치 합 조합 중 아이템 수가 가장 적은 조합을 선택하고, 동률이면 위 표의 오른쪽 고가 ID부터 선택한다. 정확 합이 불가능하면 GUI가 부족한 축을 표시하고 예약하지 않는다. `FAC-S16` 전에는 시작 플레이어 개인 원장, 이후에는 GUI에서 명시 선택한 개인/공용 한 원장만 사용하며 두 원장을 자동 혼합하지 않는다.
+위 표는 연구 결제에 적용한다. 마력 결정 1개의 연구 `SPECIAL` 가치는 1이다. 시설 키트 비용의 가치는 [RECIPE-LIST-001 §6](<../04 장비와 경제/RECIPE-LIST Season 1 조합법 목록 기획서.md>)을 따른다. 인원 배율은 1/2/3/4인에서 `0.70/0.85/1.00/1.15`이며 0이 아닌 각 축에서 기본값에 배율을 곱한 뒤 소수점을 올린다(`ceil(base×multiplier)`). 서버는 승인된 재료에서 각 축의 목표 가치와 정확히 일치하는 조합 중 아이템 수가 가장 적은 것을 선택하고, 동률이면 위 표의 오른쪽 고가 ID부터 선택한다. 같은 ID의 재료를 여러 명이 승인했다면 요청자, 기여 승인 순서에 따라 배정한다.
+
+- 개인 결제는 요청자 개인 원장·인벤토리와 해당 요청의 `CONTRIBUTE`에서 각 팀원이 승인한 자기 재료를 사용한다. `FAC-S16` 설치 전후에 같은 방식을 쓸 수 있다. 승인은 작업·비용 축·재료 ID·최대 수량별로 받으며 실제 값과 소유자별 차감 수량을 `QUEUED` 예약 전에 표시한다.
+- 공용 결제는 `FAC-S16 ACTIVE` 이후 권한 있는 요청자가 GUI에서 선택한 지급 원장의 공용 물류고 잔액 한 곳에서만 처리한다. 개인 결제와 공용 결제는 따로 처리한다. 개인 보상은 수령이 확정된 뒤 소유자의 승인으로 쓸 수 있고, 공용 재료는 승인된 입금이 확정된 뒤 공용 결제에 쓸 수 있다. [REWARD-001 §4](<../04 장비와 경제/REWARD 통합 보상 시스템 상세 기획서.md>)
+- 정확한 합을 만들 수 없으면 예약하지 않는다. GUI에 비용 축의 목표 가치, 현재 승인 조합으로 낼 수 있는 목표 이하 최대 가치, 추가로 필요한 재료 ID·수량의 후보를 표시한다. 예를 들어 `SPECIAL` 10에 중단 코어(8)와 안정 정화 촉매(3)만 있다면 마력 결정(각 1)을 두 개 더 확보해 8+1+1로 낼 수 있다. 패턴 잔재(각 5) 두 개가 가용하면 5+5도 가능하다. 마력 결정은 Day 6+에 C05의 `WSRCP-P08`로 휴대 분석기에서 가공하거나 엘리트 보상으로 얻는 등록 실물 `WSR-MAGIC_CRYSTAL`이다. [CRAFT-001 §3](<../04 장비와 경제/CRAFT 제작·가공 레시피 매트릭스 기획서.md>), [MATERIAL-LIST-001](<../04 장비와 경제/MATERIAL-LIST Season 1 재료 목록 기획서.md>)
+- 예약·소비 확정·해제·환불은 `analysisJobId`와 소유 원장별로 기록한다. 처리 전 승인 철회와 취소는 원래 원장에 예약을 풀고, 처리에 들어가면 [RESEARCH-001 §7](<../05 세계와 생존/RESEARCH 연구·분석·대응책 시스템 상세 기획서.md>)의 취소와 환불을 적용한다.
 
 ### 7.2 증거 원자
 
