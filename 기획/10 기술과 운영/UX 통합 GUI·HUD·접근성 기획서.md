@@ -41,7 +41,7 @@
 
 | 화면 ID | 진입점 | 전투 중 | 소유 상태 |
 |---|---|---|---|
-| `UI-RUN-CREATE` | `/ws`, 시작 독서대 | 불가 | 임시 생성안→`runConfig` |
+| `UI-RUN-CREATE` | `/ws`, 시작 독서대 | 불가 | 1인 또는 2~4인 시작 명단과 동의→`runConfig` |
 | `UI-RUN-HUD` | 항상 표시 | 가능 | 읽기 전용 스냅샷 |
 | `UI-CHARACTER` | 나침반 메뉴·`/ws menu` | 읽기 전용 | 플레이어 |
 | `UI-EQUIPMENT` | 캐릭터→장비 | 장착 변경 불가 | 장비 트랜잭션 |

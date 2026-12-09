@@ -11,7 +11,7 @@
 | 현재 프로젝트 기준 | Java 25, Gradle Kotlin DSL, Paper API/Minecraft 26.1.2, `wsplugin` |
 | 클라이언트 | 바닐라 Minecraft Java Edition |
 | 리소스 팩 | 초기 필수 아님 |
-| 기본 운영 가정 | 단일 Paper 서버, 단일 활성 회차, 2~4인 고정 파티 |
+| 기본 운영 가정 | 단일 Paper 서버와 단일 활성 회차, 1~4인 고정 명단 |
 | 작업 범위 | 상세 기술 설계만 수행, 프로토타입·실제 구현 제외 |
 
 ## 1. 설계 목표

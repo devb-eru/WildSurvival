@@ -7,7 +7,7 @@
 | 문서 ID | `COMBAT-001~004` |
 | 프로젝트 | WildSurvival |
 | 카테고리 | COMBAT 전투 시스템 |
-| 콘텐츠 형태 | 2~4인 협동 하드코어 디펜스 RPG |
+| 콘텐츠 형태 | 1인 단독 또는 2~4인 협동 하드코어 야생 생존 |
 | 구현 환경 | Minecraft Java Edition, 바닐라 + 서버 플러그인 |
 | 모드 사용 | 없음 |
 | 상태 | `BASELINE_LOCKED` |
