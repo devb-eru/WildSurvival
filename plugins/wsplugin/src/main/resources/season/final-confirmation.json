@@ -1,0 +1,6 @@
+{
+  "confirmationSeconds": 45,
+  "disconnectGraceSeconds": 90,
+  "checkpointSeconds": 120,
+  "interactionSeconds": 2
+}

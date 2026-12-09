@@ -690,6 +690,8 @@ public final class RunSnapshot {
         public boolean signalKeyDeliveryPending;
         public Set<String> withdrawnEntityUuids = new LinkedHashSet<>();
         public FinalRecoveryState recovery;
+        public FinalResultState result;
+        public SeasonBridgeState seasonBridgeSnapshot;
         public String failureReason;
         public int lockedPartySize;
         public Set<String> activationVotes = new LinkedHashSet<>();
@@ -714,6 +716,16 @@ public final class RunSnapshot {
         public int purificationCheckpointSeconds;
         public Set<String> confirmationUuids = new LinkedHashSet<>();
         public long confirmationOpenedAtEpochMs;
+        public int confirmationRound;
+        public boolean confirmationWindowOpen;
+        public Map<String, FinalConfirmationSlot> confirmationSlots = new LinkedHashMap<>();
+    }
+
+    public static final class FinalConfirmationSlot {
+        public String status = "PENDING";
+        public int confirmationTicksRemaining;
+        public int disconnectTicksRemaining;
+        public String confirmedByUuid;
     }
 
     public static final class FinalRecoveryState {
@@ -726,6 +738,24 @@ public final class RunSnapshot {
         public int reservedDay;
         public int reservedValue;
         public String priorEventId;
+    }
+
+    public static final class FinalResultState {
+        public String completionId;
+        public int completedDay;
+        public Map<String, String> memberLifeStates = new LinkedHashMap<>();
+        public Set<String> defeatedBossIds = new LinkedHashSet<>();
+        public Set<String> reconstructionPartIds = new LinkedHashSet<>();
+        public Set<String> partyAugmentIds = new LinkedHashSet<>();
+        public List<String> responseHeaders = new ArrayList<>();
+    }
+
+    public static final class SeasonBridgeState {
+        public String snapshotId;
+        public int completedDay;
+        public Map<String, String> memberLifeStates = new LinkedHashMap<>();
+        public Set<String> selectedStoryLogs = new LinkedHashSet<>();
+        public List<String> responseHeaders = new ArrayList<>();
     }
 
     public static final class TestState {

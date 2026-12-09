@@ -1,6 +1,8 @@
 package com.lsc.corp.wsplugin.story;
 
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
+import com.lsc.corp.wsplugin.finale.FinalCompletionPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.ArrayList;
@@ -20,6 +22,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.BookMeta;
 
 public final class StoryService implements Listener {
     private static final int[] ENTRY_SLOTS = {
@@ -48,15 +51,21 @@ public final class StoryService implements Listener {
 
     public void tick() {
         RunSnapshot run = runs.current().orElse(null);
-        if (run == null || !"RUNNING".equals(run.state)) return;
-        reconcileFacts(run);
-        presentNext();
+        if (run == null) return;
+        if (FinalCompletionPolicy.committed(run)) {
+            commitFinalPresentation(run);
+            presentNext(true);
+        } else if ("RUNNING".equals(run.state)) {
+            reconcileFacts(run);
+            presentNext(false);
+        }
     }
 
     public void trigger(String event, String reference) {
         String normalizedReference = reference == null ? "" : reference;
         for (ProductionContentCatalog.StorySceneEntry scene : ordered) {
             if (!StoryTriggerPolicy.matches(scene, event, normalizedReference)) continue;
+            if (FinalCompletionPolicy.STORY_SCENES.contains(scene.id())) continue;
             runs.commitOnce("story-queue:" + scene.id(), "STORY_SCENE_QUEUED",
                     "{\"sceneId\":\"" + scene.id() + "\",\"trigger\":\"" + scene.triggerKey() + "\"}",
                     run -> run.story.queuedSceneIds.add(scene.id()));
@@ -80,6 +89,8 @@ public final class StoryService implements Listener {
     private void open(Player player, int requestedPage) {
         RunSnapshot run = runs.current().orElseThrow();
         List<ProductionContentCatalog.StorySceneEntry> visible = ordered.stream()
+                .filter(scene -> !FinalCompletionPolicy.STORY_SCENES.contains(scene.id())
+                        || FinalCompletionPolicy.committed(run))
                 .filter(scene -> run.story.playedSceneIds.contains(scene.id())
                         || run.story.queuedSceneIds.contains(scene.id())).toList();
         int pageCount = Math.max(1, (visible.size() + ENTRY_SLOTS.length - 1) / ENTRY_SLOTS.length);
@@ -98,6 +109,10 @@ public final class StoryService implements Listener {
                 ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)));
         inventory.setItem(46, named(Material.MAP, ChatColor.AQUA + "선택 기록 " + run.story.unlockedLogIds.size()
                 + "/" + production.storyLogsById().size(), new ArrayList<>(run.story.unlockedLogIds)));
+        if (FinalCompletionPolicy.committed(run)) {
+            inventory.setItem(48, named(Material.WRITTEN_BOOK, ChatColor.GOLD + FinalProgressionRules.S1.completionTitle(),
+                    List.of(ChatColor.GRAY + "완료 결과를 엽니다.")));
+        }
         if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
         if (page + 1 < pageCount) inventory.setItem(53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()));
@@ -108,6 +123,7 @@ public final class StoryService implements Listener {
         trigger("RUN_STATE_CHANGED", "ACTIVE");
         trigger("REGISTERED_MEMBERS_SPAWNED", "");
         for (RunSnapshot.DiscoveryNodeState state : run.discoveryNodes.values()) {
+            if ("C30".equals(state.discoveryId)) continue;
             if ("CLUE".equals(state.state)) trigger("DISCOVERY", state.discoveryId + ":CLUE_FOUND");
             if ("DISCOVERED".equals(state.state) || "MASTERED".equals(state.state)) {
                 trigger("DISCOVERY", state.discoveryId + ":DISCOVERED");
@@ -138,33 +154,54 @@ public final class StoryService implements Listener {
         if (run.finalObjective != null) {
             trigger("FINAL_STATE", run.finalObjective.state);
             if (run.finalObjective.stage == 1) trigger("FINAL_STATE", "ACTIVE_STAGE_1");
-            if (run.finalObjective.completionCommitted) {
-                trigger("FINAL_COMPLETION_STEP", "F50-TX-05");
-                trigger("RUN_STATE", "COMPLETED");
-            }
         }
     }
 
-    private void presentNext() {
+    private void commitFinalPresentation(RunSnapshot run) {
+        String id = run.finalObjective.result.completionId;
+        if (run.finalObjective.seasonBridgeSnapshot != null
+                && run.finalObjective.completedTransactionSteps.contains(FinalCompletionPolicy.PRESENTATION)) return;
+        runs.commitOnceAtomically(id + ":completed-presentation", "FINAL_COMPLETION_PRESENTATION",
+                "{\"step\":\"F50-TX-06\"}", snapshot -> {
+                    RunSnapshot.FinalResultState result = snapshot.finalObjective.result;
+                    RunSnapshot.SeasonBridgeState bridge = new RunSnapshot.SeasonBridgeState();
+                    bridge.snapshotId = result.completionId;
+                    bridge.completedDay = result.completedDay;
+                    bridge.memberLifeStates.putAll(result.memberLifeStates);
+                    bridge.selectedStoryLogs.addAll(snapshot.story.unlockedLogIds);
+                    bridge.responseHeaders.addAll(result.responseHeaders);
+                    snapshot.finalObjective.seasonBridgeSnapshot = bridge;
+                    ordered.stream().map(ProductionContentCatalog.StorySceneEntry::id)
+                            .filter(FinalCompletionPolicy.STORY_SCENES::contains)
+                            .filter(scene -> !snapshot.story.playedSceneIds.contains(scene))
+                            .forEach(snapshot.story.queuedSceneIds::add);
+                    snapshot.finalObjective.completedTransactionSteps.add(FinalCompletionPolicy.PRESENTATION);
+                });
+    }
+
+    private void presentNext(boolean completed) {
         RunSnapshot run = runs.current().orElseThrow();
+        var players = runs.onlineMembers();
+        if (players.isEmpty()) return;
         ProductionContentCatalog.StorySceneEntry scene = ordered.stream()
+                .filter(value -> FinalCompletionPolicy.STORY_SCENES.contains(value.id()) == completed)
                 .filter(value -> run.story.queuedSceneIds.contains(value.id()))
                 .filter(value -> !run.story.playedSceneIds.contains(value.id())).findFirst().orElse(null);
         if (scene == null) return;
-        runs.commitOnce("story-present:" + scene.id(), "STORY_SCENE_PRESENTED",
+        if (!runs.commitOnceAtomically("story-present:" + scene.id(), "STORY_SCENE_PRESENTED",
                 "{\"sceneId\":\"" + scene.id() + "\"}", snapshot -> {
                     snapshot.story.activeSceneId = scene.id();
                     snapshot.story.queuedSceneIds.remove(scene.id());
                     snapshot.story.playedSceneIds.add(scene.id());
                     snapshot.story.sequence++;
-                });
+                })) return;
         String body = scene.payloadText().isBlank() ? "기록 신호가 수신되었습니다." : scene.payloadText();
-        for (Player player : runs.onlineMembers()) {
+        for (Player player : players) {
             player.sendTitle(ChatColor.GOLD + "WildSurvival", ChatColor.WHITE + body, 5, 50, 10);
             player.sendMessage(ChatColor.DARK_AQUA + "[Story] " + ChatColor.WHITE + body
                     + (scene.payloadText().isBlank() ? ChatColor.DARK_GRAY + " (" + scene.payloadKey() + ")" : ""));
         }
-        runs.mutate(snapshot -> snapshot.story.activeSceneId = null);
+        runs.mutateAtomically(snapshot -> snapshot.story.activeSceneId = null);
     }
 
     private ItemStack render(ProductionContentCatalog.StorySceneEntry scene, boolean played) {
@@ -183,6 +220,10 @@ public final class StoryService implements Listener {
         if (!(event.getWhoClicked() instanceof Player player) || !holder.owner.equals(player.getUniqueId())) return;
         if (event.getRawSlot() == 45) open(player, holder.page - 1);
         else if (event.getRawSlot() == 53) open(player, holder.page + 1);
+        else if (event.getRawSlot() == 48 && runs.isMember(player)) {
+            RunSnapshot run = runs.current().orElseThrow();
+            if (FinalCompletionPolicy.committed(run)) player.openBook(resultBook(run.finalObjective.result));
+        }
         else if (event.getRawSlot() == 49) player.closeInventory();
     }
 
@@ -195,6 +236,22 @@ public final class StoryService implements Listener {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta(); meta.setDisplayName(name); meta.setLore(lore); item.setItemMeta(meta);
         return item;
+    }
+
+    private static ItemStack resultBook(RunSnapshot.FinalResultState result) {
+        ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
+        BookMeta meta = (BookMeta) book.getItemMeta();
+        meta.setAuthor("ARK-0");
+        meta.setTitle(FinalProgressionRules.S1.completionTitle());
+        meta.addPage("첫 재건 신호 송신 완료\nDay " + result.completedDay
+                        + "\n등록 인원 " + result.memberLifeStates.size()
+                        + "\n생존 상태 " + result.memberLifeStates.values(),
+                "중간 보스\n" + String.join("\n", result.defeatedBossIds)
+                        + "\n재건 부품 " + String.join(", ", result.reconstructionPartIds),
+                "파티 증강\n" + String.join("\n", result.partyAugmentIds),
+                "수신 헤더\n" + String.join("\n", result.responseHeaders));
+        book.setItemMeta(meta);
+        return book;
     }
 
     private static final class StoryHolder implements InventoryHolder {

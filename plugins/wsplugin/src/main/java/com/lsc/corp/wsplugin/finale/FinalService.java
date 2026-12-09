@@ -10,8 +10,6 @@ import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
-import com.lsc.corp.wsplugin.world.DiscoveryService;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -64,22 +62,21 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private final ProductionContentCatalog production;
     private final ItemCodexService codex;
     private final CombatService combat;
-    private final DiscoveryService discoveries;
     private final StoryService story;
     private final FinalKeyService keys;
     private final FinalRecoveryService recovery;
     private final Set<String> activeChannels = new HashSet<>();
+    private final Map<UUID, ConfirmationChannel> confirmationChannels = new java.util.HashMap<>();
     private BossBar bossBar;
 
     public FinalService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
-                        ItemCodexService codex, CombatService combat, DiscoveryService discoveries,
+                        ItemCodexService codex, CombatService combat,
                         StoryService story) {
         this.plugin = plugin;
         this.runs = runs;
         this.production = production;
         this.codex = codex;
         this.combat = combat;
-        this.discoveries = discoveries;
         this.story = story;
         this.keys = new FinalKeyService(runs, codex);
         this.recovery = new FinalRecoveryService(runs, codex, production);
@@ -99,6 +96,12 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || run.finalObjective == null) return;
         withdrawEntities(run.finalObjective.withdrawnEntityUuids);
+        if (FinalCompletionPolicy.oldCompletionNeedsRepair(run)) {
+            runs.completeFinal("인류 재건을 위한 첫 신호 송신");
+            story.tick();
+            return;
+        }
+        if (FinalCompletionPolicy.committed(run)) story.tick();
         if (!"RUNNING".equals(run.state)) return;
         if ("ACTIVE_STAGE_2".equals(run.finalObjective.state) && !run.finalObjective.coreSubdued) {
             LivingEntity existing = finalBossEntity(run.finalObjective);
@@ -110,6 +113,11 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     public void tick() {
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || run.finalObjective == null) return;
+        if (FinalCompletionPolicy.oldCompletionNeedsRepair(run)) {
+            runs.completeFinal("인류 재건을 위한 첫 신호 송신");
+            story.tick();
+            return;
+        }
         if (!"RUNNING".equals(run.state)) return;
         if (run.finalObjective.signalKeyId == null && run.day >= FinalProgressionRules.S1.keyDay()) {
             keys.recoverLegacyKey(run);
@@ -485,6 +493,10 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         pruneFinalEntities(run.finalObjective);
         run = runs.current().orElseThrow();
         RunSnapshot.FinalState state = run.finalObjective;
+        if (state.confirmationWindowOpen) {
+            tickConfirmation(run);
+            return;
+        }
         int stakes = (int) state.componentProgress.entrySet().stream()
                 .filter(value -> value.getKey().startsWith("F50-STAKE:") && value.getValue() >= 100).count();
         int jammers = countLiveFinalAdds(state, Set.of(EntityType.WITCH, EntityType.MAGMA_CUBE));
@@ -505,25 +517,41 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
                 else if (checkpoint == 120) spawnStageThreeWave(2);
             }
         }
-        if (next < 180.0 * 20.0) return;
-        if (state.confirmationOpenedAtEpochMs == 0L) {
-            runs.mutate(snapshot -> snapshot.finalObjective.confirmationOpenedAtEpochMs = runs.clockNowMillis());
-            story.trigger("FINAL_CONFIRMATION_OPENED", "");
-            runs.broadcast(ChatColor.GOLD + "[Final 확인] 생존자는 FAC-R06을 2초간 확인하세요.");
-        }
-        Set<String> required = activePlayers().stream().map(value -> value.getUniqueId().toString())
+        if (next < FinalConfirmationPolicy.PURIFICATION_TARGET_TICKS) return;
+        runs.mutateAtomically(snapshot -> FinalConfirmationPolicy.open(snapshot, runs.clockNowMillis()));
+        confirmationChannels.clear();
+        story.trigger("FINAL_CONFIRMATION_OPENED", "");
+        runs.broadcast(ChatColor.GOLD + "[Final 확인] 생존자는 FAC-R06을 2초간 확인하세요.");
+    }
+
+    private void tickConfirmation(RunSnapshot run) {
+        Set<String> online = runs.onlineMembers().stream().map(player -> player.getUniqueId().toString())
                 .collect(java.util.stream.Collectors.toSet());
-        if (!required.isEmpty() && state.confirmationUuids.containsAll(required)) {
-            runs.mutate(snapshot -> snapshot.finalObjective.state = "RESOLVING");
+        if (online.stream().map(run.players::get).filter(java.util.Objects::nonNull)
+                .noneMatch(member -> "ACTIVE".equals(member.lifeState))) return;
+
+        var channels = new ArrayList<>(confirmationChannels.values());
+        for (ConfirmationChannel channel : channels) tickConfirmationChannel(channel);
+        run = runs.current().orElseThrow();
+
+        FinalConfirmationPolicy.Advance advance = FinalConfirmationPolicy.advance(run, online);
+        if (advance.needsSave()) runs.mutateAtomically(advance::apply);
+        else runs.mutateTransient(advance::apply);
+        if (advance.ready() || advance.expiredOnline()) confirmationChannels.clear();
+        if (advance.expiredOnline()) {
+            runs.broadcast(ChatColor.GOLD + "[Final 확인] 정화 120초 지점에서 확인을 다시 준비합니다.");
         }
     }
 
     private void resolveCompletion() {
         RunSnapshot run = runs.current().orElseThrow();
+        if (!FinalCompletionPolicy.candidate(run)) {
+            runs.mutateAtomically(snapshot -> snapshot.finalObjective.state = "ACTIVE_STAGE_3");
+            return;
+        }
         String completionId = "final-completion:" + run.runId;
         commitCompletionStep(completionId, "F50-TX-01", snapshot -> {
-            if (!snapshot.finalObjective.coreSubdued || snapshot.finalObjective.purificationTicks < 3600.0
-                    || snapshot.finalObjective.confirmationUuids.isEmpty()) {
+            if (!FinalCompletionPolicy.candidate(snapshot)) {
                 throw new IllegalStateException("Final completion preconditions changed");
             }
         });
@@ -535,24 +563,13 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         });
         commitCompletionStep(completionId, "F50-TX-03", snapshot -> snapshot.finalObjective.state = "RESOLVING");
         commitCompletionStep(completionId, "F50-TX-04", snapshot -> snapshot.committedKeys.add("world:FIRST_SIGNAL_SENT"));
-        commitCompletionStep(completionId, "F50-TX-05", snapshot -> {
-            snapshot.finalObjective.completionCommitted = true;
-            snapshot.finalObjective.resolvedAtEpochMs = runs.clockNowMillis();
-        });
-        commitCompletionStep(completionId, "F50-TX-06", snapshot -> snapshot.finalObjective.state = "COMPLETED");
-        discoveries.recordFinalCompletion();
-        story.trigger("FINAL_COMPLETION_STEP", "F50-TX-05");
-        story.trigger("RUN_STATE", "COMPLETED");
+        runs.completeFinal("인류 재건을 위한 첫 신호 송신");
         cleanup();
-        try {
-            runs.complete("인류 재건을 위한 첫 신호 송신");
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot commit Season 1 completion", exception);
-        }
+        story.tick();
     }
 
     private void commitCompletionStep(String completionId, String step, java.util.function.Consumer<RunSnapshot> mutation) {
-        runs.commitOnce(completionId + ":" + step, "FINAL_COMPLETION_STEP_COMMITTED", "{\"step\":\"" + step + "\"}", run -> {
+        runs.commitOnceAtomically(completionId + ":" + step, "FINAL_COMPLETION_STEP_COMMITTED", "{\"step\":\"" + step + "\"}", run -> {
             mutation.accept(run);
             run.finalObjective.completedTransactionSteps.add(step);
         });
@@ -573,8 +590,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         } else if ("ACTIVE_STAGE_1".equals(run.finalObjective.state) && "FAC-R06".equals(instance.facilityType)) {
             startChannel(event.getPlayer(), "FAC-R06-OUTPUT", 100L, 10);
         } else if ("ACTIVE_STAGE_3".equals(run.finalObjective.state) && "FAC-R06".equals(instance.facilityType)
-                && run.finalObjective.purificationTicks >= 3600.0) {
-            startConfirmation(event.getPlayer(), 40L);
+                && run.finalObjective.confirmationWindowOpen) {
+            startConfirmation(event.getPlayer(), run);
         }
     }
 
@@ -605,20 +622,43 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         }, ticks);
     }
 
-    private void startConfirmation(Player player, long ticks) {
-        String key = player.getUniqueId() + ":FINAL_CONFIRM";
-        if (!activeChannels.add(key)) return;
-        long damageAt = runs.playerState(player.getUniqueId()).orElseThrow().lastDamageAtEpochMs;
-        Location origin = player.getLocation().clone();
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            activeChannels.remove(key);
-            RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElse(null);
-            if (state == null || !"ACTIVE".equals(state.lifeState) || state.lastDamageAtEpochMs != damageAt
-                    || !player.isOnline() || player.getLocation().distanceSquared(origin) > 2.25) return;
-            runs.mutate(run -> run.finalObjective.confirmationUuids.add(player.getUniqueId().toString()));
-            player.sendMessage(ChatColor.GREEN + "최종 생존 확인 완료");
-        }, ticks);
+    private void startConfirmation(Player player, RunSnapshot run) {
+        String id = player.getUniqueId().toString();
+        if (!FinalConfirmationPolicy.canConfirm(run, id) || confirmationChannels.containsKey(player.getUniqueId())) return;
+        var state = run.finalObjective;
+        var member = run.players.get(id);
+        confirmationChannels.put(player.getUniqueId(), new ConfirmationChannel(player, run.runId,
+                state.activationAttempt, state.confirmationRound, member.lastDamageAtEpochMs, player.getLocation(),
+                Bukkit.getCurrentTick() + FinalConfirmationRules.S1.interactionTicks()));
+        player.sendMessage(ChatColor.AQUA + "최종 생존 확인 중 · 움직이거나 피격되면 취소됩니다.");
     }
+
+    private void tickConfirmationChannel(ConfirmationChannel channel) {
+        Player player = channel.player();
+        UUID uuid = player.getUniqueId();
+        String id = uuid.toString();
+        RunSnapshot run = runs.current().orElseThrow();
+        if (!channel.runId().equals(run.runId) || channel.attempt() != run.finalObjective.activationAttempt
+                || channel.round() != run.finalObjective.confirmationRound || !FinalConfirmationPolicy.canConfirm(run, id)
+                || !player.isOnline() || run.players.get(id).lastDamageAtEpochMs != channel.damageAt()
+                || !player.getWorld().equals(channel.origin().getWorld())
+                || player.getLocation().distanceSquared(channel.origin()) > 2.25) {
+            confirmationChannels.remove(uuid);
+            return;
+        }
+        if (Bukkit.getCurrentTick() - channel.completesAtTick() < 0) return;
+        runs.mutateAtomically(snapshot -> FinalConfirmationPolicy.recordSelf(snapshot, id));
+        confirmationChannels.remove(uuid);
+        player.sendMessage(ChatColor.GREEN + "최종 생존 확인 완료");
+    }
+
+    @EventHandler
+    public void onConfirmationQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        confirmationChannels.remove(event.getPlayer().getUniqueId());
+    }
+
+    private record ConfirmationChannel(Player player, String runId, int attempt, int round,
+                                       long damageAt, Location origin, int completesAtTick) { }
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {

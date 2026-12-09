@@ -113,7 +113,8 @@ public final class RunService {
                         loop.restoreWorldObjects();
                     }
                 });
-            } else if (current != null && "FAILED".equals(current.state) && loop != null) {
+            } else if (current != null && ("FAILED".equals(current.state) || "COMPLETED".equals(current.state))
+                    && loop != null) {
                 loop.cleanupWorldObjects();
             }
         }
@@ -295,23 +296,21 @@ public final class RunService {
         }
     }
 
-    public void complete(String reason) throws IOException {
+    public void completeFinal(String reason) {
         synchronized (serialQueue) {
             requireCurrent();
-            if (!"RUNNING".equals(current.state)) {
+            if (!"RUNNING".equals(current.state)
+                    && !com.lsc.corp.wsplugin.finale.FinalCompletionPolicy.oldCompletionNeedsRepair(current)) return;
+            // This key also repairs saves made between the old TX-06 and the old RUN_ENDED write.
+            String eventType = "ENDED".equals(current.state) ? "FINAL_COMPLETION_RECONCILED" : "RUN_ENDED";
+            if (!commitOnceAtomically("final-run-commit:" + current.runId, eventType,
+                    "{\"result\":\"SEASON_1_COMPLETE\"}", candidate ->
+                            com.lsc.corp.wsplugin.finale.FinalCompletionPolicy.commit(candidate, reason, clockNowMillis()))) {
                 return;
             }
-            if (current.day < 50 || current.finalObjective == null
-                    || !current.finalObjective.completionCommitted) {
-                throw new IllegalStateException("Season 1 cannot complete before the Day 50 Final transaction");
-            }
-            current.state = "ENDED";
-            current.endReason = reason;
             if (loop != null) {
                 loop.cleanupWorldObjects();
             }
-            commitEventLocked("complete:" + current.runId, "RUN_ENDED", "{\"result\":\"SEASON_1_COMPLETE\"}");
-            saveLocked();
             telemetry.sessionReport(current);
             broadcast(ChatColor.GREEN + "[WildSurvival] Season 1 완주: " + reason);
         }

@@ -107,7 +107,7 @@ public final class Main extends JavaPlugin {
                     combat, growth, loot, telemetry);
             BossCallService bossCalls = new BossCallService(runService, content.productionCatalog(), codex,
                     combat, boss, telemetry, discoveries);
-            finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, discoveries, story);
+            finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
                     growth, tutorial, discoveries, story, finale, research);
             combat.setMenuOpener(menu::open);

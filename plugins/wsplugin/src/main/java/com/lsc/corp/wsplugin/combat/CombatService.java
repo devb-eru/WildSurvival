@@ -2481,6 +2481,8 @@ public final class CombatService implements Listener {
         long now = Instant.now().toEpochMilli();
         runs.mutate(run -> {
             RunSnapshot.PlayerState state = run.players.get(target.getUniqueId().toString());
+            com.lsc.corp.wsplugin.finale.FinalConfirmationPolicy.recordRescue(run, target.getUniqueId().toString(),
+                    contributors.stream().map(player -> player.getUniqueId().toString()).toList());
             state.lifeState = "ACTIVE";
             state.downedInventory = null;
             state.downedAtEpochMs = 0L;
