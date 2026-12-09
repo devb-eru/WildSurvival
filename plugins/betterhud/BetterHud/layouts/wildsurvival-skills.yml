@@ -10,21 +10,21 @@ wildsurvival_weapon:
     rail:
       name: ws_weapon_rail
       x: -38
-      y: -66
+      y: -96
     w1_frame:
       name: ws_slot_frame
       x: -32
-      y: -72
+      y: -102
       layer: 1
     w1_icon:
       name: ws_w1_slot_icon
       x: -30
-      y: -70
+      y: -100
       layer: 2
     w1_shade:
       name: ws_cooldown_shade
       x: -30
-      y: -70
+      y: -100
       layer: 3
       conditions:
         cooling:
@@ -34,22 +34,22 @@ wildsurvival_weapon:
     w1_label:
       name: ws_slot_label
       x: -30
-      y: -53
+      y: -83
       layer: 1
     w2_frame:
       name: ws_slot_frame
       x: -10
-      y: -72
+      y: -102
       layer: 1
     w2_icon:
       name: ws_w2_slot_icon
       x: -8
-      y: -70
+      y: -100
       layer: 2
     w2_shade:
       name: ws_cooldown_shade
       x: -8
-      y: -70
+      y: -100
       layer: 3
       conditions:
         cooling:
@@ -59,22 +59,22 @@ wildsurvival_weapon:
     w2_label:
       name: ws_slot_label
       x: -8
-      y: -53
+      y: -83
       layer: 1
     w3_frame:
       name: ws_slot_frame
       x: 12
-      y: -72
+      y: -102
       layer: 1
     w3_icon:
       name: ws_w3_slot_icon
       x: 14
-      y: -70
+      y: -100
       layer: 2
     w3_shade:
       name: ws_cooldown_shade
       x: 14
-      y: -70
+      y: -100
       layer: 3
       conditions:
         cooling:
@@ -84,7 +84,7 @@ wildsurvival_weapon:
     w3_label:
       name: ws_slot_label
       x: 14
-      y: -53
+      y: -83
       layer: 1
   texts:
     w1_label:
@@ -92,15 +92,16 @@ wildsurvival_weapon:
       pattern: "W1"
       align: center
       x: -22
-      y: -57
-      scale: 0.75
+      y: -82
+      scale: 0.625
       layer: 2
     w1_timer:
       name: ws_hud_font
       pattern: "[ws_w1_cooldown]"
       align: right
       x: -14
-      y: -62
+      y: -92
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -113,15 +114,16 @@ wildsurvival_weapon:
       pattern: "W2"
       align: center
       x: 0
-      y: -57
-      scale: 0.75
+      y: -82
+      scale: 0.625
       layer: 2
     w2_timer:
       name: ws_hud_font
       pattern: "[ws_w2_cooldown]"
       align: right
       x: 8
-      y: -62
+      y: -92
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -134,15 +136,16 @@ wildsurvival_weapon:
       pattern: "W3"
       align: center
       x: 22
-      y: -57
-      scale: 0.75
+      y: -82
+      scale: 0.625
       layer: 2
     w3_timer:
       name: ws_hud_font
       pattern: "[ws_w3_cooldown]"
       align: right
       x: 30
-      y: -62
+      y: -92
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -264,8 +267,8 @@ wildsurvival_common:
       pattern: "C1"
       align: center
       x: -87
-      y: -104
-      scale: 0.75
+      y: -99
+      scale: 0.625
       layer: 2
     c1_timer:
       name: ws_hud_font
@@ -273,6 +276,7 @@ wildsurvival_common:
       align: right
       x: -79
       y: -109
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -285,8 +289,8 @@ wildsurvival_common:
       pattern: "C2"
       align: center
       x: -111
-      y: -80
-      scale: 0.75
+      y: -75
+      scale: 0.625
       layer: 2
     c2_timer:
       name: ws_hud_font
@@ -294,6 +298,7 @@ wildsurvival_common:
       align: right
       x: -103
       y: -85
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -306,8 +311,8 @@ wildsurvival_common:
       pattern: "C3"
       align: center
       x: -63
-      y: -80
-      scale: 0.75
+      y: -75
+      scale: 0.625
       layer: 2
     c3_timer:
       name: ws_hud_font
@@ -315,6 +320,7 @@ wildsurvival_common:
       align: right
       x: -55
       y: -85
+      scale: 0.875
       layer: 4
       outline: true
       conditions:
@@ -327,8 +333,8 @@ wildsurvival_common:
       pattern: "C4"
       align: center
       x: -87
-      y: -56
-      scale: 0.75
+      y: -51
+      scale: 0.625
       layer: 2
     c4_timer:
       name: ws_hud_font
@@ -336,6 +342,7 @@ wildsurvival_common:
       align: right
       x: -79
       y: -61
+      scale: 0.875
       layer: 4
       outline: true
       conditions:

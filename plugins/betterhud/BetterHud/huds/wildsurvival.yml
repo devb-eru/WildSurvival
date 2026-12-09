@@ -25,3 +25,5 @@ wildsurvival_combat:
       gui:
         x: 100
         y: 100
+      pixel:
+        x: -10
