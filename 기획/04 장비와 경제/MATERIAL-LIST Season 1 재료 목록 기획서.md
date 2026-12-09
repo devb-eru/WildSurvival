@@ -111,6 +111,7 @@
 | `WSR-RESONANT_RESIDUE` | 공명 잔류 패턴 | PARTY_RESOURCE | 10 | 1 | `LOOT-BOSS-D10` | 보스 완료 시 1/2/3~4인 6/7/8 | D10 영웅 추가 제작·강화 |
 | `WSR-NEURAL_RESIDUE` | 신경 보스 잔류물 | PARTY_RESOURCE | 20 | 1 | `LOOT-BOSS-D20` | 보스 완료 시 1/2/3~4인 8/10/12 | D20 전설 추가 제작 |
 | `WSR-BOSS_SIGNAL_CORE` | 보스 신호 코어 | PARTY_RESOURCE | 1 | 1 | `WSRCP-G02` | 제작 출력 1 | `WSRCP-G03` Day 10 호출 |
+| `WSR-MEMORY_CRYSTAL` | 기억의 결정 | PARTY_RESOURCE | 10 | 1 | `LOOT-BOSS-D10`, `LOOT-BOSS-D20`, `LOOT-BOSS-D30`, `LOOT-BOSS-D40` | 회차당 각 보스의 최초 처치 공용 정산에서 1개, 합계 최대 4개 | `PROG-002` §12 유료 재분배 비용 1개 |
 | `WSP-BOSS-D10-CORE` | 공명 추적체 핵 증명 | BOUND_PROOF | 10 | 1 | `LOOT-BOSS-D10` | 최초 완료 TX에서 1회 설정 | D20 호출 존재 검사, 소각 금지 |
 | `WSP-REBUILD-PART-A` | 재건 안정화 부품 A | BOUND_PROOF | 10 | 1 | `LOOT-BOSS-D10` | 최초 완료 TX에서 1회 설정 | D20+, FAC-R01 증명 |
 | `WSP-REBUILD-PART-B` | 재건 생체 부품 B | BOUND_PROOF | 20 | 1 | `LOOT-BOSS-D20` | 최초 완료 TX에서 1회 설정 | D30+, FAC-R02 증명 |
@@ -120,6 +121,7 @@
 - 증명은 시설에 귀속할 수 있으나 파괴·철거 시 회차 원장으로 복귀한다.
 - 보스 재료의 난이도별 수량은 보스 보상 원장이 권위이며 재지급은 같은 reward transaction ID를 사용한다.
 - 위 표의 `최초 Day`, `등록 단위`, `획득 권위 ID`는 생성기가 자유 서술에서 추론하지 않는 실행 열이다. `BOUND_PROOF`의 등록 단위 1은 수량 소비가 아니라 Boolean 최초 설정을 뜻한다.
+- 기억의 결정의 등급은 `UNIQUE`, 표시는 `AMETHYST_SHARD`다. 보스별 보상 행에 수량 1로 저장한다. 회차의 파티 보상 대기함에만 수량이 존재하며, 도감과 스탯 GUI의 아이콘은 표시용이다. 유료 재분배가 유일한 소비처다. [REWARD-001 §11.6](<REWARD 통합 보상 시스템 상세 기획서.md>)
 
 ## 7. 등급과 도구 요구
 
@@ -132,7 +134,7 @@
 | T4 | 21~30 | RESONANT | 변이·정화·LEGENDARY |
 | T5 | 31~40 | HARDENED | 브레이크·ABYSSAL |
 | T6 | 41~50 | RECONSTRUCTION | Final 하위 계통 |
-| UNIQUE | 보스·Final | 해당 없음 | 회차 증명·키 |
+| UNIQUE | 보스·Final | 해당 없음 | 회차 증명·키·기억의 결정 |
 
 도구 등급 부족은 블록을 보존하고 WS 드롭과 바닐라 드롭을 모두 지급하지 않는다.
 
@@ -140,7 +142,7 @@
 
 - 재료 도감 범위는 `codexIndex 0001~0099`로 고정한다.
 - 미발견 재료는 검은색 염료, 이름 `???`, 고정 위치를 사용한다.
-- 최초 개인 획득 또는 파티 증명 공유 시 해금한다. 파티 자원 입금만으로 아직 본 적 없는 개인 도감을 자동 해금하지 않는다.
+- 최초 개인 획득 또는 파티 증명 공유 시 해금한다. 기억의 결정은 첫 공용 보상 확정과 함께 등록 멤버에게 발견을 기록하고, 도감에 보스 획득처와 재분배 비용을 표시한다. 개인 자원의 공용 입금은 별도의 발견을 만들지 않는다.
 - `WSP-*`는 별도 진행 탭에서 파티 전체에 동시 공개한다.
 - 리소스 팩이 없으면 표의 대표 Material과 PDC ID로 구분한다.
 
@@ -209,6 +211,7 @@
 | 0057 | `WSP-REBUILD-PART-C` |
 | 0058 | `WSP-REBUILD-PART-D` |
 | 0059 | `WSR-BOSS_SIGNAL_CORE` |
+| 0060 | `WSR-MEMORY_CRYSTAL` |
 
 ## 9. 합계와 검증
 
@@ -217,8 +220,9 @@
 | 기존 원장 자원 | 36 |
 | 새 가공 부품 | 15 |
 | 새 보스·호출 소비 재료 | 3 |
+| 보스 공용 재분배 재료 | 1 |
 | 비소각 진행 증명 | 5 |
-| 전체 | 59 |
+| 전체 | 60 |
 
 필수 검증:
 
