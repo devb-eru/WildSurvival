@@ -1,4 +1,5 @@
 /.agents
+/_workspace/
 /chat-share.html
 /plugins/wsplugin/.gradle/
 /plugins/wsplugin/.idea/
