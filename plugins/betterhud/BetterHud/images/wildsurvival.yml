@@ -1,0 +1,45 @@
+ws_status_frame:
+  type: single
+  file: wildsurvival/status-frame.png
+
+ws_health_fill:
+  type: listener
+  file: wildsurvival/health-fill.png
+  split: 40
+  split-type: left
+  setting:
+    listener:
+      class: placeholder
+      value: ws_hp_pct
+      max: 1
+
+ws_ap_fill:
+  type: listener
+  file: wildsurvival/ap-fill.png
+  split: 40
+  split-type: left
+  setting:
+    listener:
+      class: placeholder
+      value: ws_ap_pct
+      max: 1
+
+ws_weapon_rail:
+  type: single
+  file: wildsurvival/weapon-rail.png
+
+ws_common_rail:
+  type: single
+  file: wildsurvival/common-rail.png
+
+ws_slot_frame:
+  type: single
+  file: wildsurvival/skill-frame.png
+
+ws_slot_label:
+  type: single
+  file: wildsurvival/slot-label.png
+
+ws_cooldown_shade:
+  type: single
+  file: wildsurvival/skill-dim.png

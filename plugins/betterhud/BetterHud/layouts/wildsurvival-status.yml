@@ -1,0 +1,38 @@
+wildsurvival_status:
+  offset: left
+  images:
+    frame:
+      name: ws_status_frame
+    health:
+      name: ws_health_fill
+      x: 18
+      y: 6
+      layer: 1
+    ap:
+      name: ws_ap_fill
+      x: 18
+      y: 14
+      layer: 1
+  texts:
+    health:
+      name: ws_hud_font
+      pattern: "[ws_hp_text]"
+      x: 21
+      y: 1
+      layer: 2
+      outline: true
+    ap:
+      name: ws_hud_font
+      pattern: "AP [ws_ap_text]"
+      x: 21
+      y: 9
+      layer: 2
+      outline: true
+    level:
+      name: ws_hud_font
+      pattern: "Lv.[ws_level]"
+      align: center
+      x: 114
+      y: 5
+      layer: 2
+      outline: true

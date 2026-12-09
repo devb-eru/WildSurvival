@@ -1,0 +1,5 @@
+ws_hud_font:
+  type: ttf
+  scale: 8
+  merge-default-bitmap: true
+  include: []

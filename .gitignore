@@ -1,5 +1,6 @@
 /.agents
 /_workspace/
+/Server/
 /chat-share.html
 /plugins/wsplugin/.gradle/
 /plugins/wsplugin/.idea/

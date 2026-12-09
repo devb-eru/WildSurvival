@@ -1,0 +1,27 @@
+wildsurvival_combat:
+  default: true
+  tick: 2
+  conditions:
+    running:
+      first: ws_combat_active
+      second: "true"
+      operation: "=="
+  layouts:
+    status:
+      name: wildsurvival_status
+      gui:
+        x: 0
+        y: 0
+      pixel:
+        x: 6
+        y: 6
+    weapon:
+      name: wildsurvival_weapon
+      gui:
+        x: 50
+        y: 100
+    common:
+      name: wildsurvival_common
+      gui:
+        x: 100
+        y: 100

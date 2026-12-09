@@ -1,0 +1,14 @@
+tick-speed: 1
+disable-legacy-offset: true
+remove-default-hotbar: false
+merge-boss-bar: true
+pack-type: zip
+enable-self-host: true
+self-host-ip: "127.0.0.1"
+self-host-port: 8163
+load-minecraft-default-textures: false
+default-hud: []
+default-popup: []
+default-compass: []
+metrics: false
+version-check: false
