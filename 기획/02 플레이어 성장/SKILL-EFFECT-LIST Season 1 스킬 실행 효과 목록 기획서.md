@@ -230,10 +230,12 @@ L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하
 
 | skillId | executionProfile | targetSpec | costSpec | parameterPayload | failurePolicy |
 |---|---|---|---|---|---|
-| `ws.context.rescue.v1` | `CONTEXT_CHANNEL` | `DOWNED_PARTY interactionRange=3` | `AP_TOTAL_BY_INJURY=25,35,45` | `baseChannelTicksByInjury=100,140,180; joinerMax=2; progressGraceTicks=10; decayAfterGrace=true` | `SKFP-CONTEXT` |
+| `ws.context.rescue.v1` | `CONTEXT_CHANNEL` | `DOWNED_PARTY interactionRange=2.5` | `AP_TOTAL_BY_INJURY=25,35,45` | `baseChannelTicksByInjury=100,140,180; joinerMax=2; progressGraceTicks=10; decayAfterGrace=true` | `SKFP-CONTEXT` |
 | `ws.context.field_repair.v1` | `CONTEXT_CHANNEL` | `OWNED_EQUIPMENT_GUI max=1` | `ITEM=WSI-CONS-REPAIR_KIT×1 channel=40` | `normalRepairRatio=0.25; brokenRepairCapRatio=0.40; combatAllowed=false` | `SKFP-CONTEXT` |
 | `ws.context.sample.v1` | `CONTEXT_CHANNEL` | `VALID_SAMPLE_TARGET range=3 max=1` | `channel=40..80 PORTABLE=WSI-PORTABLE-SAMPLE_EXTRACTOR` | `registerAmount=1; duplicateQuotaReject=true; reward=false` | `SKFP-CONTEXT` |
 | `ws.context.ammo_share.v1` | `CONTEXT_TX` | `ONLINE_PARTY_GUI max=1` | `AP=0 combatAllowed=false` | `amountMin=1; amountMax=ownedLedger; preserveAmmoType=true; atomicOwnershipTransfer=true` | `SKFP-CONTEXT` |
+
+`ws.context.rescue.v1`은 웅크리기와 대상 우클릭으로 시작하는 기본 구조다. `interactionRange`는 [DEATH-002 §3](<DEATH 사망 시스템 상세 기획서.md>)의 2.5블록 판정값을 옮긴다. 구조 가능 표시, 채널 시작과 진행 중 검사는 모두 해당 판정을 사용한다. 구조 고정대 퀵 사용과 `ws.common.rescue_line.v1`은 각각 등록된 효과와 대상 범위를 적용한다.
 
 ## 8. 파라미터 완료 검증
 
