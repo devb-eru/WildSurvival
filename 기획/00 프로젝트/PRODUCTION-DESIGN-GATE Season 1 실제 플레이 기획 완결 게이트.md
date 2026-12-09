@@ -171,7 +171,7 @@ slot == 0
 3. 모든 craftable item에 최소 하나의 recipe, 모든 non-craftable item에 최소 하나의 loot/reward source가 있다.
 4. 모든 스킬·증강·장비 효과가 해석 가능한 trigger/effect/cap ID를 가진다.
 5. 모든 엔티티가 spawn/despawn/reward owner와 리소스 팩 없는 폴백을 가진다.
-6. Day 1 무보급 시작부터 Day 50 Final까지 1~4인 소프트락 정적 시뮬레이션이 통과한다.
+6. 1·2·3·4인 신규 회차별로 Day 1 무보급 시작, 네 보스, Day 50 해금, Day 51+ 지연 복구와 Final 완료의 선행·재료·상태를 정적으로 검산한다. 실플레이 통과는 각 시작 인원의 `E2E-01`과 다인에서 혼자 남는 `E2E-04` 별도 증거로 확정한다.
 7. slot 0 채굴·전투·내구 E2E가 구현 인계 계약에 추가된다.
 
 재개 조건은 `NEXT-GOAL-S1-002`에서 `PDG-0~5`를 모두 `PASS`로 되돌리고 `PDG-6`의 정책 잠금을 보존한 채, 사용자 승인 기록과 동일 리비전의 구현 인계 계약을 남기는 것이다. Story payload 작성은 이 착수 조건의 예외로 `P8`까지 연기하되 출시 완료 조건에서는 제외하지 않는다. r2의 스텁·축약·생성기 추론은 기획 목록 누락으로 숨기지 않고 `PRODUCTION-COMPLETION-PLAN-001`의 `STUB/STRUCTURED_ONLY/PARTIAL_RUNTIME` 상태로 추적한다.

@@ -28,7 +28,7 @@ Test Lab은 한 명의 개발자 또는 밸런스 담당자가 협동 프로토�
 
 - Test Lab 회차는 `runType: TEST`, `contentRevision: ws-prototype-r1`을 강제한다.
 - 일반 프로토타입 저장은 `plugins/wsplugin/runs`, Test Lab 저장은 `plugins/wsplugin/test-lab/runs`를 사용한다.
-- 일반 회차와 Test Lab 회차가 동시에 활성 상태면 서버 시작을 거부한다.
+- 일반 회차와 Test Lab 회차가 동시에 활성 상태면 서버 시작을 거부한다. Test Lab의 기록은 기능·재현 증거로 표시하고, 일반 회차 완주와 Story 실패율 집계에는 일반 회차의 적격 기록을 사용한다.
 - Test Lab 입장 전 인벤토리·갑옷·오프핸드·선택 핫바·위치·게임 모드·체력·허기·총 EXP·포션·무적·비행·호흡·화상·핵심 속성을 별도 백업한다.
 - 정상 종료 시 Test Lab 회차·테스트 아이템·테스트 개체를 폐기하고 입장 전 백업을 복원한다.
 - 테스트 아이템은 `ws:test_item`, `ws:test_session` PDC를 가지며 일반 보상으로 승격하지 않는다.
@@ -219,6 +219,7 @@ Test Lab은 실제 벽시계 대신 저장 가능한 논리 시계를 사용한�
 - 실제 `Player` 객체를 위조하지 않는다. 보상 수신자·온라인 멤버·인벤토리 소유자는 실제 한 명만 유지한다.
 - 보스 협동 채널은 `virtual-test-N` 기여 슬롯으로 요구 인원을 모의한다.
 - 가상 파티 더미는 ArmorStand 기반 개발 개체다. `DOWNED` 더미는 웅크린 채 우클릭을 유지하면 설정된 채널 뒤 `ACTIVE`로 전환된다.
+- 가상 인원과 기여 슬롯은 개별 수치·기믹·복구 시험에 쓰며 결과는 Test Lab 증거로 보존한다. Day 1부터 Final까지의 L4 통과는 [QA-BALANCE §6](<QA-BALANCE 텔레메트리·튜닝·롤백 기획서.md>)의 실제 클라이언트 신규 회차에서 확인한다.
 
 ## 12. 재현 시나리오
 
