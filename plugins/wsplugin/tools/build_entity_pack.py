@@ -209,7 +209,8 @@ def textures(model, slug, files):
         w = texture.get("uv_width") or model.get("resolution", {}).get("width") or width
         h = texture.get("uv_height") or model.get("resolution", {}).get("height") or height
         require(w > 0 and h > 0, f"Invalid UV size for {slug}")
-        path = f"entity/{slug}/texture_{i:02d}"
+        # Minecraft 26.2 stitches textures/item into the item-model sprite atlas.
+        path = f"item/entity/{slug}/texture_{i:02d}"
         add(files, f"{ASSET_ROOT}/textures/{path}.png", buffer)
         texture_ids[texture["uuid"]] = i
         texture_names[f"t{i}"] = f"{NS}:{path}"
@@ -432,6 +433,7 @@ def validate_archive(files, manifest):
             for name in mesh["textures"].values():
                 if not name.startswith("#"):
                     namespace, path = name.split(":", maxsplit=1)
+                    require(path.startswith("item/"), f"Texture is outside the item atlas: {name}")
                     require(f"assets/{namespace}/textures/{path}.png" in files, f"Missing texture: {name}")
         for clip in model["clips"].values():
             require(len(clip["frames"]) == clip["ticks"] + 1, "Animation does not include both endpoints")
