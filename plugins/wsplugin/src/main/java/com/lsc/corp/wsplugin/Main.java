@@ -79,9 +79,9 @@ public final class Main extends JavaPlugin {
 
             ItemCodexService codex = new ItemCodexService(this, runService, content.content(), content.productionCatalog(), telemetry, gui);
             runService.setPersonalResourceReconciler(codex::reconcilePersonalResources);
-            GrowthService growth = new GrowthService(this, runService, content.content(), content.productionCatalog(), telemetry);
+            GrowthService growth = new GrowthService(this, runService, content.content(), content.productionCatalog(), telemetry, gui);
             EquipmentService equipment = new EquipmentService(this, runService, content.content(),
-                    content.productionCatalog(), telemetry, codex);
+                    content.productionCatalog(), telemetry, codex, gui);
             SkillLoadoutService skills = new SkillLoadoutService(runService, content.content(), content.productionCatalog(), equipment);
             statuses = new StatusService(this, runService, content.productionCatalog(), equipment, telemetry);
             combat = new CombatService(this, runService, content.content(), content.productionCatalog(),
@@ -97,22 +97,22 @@ public final class Main extends JavaPlugin {
             LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry);
             PlayerStatService stats = new PlayerStatService(this, runService, growth, equipment);
             equipment.setStatRefresher(stats::apply);
-            FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry);
+            FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry, gui);
             AmmoService ammo = new AmmoService(this, runService, content.productionCatalog(), codex, telemetry);
             facility.setSkillVfx(combat.skillVfx());
             ammo.setSkillVfx(combat.skillVfx());
-            ResearchService research = new ResearchService(runService, content.productionCatalog());
+            ResearchService research = new ResearchService(runService, content.productionCatalog(), gui);
             research.setPortableAnalyzer(player -> codex.countItem(player, "WSI-PORTABLE-ANALYZER") > 0);
             facility.setOpeners(economy::openCraft, economy::openLedger, codex::open, stats::open,
                     research::open, growth::openAugments);
             facility.setCraftStationOpener((player, station) -> economy.openCraftAt(player, station.type(), station.id()));
-            ReconstructionTrials reconstructionTrials = new ReconstructionTrials(runService, codex);
+            ReconstructionTrials reconstructionTrials = new ReconstructionTrials(runService, codex, gui);
             facility.setReconstructionTrials(reconstructionTrials);
             economy.setVirtualFacilityHandler(facility::canAssembleVirtual, facility::assembleVirtual);
-            DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex);
+            DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex, gui);
             mockRescue = new MockRescueDiscovery(this, runService, discoveries);
             discoveries.setMockRescue(mockRescue);
-            var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries);
+            var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries, gui);
             var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries);
             combat.setEarlyPurificationTrials(purificationDiscoveries);
             var midseasonDiscoveries = new MidseasonDiscoveryService(this, runService, content.productionCatalog(), discoveries);
@@ -124,7 +124,7 @@ public final class Main extends JavaPlugin {
                     content.productionCatalog(), codex, growth, discoveries);
             ResourceNodeService resourceNodes = new ResourceNodeService(this, runService,
                     content.productionCatalog(), codex);
-            StoryService story = new StoryService(runService, content.productionCatalog());
+            StoryService story = new StoryService(runService, content.productionCatalog(), gui);
             damageNumbers = new DamageNumberService(this, runService);
             combat.setItemRewardHandler((player, resourceId, amount) -> codex.grantResource(player, resourceId, amount));
             combat.setProductionLootHandler(loot::rewardEnemy);
@@ -136,7 +136,7 @@ public final class Main extends JavaPlugin {
                     combat, growth, loot, telemetry);
             BossCallService bossCalls = new BossCallService(runService, content.productionCatalog(), codex,
                     combat, boss, telemetry, discoveries);
-            finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story);
+            finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story, gui);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
                     growth, tutorial, discoveries, story, finale, research, ammo, gui);
             combat.setMenuOpener(menu::open);

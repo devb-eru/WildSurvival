@@ -11,6 +11,7 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
@@ -77,6 +78,7 @@ public final class FacilityService implements Listener {
     private final ItemCodexService codex;
     private final EquipmentService equipment;
     private final TelemetryService telemetry;
+    private final GuiPresentation gui;
     private final NamespacedKey instanceKey;
     private final NamespacedKey portableInstanceKey;
     private final SampleExtractionService samples;
@@ -105,13 +107,15 @@ public final class FacilityService implements Listener {
     private long lastWorkTick;
 
     public FacilityService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
-                           ItemCodexService codex, EquipmentService equipment, TelemetryService telemetry) {
+                           ItemCodexService codex, EquipmentService equipment, TelemetryService telemetry,
+                           GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.production = production;
         this.codex = codex;
         this.equipment = equipment;
         this.telemetry = telemetry;
+        this.gui = gui;
         this.instanceKey = new NamespacedKey(plugin, "facility_instance_id");
         this.portableInstanceKey = new NamespacedKey(plugin, "portable_instance_id");
         this.samples = new SampleExtractionService(plugin, runs, production, codex, portableInstanceKey);
@@ -525,7 +529,8 @@ public final class FacilityService implements Listener {
     }
 
     public void open(Player player, String instanceId) {
-        RunSnapshot.FacilityInstanceState instance = FacilityStateAccess.instances(runs.current().orElseThrow()).get(instanceId);
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.FacilityInstanceState instance = FacilityStateAccess.instances(run).get(instanceId);
         if (instance == null) { player.sendMessage(ChatColor.RED + "시설 인스턴스를 찾을 수 없습니다."); return; }
         ProductionContentCatalog.FacilityEntry profile = profile(instance);
         FacilityHolder holder = new FacilityHolder(player.getUniqueId(), instanceId);
@@ -542,13 +547,19 @@ public final class FacilityService implements Listener {
                 ChatColor.GRAY + profile.maintenanceText()));
         String workText = activeWorkText(instance);
         if (workText != null) functionLore.add(ChatColor.YELLOW + workText);
-        inventory.setItem(20, named(Material.LIME_DYE, ChatColor.GREEN + "기능 실행", functionLore));
+        if (instance.hp <= 0 || !"ACTIVE".equals(instance.state) && !profile.reconstruction()) {
+            functionLore.add(ChatColor.RED + "현재 상태: " + instance.state);
+        }
+        gui.setIcon(player, inventory, 20, named(Material.LIME_DYE, ChatColor.GREEN + "기능 실행", functionLore),
+                functionGlyph(instance, profile, workText != null));
+        showFacilityIndicators(player, inventory, instance);
         if ("FAC-S11".equals(instance.facilityType)) {
             inventory.setItem(23, named(Material.ECHO_SHARD, ChatColor.AQUA + "재생 신호 의식",
                     List.of("Day 21+ · 코어 1개", "완전 사망 동료 선택")));
         }
         if ("FAC-S06".equals(instance.facilityType)) {
-            inventory.setItem(27, named(Material.SPYGLASS, ChatColor.AQUA + "상태 관측", List.of()));
+            gui.setIcon(player, inventory, 27, named(Material.SPYGLASS, ChatColor.AQUA + "상태 관측",
+                    List.of()), "discovery_observation_needed");
         }
         if ("FAC-S08".equals(instance.facilityType) && survivalBenchTrials != null) {
             inventory.setItem(26, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "공진 충격 시험",
@@ -563,22 +574,79 @@ public final class FacilityService implements Listener {
         if (instance.level < profile.maxLevel() && profile.costProfile().startsWith("FP-")) {
             int target = instance.level + 1;
             ProductionContentCatalog.FacilityCostEntry cost = levelCost(profile, target);
-            inventory.setItem(22, named(Material.ANVIL, ChatColor.AQUA + "Lv " + target + " 업그레이드",
+            gui.setIcon(player, inventory, 22, named(Material.ANVIL, ChatColor.AQUA + "Lv " + target + " 업그레이드",
                     List.of(ChatColor.GRAY + costText(cost.cost()), dayReadyText(target),
-                            ChatColor.YELLOW + "좌클릭 개인 / 우클릭 공용 결제")));
+                            ChatColor.YELLOW + "좌클릭 개인 / 우클릭 공용 결제")), "world:facility_modify");
         } else inventory.setItem(22, named(Material.GRAY_DYE, ChatColor.GRAY + "업그레이드 없음", List.of()));
-        inventory.setItem(24, named(Material.COMPASS, ChatColor.YELLOW + "네트워크 재검사",
-                List.of(ChatColor.GRAY + "설치·철거 시 자동 계산되며 수동 갱신도 가능합니다.")));
+        List<String> networkLore = new ArrayList<>(
+                List.of(ChatColor.GRAY + "설치·철거 시 자동 계산되며 수동 갱신도 가능합니다."));
+        if ("INDEPENDENT".equals(profile.networkPolicy())) {
+            inventory.setItem(24, named(Material.COMPASS, ChatColor.YELLOW + "네트워크 재검사", networkLore));
+        } else {
+            long peers = instance.networkId == null ? 0 : FacilityStateAccess.instances(run).values().stream()
+                    .filter(peer -> !peer.instanceId.equals(instance.instanceId)
+                            && instance.networkId.equals(peer.networkId)).count();
+            networkLore.add(ChatColor.GRAY + "같은 시설망의 다른 시설 " + peers + "개");
+            gui.setIcon(player, inventory, 24, named(Material.COMPASS, ChatColor.YELLOW + "네트워크 재검사", networkLore),
+                    peers > 0 ? "facility_network" : "facility_disconnected");
+        }
         if (reconstructionTrials != null && reconstructionTrials.hasObservationScreen(instance.facilityType)) {
-            inventory.setItem(29, named(Material.SPYGLASS, ChatColor.AQUA + "재건 관측", List.of()));
+            gui.setIcon(player, inventory, 29, named(Material.SPYGLASS, ChatColor.AQUA + "재건 관측",
+                    List.of()), "world:research_reconstruction");
         }
         if (canCraftAt(instance)) {
-            inventory.setItem(28, named(Material.CRAFTING_TABLE, ChatColor.GREEN + "등록 레시피 가공", List.of()));
+            gui.setIcon(player, inventory, 28, named(Material.CRAFTING_TABLE, ChatColor.GREEN + "등록 레시피 가공",
+                    List.of()), "world:facility_workbench");
         }
         inventory.setItem(31, named(Material.STRUCTURE_VOID, ChatColor.RED + "안전 철거",
                 List.of(ChatColor.YELLOW + "Shift+클릭 필요", ChatColor.GRAY + "키트는 복구 원장에 보존됩니다.")));
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
         player.openInventory(inventory);
+    }
+
+    private static String functionGlyph(RunSnapshot.FacilityInstanceState instance,
+                                        ProductionContentCatalog.FacilityEntry profile, boolean working) {
+        if (instance.hp <= 0) return "facility_damage";
+        if (!"ACTIVE".equals(instance.state) && !profile.reconstruction()) return "world:state_locked";
+        if (working) return "world:state_active";
+        return switch (profile.effectOpcode()) {
+            case "CRAFT_BASIC", "CRAFT_ADVANCED" -> "world:facility_workbench";
+            case "REPAIR_FULL" -> "facility_repair";
+            case "RESEARCH" -> "world:research_facility";
+            case "PURIFY", "PURIFY_RELAY", "ENVIRONMENT_SHIELD" -> "facility_contamination";
+            case "REBUILD_POWER" -> "facility_power";
+            case "REBUILD_LENS", "REBUILD_PURIFY", "REBUILD_FRAME", "REBUILD_STAKES" ->
+                    "world:research_reconstruction";
+            default -> "world:facility_workbench";
+        };
+    }
+
+    private void showFacilityIndicators(Player player, Inventory inventory, RunSnapshot.FacilityInstanceState instance) {
+        if (instance.hp < instance.maxHp) {
+            String health = Math.round(instance.hp) + "/" + Math.round(instance.maxHp);
+            gui.setIcon(player, inventory, 10, named(Material.ANVIL, ChatColor.WHITE + "시설 손상",
+                    List.of(ChatColor.GRAY + "HP " + health)), "facility_damage");
+        }
+        List<RunSnapshot.FacilityWorkState> work = instance.queue == null ? List.of() : instance.queue.stream()
+                .filter(job -> "QUEUED".equals(job.state) || "PROCESSING".equals(job.state))
+                .toList();
+        int inputs = work.stream().flatMap(job -> job.reservedInputs.values().stream())
+                .mapToInt(Integer::intValue).sum();
+        if (inputs > 0) {
+            gui.setIcon(player, inventory, 12, named(Material.HOPPER, ChatColor.WHITE + "예약 자원",
+                    List.of(ChatColor.GRAY + "합계 " + inputs)), "world:input");
+        }
+        int coal = work.stream().mapToInt(job -> job.reservedInputs.getOrDefault("WSR-COAL", 0)).sum();
+        if (coal > 0) {
+            gui.setIcon(player, inventory, 14, named(Material.COAL, ChatColor.WHITE + "예약 연료탄",
+                    List.of(ChatColor.GRAY + "수량 " + coal)), "facility_fuel");
+        }
+        int readyOutput = instance.outputLedger == null ? 0
+                : instance.outputLedger.values().stream().mapToInt(Integer::intValue).sum();
+        if (readyOutput > 0) {
+            gui.setIcon(player, inventory, 16, named(Material.CHEST, ChatColor.WHITE + "보관 중인 생산물",
+                    List.of(ChatColor.GRAY + "합계 " + readyOutput)), "world:output");
+        }
     }
 
     public void extendPortablePurifier(Player player, long extensionMillis) {
@@ -1319,10 +1387,21 @@ public final class FacilityService implements Listener {
         }
         Inventory inventory = Bukkit.createInventory(new PortableAnalysisHolder(player.getUniqueId()), 27,
                 ChatColor.DARK_AQUA + "휴대 분석기");
-        if (statusPending) inventory.setItem(10, named(Material.SPYGLASS, ChatColor.AQUA + "상태 표본 분석", List.of()));
-        if (purificationPending) inventory.setItem(12, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "변이·정화 분석", List.of()));
+        gui.setIcon(player, inventory, 4, named(Material.SPYGLASS, ChatColor.AQUA + "휴대 분석기",
+                List.of()), "portable_analyzer");
+        if (statusPending) {
+            gui.setIcon(player, inventory, 10, named(Material.SPYGLASS, ChatColor.AQUA + "상태 표본 분석",
+                    List.of()), "world:research_specimen");
+        }
+        if (purificationPending) {
+            gui.setIcon(player, inventory, 12, named(Material.AMETHYST_SHARD, ChatColor.AQUA + "변이·정화 분석",
+                    List.of()), "world:research_purification");
+        }
         inventory.setItem(14, named(Material.COMPASS, ChatColor.WHITE + "시설 현황", List.of()));
-        if (reconstructionAvailable) inventory.setItem(16, named(Material.ECHO_SHARD, ChatColor.AQUA + "재건 분석", List.of()));
+        if (reconstructionAvailable) {
+            gui.setIcon(player, inventory, 16, named(Material.ECHO_SHARD, ChatColor.AQUA + "재건 분석",
+                    List.of()), "world:research_reconstruction");
+        }
         player.openInventory(inventory);
     }
 

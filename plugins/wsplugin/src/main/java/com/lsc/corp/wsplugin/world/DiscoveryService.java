@@ -6,6 +6,7 @@ import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
 import com.lsc.corp.wsplugin.facility.ReconstructionState;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -47,13 +48,16 @@ public final class DiscoveryService implements Listener {
     private final RunService runs;
     private final ProductionContentCatalog production;
     private final ItemCodexService codex;
+    private final GuiPresentation gui;
     private final List<ProductionContentCatalog.DiscoveryEntry> ordered;
     private MockRescueDiscovery mockRescue;
 
-    public DiscoveryService(RunService runs, ProductionContentCatalog production, ItemCodexService codex) {
+    public DiscoveryService(RunService runs, ProductionContentCatalog production, ItemCodexService codex,
+                            GuiPresentation gui) {
         this.runs = runs;
         this.production = production;
         this.codex = codex;
+        this.gui = gui;
         this.ordered = production.discoveriesById().values().stream()
                 .sorted(Comparator.comparing(ProductionContentCatalog.DiscoveryEntry::id)).toList();
     }
@@ -194,12 +198,19 @@ public final class DiscoveryService implements Listener {
         int start = page * ENTRY_SLOTS.length;
         for (int local = 0; local < ENTRY_SLOTS.length && start + local < visible.size(); local++) {
             ProductionContentCatalog.DiscoveryEntry definition = visible.get(start + local);
-            inventory.setItem(ENTRY_SLOTS[local], render(definition, state(run, definition.id())));
+            RunSnapshot.DiscoveryNodeState state = state(run, definition.id());
+            String glyph = switch (state.state) {
+                case "DISCOVERED", "MASTERED" -> "discovery_recorded";
+                case "EXPERIMENT" -> "world:state_active";
+                case "HYPOTHESIS" -> "world:research_hypothesis";
+                default -> "discovery_observation_needed";
+            };
+            gui.setIcon(player, inventory, ENTRY_SLOTS[local], render(definition, state), glyph);
         }
-        inventory.setItem(4, named(Material.SPYGLASS, ChatColor.LIGHT_PURPLE + "발견 "
+        gui.setIcon(player, inventory, 4, named(Material.SPYGLASS, ChatColor.LIGHT_PURPLE + "발견 "
                         + run.discoveryIds.size() + "/" + production.discoveriesById().size(), List.of(
                 ChatColor.GRAY + "관찰·실험 증거는 숨김 상태에서도 소급 저장됩니다.",
-                ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)));
+                ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)), "discovery_recorded");
         if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
         if (mockRescue != null && MockRescueDiscovery.available(run)) {
             inventory.setItem(48, named(Material.LEAD, ChatColor.AQUA + "C10 모의 구조",

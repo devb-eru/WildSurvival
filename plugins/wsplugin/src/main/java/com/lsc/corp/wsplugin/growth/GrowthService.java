@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.player.PlayerStatPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -38,19 +39,29 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class GrowthService implements Listener {
     private static final List<Integer> PERSONAL_MILESTONES = AugmentMilestonePolicy.personalMilestones();
     private static final List<Integer> PARTY_MILESTONES = AugmentMilestonePolicy.partyMilestones();
+    private static final Map<String, String> AUGMENT_GLYPHS = Map.of(
+            "AUG-S-003", "augment_emergency_hemostasis",
+            "AUG-S-014", "augment_rescue_instinct",
+            "AUG-G-013", "augment_emergency_shield",
+            "AUG-G-015", "augment_rescue_wave",
+            "AUG-P-014", "augment_last_rescue_line",
+            "PAUG-004", "party_augment_chain_rescue",
+            "PAUG-008", "party_augment_purification_circulation",
+            "PAUG-014", "party_augment_reconstruction_consensus");
     private final JavaPlugin plugin;
     private final RunService runs;
     private final PrototypeContent content;
     private final ProductionContentCatalog production;
     private final Map<String, PrototypeContent.AugmentDefinition> runtimeAugments;
     private final TelemetryService telemetry;
+    private final GuiPresentation gui;
     private final Map<UUID, Integer> openMilestones = new HashMap<>();
     private final Map<UUID, ReactiveState> reactiveStates = new HashMap<>();
     private boolean partyVoteOpened;
     private int tickCounter;
 
     public GrowthService(JavaPlugin plugin, RunService runs, PrototypeContent content,
-                         ProductionContentCatalog production, TelemetryService telemetry) {
+                         ProductionContentCatalog production, TelemetryService telemetry, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
@@ -59,6 +70,7 @@ public final class GrowthService implements Listener {
                 java.util.stream.Collectors.toUnmodifiableMap(ProductionContentCatalog.AugmentEntry::id,
                         GrowthService::runtimeAugment));
         this.telemetry = telemetry;
+        this.gui = gui;
     }
 
     public void awardExp(Player player, int amount, String idempotencyKey) {
@@ -271,7 +283,7 @@ public final class GrowthService implements Listener {
                 && !run.partyAugmentVotes.containsKey(player.getUniqueId().toString())) {
             int milestone = run.activePartyAugmentMilestone == null ? 10 : run.activePartyAugmentMilestone;
             List<PrototypeContent.AugmentDefinition> choices = partyChoices(run.seed, milestone, partyAugmentIds(run));
-            player.openInventory(createAugmentInventory(
+            player.openInventory(createAugmentInventory(player,
                     new AugmentHolder(player.getUniqueId(), milestone, true, choices), "Day " + milestone + " 파티 증강 투표"));
             return;
         }
@@ -296,8 +308,8 @@ public final class GrowthService implements Listener {
         for (Player player : runs.onlineMembers()) {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
             if (!"DEAD".equals(state.lifeState)) {
-                player.openInventory(createAugmentInventory(new AugmentHolder(player.getUniqueId(), milestone, true, choices),
-                        "Day " + milestone + " 파티 증강 투표"));
+                player.openInventory(createAugmentInventory(player,
+                        new AugmentHolder(player.getUniqueId(), milestone, true, choices), "Day " + milestone + " 파티 증강 투표"));
             }
         }
     }
@@ -491,7 +503,8 @@ public final class GrowthService implements Listener {
                 });
         List<PrototypeContent.AugmentDefinition> choices = personalChoices(player, milestone, tier);
         openMilestones.put(player.getUniqueId(), milestone);
-        player.openInventory(createAugmentInventory(new AugmentHolder(player.getUniqueId(), milestone, false, choices), tier + " 개인 증강"));
+        player.openInventory(createAugmentInventory(player,
+                new AugmentHolder(player.getUniqueId(), milestone, false, choices), tier + " 개인 증강"));
     }
 
     private void choosePersonal(Player player, int milestone, PrototypeContent.AugmentDefinition augment) {
@@ -574,18 +587,13 @@ public final class GrowthService implements Listener {
         return List.copyOf(choices.subList(0, Math.min(3, choices.size())));
     }
 
-    private Inventory createAugmentInventory(AugmentHolder holder, String title) {
+    private Inventory createAugmentInventory(Player player, AugmentHolder holder, String title) {
         Inventory inventory = Bukkit.createInventory(holder, 27, ChatColor.DARK_PURPLE + title);
         int[] slots = {11, 13, 15};
+        boolean detailed = runs.playerState(holder.playerId).map(state -> state.detailedTooltips).orElse(false);
+        String action = ChatColor.YELLOW + "클릭하여 " + (holder.party ? "투표" : "선택");
         for (int i = 0; i < holder.choices.size(); i++) {
-            PrototypeContent.AugmentDefinition augment = holder.choices.get(i);
-            ItemStack item = new ItemStack(augmentMaterial(augment));
-            ItemMeta meta = item.getItemMeta();
-            meta.setDisplayName(ChatColor.LIGHT_PURPLE + augment.name());
-            boolean detailed = runs.playerState(holder.playerId).map(state -> state.detailedTooltips).orElse(false);
-            meta.setLore(augmentLore(augment, detailed, ChatColor.YELLOW + "클릭하여 " + (holder.party ? "투표" : "선택")));
-            item.setItemMeta(meta);
-            inventory.setItem(slots[i], item);
+            inventory.setItem(slots[i], augmentIcon(player, holder.choices.get(i), detailed, action));
         }
         return inventory;
     }
@@ -605,12 +613,12 @@ public final class GrowthService implements Listener {
         int[] personalSlots = {10, 12, 14, 16, 28, 30, 32, 34, 36, 38};
         for (int i = 0; i < state.personalAugments.size() && i < personalSlots.length; i++) {
             PrototypeContent.AugmentDefinition augment = findAugment(state.personalAugments.get(i));
-            inventory.setItem(personalSlots[i], augmentIcon(augment, state.detailedTooltips, ChatColor.AQUA + "개인 증강"));
+            inventory.setItem(personalSlots[i], augmentIcon(player, augment, state.detailedTooltips, ChatColor.AQUA + "개인 증강"));
         }
         int[] partySlots = {20, 22, 24, 26};
         for (int i = 0; i < partySlots.length; i++) {
             inventory.setItem(partySlots[i], i < partyIds.size()
-                    ? augmentIcon(findAugment(partyIds.get(i)), state.detailedTooltips,
+                    ? augmentIcon(player, findAugment(partyIds.get(i)), state.detailedTooltips,
                     ChatColor.GOLD + "파티 증강 " + (i + 1))
                     : named(Material.BARRIER, ChatColor.GRAY + "파티 증강 " + (i + 1) + " 미보유",
                     List.of(partyVoteOpened ? ChatColor.YELLOW + "파티 투표 진행 중"
@@ -620,8 +628,11 @@ public final class GrowthService implements Listener {
         player.openInventory(inventory);
     }
 
-    private ItemStack augmentIcon(PrototypeContent.AugmentDefinition augment, boolean detailed, String scopeLine) {
-        return named(augmentMaterial(augment), ChatColor.LIGHT_PURPLE + augment.name(), augmentLore(augment, detailed, scopeLine));
+    private ItemStack augmentIcon(Player player, PrototypeContent.AugmentDefinition augment, boolean detailed, String scopeLine) {
+        ItemStack item = named(augmentMaterial(augment), ChatColor.LIGHT_PURPLE + augment.name(),
+                augmentLore(augment, detailed, scopeLine));
+        String glyph = AUGMENT_GLYPHS.get(augment.id());
+        return glyph == null ? item : gui.icon(player, item, glyph);
     }
 
     private static Material augmentMaterial(PrototypeContent.AugmentDefinition augment) {

@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.facility;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -49,14 +50,16 @@ public final class ReconstructionTrials implements Listener {
 
     private final RunService runs;
     private final ItemCodexService codex;
+    private final GuiPresentation gui;
     private final ReconstructionPolicy policy = ReconstructionPolicy.standard();
     private final EnvironmentCoverage environmentCoverage = new EnvironmentCoverage();
     private String surveyRunId;
     private long lastTick;
 
-    public ReconstructionTrials(RunService runs, ItemCodexService codex) {
+    public ReconstructionTrials(RunService runs, ItemCodexService codex, GuiPresentation gui) {
         this.runs = runs;
         this.codex = codex;
+        this.gui = gui;
     }
 
     public boolean hasObservationScreen(String type) {
@@ -87,22 +90,35 @@ public final class ReconstructionTrials implements Listener {
             switch (station.facilityType) {
                 case FRAME -> showFrame(run, station, view, screen);
                 case POWER -> showOutput(station, view, screen);
-                case LENS -> showLens(run, station, view, screen);
+                case LENS -> showLens(player, run, station, view, screen);
                 case PURIFIER -> showPurifier(run, player, station, view, screen);
-                case STAKE -> showStake(run, station, view, screen);
+                case STAKE -> showStake(player, run, station, view, screen);
                 default -> { return; }
             }
         }
         ReconstructionState.Experiment work = run.reconstruction.experiments.get(experimentKey(player, stationId));
-        if (work != null) item(view, 4, Material.CLOCK, "진행 중 · " + work.processedMillis / 1000 + "/"
-                + work.durationMillis / 1000 + "초", List.of());
+        if (work != null) {
+            gui.setIcon(player, view, 4, preview(Material.CLOCK, "진행 중 · " + work.processedMillis / 1000 + "/"
+                    + work.durationMillis / 1000 + "초", List.of()), "world:state_active");
+        }
+        for (var entry : screen.actions.entrySet()) {
+            String glyph = actionGlyph(entry.getValue().operation());
+            if (glyph != null) {
+                int slot = entry.getKey();
+                gui.setIcon(player, view, slot, view.getItem(slot), glyph);
+            }
+        }
         item(view, 49, Material.OAK_DOOR, "닫기", List.of());
         player.openInventory(view);
     }
 
     private void showObservation(RunSnapshot run, Player player, RunSnapshot.FacilityInstanceState station,
                                  Inventory view, Screen screen) {
-        if (run.day < 41 || !run.reconstructionPartIds.containsAll(PARTS)) return;
+        if (run.day < 41 || !run.reconstructionPartIds.containsAll(PARTS)) {
+            gui.setIcon(player, view, 13, preview(Material.BARRIER, "재건 관측 잠금",
+                    List.of("Day 41 이후 · 재건 부품 A~D 필요")), "world:state_locked");
+            return;
+        }
         if (station != null && "FAC-S13".equals(station.facilityType)) {
             showSamples(view, screen, player, station);
             return;
@@ -119,7 +135,8 @@ public final class ReconstructionTrials implements Listener {
             String specimen = "C27-SPECIMEN-" + (index + 1);
             boolean damaged = run.reconstruction.observations.getOrDefault("STRUCTURAL_PULSE", Set.of()).contains(specimen);
             if (run.reconstruction.observations.getOrDefault("STRUCTURAL_TEST", Set.of()).contains(specimen)) {
-                item(view, DISPLAY_SLOTS[index], Material.SMITHING_TABLE, "구조 시편 " + (index + 1) + " 검증 완료", List.of());
+                gui.setIcon(player, view, DISPLAY_SLOTS[index], preview(Material.SMITHING_TABLE,
+                        "구조 시편 " + (index + 1) + " 검증 완료", List.of()), "world:state_complete");
             } else {
                 button(view, screen, DISPLAY_SLOTS[index], Material.SMITHING_TABLE,
                         "구조 시편 " + (index + 1) + (damaged ? " 수리" : " 손상 펄스"),
@@ -138,7 +155,8 @@ public final class ReconstructionTrials implements Listener {
         String category = sampleCategory(player.getInventory().getItemInOffHand().getType());
         List<String> lore = List.of("보조 손에 물통, 암석·광물 또는 잎·씨앗 표본을 드세요.");
         if (category == null) {
-            item(view, 40, Material.GLASS_BOTTLE, "정화 반응 표본", lore);
+            gui.setIcon(player, view, 40, preview(Material.GLASS_BOTTLE, "정화 반응 표본", lore),
+                    "world:research_specimen");
         } else {
             button(view, screen, 40, Material.GLASS_BOTTLE, "정화 반응 검사 · " + category,
                     "SAMPLE", category, station == null ? 0 : 1);
@@ -166,10 +184,12 @@ public final class ReconstructionTrials implements Listener {
         button(view, screen, 22, Material.REDSTONE_LAMP, "연속 동력 출력 시험 · 60초", "POWER", "", 0);
     }
 
-    private void showLens(RunSnapshot run, RunSnapshot.FacilityInstanceState station, Inventory view, Screen screen) {
+    private void showLens(Player player, RunSnapshot run, RunSnapshot.FacilityInstanceState station, Inventory view,
+                          Screen screen) {
         ReconstructionState.CalibrationPlan plan = run.reconstruction.plans.get(station.instanceId);
         if (!poweredByReconstruction(run, station)) {
-            item(view, 22, Material.REDSTONE_LAMP, "같은 시설망에 시험을 마친 동력 핵이 필요합니다", List.of());
+            gui.setIcon(player, view, 22, preview(Material.REDSTONE_LAMP,
+                    "같은 시설망에 시험을 마친 동력 핵이 필요합니다", List.of()), "facility_disconnected");
             return;
         }
         button(view, screen, 48, Material.COMPASS, "지형 검증 및 방향 재계산", "PLAN", "", 0);
@@ -220,7 +240,8 @@ public final class ReconstructionTrials implements Listener {
         }
     }
 
-    private void showStake(RunSnapshot run, RunSnapshot.FacilityInstanceState station, Inventory view, Screen screen) {
+    private void showStake(Player player, RunSnapshot run, RunSnapshot.FacilityInstanceState station, Inventory view,
+                           Screen screen) {
         RunSnapshot.FacilityInstanceState lens = ReconstructionPolicy.readyFacility(run, LENS);
         if (lens == null) return;
         ReconstructionState.CalibrationPlan plan = run.reconstruction.plans.get(lens.instanceId);
@@ -228,8 +249,9 @@ public final class ReconstructionTrials implements Listener {
         for (Map.Entry<String, ReconstructionState.DirectionTrial> row : plan.directions.entrySet()) {
             if (!station.instanceId.equals(row.getValue().stakeId)) continue;
             String type = row.getValue().temporary ? "임시 관측점에 연결" : "실물 배치 완료";
-            item(view, 13, Material.COMPASS, row.getKey() + " · " + type,
-                    plan.failedAttempts >= 3 ? List.of("보정값 " + row.getValue().offset + " · 오차 허용 0") : List.of());
+            gui.setIcon(player, view, 13, preview(Material.COMPASS, row.getKey() + " · " + type,
+                    plan.failedAttempts >= 3 ? List.of("보정값 " + row.getValue().offset + " · 오차 허용 0") : List.of()),
+                    row.getValue().validated ? "world:state_complete" : "facility_network");
             showInput(view, screen, plan, "STAKE_SUBMIT");
             break;
         }
@@ -870,13 +892,32 @@ public final class ReconstructionTrials implements Listener {
         return instanceId == null ? "portable-analyzer:" + player.getUniqueId() : instanceId;
     }
 
+    private static String actionGlyph(String operation) {
+        return switch (operation) {
+            case "SCAN" -> "world:research_reconstruction";
+            case "RESONANCE", "ENV_REFRESH" -> "discovery_observation_needed";
+            case "SAMPLE", "ENVIRONMENT" -> "world:research_specimen";
+            case "STRUCTURE_REPAIR", "FRAME_REPAIR" -> "facility_repair";
+            case "STRUCTURE_DAMAGE", "FRAME_DAMAGE" -> "facility_damage";
+            case "FRAME_JOIN", "PLAN", "LENS_SUBMIT", "STAKE_SUBMIT" -> "world:research_calibration";
+            case "POWER" -> "facility_power";
+            case "POWER_RECONNECT" -> "facility_disconnected";
+            case "REBIND" -> "facility_network";
+            default -> null;
+        };
+    }
+
     private static void item(Inventory inventory, int slot, Material material, String title, List<String> lore) {
+        inventory.setItem(slot, preview(material, title, lore));
+    }
+
+    private static ItemStack preview(Material material, String title, List<String> lore) {
         ItemStack icon = new ItemStack(material);
         ItemMeta meta = icon.getItemMeta();
         meta.setDisplayName(ChatColor.AQUA + title);
         meta.setLore(lore);
         icon.setItemMeta(meta);
-        inventory.setItem(slot, icon);
+        return icon;
     }
 
     private static void button(Inventory inventory, Screen screen, int slot, Material material, String title,

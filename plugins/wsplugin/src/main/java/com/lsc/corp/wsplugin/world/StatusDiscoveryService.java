@@ -5,6 +5,7 @@ import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -38,18 +39,20 @@ public final class StatusDiscoveryService implements Listener {
     private final ProductionContentCatalog content;
     private final ItemCodexService codex;
     private final DiscoveryService discoveries;
+    private final GuiPresentation gui;
     private final StatusDiscoveryRules rules = StatusDiscoveryRules.S1;
     private final StatusDiscoveryPolicy policy = new StatusDiscoveryPolicy(rules);
     private BooleanSupplier combatActive = () -> false;
     private Predicate<Player> activeManagedPoison = ignored -> false;
 
     public StatusDiscoveryService(JavaPlugin plugin, RunService runs, ProductionContentCatalog content,
-                                  ItemCodexService codex, DiscoveryService discoveries) {
+                                  ItemCodexService codex, DiscoveryService discoveries, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
         this.codex = codex;
         this.discoveries = discoveries;
+        this.gui = gui;
         rules.verify(content);
     }
 
@@ -174,13 +177,16 @@ public final class StatusDiscoveryService implements Listener {
         var screen = new AnalysisScreen(run.runId, player.getUniqueId(), stationId);
         screen.inventory = Bukkit.createInventory(screen, 54, ChatColor.DARK_AQUA + "상태 관측");
         var inventory = screen.inventory;
-        inventory.setItem(20, button(run, "C08", Material.WRITABLE_BOOK, "신체 반응 기록",
+        inventory.setItem(20, button(player, run, "C08", Material.WRITABLE_BOOK, "신체 반응 기록",
+                "world:research_specimen",
                 "서로 다른 해로운 상태를 겪고 생존",
                 "상태 표본 2종과 약초를 분석합니다."));
-        inventory.setItem(22, button(run, "C09", Material.BREWING_STAND, "중화 원리",
+        inventory.setItem(22, button(player, run, "C09", Material.BREWING_STAND, "중화 원리",
+                "world:research_purification",
                 "독·화상·출혈 중 두 종류를 다른 방법으로 해제",
                 "우유·꿀·약초·정화 표본 중 세 범주를 실험합니다."));
-        inventory.setItem(24, button(run, "C11", Material.SPYGLASS, "상태 관측 배열",
+        inventory.setItem(24, button(player, run, "C11", Material.SPYGLASS, "상태 관측 배열",
+                "discovery_observation_needed",
                 "관측한 표본 " + policy.sampleCount(run, "C11", StatusDiscoveryPolicy.COMPARED) + "/" + rules.c11ComparedSamples()
                         + " · 전투 대응 " + policy.values(run, "C11", StatusDiscoveryPolicy.COMBAT).size()
                         + "/" + rules.c11CombatSuccesses(),
@@ -292,16 +298,21 @@ public final class StatusDiscoveryService implements Listener {
                         station.y + 0.5, station.z + 0.5)) <= 64.0;
     }
 
-    private ItemStack button(RunSnapshot run, String id, Material material, String name, String... description) {
+    private ItemStack button(Player player, RunSnapshot run, String id, Material material, String name,
+                             String availableGlyph, String... description) {
         var lore = new ArrayList<>(List.of(description));
         var node = content.discoveriesById().get(id);
-        if (run.discoveryIds.contains(id)) lore.add(ChatColor.GREEN + "발견 완료");
-        else if (!policy.available(run, node)) {
+        String glyph = availableGlyph;
+        if (run.discoveryIds.contains(id)) {
+            lore.add(ChatColor.GREEN + "발견 완료");
+            glyph = "discovery_recorded";
+        } else if (!policy.available(run, node)) {
+            glyph = "world:state_locked";
             var missing = node.prerequisiteIds().stream().filter(prior -> !run.discoveryIds.contains(prior)).toList();
             lore.add(ChatColor.GRAY + "Day " + node.recommendedDayMin() + "+"
                     + (missing.isEmpty() ? "" : " · 선행 " + String.join(", ", missing)));
         } else lore.add(ChatColor.YELLOW + "클릭하여 분석");
-        return item(material, name, lore);
+        return gui.icon(player, item(material, name, lore), glyph);
     }
 
     private static ItemStack item(Material material, String name, List<String> lore) {

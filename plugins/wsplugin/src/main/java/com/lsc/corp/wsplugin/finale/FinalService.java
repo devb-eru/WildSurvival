@@ -10,6 +10,7 @@ import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -63,6 +64,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private final ItemCodexService codex;
     private final CombatService combat;
     private final StoryService story;
+    private final GuiPresentation gui;
     private final FinalKeyService keys;
     private final FinalRecoveryService recovery;
     private final Set<String> activeChannels = new HashSet<>();
@@ -71,13 +73,14 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     public FinalService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                         ItemCodexService codex, CombatService combat,
-                        StoryService story) {
+                        StoryService story, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.production = production;
         this.codex = codex;
         this.combat = combat;
         this.story = story;
+        this.gui = gui;
         this.keys = new FinalKeyService(runs, codex);
         this.recovery = new FinalRecoveryService(runs, codex, production);
     }
@@ -150,29 +153,31 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         List<String> missing = missingRequirements(run);
         Inventory inventory = Bukkit.createInventory(new FinalHolder(player.getUniqueId()), 54,
                 ChatColor.DARK_PURPLE + "첫 재건 신호");
-        inventory.setItem(4, named(Material.BEACON, ChatColor.GOLD + "Final · " + run.finalObjective.state, List.of(
+        String statusIcon = stateIcon(run.finalObjective.state);
+        String readinessIcon = missing.isEmpty() ? "world:state_start" : "world:state_locked";
+        gui.setIcon(player, inventory, 4, named(Material.BEACON, ChatColor.GOLD + "Final · " + run.finalObjective.state, List.of(
                 ChatColor.WHITE + "Day " + run.day + " · Stage " + run.finalObjective.stage,
-                ChatColor.GRAY + "Day 50 전에는 어떤 진입 경로로도 활성화할 수 없습니다.")));
-        inventory.setItem(20, named(Material.LODESTONE, ChatColor.AQUA + "활성 조건",
+                ChatColor.GRAY + "Day 50 전에는 어떤 진입 경로로도 활성화할 수 없습니다.")), statusIcon);
+        gui.setIcon(player, inventory, 20, named(Material.LODESTONE, ChatColor.AQUA + "활성 조건",
                 missing.isEmpty() ? List.of(ChatColor.GREEN + "모든 시작 조건 충족")
-                        : missing.stream().map(value -> ChatColor.RED + "- " + value).toList()));
-        inventory.setItem(22, named(Material.RESPAWN_ANCHOR, ChatColor.LIGHT_PURPLE + "진행 상태",
-                progressLore(run.finalObjective)));
+                        : missing.stream().map(value -> ChatColor.RED + "- " + value).toList()), readinessIcon);
+        gui.setIcon(player, inventory, 22, named(Material.RESPAWN_ANCHOR, ChatColor.LIGHT_PURPLE + "진행 상태",
+                progressLore(run.finalObjective)), statusIcon);
         if (activePlayers().contains(player) && keys.mayReproject(player, run)) {
-            inventory.setItem(24, named(Material.TRIPWIRE_HOOK, ChatColor.YELLOW + "서명 키 복구",
-                    List.of(ChatColor.GRAY + "같은 제작 기록의 키를 확인합니다.")));
+            gui.setIcon(player, inventory, 24, named(Material.TRIPWIRE_HOOK, ChatColor.YELLOW + "서명 키 복구",
+                    List.of(ChatColor.GRAY + "같은 제작 기록의 키를 확인합니다.")), "world:state_recovery");
         }
         int requiredVotes = FinalPolicy.majority(runs.survivableCount());
-        inventory.setItem(31, named(missing.isEmpty() ? Material.LIME_DYE : Material.GRAY_DYE,
+        gui.setIcon(player, inventory, 31, named(missing.isEmpty() ? Material.LIME_DYE : Material.GRAY_DYE,
                 missing.isEmpty() ? ChatColor.GREEN + "활성 준비 투표" : ChatColor.GRAY + "활성 불가", List.of(
                         ChatColor.WHITE + "준비 " + run.finalObjective.activationVotes.size() + "/" + requiredVotes,
-                        ChatColor.GRAY + "과반 준비 후 전장 Manifest를 만들고 키를 소비합니다.")));
+                        ChatColor.GRAY + "과반 준비 후 전장 Manifest를 만들고 키를 소비합니다.")), readinessIcon);
         if ("ACTIVE_STAGE_1".equals(run.finalObjective.state) && activePlayers().contains(player)) {
-            inventory.setItem(33, named(Material.RED_WOOL, ChatColor.RED + "Stage 1 중단",
+            gui.setIcon(player, inventory, 33, named(Material.RED_WOOL, ChatColor.RED + "Stage 1 중단",
                     List.of(run.finalObjective.stageOneWithdrawals == 0 ? ChatColor.YELLOW + "첫 중단은 같은 키를 반환합니다."
-                            : ChatColor.GRAY + "중단하면 다음 시도에 새 키가 필요합니다.")));
+                            : ChatColor.GRAY + "중단하면 다음 시도에 새 키가 필요합니다.")), "world:state_recovery");
         }
-        inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
+        gui.setIcon(player, inventory, 49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()), "close");
         player.openInventory(inventory);
     }
 
@@ -901,6 +906,15 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     private static int number(JsonObject object, String key, int fallback) {
         return object != null && object.has(key) ? object.get(key).getAsInt() : fallback;
+    }
+
+    private static String stateIcon(String state) {
+        return switch (state) {
+            case "AVAILABLE" -> "world:state_start";
+            case "ACTIVATING", "ACTIVE_STAGE_1", "ACTIVE_STAGE_2", "ACTIVE_STAGE_3", "RESOLVING" -> "world:state_active";
+            case "COMPLETED" -> "world:state_complete";
+            case null, default -> "world:state_locked";
+        };
     }
 
     private static List<String> progressLore(RunSnapshot.FinalState state) {

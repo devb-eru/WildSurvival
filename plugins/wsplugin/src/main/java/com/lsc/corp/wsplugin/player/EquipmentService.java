@@ -8,8 +8,10 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import org.bukkit.Bukkit;
@@ -49,12 +51,17 @@ public final class EquipmentService implements Listener {
             "ACCESSORY", 5, "CHARM", 7);
     private static final int GUI_CANDIDATE_START = 9;
     private static final int[] GUI_QUICK = {45, 46, 47, 48};
+    private static final int GUI_COMPARE = 51;
+    private static final int GUI_SET = 53;
+    private static final Map<String, String> EMPTY_AUXILIARY_GLYPHS = Map.of(
+            "ACCESSORY", "equipment_accessory", "CHARM", "equipment_charm");
     private final JavaPlugin plugin;
     private final RunService runs;
     private final PrototypeContent content;
     private final ProductionContentCatalog production;
     private final TelemetryService telemetry;
     private final ItemCodexService codex;
+    private final GuiPresentation gui;
     private final NamespacedKey weaponIdKey;
     private final NamespacedKey equipmentInstanceIdKey;
     private final java.util.Map<UUID, String> statSignatures = new java.util.HashMap<>();
@@ -64,13 +71,14 @@ public final class EquipmentService implements Listener {
 
     public EquipmentService(JavaPlugin plugin, RunService runs, PrototypeContent content,
                             ProductionContentCatalog production,
-                            TelemetryService telemetry, ItemCodexService codex) {
+                            TelemetryService telemetry, ItemCodexService codex, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
         this.production = production;
         this.telemetry = telemetry;
         this.codex = codex;
+        this.gui = gui;
         this.weaponIdKey = new NamespacedKey(plugin, "weapon_id");
         this.equipmentInstanceIdKey = new NamespacedKey(plugin, "equipment_instance_id");
     }
@@ -99,17 +107,22 @@ public final class EquipmentService implements Listener {
                 List.of(ChatColor.GRAY + "실제 슬롯 0", ChatColor.WHITE + "장착 아이템은 아래 인벤토리 목록에서 선택"))
                 : equippedIcon(player, state.mainWeaponId, state.mainWeaponInstanceId, "주무기", "클릭: 해제"));
         inventory.setItem(GUI_OFFHAND, state.offhandId == null
-                ? named(Material.SHIELD, ChatColor.GRAY + "보조무기: 비어 있음",
-                List.of(ChatColor.GRAY + "실제 슬롯 -106", ChatColor.WHITE + "후보 우클릭: 보조무기 장착"))
+                ? gui.icon(player, named(Material.SHIELD, ChatColor.GRAY + "보조무기: 비어 있음",
+                        List.of(ChatColor.GRAY + "실제 슬롯 -106", ChatColor.WHITE + "후보 우클릭: 보조무기 장착")),
+                        "equipment_offhand")
                 : equippedIcon(player, state.offhandId, state.offhandInstanceId, "보조무기", "클릭: 해제"));
         for (java.util.Map.Entry<String, Integer> entry : GUI_AUXILIARY.entrySet()) {
             String slot = entry.getKey();
             String templateId = equippedTemplates(state).get(slot);
             String instanceId = equippedInstancesBySlot(state).get(slot);
-            inventory.setItem(entry.getValue(), templateId == null
-                    ? named(slotIcon(slot), ChatColor.GRAY + slotLabel(slot) + ": 비어 있음",
-                    List.of(ChatColor.WHITE + "인벤토리의 알맞은 장비를 클릭해 장착"))
-                    : equippedIcon(player, templateId, instanceId, slotLabel(slot), "클릭: 해제"));
+            if (templateId != null) {
+                inventory.setItem(entry.getValue(), equippedIcon(player, templateId, instanceId, slotLabel(slot), "클릭: 해제"));
+                continue;
+            }
+            ItemStack emptySlot = named(slotIcon(slot), ChatColor.GRAY + slotLabel(slot) + ": 비어 있음",
+                    List.of(ChatColor.WHITE + "인벤토리의 알맞은 장비를 클릭해 장착"));
+            String glyph = EMPTY_AUXILIARY_GLYPHS.get(slot);
+            inventory.setItem(entry.getValue(), glyph == null ? emptySlot : gui.icon(player, emptySlot, glyph));
         }
 
         for (int storageSlot = 0; storageSlot <= 35; storageSlot++) {
@@ -117,8 +130,10 @@ public final class EquipmentService implements Listener {
             ItemStack actual = player.getInventory().getItem(storageSlot);
             String weaponId = storageSlot == 0 ? null : weaponId(actual);
             if (weaponId == null) {
-                inventory.setItem(guiSlot, named(Material.BARRIER, ChatColor.DARK_GRAY + "장착 불가 · 인벤토리 " + storageSlot,
-                        List.of(ChatColor.GRAY + (storageSlot == 0 ? "slot 0은 장착 전용입니다." : "장착 가능한 WS 장비가 없습니다."))));
+                gui.setIcon(player, inventory, guiSlot,
+                        named(Material.BARRIER, ChatColor.DARK_GRAY + "장착 불가 · 인벤토리 " + storageSlot,
+                                List.of(ChatColor.GRAY + (storageSlot == 0 ? "slot 0은 장착 전용입니다." : "장착 가능한 WS 장비가 없습니다."))),
+                        "equipment_ineligible");
             } else {
                 ItemStack icon = actual.clone();
                 ItemMeta meta = icon.getItemMeta();
@@ -149,7 +164,24 @@ public final class EquipmentService implements Listener {
                             ChatColor.GRAY + "좌클릭: 보유 소모품 순환", ChatColor.GRAY + "우클릭: 바인딩 해제")));
         }
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
+        setEquipmentSummary(player, inventory, activeStats(player));
         player.openInventory(inventory);
+    }
+
+    private void setEquipmentSummary(Player player, Inventory inventory, ActiveEquipmentStats stats) {
+        List<String> comparison = new ArrayList<>();
+        comparison.add(ChatColor.GRAY + "현재 장착한 장비의 합계입니다.");
+        stats.values().entrySet().stream().sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> comparison.add(ChatColor.WHITE + entry.getKey() + " " + roundStat(entry.getValue())));
+        comparison.add(ChatColor.GRAY + "후보 장비의 개별 수치는 해당 아이템에서 확인합니다.");
+        gui.setIcon(player, inventory, GUI_COMPARE,
+                named(Material.PAPER, ChatColor.AQUA + "장비 수치 비교", comparison), "equipment_compare");
+
+        List<String> sets = stats.setPieces().entrySet().stream().sorted(Map.Entry.comparingByKey())
+                .map(entry -> ChatColor.WHITE + entry.getKey() + " · " + entry.getValue() + "개 장착")
+                .toList();
+        gui.setIcon(player, inventory, GUI_SET, named(Material.CHAINMAIL_CHESTPLATE, ChatColor.AQUA + "장비 세트",
+                sets.isEmpty() ? List.of(ChatColor.GRAY + "장착한 세트 장비가 없습니다.") : sets), "equipment_set");
     }
 
     public boolean canGrantEquipment(Player player) {

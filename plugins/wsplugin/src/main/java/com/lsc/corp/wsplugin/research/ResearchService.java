@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -32,14 +33,16 @@ import org.bukkit.inventory.meta.ItemMeta;
 /** Party research journal with persisted RCOST reservation and active-time processing. */
 public final class ResearchService implements Listener {
     private final RunService runs;
+    private final GuiPresentation gui;
     private final Map<String, ProductionContentCatalog.ResearchEntry> researchById;
     private final List<ProductionContentCatalog.ResearchEntry> ordered;
     private final ReconstructionPolicy reconstruction = ReconstructionPolicy.standard();
     private Predicate<Player> portableAnalyzer = ignored -> false;
     private long lastWorkTick;
 
-    public ResearchService(RunService runs, ProductionContentCatalog production) {
+    public ResearchService(RunService runs, ProductionContentCatalog production, GuiPresentation gui) {
         this.runs = runs;
+        this.gui = gui;
         this.researchById = Map.copyOf(production.researchById());
         this.ordered = researchById.values().stream()
                 .sorted(Comparator.comparingInt(ProductionContentCatalog.ResearchEntry::minimumDay)
@@ -109,7 +112,8 @@ public final class ResearchService implements Listener {
         int slot = 9;
         for (ProductionContentCatalog.ResearchEntry entry : ordered) {
             RunSnapshot.ResearchNodeState state = snapshot.researchNodes.get(entry.id());
-            inventory.setItem(slot++, icon(entry, state == null ? "HIDDEN" : state.state));
+            String phase = state == null ? "HIDDEN" : state.state;
+            gui.setIcon(player, inventory, slot++, icon(entry, phase), glyph(entry, phase));
         }
         inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
         player.openInventory(inventory);
@@ -352,6 +356,30 @@ public final class ResearchService implements Listener {
         return definition == null
                 ? ResearchPolicy.availability(run.day, entry.minimumDay(), entry.prerequisiteText(), discoveries, completed, false)
                 : ResearchPolicy.reconstructionAvailability(run, definition);
+    }
+
+    private static String glyph(ProductionContentCatalog.ResearchEntry entry, String state) {
+        return switch (state) {
+            case "UNLOCKED", "MASTERED" -> "world:state_complete";
+            case "QUEUED", "PROCESSING", "PAUSED", "ANALYZED" -> "world:state_active";
+            case "READY" -> "world:input";
+            case "HYPOTHESIZED" -> "world:research_hypothesis";
+            case "OBSERVABLE" -> observationGlyph(entry.id());
+            default -> "world:state_locked";
+        };
+    }
+
+    private static String observationGlyph(String id) {
+        return switch (id) {
+            case "RS-D01-SAMPLE" -> "world:research_specimen";
+            case "RS-D03-SEPARATION", "RS-D13-TOXIN", "RS-D21-MOBILE-PURIFY" -> "world:research_purification";
+            case "RS-D05-DOCTRINE-I", "RS-D15-DOCTRINE-II" -> "world:research_doctrine";
+            case "RS-D07-FIELD-REPAIR" -> "world:research_facility";
+            case "RS-D41-REBUILD-A", "RS-D42-REBUILD-B", "RS-D43-REBUILD-C", "RS-D44-REBUILD-D" ->
+                    "world:research_reconstruction";
+            case "RS-D49-CALIBRATION" -> "world:research_calibration";
+            default -> "discovery_observation_needed";
+        };
     }
 
     private static ItemStack icon(ProductionContentCatalog.ResearchEntry entry, String state) {

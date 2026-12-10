@@ -5,11 +5,16 @@ import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.finale.FinalCompletionPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -36,13 +41,19 @@ public final class StoryService implements Listener {
     private static final Map<String, String> BOSS_PARTS = Map.of(
             "BOSS-D10", "A", "BOSS-D20", "B", "BOSS-D30", "C", "BOSS-D40", "D");
 
+    private static final String FINAL_COMPLETION_SCENE = "ST5-FINAL-COMPLETE";
+    private static final Title.Times SCENE_TITLE_TIMES = Title.Times.times(
+            Duration.ofMillis(250), Duration.ofMillis(2500), Duration.ofMillis(500));
+
     private final RunService runs;
     private final ProductionContentCatalog production;
+    private final GuiPresentation gui;
     private final List<ProductionContentCatalog.StorySceneEntry> ordered;
 
-    public StoryService(RunService runs, ProductionContentCatalog production) {
+    public StoryService(RunService runs, ProductionContentCatalog production, GuiPresentation gui) {
         this.runs = runs;
         this.production = production;
+        this.gui = gui;
         this.ordered = production.storyScenesById().values().stream()
                 .sorted(Comparator.comparingInt((ProductionContentCatalog.StorySceneEntry value) ->
                                 StoryTriggerPolicy.priority(value.priority()))
@@ -101,21 +112,27 @@ public final class StoryService implements Listener {
         for (int local = 0; local < ENTRY_SLOTS.length && start + local < visible.size(); local++) {
             ProductionContentCatalog.StorySceneEntry scene = visible.get(start + local);
             boolean played = run.story.playedSceneIds.contains(scene.id());
-            inventory.setItem(ENTRY_SLOTS[local], render(scene, played));
+            gui.setIcon(player, inventory, ENTRY_SLOTS[local], render(scene, played),
+                    played ? "world:story_read" : "world:story_scene");
         }
-        inventory.setItem(4, named(Material.WRITTEN_BOOK, ChatColor.GOLD + "Season 1 기록 "
+        gui.setIcon(player, inventory, 4, named(Material.WRITTEN_BOOK, ChatColor.GOLD + "Season 1 기록 "
                         + run.story.playedSceneIds.size() + "/" + ordered.size(), List.of(
                 ChatColor.GRAY + "Story 표현 실패는 전투·연구·Final 원장을 되돌리지 않습니다.",
-                ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)));
-        inventory.setItem(46, named(Material.MAP, ChatColor.AQUA + "선택 기록 " + run.story.unlockedLogIds.size()
-                + "/" + production.storyLogsById().size(), new ArrayList<>(run.story.unlockedLogIds)));
+                ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)), "world:story_record");
+        gui.setIcon(player, inventory, 46, named(Material.MAP, ChatColor.AQUA + "선택 기록 " + run.story.unlockedLogIds.size()
+                + "/" + production.storyLogsById().size(), new ArrayList<>(run.story.unlockedLogIds)), "world:story_record");
         if (FinalCompletionPolicy.committed(run)) {
-            inventory.setItem(48, named(Material.WRITTEN_BOOK, ChatColor.GOLD + FinalProgressionRules.S1.completionTitle(),
-                    List.of(ChatColor.GRAY + "완료 결과를 엽니다.")));
+            gui.setIcon(player, inventory, 48, named(Material.WRITTEN_BOOK, ChatColor.GOLD + FinalProgressionRules.S1.completionTitle(),
+                    List.of(ChatColor.GRAY + "완료 결과를 엽니다.")), "world:story_ending");
         }
-        if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
-        inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
-        if (page + 1 < pageCount) inventory.setItem(53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()));
+        if (page > 0) {
+            gui.setIcon(player, inventory, 45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()),
+                    "world:navigation_back");
+        }
+        gui.setIcon(player, inventory, 49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()), "close");
+        if (page + 1 < pageCount) {
+            gui.setIcon(player, inventory, 53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()), "next");
+        }
         player.openInventory(inventory);
     }
 
@@ -196,8 +213,12 @@ public final class StoryService implements Listener {
                     snapshot.story.sequence++;
                 })) return;
         String body = scene.payloadText().isBlank() ? "기록 신호가 수신되었습니다." : scene.payloadText();
+        GuiPresentation.Notice notice = FINAL_COMPLETION_SCENE.equals(scene.id())
+                ? GuiPresentation.Notice.FINAL_COMPLETE : GuiPresentation.Notice.STORY_SCENE;
+        Component title = Component.text("WildSurvival", NamedTextColor.GOLD);
+        Component subtitle = Component.text(body, NamedTextColor.WHITE);
         for (Player player : players) {
-            player.sendTitle(ChatColor.GOLD + "WildSurvival", ChatColor.WHITE + body, 5, 50, 10);
+            player.showTitle(Title.title(gui.notice(player, notice, title), subtitle, SCENE_TITLE_TIMES));
             player.sendMessage(ChatColor.DARK_AQUA + "[Story] " + ChatColor.WHITE + body
                     + (scene.payloadText().isBlank() ? ChatColor.DARK_GRAY + " (" + scene.payloadKey() + ")" : ""));
         }

@@ -56,6 +56,27 @@ public final class GuiPresentation {
         inventory.setItem(slot, icon(viewer, vanillaItem, glyph));
     }
 
+    /** Adds the shared Story or Final symbol to a player-facing message once the pack has loaded. */
+    public Component notice(Player viewer, Notice notice, Component message) {
+        if (!packLoaded.test(viewer)) return message;
+        return Component.text()
+                .append(Component.text(notice.glyph, NamedTextColor.WHITE).font(GUI_FONT))
+                .append(Component.space())
+                .append(message)
+                .build();
+    }
+
+    public enum Notice {
+        STORY_SCENE('\uE100'),
+        FINAL_COMPLETE('\uE101');
+
+        private final char glyph;
+
+        Notice(char glyph) {
+            this.glyph = glyph;
+        }
+    }
+
     static NamespacedKey modelKey(String glyph) {
         String folder = "gui/";
         if (glyph.startsWith(WORLD_ATLAS_PREFIX)) {
