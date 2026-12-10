@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "coordinateOrigin": "top-left",
+  "cellSize": 256,
+  "contentRectCoordinates": "absolute in page pixels",
+  "pivotCoordinates": "relative to cell top-left",
+  "pages": {
+    "telegraph": {
+      "image": "telegraph-atlas.png",
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "usage": "위험은 연속 테두리와 빗금, 안전은 열린 테두리와 방향 화살표로 구분한다.",
+  "placement": {
+    "lanes": "띠의 긴 방향은 셀의 +X다. 실제 시작점과 끝점 사이에서 돌리고 늘린다.",
+    "rings": "고리 중심은 pivotPx다. 표시할 안쪽·바깥쪽 경계에 radiiPx를 각각 맞춘다.",
+    "areas": "실제 영역 밖으로 무늬가 나오지 않도록 자른다. 사분면을 돌릴 때는 셀의 pivotPx를 기준으로 삼는다."
+  },
+  "cells": {
+    "danger_lane": {
+      "page": "telegraph",
+      "x": 0,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 16,
+        "y": 84,
+        "width": 224,
+        "height": 87
+      },
+      "pivotPx": [
+        128.0,
+        127.5
+      ],
+      "role": "danger",
+      "shape": "horizontal-lane",
+      "source": "lanes",
+      "sourceQuadrant": 0
+    },
+    "safe_lane": {
+      "page": "telegraph",
+      "x": 256,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 272,
+        "y": 84,
+        "width": 224,
+        "height": 87
+      },
+      "pivotPx": [
+        128.0,
+        127.5
+      ],
+      "role": "safe",
+      "shape": "horizontal-open-rails",
+      "source": "lanes",
+      "sourceQuadrant": 1
+    },
+    "danger_tile": {
+      "page": "telegraph",
+      "x": 512,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 528,
+        "y": 19,
+        "width": 224,
+        "height": 217
+      },
+      "pivotPx": [
+        128.0,
+        127.5
+      ],
+      "role": "danger",
+      "shape": "hatched-tile",
+      "source": "lanes",
+      "sourceQuadrant": 2
+    },
+    "safe_tile": {
+      "page": "telegraph",
+      "x": 768,
+      "y": 0,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 784,
+        "y": 21,
+        "width": 224,
+        "height": 214
+      },
+      "pivotPx": [
+        128.0,
+        128.0
+      ],
+      "role": "safe",
+      "shape": "open-corner-tile",
+      "source": "lanes",
+      "sourceQuadrant": 3
+    },
+    "danger_disk": {
+      "page": "telegraph",
+      "x": 0,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 18,
+        "y": 272,
+        "width": 220,
+        "height": 224
+      },
+      "pivotPx": [
+        128.0,
+        128.0
+      ],
+      "role": "danger",
+      "shape": "hatched-disk",
+      "source": "rings",
+      "sourceQuadrant": 0,
+      "radiiPx": {
+        "outerRadiusPx": 109.0
+      }
+    },
+    "danger_annulus": {
+      "page": "telegraph",
+      "x": 256,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 273,
+        "y": 272,
+        "width": 221,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "danger",
+      "shape": "hatched-annulus",
+      "source": "rings",
+      "sourceQuadrant": 1,
+      "radiiPx": {
+        "innerRadiusPx": 53.0,
+        "outerRadiusPx": 109.0
+      }
+    },
+    "safe_inside_ring": {
+      "page": "telegraph",
+      "x": 512,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 529,
+        "y": 272,
+        "width": 221,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "safe",
+      "shape": "radial-arrows-inward",
+      "source": "rings",
+      "sourceQuadrant": 2,
+      "radiiPx": {
+        "arcRadiusPx": 91.5
+      }
+    },
+    "safe_outside_ring": {
+      "page": "telegraph",
+      "x": 768,
+      "y": 256,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 784,
+        "y": 272,
+        "width": 224,
+        "height": 223
+      },
+      "pivotPx": [
+        128.0,
+        127.5
+      ],
+      "role": "safe",
+      "shape": "radial-arrows-outward",
+      "source": "rings",
+      "sourceQuadrant": 3,
+      "radiiPx": {
+        "arcRadiusPx": 88.0
+      }
+    },
+    "danger_sector": {
+      "page": "telegraph",
+      "x": 0,
+      "y": 512,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 20,
+        "y": 528,
+        "width": 215,
+        "height": 224
+      },
+      "pivotPx": [
+        21,
+        239
+      ],
+      "role": "danger",
+      "shape": "quarter-sector",
+      "defaultQuadrant": "upper-right",
+      "source": "zones",
+      "sourceQuadrant": 0
+    },
+    "safe_sector": {
+      "page": "telegraph",
+      "x": 256,
+      "y": 512,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 272,
+        "y": 528,
+        "width": 224,
+        "height": 223
+      },
+      "pivotPx": [
+        17,
+        238
+      ],
+      "role": "safe",
+      "shape": "quarter-sector-brackets",
+      "defaultQuadrant": "upper-right",
+      "source": "zones",
+      "sourceQuadrant": 1
+    },
+    "quadrant_divider": {
+      "page": "telegraph",
+      "x": 512,
+      "y": 512,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 528,
+        "y": 528,
+        "width": 223,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "neutral",
+      "shape": "orthogonal-divider",
+      "source": "zones",
+      "sourceQuadrant": 2
+    },
+    "lane_origin": {
+      "page": "telegraph",
+      "x": 768,
+      "y": 512,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 785,
+        "y": 528,
+        "width": 221,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "neutral",
+      "shape": "origin-reticle",
+      "source": "zones",
+      "sourceQuadrant": 3
+    },
+    "axis_status": {
+      "page": "telegraph",
+      "x": 0,
+      "y": 768,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 17,
+        "y": 784,
+        "width": 221,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "response",
+      "shape": "linked-loops",
+      "axis": "STATUS",
+      "source": "axes",
+      "sourceQuadrant": 0
+    },
+    "axis_corruption": {
+      "page": "telegraph",
+      "x": 256,
+      "y": 768,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 277,
+        "y": 784,
+        "width": 213,
+        "height": 224
+      },
+      "pivotPx": [
+        127.5,
+        128.0
+      ],
+      "role": "response",
+      "shape": "three-point-spore",
+      "axis": "CORRUPTION",
+      "source": "axes",
+      "sourceQuadrant": 1
+    },
+    "axis_break": {
+      "page": "telegraph",
+      "x": 512,
+      "y": 768,
+      "width": 256,
+      "height": 256,
+      "contentRect": {
+        "x": 528,
+        "y": 786,
+        "width": 224,
+        "height": 220
+      },
+      "pivotPx": [
+        128.0,
+        128.0
+      ],
+      "role": "response",
+      "shape": "split-stone",
+      "axis": "BREAK",
+      "source": "axes",
+      "sourceQuadrant": 2
+    }
+  },
+  "patterns": {
+    "ED20-THERMAL-SHARD": {
+      "family": "lanes",
+      "source": "기획/06 사건과 적/ENEMY-ACTION-LIST Season 1 적 행동 목록 기획서.md",
+      "cells": {
+        "activeLine": "danger_lane",
+        "safeGap": "safe_lane",
+        "origin": "lane_origin"
+      },
+      "laneCount": 3,
+      "adjacentAngleDegrees": 25,
+      "usage": "실제 세 지면선의 방향에 맞춰 위험 띠를 배치한다. 선 사이의 빈 통로에만 안전 가이드를 놓는다."
+    },
+    "ED50-COLLAPSE-GATE": {
+      "family": "response-axes",
+      "source": "기획/06 사건과 적/ENEMY-ACTION-LIST Season 1 적 행동 목록 기획서.md",
+      "cells": {
+        "STATUS": "axis_status",
+        "CORRUPTION": "axis_corruption",
+        "BREAK": "axis_break"
+      },
+      "publishedCount": 2,
+      "usage": "상태·오염·브레이크 중 공개된 두 축의 대응 기호만 배치한다. 세 번째 축은 패턴에 따라 억제된다."
+    },
+    "ED10-LINE-BARRAGE": {
+      "family": "lanes",
+      "source": "기획/06 사건과 적/ENEMY-ACTION-LIST Season 1 적 행동 목록 기획서.md",
+      "cells": {
+        "activeLine": "danger_lane",
+        "safeGap": "safe_lane"
+      },
+      "laneCount": 3,
+      "laneWidthBlocks": 1.2,
+      "usage": "세 탄막의 판정 폭에 위험 띠를 맞춘다. 탄막 사이에 확보된 통로는 열린 레일로 표시한다."
+    },
+    "B10-COLLAPSE_RING": {
+      "family": "ring",
+      "source": "기획/07 보스/BOSS Day 10 공명 추적체 기획서.md",
+      "cells": {
+        "INSIDE": {
+          "safeGuide": "safe_inside_ring",
+          "dangerFill": "danger_annulus"
+        },
+        "OUTSIDE": {
+          "safeGuide": "safe_outside_ring",
+          "dangerFill": "danger_disk"
+        }
+      },
+      "safeSequence": [
+        "INSIDE",
+        "OUTSIDE"
+      ],
+      "usage": "첫 공격은 안쪽이 안전하고 다음 공격은 바깥쪽이 안전하다. 실제 범위에 맞춰 안전 가이드와 위험 무늬를 교대한다."
+    },
+    "B20-THERMAL_GRID": {
+      "family": "grid",
+      "source": "기획/07 보스/BOSS Day 20 신경 접합체 기획서.md",
+      "cells": {
+        "activeTile": "danger_tile",
+        "safeTile": "safe_tile"
+      },
+      "usage": "단계별 바닥 격자의 활성 칸을 빗금으로, 안전 칸을 열린 모서리로 표시한다."
+    },
+    "B20-MULTI_REACTION": {
+      "family": "areas",
+      "source": "기획/07 보스/BOSS Day 20 신경 접합체 기획서.md",
+      "cells": {
+        "activeAreaTile": "danger_tile",
+        "inactiveAreaTile": "safe_tile",
+        "activeSector": "danger_sector",
+        "inactiveSector": "safe_sector"
+      },
+      "areaPool": [
+        "TOXIC",
+        "THERMAL",
+        "HEMATIC"
+      ],
+      "activeAreaCount": 2,
+      "usage": "독·열·혈 중 활성화된 두 영역의 실제 모양을 따라 무늬를 배치한다. 활성 영역과 겹치는 구간에는 위험 표시가 우선한다."
+    },
+    "B20-BIO_RING": {
+      "family": "ring",
+      "source": "기획/07 보스/BOSS Day 20 신경 접합체 기획서.md",
+      "cells": {
+        "INSIDE": {
+          "safeGuide": "safe_inside_ring",
+          "dangerFill": "danger_annulus"
+        },
+        "OUTSIDE": {
+          "safeGuide": "safe_outside_ring",
+          "dangerFill": "danger_disk"
+        }
+      },
+      "safeSequence": [
+        "INSIDE",
+        "OUTSIDE",
+        "INSIDE"
+      ],
+      "usage": "안쪽, 바깥쪽, 안쪽 순서로 안전 가이드와 위험 무늬를 교대한다."
+    },
+    "B20-FINAL_SUTURE": {
+      "family": "quadrants",
+      "source": "기획/07 보스/BOSS Day 20 신경 접합체 기획서.md",
+      "cells": {
+        "divider": "quadrant_divider",
+        "sector": {
+          "danger": "danger_sector",
+          "safe": "safe_sector"
+        },
+        "tile": {
+          "danger": "danger_tile",
+          "safe": "safe_tile"
+        }
+      },
+      "zoneCount": 4,
+      "usage": "공개된 안전 구역에 열린 경계 무늬를 놓는다. 구역이 부채꼴이면 구역 꼭짓점을 기준으로 회전하고, 사각형이면 타일을 사용한다."
+    },
+    "B30-FINAL_FEED": {
+      "family": "quadrants",
+      "source": "기획/07 보스/BOSS Day 30 오염 섭식핵 기획서.md",
+      "cells": {
+        "divider": "quadrant_divider",
+        "sector": {
+          "danger": "danger_sector",
+          "safe": "safe_sector"
+        },
+        "tile": {
+          "danger": "danger_tile",
+          "safe": "safe_tile"
+        }
+      },
+      "zoneCount": 4,
+      "dangerZoneCount": 2,
+      "usage": "오염도가 가장 높은 두 구역을 빗금 경계로 표시한다. 안전 구역에 열린 경계 무늬를 놓는다."
+    },
+    "B40-LOCK_RING": {
+      "family": "ring",
+      "source": "기획/07 보스/BOSS Day 40 공진 파괴자 기획서.md",
+      "cells": {
+        "INSIDE": {
+          "safeGuide": "safe_inside_ring",
+          "dangerFill": "danger_annulus"
+        },
+        "OUTSIDE": {
+          "safeGuide": "safe_outside_ring",
+          "dangerFill": "danger_disk"
+        }
+      },
+      "usage": "공개된 안쪽 또는 바깥쪽 안전 방향에 맞춰 한 쌍의 위험 무늬와 안전 가이드를 선택한다."
+    },
+    "B40-FINAL_BREAK": {
+      "family": "lanes",
+      "source": "기획/07 보스/BOSS Day 40 공진 파괴자 기획서.md",
+      "cells": {
+        "activeLine": "danger_lane",
+        "safeGap": "safe_lane",
+        "origin": "lane_origin"
+      },
+      "sequenceLineCount": 4,
+      "usage": "네 선의 교대 순서를 따라 현재 활성 선에 위험 띠를 놓는다. 안전이 확인된 통로에만 열린 레일을 적용한다."
+    }
+  },
+  "generation": {
+    "tool": "OpenAI ImageGen (built-in)",
+    "sources": {
+      "lanes": {
+        "sourceId": "exec-4d95de40-dc88-42c9-89b6-8a9d408620c9.png",
+        "sha256": "f511e64a258f40c92ad5e70077bbaf463c830b36a87ca8d4e6965e61e056b7b6",
+        "width": 1254,
+        "height": 1254,
+        "prompt": "A production-ready 2D ground telegraph sprite source sheet for WildSurvival, an original voxel survival game. Orthographic top-down, perfectly flat 2D artwork, tight readable shapes like crisp ink stencils scratched into painted metal. Use a thick dark charcoal keyline with a clean pale off-white edge so graphics read on dark and light floors. Keep internal details sparse and substantial so sprites are legible down to 32 pixels. Danger uses warm rust orange, continuous edges and coarse slash hatching. Safe uses cool turquoise and ivory, visibly broken or bracketed edges and fully open centers. Palette is secondary; silhouettes must read in grayscale. Transparent RGBA background everywhere outside the artwork and through the negative-space holes. Square canvas, strictly four equally spaced sprites on a 2 by 2 grid, each fully centered in its own square quadrant with at least 12% of cell width clear margin around all sides. Wide transparent gutters, including the center cross. No visible grid separator, panel, shadow, glow, floor, checkerboard illustration, text, labels, numbers, perspective, characters or effects scene. Each sprite is a separate disconnected artwork.\nTop-left: one horizontal wide danger lane band, straight solid parallel outer borders with squared caps and sparse diagonal slash marks inside, about 3 times as wide as tall. Top-right: one horizontal safe passage guide of the same proportion, plain broken rails on only the two long sides and one pair of small open corner brackets; middle stays completely transparent. Bottom-left: one square danger grid tile, continuous squared border and four clearly spaced heavy diagonal slash marks inside, all remaining internal holes transparent. Bottom-right: one square safe grid tile made of exactly four bold detached L-shaped corner brackets, fully transparent central area, no diagonal marks. These are four distinct ground overlays, not buttons."
+      },
+      "rings": {
+        "sourceId": "exec-dbad8c9c-1f82-4a1d-9355-1b773b7de140.png",
+        "sha256": "a6b8a0aaf85f4f30a42f790837685ab92cbfe12956dca36a7963add09bf01777",
+        "width": 1254,
+        "height": 1254,
+        "prompt": "A production-ready 2D ground telegraph sprite source sheet for WildSurvival, an original voxel survival game. Orthographic top-down, perfectly flat 2D artwork, tight readable shapes like crisp ink stencils scratched into painted metal. Use a thick dark charcoal keyline with a clean pale off-white edge so graphics read on dark and light floors. Keep internal details sparse and substantial so sprites are legible down to 32 pixels. Danger uses warm rust orange, continuous edges and coarse slash hatching. Safe uses cool turquoise and ivory, visibly broken or bracketed edges and fully open centers. Palette is secondary; silhouettes must read in grayscale. Transparent RGBA background everywhere outside the artwork and through the negative-space holes. Square canvas, strictly four equally spaced sprites on a 2 by 2 grid, each fully centered in its own square quadrant with at least 12% of cell width clear margin around all sides. Wide transparent gutters, including the center cross. No visible grid separator, panel, shadow, glow, floor, checkerboard illustration, text, labels, numbers, perspective, characters or effects scene. Each sprite is a separate disconnected artwork.\nTop-left: one perfectly round continuous danger disk outline with bold parallel diagonal slash marks across the inside of the circle, transparent holes between strokes. Top-right: one perfectly round thick danger annulus with solid inner and outer circular outlines and coarse diagonal slash marks only in the annulus, entirely transparent central hole. Bottom-left: one perfectly round safe-inside guide made of four disconnected mint arcs and four prominent solid pale arrow ticks all pointing straight inward toward the transparent dark middle, no interior fill or marks beyond the ticks. Bottom-right: one perfectly round safe-outside guide made of four disconnected mint arcs and four prominent solid pale arrow ticks all pointing straight outward away from the transparent middle, no fill. Orient arrows on the cardinal axes. All circles seen flat from directly above, no elliptic perspective."
+      },
+      "zones": {
+        "sourceId": "exec-b60f4792-2604-4808-883a-a24d012be50c.png",
+        "sha256": "fb0cf3e82b1c0858188374b46254d31662dfd1ec85dc72d0f05951044ccd87db",
+        "width": 1254,
+        "height": 1254,
+        "prompt": "A production-ready 2D ground telegraph sprite source sheet for WildSurvival, an original voxel survival game. Orthographic top-down, perfectly flat 2D artwork, tight readable shapes like crisp ink stencils scratched into painted metal. Use a thick dark charcoal keyline with a clean pale off-white edge so graphics read on dark and light floors. Keep internal details sparse and substantial so sprites are legible down to 32 pixels. Danger uses warm rust orange, continuous edges and coarse slash hatching. Safe uses cool turquoise and ivory, visibly broken or bracketed edges and fully open centers. Palette is secondary; silhouettes must read in grayscale. Transparent RGBA background everywhere outside the artwork and through the negative-space holes. Square canvas, strictly four equally spaced sprites on a 2 by 2 grid, each fully centered in its own square quadrant with at least 12% of cell width clear margin around all sides. Wide transparent gutters, including the center cross. No visible grid separator, panel, shadow, glow, floor, checkerboard illustration, text, labels, numbers, perspective, characters or effects scene. Each sprite is a separate disconnected artwork.\nTop-left: one danger quadrant, a 90 degree quarter-circle sector with the sharp center corner at the lower-left, horizontal base ray, vertical left ray and curved outer rim. Solid charcoal-ivory-rust boundary and a sparse bold diagonal hatch inside the sector. Top-right: one safe quadrant in the exact same quarter-circle orientation, drawn as incomplete turquoise and ivory arc and separated open end marks with a fully transparent inside. Bottom-left: one neutral quadrant-divider guide: a simple thin symmetrical + cross with detached orthogonal arms and clipped ends, rendered in slate and off-white with transparent background, no hazard fill. Bottom-right: one neutral compass-style origin stamp for directional attack lanes, a compact four-prong orientation reticle with small open central diamond and four squared outstretched prongs; slate gray and ivory, center fully transparent. Keep graphics simple and distinctly separate."
+      },
+      "axes": {
+        "sourceId": "exec-ce3a3dc1-204c-4a75-9dc1-6c5610ff7a87.png",
+        "sha256": "9c6ed67cf8e834fb9b5d2f8b64b4d0078b85dd94d99973925d705a95fbf023a9",
+        "width": 1254,
+        "height": 1254,
+        "prompt": "A production-ready 2D ground telegraph sprite source sheet for WildSurvival, an original voxel survival game. Orthographic top-down, perfectly flat 2D artwork, tight readable shapes like crisp ink stencils scratched into painted metal. Use a thick dark charcoal keyline with a clean pale off-white edge so graphics read on dark and light floors. Keep internal details sparse and substantial so sprites are legible down to 32 pixels. Danger uses warm rust orange, continuous edges and coarse slash hatching. Safe uses cool turquoise and ivory, visibly broken or bracketed edges and fully open centers. Palette is secondary; silhouettes must read in grayscale. Transparent RGBA background everywhere outside the artwork and through the negative-space holes. Square canvas, strictly four equally spaced sprites on a 2 by 2 grid, each fully centered in its own square quadrant with at least 12% of cell width clear margin around all sides. Wide transparent gutters, including the center cross. No visible grid separator, panel, shadow, glow, floor, checkerboard illustration, text, labels, numbers, perspective, characters or effects scene. Each sprite is a separate disconnected artwork.\nUse charcoal keylines and ivory subject edges on all four symbols, with only muted accent colors. These are wayfinding glyphs visible as clear silhouettes, no frames, no circle backdrops. Top-left: one status glyph, two linked squared loops like a short thick joined chain, with transparent rectangular holes, violet accent. Top-right: one corruption glyph, bold organic three-spiked spore silhouette with a single triangular cutout, faded green accent. Bottom-left: one break glyph, a square stone tablet in two fully separate angular halves divided by one broad zigzag fissure through the center, amber accent. Bottom-right: one focus glyph, four short detached ivory bracket arms converging toward a small open diamond, grayscale accent, empty center. Make the status, corruption and split stone drastically different by outline even with color removed."
+      }
+    }
+  }
+}
