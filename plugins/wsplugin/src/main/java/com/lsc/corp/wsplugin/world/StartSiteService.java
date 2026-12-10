@@ -64,16 +64,21 @@ public final class StartSiteService implements Listener {
         World world = Bukkit.getWorlds().stream()
                 .filter(candidate -> candidate.getEnvironment() == World.Environment.NORMAL)
                 .findFirst().orElseThrow(() -> new IllegalStateException("Overworld is not loaded"));
-        Location spawn = world.getSpawnLocation();
+        return select(world.getSpawnLocation(), 1);
+    }
+
+    RunSnapshot.StartSiteState select(Location spawn, int partySize) {
+        World world = spawn.getWorld();
+        StartSitePolicy.Requirements requirements = StartSitePolicy.forPartySize(partySize);
         Probe selected = null;
         for (int i = 0; i < START_OFFSETS.length; i++) {
             int x = spawn.getBlockX() + START_OFFSETS[i][0];
             int z = spawn.getBlockZ() + START_OFFSETS[i][1];
             int y = safeY(world, x, z);
             if (y < world.getMinHeight()) continue;
-            Probe probe = probe(world, x, y, z, i);
-            if (probe.complete()) { selected = probe; break; }
-            if (selected == null || probe.score() > selected.score()) selected = probe;
+            Probe probe = probe(world, x, y, z, i, requirements);
+            if (probe.complete(requirements)) { selected = probe; break; }
+            if (selected == null || probe.score(requirements) > selected.score(requirements)) selected = probe;
         }
         if (selected == null) throw new IllegalStateException("No safe Overworld spawn candidate among 12");
         RunSnapshot.StartSiteState site = new RunSnapshot.StartSiteState();
@@ -84,7 +89,7 @@ public final class StartSiteService implements Listener {
         site.visibleStone = selected.stone();
         site.availableFiber = selected.fiber();
         site.foodSource = selected.food();
-        StartSitePolicy.Guarantee guarantee = StartSitePolicy.guarantee(
+        StartSitePolicy.Guarantee guarantee = requirements.guarantee(
                 selected.logs(), selected.stone(), selected.fiber(), selected.food());
         site.cacheLogs = guarantee.logs();
         site.cacheString = guarantee.string();
@@ -239,6 +244,19 @@ public final class StartSiteService implements Listener {
                         site.cacheX, site.cacheZ) + "블록)");
     }
 
+    void prepareCache() {
+        restoreCache();
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.StartSiteState site = run.startSite;
+        if (site.cacheLogs + site.cacheString + site.cacheCobblestone + site.cacheBread == 0) return;
+        World world = Bukkit.getWorld(site.world);
+        Block block = world == null ? null : world.getBlockAt(site.cacheX, site.cacheY, site.cacheZ);
+        if (!site.cachePlaced || !isOurCache(block, run.runId)
+                || !hasExpectedContent((Container) block.getState(), site)) {
+            throw new IllegalStateException("Day 1 회수함의 부족분이 채워졌는지 확인할 수 없습니다.");
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCacheBreak(BlockBreakEvent event) {
         RunSnapshot snapshot = runs.current().orElse(null);
@@ -288,6 +306,8 @@ public final class StartSiteService implements Listener {
                 || ground == Material.MAGMA_BLOCK || ground == Material.CACTUS || ground == Material.POWDER_SNOW)
             return world.getMinHeight() - 1;
         int feetY = groundY + 1;
+        if (!world.getWorldBorder().isInside(new Location(world, x + 0.5, feetY, z + 0.5)))
+            return world.getMinHeight() - 1;
         if (!world.getBlockAt(x, feetY, z).getType().isAir()
                 || !world.getBlockAt(x, feetY + 1, z).getType().isAir()) return world.getMinHeight() - 1;
         for (int[] offset : List.of(new int[]{1, 0}, new int[]{-1, 0}, new int[]{0, 1}, new int[]{0, -1})) {
@@ -299,7 +319,7 @@ public final class StartSiteService implements Listener {
         return world.getMinHeight() - 1;
     }
 
-    private static Probe probe(World world, int x, int y, int z, int index) {
+    private static Probe probe(World world, int x, int y, int z, int index, StartSitePolicy.Requirements requirements) {
         int logs = 0, stone = 0;
         search: for (int dx = -48; dx <= 48; dx++) for (int dz = -48; dz <= 48; dz++) {
             if (dx * dx + dz * dz > 48 * 48) continue;
@@ -310,9 +330,9 @@ public final class StartSiteService implements Listener {
             for (int py = low; py <= upper; py++) {
                 Block block = world.getBlockAt(px, py, pz);
                 Material type = block.getType();
-                if (logs < 12 && Tag.LOGS.isTagged(type)) logs++;
-                if (stone < 8 && STONE.contains(type) && exposed(block)) stone++;
-                if (logs >= 12 && stone >= 8) break search;
+                if (logs < requirements.logs() && Tag.LOGS.isTagged(type)) logs++;
+                if (stone < requirements.stone() && STONE.contains(type) && exposed(block)) stone++;
+                if (logs >= requirements.logs() && stone >= requirements.stone()) break search;
             }
         }
         Location center = new Location(world, x + 0.5, y, z + 0.5);
@@ -322,7 +342,7 @@ public final class StartSiteService implements Listener {
                 .mapToInt(item -> item.getItemStack().getAmount()).sum();
         boolean food = world.getNearbyEntities(center, 128, 32, 128).stream()
                 .anyMatch(entity -> FOOD_MOBS.contains(entity.getType()));
-        return new Probe(x, y, z, index, Math.min(12, logs), Math.min(8, stone), Math.min(4, fiber), food);
+        return new Probe(x, y, z, index, logs, stone, Math.min(requirements.fiber(), fiber), food);
     }
 
     private static boolean exposed(Block block) {
@@ -334,7 +354,11 @@ public final class StartSiteService implements Listener {
     }
 
     private record Probe(int x, int y, int z, int index, int logs, int stone, int fiber, boolean food) {
-        boolean complete() { return StartSitePolicy.complete(logs, stone, fiber, food); }
-        int score() { return StartSitePolicy.score(logs, stone, fiber, food); }
+        boolean complete(StartSitePolicy.Requirements requirements) {
+            return requirements.complete(logs, stone, fiber, food);
+        }
+        int score(StartSitePolicy.Requirements requirements) {
+            return requirements.score(logs, stone, fiber, food);
+        }
     }
 }

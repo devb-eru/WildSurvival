@@ -26,4 +26,14 @@ final class StartSitePolicyTest {
     void negativeCandidateCountsCannotProduceAnOverfilledCache() {
         assertThrows(IllegalArgumentException.class, () -> StartSitePolicy.guarantee(-1, 0, 0, false));
     }
+
+    @Test
+    void countsSharedUnlockOnceAndCraftingCostsForEveryPlayer() {
+        var pair = StartSitePolicy.forPartySize(2);
+        assertFalse(pair.complete(12, 8, 4, true));
+        assertEquals(new StartSitePolicy.Guarantee(8, 4, 8, 0), pair.guarantee(12, 8, 4, true));
+        var four = StartSitePolicy.forPartySize(4);
+        assertTrue(four.complete(36, 32, 16, true));
+        assertEquals(new StartSitePolicy.Guarantee(36, 16, 32, 3), four.guarantee(0, 0, 0, false));
+    }
 }

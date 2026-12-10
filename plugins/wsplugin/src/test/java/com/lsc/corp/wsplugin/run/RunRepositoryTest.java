@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.run;
 
 import com.lsc.corp.wsplugin.combat.ApStimPulsePolicy;
+import com.lsc.corp.wsplugin.world.SessionTerrainSurvey;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -11,6 +12,8 @@ import java.nio.file.AccessDeniedException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -74,8 +77,34 @@ class RunRepositoryTest {
         RunSnapshot restored = repository.load().orElseThrow();
         assertEquals("SEASON_1", restored.runType);
         assertEquals("ws-content-r2", restored.contentRevision);
+        assertFalse(restored.dedicatedWorld);
+        assertTrue(restored.sessionMaps.isEmpty());
         assertTrue(new RunRepository(temporary).load().isEmpty());
         assertThrows(IOException.class, () -> repository.save(snapshot()));
+    }
+
+    @Test
+    void restoresDedicatedWorldAndPreparedFieldCandidates(@TempDir Path temporary) throws Exception {
+        RunRepository repository = RunRepository.season1(temporary);
+        RunSnapshot run = snapshot();
+        run.runId = "s1-calendar";
+        run.runType = "SEASON_1";
+        run.contentRevision = "ws-content-r2.1";
+        run.dedicatedWorld = true;
+        run.startSite = new RunSnapshot.StartSiteState();
+        run.startSite.world = "season-world";
+        var site = new SessionTerrainSurvey.Site(SessionTerrainSurvey.Kind.ANOMALY, run.startSite.world,
+                28, 70, 44, "wildsurvival:rift_basin", SessionTerrainSurvey.Mode.TERRAIN_MATCH, "RIFT_BASIN", 3);
+        var manifest = new SessionTerrainSurvey.Manifest(run.startSite.world, 11, List.of(site), Map.of());
+        run.sessionMaps.put(11, manifest);
+        run.committedKeys.add("session-map:11");
+        repository.save(run);
+
+        RunSnapshot restored = RunRepository.season1(temporary).load().orElseThrow();
+        assertTrue(restored.dedicatedWorld);
+        assertEquals(run.startSite.world, restored.startSite.world);
+        assertEquals(Map.of(11, manifest), restored.sessionMaps);
+        assertTrue(restored.committedKeys.contains("session-map:11"));
     }
 
     @Test

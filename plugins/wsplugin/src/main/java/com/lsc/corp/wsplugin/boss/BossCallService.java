@@ -8,10 +8,15 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.world.DiscoveryService;
+import com.lsc.corp.wsplugin.world.SeasonSessionMaps;
+import com.lsc.corp.wsplugin.world.SessionTerrainSurvey;
+import com.lsc.corp.wsplugin.world.StartGuidancePolicy;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -109,6 +114,14 @@ public final class BossCallService implements Listener {
         if (!terrain.accepted()) {
             player.sendMessage(ChatColor.RED + failureMessage(terrain.reason()));
             player.sendMessage(ChatColor.YELLOW + "호출 세트는 소비되지 않았습니다. 말뚝을 재배치할 수 있습니다.");
+            Location origin = player.getLocation();
+            SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.ARENA, origin, 0, 0).stream()
+                    .min(Comparator.comparingDouble(origin::distanceSquared))
+                    .ifPresent(site -> player.sendMessage(ChatColor.YELLOW + "확인한 전장 후보 "
+                            + StartGuidancePolicy.direction(origin.getX(), origin.getZ(),
+                                    site.getBlockX(), site.getBlockZ()) + " "
+                            + StartGuidancePolicy.distanceBlocks(origin.getX(), origin.getZ(),
+                                    site.getBlockX(), site.getBlockZ()) + "블록"));
             return;
         }
         discoveries.recordEvidence("C07", "ARENA_PREFLIGHT:" + geometry.candidate().fingerprint(),

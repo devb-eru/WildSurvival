@@ -91,6 +91,7 @@ public final class RunService {
                 throw new IOException(exception.getMessage(), exception);
             }
             if (current != null && "RUNNING".equals(current.state)) {
+                if (current.dedicatedWorld) loop.restoreSeasonMap(current);
                 boolean changed = PartyWipePolicy.resume(current, clockNowMillisLocked());
                 if ("SEASON_1".equals(current.runType) && current.seasonDay != null
                         && current.seasonDay.pausedAtEpochMs == 0L) {
@@ -199,45 +200,81 @@ public final class RunService {
     public void start() throws IOException {
         synchronized (serialQueue) {
             requireCurrent();
-            if (!"LOBBY".equals(current.state)) {
-                throw new IllegalStateException("Run is not in LOBBY");
-            }
-            List<Player> online = onlineMembers();
-            if (online.size() != current.registeredPlayers.size()) {
-                throw new IllegalStateException("All registered players must be online to start");
-            }
-            if (!"TEST".equals(current.runType)) for (Player player : online) {
-                String occupied = occupiedStartInventory(player);
-                if (occupied != null) throw new IllegalStateException(player.getName()
-                        + " must empty inventory before starting Season 1: " + occupied);
+            List<Player> online = checkLobbyRoster();
+            if ("SEASON_1".equals(current.runType)) {
+                if (!current.dedicatedWorld) mutateAtomically(run -> run.dedicatedWorld = true);
+                String runId = current.runId;
+                loop.prepareSeasonStart(current, () -> startPreparedSeason(runId));
+                return;
             }
             if (!"TEST".equals(current.runType)) current.startSite = loop.prepareStartSite();
+            startLocked(online);
+        }
+    }
+
+    private void startPreparedSeason(String runId) {
+        synchronized (serialQueue) {
+            if (current == null || !runId.equals(current.runId) || !acceptingCommands.get()) return;
+            try {
+                startLocked(checkLobbyRoster());
+            } catch (IOException error) {
+                throw new IllegalStateException("회차 시작 상태를 저장하지 못했습니다.", error);
+            }
+        }
+    }
+
+    private List<Player> checkLobbyRoster() {
+        if (!"LOBBY".equals(current.state)) throw new IllegalStateException("Run is not in LOBBY");
+        List<Player> online = onlineMembers();
+        if (online.size() != current.registeredPlayers.size()) {
+            throw new IllegalStateException("All registered players must be online to start");
+        }
+        if (!"TEST".equals(current.runType)) for (Player player : online) {
+            String occupied = occupiedStartInventory(player);
+            if (occupied != null) throw new IllegalStateException(player.getName()
+                    + " must empty inventory before starting Season 1: " + occupied);
+        }
+        return online;
+    }
+
+    private void startLocked(List<Player> online) throws IOException {
+        if (current.dedicatedWorld) {
+            Location destination = loop.preparedStartLocation();
+            commitOnceAtomically("start:" + current.runId, "RUN_STARTED", "{\"day\":1}", start -> {
+                start.state = "RUNNING";
+                start.startedAtEpochMs = clockNowMillisLocked();
+                start.checkpointStartedAtEpochMs = start.startedAtEpochMs;
+                for (Player player : online) {
+                    captureLocation(start.players.get(player.getUniqueId().toString()), destination);
+                }
+            });
+        } else {
             current.state = "RUNNING";
             current.startedAtEpochMs = clockNowMillisLocked();
             current.checkpointStartedAtEpochMs = current.startedAtEpochMs;
             commitEventLocked("start:" + current.runId, "RUN_STARTED", "{\"day\":1}");
             saveLocked();
-            for (Player player : online) {
-                player.setLevel(1);
-                player.setExp(0);
-                equipment.syncAuthoritativeEquipment(player);
-            }
-            try {
-                loop.startRunWorld();
-            } catch (RuntimeException startFailure) {
-                current.state = "ABORTED";
-                current.endReason = "START_SITE_FAILED";
-                commitEventLocked("start-failed:" + current.runId, "RUN_ENDED",
-                        "{\"reason\":\"START_SITE_FAILED\"}");
-                saveLocked();
-                throw new IllegalStateException("Season 1 start site failed; run was safely aborted: "
-                        + startFailure.getMessage(), startFailure);
-            }
-            for (Player player : online) captureLocation(current.players.get(player.getUniqueId().toString()),
-                    player.getLocation());
-            saveLocked();
-            broadcast(ChatColor.GOLD + "[WildSurvival] Season 1 회차가 시작되었습니다. Day 1");
         }
+        for (Player player : online) {
+            player.setLevel(1);
+            player.setExp(0);
+            equipment.syncAuthoritativeEquipment(player);
+        }
+        try {
+            loop.startRunWorld();
+        } catch (RuntimeException startFailure) {
+            current.state = "ABORTED";
+            current.endReason = "START_SITE_FAILED";
+            commitEventLocked("start-failed:" + current.runId, "RUN_ENDED",
+                    "{\"reason\":\"START_SITE_FAILED\"}");
+            saveLocked();
+            throw new IllegalStateException("Season 1 start site failed; run was safely aborted: "
+                    + startFailure.getMessage(), startFailure);
+        }
+        for (Player player : online) captureLocation(current.players.get(player.getUniqueId().toString()),
+                player.getLocation());
+        saveLocked();
+        broadcast(ChatColor.GOLD + "[WildSurvival] Season 1 회차가 시작되었습니다. Day 1");
     }
 
     public void refreshPartyWipeGrace(long now) {
@@ -838,6 +875,8 @@ public final class RunService {
             return "run=" + current.runId + " type=" + current.runType + " state=" + current.state + " day=" + current.day
                     + " members=" + current.registeredPlayers.size() + " effectiveParty=" + effectivePartySize()
                     + " survivors=" + activeSurvivorCount()
+                    + (current.dedicatedWorld ? " world=" + (current.startSite == null ? "pending" : current.startSite.world)
+                            + " preparedSessions=" + current.sessionMaps.keySet() : "")
                     + " revision=" + current.contentRevision + " version=" + current.version
                     + " outboxPending=" + undelivered + " resources=" + current.resources;
         }

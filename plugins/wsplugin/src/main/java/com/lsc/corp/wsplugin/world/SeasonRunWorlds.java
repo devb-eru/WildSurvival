@@ -26,7 +26,7 @@ public final class SeasonRunWorlds {
         return new NamespacedKey(RIFT_BASIN.getNamespace(), "season/" + uuid);
     }
 
-    public static World open(String runId, long seed) {
+    public static World openForPreparation(String runId, long seed) {
         return load(runId, seed, false);
     }
 
@@ -35,27 +35,37 @@ public final class SeasonRunWorlds {
     }
 
     private static World load(String runId, long seed, boolean existingOnly) {
-        if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Season worlds load on the server thread");
+        requireServerThread();
         NamespacedKey worldKey = key(runId);
-        Biome rift = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME).get(RIFT_BASIN);
-        if (rift == null) {
-            throw new IllegalStateException("Install ws-season-worldgen-26.2.zip in the main world's datapacks folder"
-                    + " and restart Paper to register " + RIFT_BASIN);
-        }
-        Path dimension = Bukkit.getServer().getLevelDirectory().resolve("dimensions")
-                .resolve(worldKey.getNamespace()).resolve(worldKey.getKey());
-        SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(seed);
-        boolean persisted = savedTerrain(dimension, basin);
-        if (existingOnly && !persisted) throw missingTerrain(dimension);
+        Biome rift = requireRiftBiome();
+        Path dimension = storagePath(worldKey);
+        if (existingOnly && !savedTerrain(dimension, SeasonTerrainGenerator.basin(seed))) throw missingTerrain(dimension);
         World world = Bukkit.getWorld(worldKey);
         if (world == null) world = createWorld(worldKey, seed, rift);
         validateIdentity(world, worldKey, seed);
-        if (persisted) return world;
+        return world;
+    }
 
-        if (openingAnchor(world, SeasonTerrainGenerator.OPENING_X, SeasonTerrainGenerator.OPENING_Z, 0) == null) {
+    /** Persists the asynchronously generated starter and basin chunks before any player admission. */
+    public static World commitOpening(World world) {
+        requireServerThread();
+        NamespacedKey worldKey = world.getKey();
+        long seed = world.getSeed();
+        if (Bukkit.getWorld(worldKey) != world) throw new IllegalStateException("World is no longer loaded: " + worldKey);
+        validateIdentity(world, worldKey, seed);
+        Biome rift = requireRiftBiome();
+        Path dimension = storagePath(worldKey);
+        SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(seed);
+        if (savedTerrain(dimension, basin)) return world;
+
+        Location opening = openingCoordinates(world);
+        if (usableLoadedSurface(world, opening.getBlockX(), opening.getBlockZ(), opening.getBlockY() - 1, Biome.PLAINS) == null) {
             throw new IllegalStateException("No usable opening ground in " + worldKey);
         }
-        riftBasin(world);
+        Location field = riftCoordinates(world);
+        if (usableLoadedSurface(world, field.getBlockX(), field.getBlockZ(), field.getBlockY() - 1, rift) == null) {
+            throw new IllegalStateException("No usable " + RIFT_BASIN + " terrain in " + worldKey);
+        }
         // A regular world save can return before new chunk records are present on disk.
         // Close the newly prepared dimension before the lobby can expose it to players.
         if (!Bukkit.unloadWorld(world, true)) throw new IllegalStateException("Cannot save and close " + worldKey);
@@ -63,6 +73,36 @@ public final class SeasonRunWorlds {
         world = createWorld(worldKey, seed, rift);
         validateIdentity(world, worldKey, seed);
         return world;
+    }
+
+    /** Returns the expected spawn point for async preloading without accessing terrain. */
+    public static Location openingCoordinates(World world) {
+        return new Location(world, SeasonTerrainGenerator.OPENING_X + 0.5, SeasonTerrainGenerator.OPENING_Y + 1,
+                SeasonTerrainGenerator.OPENING_Z + 0.5);
+    }
+
+    /** Returns the expected basin center for async preloading without accessing terrain. */
+    public static Location riftCoordinates(World world) {
+        SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(world.getSeed());
+        return new Location(world, basin.x() + 0.5, basin.groundY(basin.x(), basin.z()) + 1, basin.z() + 0.5);
+    }
+
+    private static void requireServerThread() {
+        if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Season worlds load on the server thread");
+    }
+
+    private static Biome requireRiftBiome() {
+        Biome biome = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME).get(RIFT_BASIN);
+        if (biome == null) {
+            throw new IllegalStateException("Install ws-season-worldgen-26.2.zip in the main world's datapacks folder"
+                    + " and restart Paper to register " + RIFT_BASIN);
+        }
+        return biome;
+    }
+
+    private static Path storagePath(NamespacedKey key) {
+        return Bukkit.getServer().getLevelDirectory().resolve("dimensions")
+                .resolve(key.getNamespace()).resolve(key.getKey());
     }
 
     private static World createWorld(NamespacedKey key, long seed, Biome rift) {
@@ -89,24 +129,20 @@ public final class SeasonRunWorlds {
 
     /** Rechecks the starter clearing without rewriting terrain changed by players. */
     public static Location openingAnchor(World world) {
-        Location anchor = openingAnchor(world, SeasonTerrainGenerator.OPENING_X, SeasonTerrainGenerator.OPENING_Z, 8);
-        if (anchor == null) throw new IllegalStateException("No usable opening ground in " + world.getKey());
-        return anchor;
-    }
-
-    private static Location openingAnchor(World world, int x, int z, int reach) {
+        int x = SeasonTerrainGenerator.OPENING_X;
+        int z = SeasonTerrainGenerator.OPENING_Z;
         Location surface = usableSurface(world, x, z, SeasonTerrainGenerator.OPENING_Y, Biome.PLAINS);
-        for (int offset = 4; surface == null && offset <= reach; offset += 4) {
+        for (int offset = 4; surface == null && offset <= 8; offset += 4) {
             surface = firstSurface(world, x, z, offset, SeasonTerrainGenerator.OPENING_Y, Biome.PLAINS);
         }
+        if (surface == null) throw new IllegalStateException("No usable opening ground in " + world.getKey());
         return surface;
     }
 
     /** Supplies a native biome point with space to stand, leaving player terrain intact. */
     public static Location riftBasin(World world) {
         SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(world.getSeed());
-        Biome biome = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME).get(RIFT_BASIN);
-        if (biome == null) throw new IllegalStateException("The server has not registered " + RIFT_BASIN);
+        Biome biome = requireRiftBiome();
         Location surface = usableSurface(world, basin.x(), basin.z(), basin.groundY(basin.x(), basin.z()), biome);
         for (int offset = 4; surface == null && offset <= 16; offset += 4) {
             surface = firstSurface(world, basin.x(), basin.z(), offset, basin.groundY(basin.x(), basin.z()), biome);
@@ -125,6 +161,11 @@ public final class SeasonRunWorlds {
 
     private static Location usableSurface(World world, int x, int z, int floor, Biome biome) {
         world.getChunkAt(x >> 4, z >> 4);
+        return usableLoadedSurface(world, x, z, floor, biome);
+    }
+
+    private static Location usableLoadedSurface(World world, int x, int z, int floor, Biome biome) {
+        if (!world.isChunkLoaded(x >> 4, z >> 4)) return null;
         for (int y = floor - 1; y <= floor + 4; y++) {
             Location location = new Location(world, x + 0.5, y + 1, z + 0.5);
             if (!world.getWorldBorder().isInside(location)) continue;

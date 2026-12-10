@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin.run;
 
 import com.lsc.corp.wsplugin.facility.ReconstructionState;
 import com.lsc.corp.wsplugin.world.MidseasonRiftState;
+import com.lsc.corp.wsplugin.world.SessionTerrainSurvey;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -21,6 +22,9 @@ public final class RunSnapshot {
     public long startedAtEpochMs;
     public long checkpointStartedAtEpochMs;
     public long seed;
+    /** Existing running saves without this flag keep the world in their saved locations. */
+    public boolean dedicatedWorld;
+    public Map<Integer, SessionTerrainSurvey.Manifest> sessionMaps = new LinkedHashMap<>();
     public List<String> registeredPlayers = new ArrayList<>();
     public Map<String, PlayerState> players = new LinkedHashMap<>();
     public Map<String, Integer> resources = new LinkedHashMap<>();

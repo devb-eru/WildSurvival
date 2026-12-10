@@ -48,6 +48,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerPortalEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -67,6 +69,7 @@ public final class PrototypeLoopService implements Listener {
     private final PlayerStatService stats;
     private final TelemetryService telemetry;
     private final StartSiteService startSite;
+    private final SeasonSessionMaps sessionMaps;
     private final StatusService statuses;
     private final NamespacedKey riftEncounterKey;
     private final NamespacedKey riftGroupKey;
@@ -94,6 +97,7 @@ public final class PrototypeLoopService implements Listener {
         this.stats = stats;
         this.telemetry = telemetry;
         this.startSite = startSite;
+        this.sessionMaps = new SeasonSessionMaps(plugin, runs, startSite);
         this.statuses = statuses;
         this.riftEncounterKey = new NamespacedKey(plugin, "pressure_rift_encounter");
         this.riftGroupKey = new NamespacedKey(plugin, "pressure_rift_group");
@@ -119,6 +123,19 @@ public final class PrototypeLoopService implements Listener {
         return startSite.select();
     }
 
+    public void prepareSeasonStart(RunSnapshot run, Runnable start) {
+        sessionMaps.prepareOpening(run, start);
+    }
+
+    public Location preparedStartLocation() {
+        startSite.prepareCache();
+        return startSite.location(runs.current().orElseThrow().startSite);
+    }
+
+    public void restoreSeasonMap(RunSnapshot run) {
+        sessionMaps.restore(run);
+    }
+
     public void startRunWorld() {
         combat.cleanupForeignCombatEntities();
         RunSnapshot snapshot = runs.current().orElseThrow();
@@ -127,7 +144,7 @@ public final class PrototypeLoopService implements Listener {
             for (Player player : runs.onlineMembers()) {
                 if (!player.teleport(location)) throw new IllegalStateException("Cannot teleport team to shared start site");
             }
-            startSite.restoreCache();
+            if (!snapshot.dedicatedWorld) startSite.restoreCache();
         }
         for (Player player : runs.onlineMembers()) {
             player.setGameMode(GameMode.SURVIVAL);
@@ -149,7 +166,8 @@ public final class PrototypeLoopService implements Listener {
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot == null || !"RUNNING".equals(snapshot.state)) return;
         if (snapshot.day >= 6) corruptionCenter = facilityOrAnchor();
-        if (snapshot.seasonDay == null || snapshot.seasonDay.day != snapshot.day) {
+        if (snapshot.seasonDay == null || snapshot.seasonDay.day != snapshot.day
+                || (snapshot.dedicatedWorld && !snapshot.committedKeys.contains("season-day-start:" + snapshot.day))) {
             beginDay(snapshot.day);
         }
         snapshot.encounters.values().stream()
@@ -328,6 +346,10 @@ public final class PrototypeLoopService implements Listener {
     private void beginDay(int dayNumber) {
         ProductionContentCatalog.DayEntry day = requireDay(dayNumber);
         RunSnapshot before = runs.current().orElseThrow();
+        if (SeasonSessionMaps.requiresPreparation(before, dayNumber)) {
+            sessionMaps.prepareNext(before, dayNumber, facilityOrAnchor(), () -> beginDay(dayNumber));
+            return;
+        }
         int lockedPartySize = runs.effectivePartySize();
         int threat = dayNumber > FinalProgressionRules.S1.finalDay() ? day.threatBudget3()
                 : "SEASON_1".equals(before.runType) && EarlyPressurePolicy.authoritativeDay(dayNumber)
@@ -512,6 +534,23 @@ public final class PrototypeLoopService implements Listener {
                         stored.x = cluster.x();
                         stored.y = cluster.y();
                         stored.z = cluster.z();
+                        if ("RIFT_PRESSURE".equals(lock.mode())) {
+                            World world = Bukkit.getWorld(cluster.world());
+                            if (world != null) {
+                                Location center = new Location(world, cluster.x(), cluster.y(), cluster.z());
+                                for (Location candidate : SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.ANOMALY,
+                                        center, 24, run.seasonDay.lockedPressureClusters.size())) {
+                                    if (run.seasonDay.lockedPressureClusters.stream().anyMatch(existing ->
+                                            existing.world.equals(cluster.world())
+                                                    && Math.hypot(existing.x - candidate.getX(),
+                                                            existing.z - candidate.getZ()) < 8)) continue;
+                                    stored.x = candidate.getX();
+                                    stored.y = candidate.getY();
+                                    stored.z = candidate.getZ();
+                                    break;
+                                }
+                            }
+                        }
                         stored.memberUuids.addAll(cluster.memberUuids());
                         run.seasonDay.lockedPressureClusters.add(stored);
                     }
@@ -1502,6 +1541,7 @@ public final class PrototypeLoopService implements Listener {
         long time = SeasonWorldTimePolicy.minecraftTime(snapshot.seasonDay, wallNow);
         for (World world : Bukkit.getWorlds()) {
             if (world.getEnvironment() != World.Environment.NORMAL) continue;
+            if (snapshot.dedicatedWorld && !world.getKey().equals(SeasonRunWorlds.key(snapshot.runId))) continue;
             if (!snapshot.daylightRulesBeforeRun.containsKey(world.getName())) {
                 Boolean previous = world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE);
                 runs.mutate(run -> run.daylightRulesBeforeRun.putIfAbsent(world.getName(), previous));
@@ -1511,6 +1551,25 @@ public final class PrototypeLoopService implements Listener {
             }
             world.setTime(time);
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSeasonPortal(PlayerPortalEvent event) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !run.dedicatedWorld || !"RUNNING".equals(run.state)
+                || !runs.isRunningMember(event.getPlayer())
+                || !SeasonRunWorlds.key(run.runId).equals(event.getFrom().getWorld().getKey())) return;
+        event.setCancelled(true);
+        event.getPlayer().sendMessage(ChatColor.RED + "이 회차에서는 포탈 이동이 아직 열리지 않았습니다.");
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onSeasonRespawn(PlayerRespawnEvent event) {
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !run.dedicatedWorld || !"RUNNING".equals(run.state)
+                || !run.players.containsKey(event.getPlayer().getUniqueId().toString())
+                || SeasonRunWorlds.key(run.runId).equals(event.getRespawnLocation().getWorld().getKey())) return;
+        event.setRespawnLocation(startSite.location(run.startSite));
     }
 
     private Location encounterLocation(Player anchor, int index, int count) {

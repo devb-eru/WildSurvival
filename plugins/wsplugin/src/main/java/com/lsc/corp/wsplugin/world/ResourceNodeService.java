@@ -59,7 +59,10 @@ public final class ResourceNodeService implements Listener {
                 production.eventsById(), day.day(), run.seed);
         Player anchor = runs.onlineMembers().stream().findFirst().orElse(null);
         if (event == null || anchor == null) return;
-        Location location = candidate(anchor.getWorld(), anchor.getLocation(), day.day());
+        Location location = run.dedicatedWorld
+                ? SeasonSessionMaps.marker(run, SessionTerrainSurvey.Kind.GATHERING, anchor.getLocation(), day.day())
+                : candidate(anchor.getWorld(), anchor.getLocation(), day.day());
+        if (location == null) return;
         long now = runs.clockNowMillis();
         long expiresAt = now + ResourceNodePolicy.expirationMillis(
                 ResourceNodePolicy.text(event, "expirationText"));

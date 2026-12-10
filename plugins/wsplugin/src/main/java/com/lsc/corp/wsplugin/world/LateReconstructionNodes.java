@@ -106,7 +106,7 @@ final class LateReconstructionNodes {
                 .anyMatch(node -> node.day == run.day && policy.nodes().containsKey(node.definitionId))) return;
         Location origin = FRAME.equals(definitionId) ? frameRecoveryOrigin(run) : anchor.getLocation();
         if (origin == null) return;
-        List<NodePoint> points = positions(origin, definitionId, count, run.seed + run.day);
+        List<NodePoint> points = placement(run, origin, definitionId, count);
         if (points.size() != count) return;
         runs.commitOnceAtomically("reconstruction-node-plan:" + instance, "RECONSTRUCTION_NODE_PLANNED",
                 "{\"eventId\":\"" + definitionId + "\",\"day\":" + run.day + "}", candidate -> {
@@ -119,6 +119,18 @@ final class LateReconstructionNodes {
                 });
         materialize(instance);
         announce(runs.current().orElseThrow().reconstruction.nodeTrials.get(instance));
+    }
+
+    private static List<NodePoint> placement(RunSnapshot run, Location origin, String id, int count) {
+        long seed = run.seed + run.day;
+        List<NodePoint> points = positions(origin, id, count, seed);
+        if (points.size() == count || !run.dedicatedWorld || FRAME.equals(id)) return points;
+        for (Location candidate : SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.RECONSTRUCTION,
+                origin, 64, id.hashCode())) {
+            points = positions(candidate, id, count, seed);
+            if (points.size() == count) return points;
+        }
+        return List.of();
     }
 
     private static Location frameRecoveryOrigin(RunSnapshot run) {

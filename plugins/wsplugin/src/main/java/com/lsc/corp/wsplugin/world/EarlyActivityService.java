@@ -64,11 +64,16 @@ public final class EarlyActivityService implements Listener {
         long expiresAt = runs.current().orElseThrow().seasonDay.warningStartedAtEpochMs;
         for (int index = 0; index < activities.size(); index++) {
             ProductionContentCatalog.EventEntry event = activities.get(index);
-            if (runs.current().orElseThrow().activities.containsKey(event.id())) continue;
-            Location location = candidate(anchor.getWorld(), anchor.getLocation(), day.day(), index, 20 + index * 8);
+            RunSnapshot run = runs.current().orElseThrow();
+            if (run.activities.containsKey(event.id())) continue;
+            Location location = run.dedicatedWorld
+                    ? SeasonSessionMaps.marker(run, SessionTerrainSurvey.Kind.ANOMALY,
+                            anchor.getLocation(), day.day() + index)
+                    : candidate(anchor.getWorld(), anchor.getLocation(), day.day(), index, 20 + index * 8);
+            if (location == null) continue;
             int required = EarlyActivityPolicy.requiredInteractions(event.objectiveText());
             runs.commitOnce("activity-plan:" + event.id(), "EARLY_ACTIVITY_PLANNED",
-                    "{\"activityId\":\"" + event.id() + "\",\"day\":" + day.day() + "}", run -> {
+                    "{\"activityId\":\"" + event.id() + "\",\"day\":" + day.day() + "}", snapshot -> {
                         RunSnapshot.ActivityState state = new RunSnapshot.ActivityState();
                         state.activityId = event.id();
                         state.day = day.day();
@@ -80,7 +85,7 @@ public final class EarlyActivityService implements Listener {
                         state.requiredInteractions = required;
                         state.startedAtEpochMs = runs.clockNowMillis();
                         state.expiresAtEpochMs = expiresAt;
-                        run.activities.put(event.id(), state);
+                        snapshot.activities.put(event.id(), state);
                     });
             materialize(event.id());
         }

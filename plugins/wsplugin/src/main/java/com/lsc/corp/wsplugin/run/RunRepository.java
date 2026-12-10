@@ -207,6 +207,7 @@ public final class RunRepository {
                 snapshot.boss.instanceId = "boss:legacy:" + snapshot.runId + ":day" + snapshot.day;
             }
         }
+        if (snapshot.sessionMaps == null) snapshot.sessionMaps = new LinkedHashMap<>();
         if (snapshot.seasonDay == null) snapshot.seasonDay = new RunSnapshot.DayState();
         snapshot.seasonDay.pausedAtEpochMs = Math.max(0L, snapshot.seasonDay.pausedAtEpochMs);
         snapshot.seasonDay.totalPausedMillis = Math.max(0L, snapshot.seasonDay.totalPausedMillis);

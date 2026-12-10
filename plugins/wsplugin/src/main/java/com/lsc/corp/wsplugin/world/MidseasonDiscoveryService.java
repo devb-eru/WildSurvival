@@ -119,8 +119,16 @@ public final class MidseasonDiscoveryService implements Listener {
         plan.world = origin.getWorld().getName();
         plan.openedDay = run.day;
         int startingDirection = Math.floorMod(run.seed, BEARINGS.size());
+        List<Location> prepared = SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.ANOMALY,
+                origin, 56, startingDirection);
+        if (prepared.size() < rules.riftPoints() && run.dedicatedWorld) {
+            prepared = SessionTerrainSurvey.findNearby(run, origin, SessionTerrainSurvey.Kind.ANOMALY,
+                    run.day, rules.riftPoints()).stream()
+                    .map(site -> SessionTerrainSurvey.location(site, origin.getWorld())).toList();
+        }
         for (int index = 0; index < rules.riftPoints(); index++) {
-            MidseasonRiftState.Site site = findSite(origin, startingDirection + index * 3);
+            MidseasonRiftState.Site site = prepared.size() >= rules.riftPoints()
+                    ? riftSite(prepared.get(index)) : findSite(origin, startingDirection + index * 3);
             if (site == null) return false;
             plan.sites.put(Integer.toString(index + 1), site);
         }
@@ -139,13 +147,17 @@ public final class MidseasonDiscoveryService implements Listener {
             int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1;
             if (y >= world.getMaxHeight() - 1 || !world.getBlockAt(x, y, z).isEmpty()
                     || !world.getBlockAt(x, y + 1, z).isEmpty() || !world.getBlockAt(x, y - 1, z).getType().isSolid()) continue;
-            var site = new MidseasonRiftState.Site();
-            site.x = x;
-            site.y = y;
-            site.z = z;
-            return site;
+            return riftSite(new Location(world, x, y, z));
         }
         return null;
+    }
+
+    private static MidseasonRiftState.Site riftSite(Location location) {
+        var site = new MidseasonRiftState.Site();
+        site.x = location.getBlockX();
+        site.y = location.getBlockY();
+        site.z = location.getBlockZ();
+        return site;
     }
 
     private void ensureMarkers(RunSnapshot run) {
