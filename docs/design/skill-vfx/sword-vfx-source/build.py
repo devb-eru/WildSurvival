@@ -20,7 +20,7 @@ from library import aim, box, emit, empty, group, keys, mesh, stroke, surface
 
 
 SHOTS = (
-    ("01 받아치기 베기", "guard-cut", counter, 34, 3.20, (6.6, -7.7, 6.5), (0, 1.85, 0.78), 8.1,
+    ("01 받아치기 베기", "guard-cut", counter, 34, 3.20, (6.6, -7.7, 7.06), (0, 1.85, 1.34), 8.55,
      ((1, "Ready"), (4, "Parry"), (5, "Cut starts"), (8, "Full sweep"), (18, "Ribbon clear"))),
     ("02 집결 돌진", "rally-lunge", lunge, 48, 5.15, (7.9, -7.4, 7), (0, 2.75, 0.64), 9.95,
      ((1, "Charge"), (7, "Dash"), (10, "Impact / mark"), (18, "Wake fades"))),

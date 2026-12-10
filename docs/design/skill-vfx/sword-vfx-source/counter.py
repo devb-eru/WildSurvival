@@ -16,7 +16,7 @@ def cut_outline(start, end, radius, width, lift=0):
         theta = math.radians(35 - 70 * travel)
         x, y = math.sin(theta), math.cos(theta)
         # Dip through the contact point, then flick the tip up past the far shoulder.
-        height = 0.85 + 1.45 * (2 * travel - 0.72) ** 2 + lift
+        height = 0.85 + 1.13 * (2 * travel - 0.72) ** 2 + lift
         taper = 0.45 + 0.55 * math.sin(math.pi * fraction) ** 0.72
         inner.append((x * (radius - width * taper), y * (radius - width * taper), height - width * 0.34 * taper))
         outer.append((x * radius, y * radius, height + width * 0.27 * taper))
