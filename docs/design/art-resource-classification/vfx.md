@@ -251,7 +251,7 @@
 | `PARRY_PERFECT` 완벽 패링 | `FLASH`, `ELECTRIC_SPARK`, 철 검 파편, 적 경직과 먼지 | 해당 없음 | 바닐라 입자·공용 표시 | [실행 데이터][vfx-data] · [전투 VFX][vfx-plan] |
 | `DURABILITY_WARN` 내구도 경고 | `SMOKE`와 `ELECTRIC_SPARK` | 해당 없음 | 바닐라 입자·공용 표시 | [실행 데이터][vfx-data] |
 | `DURABILITY_BROKEN` 파손 | 해당 무기 소재 파편이 손에서 비산 | 해당 없음 | 바닐라 입자·공용 표시 | [실행 데이터][vfx-data] |
-| `STATE_DOWNED` 빈사·구조 | 붉은 먼지 충격파와 수직 신호, 연기 펄스, 구조 표시와 남은 시간. 기본 자세는 이동·행동 제한 | 해당 없음 | 기존 구조 신호 · **후보** Blender 빈사 자세 시안으로 구조 가능 상태와 사망 상태를 쉽게 식별 | [실행 데이터][vfx-data] · [사망 기획][life] |
+| `STATE_DOWNED` 빈사·구조 | 붉은 먼지 충격파와 수직 신호, 연기 펄스, 구조 표시와 남은 시간. 기본 자세는 이동·행동 제한 | 해당 없음 | 기존 구조 신호 · ☑ [Blender 빈사·구조 VFX](../skill-vfx/state-downed.blend) · 빈사 전환·기어가기, 도움 요청·구조, 완전 사망 비교 | [실행 데이터][vfx-data] · [사망 기획][life] |
 | `STATE_TOMBSTONE` 완전 사망·안치 | 돌 벽돌 파편과 영혼 불꽃, 묘비·소유자 표시 | 해당 없음 | 바닐라 입자·공용 표시 | [실행 데이터][vfx-data] · [묘비 코드][grave] |
 | `STATE_REVIVE` 부활 | `END_ROD` 기둥, 바닐라 행복 입자, 황금 보호막 | 해당 없음 | 바닐라 입자·공용 표시 | [실행 데이터][vfx-data] · [부활 코드][revive] |
 | `TENACITY` 제어 저항 | 황금 육각 펄스 · `ENCHANTED_HIT`와 `DUST` | 해당 없음 | 바닐라 입자 · 상태이상 원장 밖 제어 저항 연출 | [전투 VFX][vfx-plan] |
