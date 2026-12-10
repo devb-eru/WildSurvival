@@ -38,7 +38,7 @@
 | `EN-D13-02` | 반응 조율자 | 마녀 (`WITCH`) · 분류 구체와 증폭되는 약화 상태 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D13-02` |
 | `EN-D14-01` | 붉은 처형자 | 빈디케이터 (`VINDICATOR`) · 구조자를 노리는 강타 전조 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D14-01` |
 | `EN-D14-02` | 구조 결박자 | 스트레이 (`STRAY`) · 결박 직선과 속박 표시 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D14-02` |
-| `EN-D15-01` | 공명 방벽체 | 피글린 브루트 (`PIGLIN_BRUTE`) · 방벽 전개와 물리·상태 방어 전환 | 2D 아틀라스 | 후보 · 물리 방어와 상태 방어를 각기 다른 모양의 글리프로 표시. 방벽 전환을 색에만 의존하지 않고 읽게 한다. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D15-01` |
+| `EN-D15-01` | 공명 방벽체 | 피글린 브루트 (`PIGLIN_BRUTE`) · 방벽 전개와 물리·상태 방어 전환 | 2D 아틀라스 | ☑ 기존 · [물리 방어·상태 방어 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. 방어 전환을 모양으로 구별한다. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D15-01` |
 | `EN-D15-02` | 과부하 전령 | 기획 필리저 / 현재 `ZOMBIE` · 공명탄과 아군 증강 신호 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D15-02` |
 | `EN-D16-01` | 잠복 안개체 | 스니퍼 (`SNIFFER`) · 잠복 이동 경로, 출현점, 상태 구름 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D16-01` |
 | `EN-D16-02` | 열성 운반체 | 마그마 큐브 (`MAGMA_CUBE`) · 세 갈래 열성 지면선 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D16-02` |
@@ -60,8 +60,8 @@
 | `EN-D22-01` | 변이 모사체 | 엔더맨 (`ENDERMAN`) · 모사 변이 표시와 후퇴 베기 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D22-01` |
 | `EN-D23-01` | 정화 기생체 | 동굴 거미+Display (`CAVE_SPIDER`) · 정화기 연결, 흡수 채널, 기생 도약 | Blockbench 모델 | 후보 · 기생체 연결부 Display. 정화기에 붙은 상태와 분리된 상태의 윤곽을 구별한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D23-01` |
 | `EN-D24-01` | 저장고 추적자 | 레비저 축소 (`RAVAGER`) · 운반자 표식과 공성 돌진 방향 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D24-01` |
-| `EN-D27-01` | 정화 방해자 | 에보커 (`EVOKER`) · 시설을 향하는 정화 방해 채널 | 2D 아틀라스 | 후보 · 방해 채널 표식. 시설의 일반 상태 알림과 중단 가능한 공격을 구별한다. `MUT_PURIFIER_JAMMER`와 공유. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D27-01` |
-| `EN-D28-E01` | 변이 지도 정예 | 피글린 브루트+Display (`PIGLIN_BRUTE`) · 서로 다른 두 변이 축 표시 | 2D 아틀라스 | 후보 · 변이 축 글리프 세트. 두 축을 동시에 표시해 공용 변이·HUD 표식과 공유한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D28-E01` |
+| `EN-D27-01` | 정화 방해자 | 에보커 (`EVOKER`) · 시설을 향하는 정화 방해 채널 | 2D 아틀라스 | ☑ 기존 · [정화 방해 채널 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. `MUT_PURIFIER_JAMMER`와 공유한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D27-01` |
+| `EN-D28-E01` | 변이 지도 정예 | 피글린 브루트+Display (`PIGLIN_BRUTE`) · 서로 다른 두 변이 축 표시 | 2D 아틀라스 | ☑ 기존 · [상태·오염·브레이크의 공용 변이 축 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. `EN-D49-E01`과 공유한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D28-E01` |
 | `EN-D31-01` | 중장 채널러 | 아이언 골렘 축소 (`IRON_GOLEM`) · 중장 예고와 후면 약점 | Blockbench 모델 | 후보 · `MUT_BREAK_SHELL` 갑피와 후면 균열을 공유해 중장 채널러의 후면 약점을 같은 외형으로 알린다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D31-01` |
 | `EN-D33-01` | 시설 천공자 | 레비저+철퇴 Display (`RAVAGER`) · 바닐라 철퇴 표시물과 시설 천공 채널 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D33-01` |
 | `EN-D34-01` | 패링 학습체 | 빈디케이터 (`VINDICATOR`) · 패링 반복에 따른 적응 표시 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D34-01` |
@@ -71,7 +71,7 @@
 | `EN-D44-01` | 분할 침입체 | 호글린 (`HOGLIN`) · 시설·플레이어 대상 전환 표시 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D44-01` |
 | `EN-D46-E01` | 잔향 추적 정예 | 레비저+다중 Display (`RAVAGER`) · 지난 보스 패턴의 축약 전조 | Blockbench 모델 | 후보 · 잔향 Display 외피. 지난 보스의 축약 패턴을 같은 형상으로 알아보게 한다. `EN-F50-A03`과 공유. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D46-E01` |
 | `EN-D47-01` | 이동 방해자 | 스트레이 (`STRAY`) · 중계선과 정지 대상 표시 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D47-01` |
-| `EN-D49-E01` | 붕괴 문지기 | 아이언 골렘 (`IRON_GOLEM`) + Display · 상태·오염·브레이크 중 공개된 두 축 | 2D 아틀라스 | 후보 · 상태·오염·브레이크의 공용 변이 글리프. 공개된 두 축을 간결하게 보여 주며 `EN-D28-E01`과 공유. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D49-E01` |
+| `EN-D49-E01` | 붕괴 문지기 | 아이언 골렘 (`IRON_GOLEM`) + Display · 상태·오염·브레이크 중 공개된 두 축 | 2D 아틀라스 | ☑ 기존 · [상태·오염·브레이크의 공용 변이 축 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. `EN-D28-E01`과 공유한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-D49-E01` |
 | `EN-F50-A01` | 교정 침입체 | 실버피시+Display (`SILVERFISH`) · 보정 말뚝 채널과 중단 대상 | Blockbench 모델 | 후보 · 교정 침입체의 부착 Display. 보정 말뚝을 방해하는 개체를 다른 소형 적과 구별한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-F50-A01` |
 | `EN-F50-A02` | 출력 방해자 | 마녀 (`WITCH`) · 시설 출력 저해 대상 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-F50-A02` |
 | `EN-F50-A03` | 잔향 파편 | 알레이 (`ALLAY`) + Display · 공개 패턴을 줄인 잔향 투사체 | Blockbench 모델 | 후보 · 잔향 파편 Display. `EN-D46-E01`의 외피 형상을 공유해 같은 계열임을 표시한다. | [ENEMY-DATA-D50-001], [적 Day 21–50] · `ACT-EN-F50-A03` |
@@ -83,7 +83,7 @@ Day 10은 개별 패턴 분기를 사용하고 Day 20·30·40은 공통 범위 �
 
 | ID | 항목 | 현재 표현 | 분류 | 필요한 리소스 | 근거 |
 | --- | --- | --- | --- | --- | --- |
-| `BOSS-D10` | 공명 추적체 | 레비저 이름표·보스바와 입자 패턴. 과부하 핵은 작은 슬라임, 잔향 소환체는 좀비. 기획은 레비저와 Display. 적응 외형 파편, 계열 아이콘과 HUD, 돌진선·붕괴 고리·안전 사분면 | 둘 다 | 후보 · 계열별 외형 파편 모델과 별도 HUD 글리프. 근거리의 적응 상태와 원거리에서 읽는 계열 정보를 함께 보여 준다. | [BOSS-D10], [Day 10 보스 데이터], [PrototypeBossService] |
+| `BOSS-D10` | 공명 추적체 | 레비저 이름표·보스바와 입자 패턴. 과부하 핵은 작은 슬라임, 잔향 소환체는 좀비. 기획은 레비저와 Display. 적응 외형 파편, 계열 아이콘과 HUD, 돌진선·붕괴 고리·안전 사분면 | 둘 다 | ☐ 후보 · 계열별 외형 파편 모델. ☑ 기존 · [HUD 적응 계열 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. 근접·투사체·마법·지속 피해를 표시한다. | [BOSS-D10], [Day 10 보스 데이터], [PrototypeBossService] |
 | `BOSS-D20` | 신경 접합체 | r2.1과 등록 원장은 아이언 골렘과 Display를 적는다. 코드는 이름표와 보스바를 붙인 아이언 골렘을 생성하고 공용 범위 경로로 패턴을 표시한다. 페이즈 기획은 레비저와 Item/Block Display 접합 외피를 제시한다. 독·열·혈성·신경 전조, 가시 자세, 접합핵 노출과 네 사분면 | Blockbench 모델 | 후보 · 신경 접합 외피, 가시 전개와 봉합 자세. 접합핵 소유 ID는 보조 엔티티 목록 참조. 접근성 표시는 [Story 원문][STORY-001] 참조. | [BOSS-D20], [Day 20 보스 데이터], [PrototypeBossService] |
 | `BOSS-D30` | 오염 섭식핵 | r2.1은 마그마 큐브와 Display를 적는다. 코드는 이름표와 보스바를 붙인 마그마 큐브를 생성한다. 공용 범위 경로로 패턴을 표시한다. 기획은 레비저 이동 코어에 비충돌 슬라임과 Display 외피. 발동 변이 축·정화 취약·분리핵·균열·안전 구역 표시 | Blockbench 모델 | 후보 · 섭식 외피와 변이 전환 자세. 정화 취약 상태가 확장·수축한 윤곽에서 읽히도록 한다. | [BOSS-D30], [BOSS-DATA-001], [Day 30 보스 데이터], [PrototypeBossService] |
 | `BOSS-D40` | 공진 파괴자 | r2.1은 레비저와 Display를 적는다. 코드는 이름표와 보스바를 붙인 레비저를 생성하고 패턴에 공용 범위 경로를 쓴다. 기획은 아이언 골렘 이동 코어와 레비저 충돌 외곽, Display 장갑. 보호핵 연결과 감옥, 장갑·물리·상태 축, 교대로 바뀌는 안전선 | Blockbench 모델 | 후보 · 장갑과 균열 표시물 및 장갑 전환 자세. 공격을 막는 부위와 노출 부위를 구별한다. | [BOSS-D40], [BOSS-DATA-001], [Day 40 보스 데이터], [PrototypeBossService] |
@@ -146,13 +146,13 @@ Day 8·9의 `MUT_CARAPACE`는 이름표와 `ASH` 입자, `MUT_SKITTER`는 이름
 | `MUT_HEMORRHAGE_CLAW` | 열상 발톱 | Day 14 기획 · 붉은 손 궤적 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_SILENCE_CRY` | 침묵 포효 | Day 18 기획 · 입 주변 보라 고리와 상승음 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_EXHAUST_MAW` | 탈진 흡수 | Day 23 기획 · 청록 원뿔과 흡입음 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
-| `MUT_CORRUPT_MARK` | 오염 표식 | Day 27 기획 · 머리 위 균열 아이콘과 개인 경고음 | 2D 아틀라스 | 후보 · 머리 위 균열 글리프. 다른 경고 표식과도 구별할 수 있게 외곽선을 달리한다. | [CORR-LIST-001] |
+| `MUT_CORRUPT_MARK` | 오염 표식 | Day 27 기획 · 머리 위 균열 아이콘과 개인 경고음 | 2D 아틀라스 | ☑ 기존 · [머리 위 균열 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. 오염 축과 다른 윤곽을 쓴다. | [CORR-LIST-001] |
 | `MUT_DISARM_TENDRIL` | 무장 봉쇄 촉수 | Day 32 기획 · 손 높이의 검은 선 전조 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_BREAK_SHELL` | 충격 외피 | Day 12 기획 · 앞쪽 껍질과 뒤쪽 균열 | Blockbench 모델 | 후보 · 정면 외피와 후면 균열 부착물. `EN-D12-02`, `EN-D31-01`에서 같은 약점 표현을 공유한다. | [CORR-LIST-001] |
 | `MUT_PARRY_SPINE` | 반격 가시 | Day 20 기획 · 가시 전개와 금속음 | Blockbench 모델 | 후보 · 반격 가시 부착물과 전개 자세. 짧은 방어 구간을 소리 외에 자세로도 읽을 수 있게 한다. | [CORR-LIST-001] |
 | `MUT_REACTIVE_HIDE` | 반응성 표피 | Day 28 기획 · 피부 경화 후 파열 | Blockbench 모델 | 후보 · 경화·파열의 두 표피 상태. 파열 후 공격할 수 있는 시점을 외형으로 알린다. | [CORR-LIST-001] |
 | `MUT_BREAK_REVERSAL` | 붕괴 역류 | Day 33 기획 · 보라 게이지 번쩍임과 지면 링 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
-| `MUT_SHIELD_NODE` | 공생 보호핵 | Day 37 기획 · 연결선과 보호막 아이콘 | 둘 다 | 후보 · 보호핵 외형과 별도 보호막 글리프. 연결 대상과 본체에 걸린 보호 효과를 구별한다. | [CORR-LIST-001] |
+| `MUT_SHIELD_NODE` | 공생 보호핵 | Day 37 기획 · 연결선과 보호막 아이콘 | 둘 다 | ☐ 후보 · 보호핵 모델. ☑ 기존 · [공생 보호막 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. 본체에 걸린 보호 효과를 나타낸다. | [CORR-LIST-001] |
 | `MUT_UNSTABLE_GROGGY` | 불안정 그로기 | Day 40 기획 · 그로기 중 바깥으로 퍼지는 링 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_MENDING_FOG` | 재생 안개 | Day 21 기획 · 흰 안개 연결 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_HEAL_BLIGHT` | 회복 침식 | Day 24 기획 · 검은 십자가와 낮은 맥박음 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
@@ -166,8 +166,8 @@ Day 8·9의 `MUT_CARAPACE`는 이름표와 `ASH` 입자, `MUT_SKITTER`는 이름
 | `MUT_DEATH_SIGNAL` | 죽음 신호 | Day 34 기획 · 붉은 음파 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_PURIFY_BURST` | 정화 반응 | Day 36 기획 · 백색 균열과 발사선 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_RIFT_BOUND` | 균열 결속 | Day 22 기획 · 적과 균열 연결선 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
-| `MUT_PURIFIER_JAMMER` | 정화 방해파 | Day 27 기획 · 시설로 향하는 검은 선 | 2D 아틀라스 | 후보 · 시설 방해 채널 표시를 `EN-D27-01`과 공유. 정화기 쪽으로 이어지는 검은 선의 의미를 글리프로 보강한다. | [CORR-LIST-001] |
-| `MUT_FACILITY_CORRODER` | 시설 부식자 | Day 30 기획 · 시설 위 경고 아이콘과 굴착음 | 2D 아틀라스 | 후보 · 시설 부식 경고 글리프. 시설의 일반 고장이나 정화 방해 알림과 구별한다. | [CORR-LIST-001] |
+| `MUT_PURIFIER_JAMMER` | 정화 방해파 | Day 27 기획 · 시설로 향하는 검은 선 | 2D 아틀라스 | ☑ 기존 · [정화 방해 채널 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. `EN-D27-01`과 공유한다. | [CORR-LIST-001] |
+| `MUT_FACILITY_CORRODER` | 시설 부식자 | Day 30 기획 · 시설 위 경고 아이콘과 굴착음 | 2D 아틀라스 | ☑ 기존 · [시설 부식 경고 글리프][entity-glyphs] · [ID 매핑][entity-glyph-map]. | [CORR-LIST-001] |
 | `MUT_RESOURCE_LEECH` | 자원 흡착체 | Day 35 기획 · 노드와 연결되는 보라 선 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_SIGNAL_SCRAMBLER` | 신호 교란자 | Day 43 기획 · 전파 파티클과 HUD 잡음 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
 | `MUT_COLLAPSE_ANCHOR` | 붕괴 닻 | Day 46 기획 · 하늘로 솟는 굵은 입자 기둥 | 해당 없음 | 재사용 · 기존 입자·이름표·HUD와 공용 시각 단서. | [CORR-LIST-001] |
@@ -190,6 +190,8 @@ Day 8·9의 `MUT_CARAPACE`는 이름표와 `ASH` 입자, `MUT_SKITTER`는 이름
 [art-vfx]: <../../../기획/09 데이터와 밸런스/ART-VFX 전투·상태 효과.md>
 [howler-bb]: <../../../assets/entities/en-d17-01/en-d17-01-silence-howler.bbmodel>
 [howler-aj]: <../../../assets/entities/en-d17-01/en-d17-01-silence-howler.ajblueprint>
+[entity-glyphs]: <../../../assets/entities/season1/entity-glyphs.png>
+[entity-glyph-map]: <../../../assets/entities/season1/entity-glyphs.json>
 [item-assets]: <../../../assets/items/season1/classification.md>
 [ENTITY-LIST-001]: <../../../기획/06 사건과 적/ENTITY-LIST Season 1 엔티티 목록 기획서.md>
 [ENEMY-001]: <../../../기획/06 사건과 적/ENEMY 적 역할 및 템플릿 기획서.md>
