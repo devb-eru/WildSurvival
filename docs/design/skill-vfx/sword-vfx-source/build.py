@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -223,6 +224,9 @@ def main():
                 space.overlay.show_overlays = False
                 space.shading.type = "MATERIAL"
     bpy.context.preferences.filepaths.save_version = 0
+    for image in bpy.data.images:
+        if image.packed_file:
+            image.filepath = "//" + Path(os.path.relpath(image.filepath, options.output.resolve().parent)).as_posix()
     bpy.ops.wm.save_as_mainfile(filepath=str(options.output.resolve()), compress=True, relative_remap=False)
     if options.stills:
         options.stills.mkdir(parents=True, exist_ok=True)

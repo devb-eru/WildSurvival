@@ -1,40 +1,44 @@
-"""집결 돌진 — three amber wakes and a grounded landing."""
+"""집결 돌진 — a drawn lightning thrust and two peeling contrails."""
 
 import math
 import random
 
-from library import emit, keys, mesh, reveal, ribbon, stroke, window
+from library import emit, image_material, keys, mesh, ribbon, stroke, window
 
 
-def lane_wake(group, name, center_y, beat, handedness, scale, materials):
-    gold, core, ember = materials
-    rim_left, rim_right, seam = [], [], []
-    for step in range(25):
-        t = step / 24
-        side = 2 * t - 1
-        x = handedness * side * 0.99 * scale
-        y = -0.54 * side ** 2 + 0.25 * side
-        z = 0.78 + 0.27 * side + 0.24 * math.sin(math.pi * t)
-        taper = math.sin(math.pi * t) ** 0.72
-        rim_left.append((x, y - 0.18 * taper, z - 0.19 * taper))
-        rim_right.append((x, y + 0.10 * taper, z + 0.10 * taper))
-        seam.append((x, y + 0.045 * taper, z + 0.04 * taper))
-    band = ribbon(group, name, rim_left, rim_right, gold)
-    band.location.y = center_y
-    window(band, beat, beat + 9)
-    keys(band, "scale", [(beat, (0.72, 0.78, 0.92)), (beat + 2, (1.0, 1.0, 1.0)),
-                         (beat + 6, (1.21, 0.65, 0.67)), (beat + 9, (1.31, 0.20, 0.28))])
+def thrust_strip(group, name, bow, half_height, material):
+    lower, upper = [], []
+    for step in range(33):
+        t = step / 32
+        arch = math.sin(math.pi * t)
+        x = bow * arch
+        z = 0.16 * arch + 0.14 * t
+        # Bank the brush around the flight axis so its forks read from above and from the side.
+        bank = (0.54 - 0.25 * t) * half_height
+        lower.append((x + bank, t, z - half_height))
+        upper.append((x - bank, t, z + half_height))
+    return ribbon(group, name, lower, upper, material)
 
-    accent = stroke(group, name + " | bright edge", seam[2:-2], 0.020 * scale, core)
-    accent.parent = band
-    reveal(accent, beat, beat + 1)
-    window(accent, beat, beat + 5)
 
-    lower = [(x * 1.04, y - 0.20, z - 0.23) for x, y, z in seam]
-    fringe = stroke(group, name + " | amber after-trail", lower[1:-1], 0.011 * scale, ember)
-    fringe.parent = band
-    reveal(fringe, beat, beat + 2)
-    window(fringe, beat, beat + 8)
+def dash(group, bolt, wake):
+    blade = thrust_strip(group, "FX_Thrust | drawn lightning", 0.24, 0.92, bolt)
+    # Each row fixes the painted tail and tip to the same tick as the moving sword.
+    poses = [(6, -0.30, 0.48, 0.33), (7, -0.40, 1.96, 0.66),
+             (8, -0.47, 3.76, 0.91), (9, -0.52, 5.46, 1.0),
+             (11, -0.24, 5.64, 0.95), (14, 1.82, 5.57, 0.54),
+             (17, 4.52, 5.48, 0.14), (18, 5.24, 5.45, 0.025)]
+    keys(blade, "location", [(f, (0.32, tail, 1.02)) for f, tail, _, _ in poses], "LINEAR")
+    keys(blade, "scale", [(f, (width, tip - tail, width)) for f, tail, tip, width in poses], "LINEAR")
+    window(blade, 6, 18)
+
+    for beat, side, start_y in ((7, -1, -0.62), (8, 1, 1.18)):
+        wisp = thrust_strip(group, f"FX_Wake | split {beat}", side * 0.26, 0.35, wake)
+        keys(wisp, "location", [(beat, (side * 0.22, start_y, 0.53)),
+                                (beat + 3, (side * 0.73, start_y + 0.28, 0.48)),
+                                (beat + 9, (side * 1.12, start_y + 1.46, 0.28))])
+        keys(wisp, "scale", [(beat, (0.5, 0.97, 0.55)), (beat + 2, (1.0, 2.45, 1.0)),
+                             (beat + 6, (0.60, 2.04, 0.55)), (beat + 9, (0.08, 0.44, 0.08))])
+        window(wisp, beat, beat + 9)
 
 
 def ground_arc(group, name, center, start, end, width, height, mat):
@@ -66,7 +70,7 @@ def shards(group, materials):
         direction_y = rng.uniform(-0.72, 0.80) if contact else -rng.uniform(0.65, 1.22)
         points = [(0, -length, 0), (-width, length * 0.5, 0), (width, length * 0.5, 0),
                   (0, 0, width * 0.78)]
-        shard = mesh(group, f"FX_Gold chip {index + 1:02d}", points,
+        shard = mesh(group, f"FX_Ion chip {index + 1:02d}", points,
                      [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)], materials[index % len(materials)])
         shard.rotation_euler = (0.38, -0.3 * side, math.atan2(direction_x, direction_y))
         x, y, z = start_pos
@@ -80,18 +84,18 @@ def shards(group, materials):
         window(shard, start, end)
 
 
-def target_mark(group, target, gold, core, ember):
+def target_mark(group, target, violet, core, blue):
     # Faceted pin suspended above the actor, with a dark gap around the bright central chevron.
     icon = stroke(group, "FX_Target | faceted diamond",
                   [(0.0, 0, 0.27), (0.20, 0, 0.0), (0.0, 0, -0.23), (-0.20, 0, 0)],
-                  0.026, gold, cyclic=True)
+                  0.026, violet, cyclic=True)
     icon.parent = target
     icon.location = (0, -0.22, 2.10)
     pin = stroke(group, "FX_Target | glowing chevron",
                  [(-0.090, -0.01, 0.05), (0, -0.01, -0.07), (0.09, -0.01, 0.05)], 0.019, core)
     pin.parent = icon
     flecks = stroke(group, "FX_Target | upper ticks",
-                    [(-0.095, 0, 0.23), (0, 0, 0.34), (0.095, 0, 0.23)], 0.011, ember)
+                    [(-0.095, 0, 0.23), (0, 0, 0.34), (0.095, 0, 0.23)], 0.011, blue)
     flecks.parent = icon
     keys(icon, "scale", [(10, (0.25, 0.8, 0.35)), (12, (1.12, 1.0, 1.16)),
                          (15, (0.80, 1.0, 0.82)), (29, (0.89, 1.0, 0.93)),
@@ -101,41 +105,28 @@ def target_mark(group, target, gold, core, ember):
 
 
 def build(scene, fx, caster, target):
-    gold = emit("Lunge | Honey steel", (1.0, 0.37, 0.031), 2.35)
-    core = emit("Lunge | White gold", (1.0, 0.82, 0.30), 3.3)
-    ember = emit("Lunge | Burnt amber", (1.0, 0.15, 0.017), 1.75)
-    warm = emit("Lunge | Sand glow", (0.86, 0.28, 0.053), 0.86)
+    bolt = image_material("Lunge | Electric blade", "lunge.png", 2.55)
+    wake = image_material("Lunge | Afterimage", "lunge.png", 1.22)
+    violet = emit("Lunge | Ion violet", (0.28, 0.038, 0.90), 2.15)
+    core = emit("Lunge | Ice-white contact", (0.50, 0.82, 1.0), 2.80)
+    blue = emit("Lunge | Cobalt sparks", (0.025, 0.19, 0.93), 2.00)
     keys(caster, "location",
          [(1, (0, 0, 0)), (6, (0, 0, 0)), (7, (0, 1.15, 0)),
           (8, (0, 2.95, 0)), (9, (0, 4.65, 0)), (48, (0, 4.65, 0))], "LINEAR")
 
     for index, (start_angle, end_angle) in enumerate(((20, 156), (207, 350))):
         charge = ground_arc(fx, f"FX_Charge | grip {index + 1}", (0, 0, 0.065),
-                            start_angle, end_angle, 0.13, 0.06, gold)
+                            start_angle, end_angle, 0.25, 0.11, wake)
         start = 1 + index
         keys(charge, "scale", [(start, (0.93, 0.93, 1)), (6, (0.36, 0.36, 0.9)),
                                (8, (0.16, 0.18, 0.34))])
         window(charge, start, 8)
 
-    # Four narrow, offset strands pull the eye along the low forward lane.
-    for index, (x, end_y, z) in enumerate(((-0.60, 4.86, 0.19), (0.42, 5.10, 0.23),
-                                           (-0.25, 4.05, 0.10), (0.71, 4.60, 0.095))):
-        start_y = -0.43 + 0.19 * index
-        points = [(x * 0.53, start_y, z + 0.025), (x, 1.42, z),
-                  (x * 1.03, 3.07, z), (x * 0.78, end_y, z + 0.03)]
-        streak = stroke(fx, f"FX_Lane | airflow {index + 1}", points,
-                        0.025 if index < 2 else 0.014, gold if index < 2 else warm)
-        reveal(streak, 6 + index % 2, 10 + index % 2)
-        window(streak, 6 + index % 2, 15 + index)
-        keys(streak.data, "bevel_depth",
-             [(10 + index % 2, 0.025 if index < 2 else 0.014), (15 + index, 0.001)], "LINEAR")
-
-    for index, (center, side, scale) in enumerate(((1.06, 1, 0.82), (2.73, -1, 0.94), (4.35, 1, 1.15))):
-        lane_wake(fx, f"FX_Wake | beat {index + 1}", center, 7 + index, side, scale, (gold, core, ember))
+    dash(fx, bolt, wake)
 
     for index, (first, last) in enumerate(((-19, 104), (113, 200), (225, 322))):
         ring = ground_arc(fx, f"FX_Landing | shock ring {index + 1}", (0, 4.62, 0.057),
-                          first, last, 0.19, 0.068, gold if index != 1 else ember)
+                          first, last, 0.30, 0.12, wake)
         keys(ring, "scale", [(10, (0.31, 0.30, 0.84)), (13, (1.11, 1.02, 1.0)),
                              (18, (1.66, 1.53, 0.72)), (21, (1.87, 1.70, 0.48))])
         window(ring, 10, 20 + index % 2)
@@ -152,7 +143,7 @@ def build(scene, fx, caster, target):
                               (14, (1.37, 1.37, 0.20))])
         window(flare, 10, 13)
 
-    shards(fx, (gold, core, ember))
-    target_mark(fx, target, gold, core, ember)
+    shards(fx, (blue, core, violet))
+    target_mark(fx, target, violet, core, blue)
     scene.frame_end = 48
     return 11

@@ -1,5 +1,7 @@
 """Editable Blender primitives shared by the four sword effects."""
 
+from pathlib import Path
+
 import bpy
 from mathutils import Vector
 
@@ -44,6 +46,32 @@ def surface(name, color, metallic=0.0, roughness=0.65):
     shader.inputs["Base Color"].default_value = (*color, 1)
     shader.inputs["Roughness"].default_value = roughness
     shader.inputs["Metallic"].default_value = metallic
+    return material
+
+
+def image_material(name, filename, strength=2.0):
+    path = Path(__file__).resolve().parent / "textures" / filename
+    image = bpy.data.images.load(str(path), check_existing=True)
+    if not image.packed_file:
+        image.pack()
+    material = emit(name, (1, 1, 1), strength)
+    tree = material.node_tree
+    texture = tree.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    texture.extension = "CLIP"
+    texture.location = (-540, 100)
+    glow = next(node for node in tree.nodes if node.type == "EMISSION")
+    glow.location = (-220, 20)
+    clear = tree.nodes.new("ShaderNodeBsdfTransparent")
+    clear.location = (-220, -120)
+    mix = tree.nodes.new("ShaderNodeMixShader")
+    mix.location = (0, 120)
+    output = next(node for node in tree.nodes if node.type == "OUTPUT_MATERIAL")
+    tree.links.new(texture.outputs["Color"], glow.inputs["Color"])
+    tree.links.new(texture.outputs["Alpha"], mix.inputs[0])
+    tree.links.new(clear.outputs[0], mix.inputs[1])
+    tree.links.new(glow.outputs[0], mix.inputs[2])
+    tree.links.new(mix.outputs[0], output.inputs["Surface"])
     return material
 
 

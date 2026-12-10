@@ -6,7 +6,7 @@ from random import Random
 import bpy
 from mathutils import Vector
 
-from library import emit, keys, mesh, point_light, ribbon, stroke, window
+from library import emit, image_material, keys, mesh, point_light, ribbon, stroke, window
 
 
 def circle_point(angle, radius, height=0.0):
@@ -24,17 +24,18 @@ def pivot(group, name):
     return obj
 
 
-def crescent(group, name, radius, start, extent, width, height, mat):
+def current(group, name, start, extent, radius, height, radial_width, vertical_width, climb, mat):
+    """Wrap one painted brush along the turn. U follows the tip and V crosses its width."""
     inner, outer = [], []
-    for index in range(43):
-        amount = index / 42
-        angle = start + extent * amount
-        taper = sin(pi * amount) ** 0.8
-        rise = 0.10 * sin(pi * amount)
-        inner.append(circle_point(angle, radius - width * taper, height + rise))
-        outer.append(circle_point(angle, radius, height + rise))
+    for index in range(61):
+        t = index / 60
+        angle = start + extent * t
+        swell = sin(pi * t)
+        radius_at_t = radius - 0.14 * (1.0 - t) + 0.07 * swell
+        height_at_t = height + climb * (t - 0.5) + 0.09 * sin(t * tau)
+        inner.append(circle_point(angle, radius_at_t - radial_width * 0.5, height_at_t - vertical_width * 0.5))
+        outer.append(circle_point(angle, radius_at_t + radial_width * 0.5, height_at_t + vertical_width * 0.5))
     return ribbon(group, name, inner, outer, mat)
-
 
 def spectral_glass():
     mat = bpy.data.materials.new("Ward | translucent teal")
@@ -63,36 +64,26 @@ def spectral_glass():
     return mat
 
 
-def spin(group, soft, blade, edge):
+def spin(group, painted):
     turn = pivot(group, "Ward | 3 m double sweep")
     keys(turn, "rotation_euler", [(5, (0, 0, -0.9)), (19, (0, 0, 2 * tau - 0.9))], "LINEAR")
-    keys(turn, "scale", [(5, (0.38, 0.38, 0.72)), (10, (1, 1, 1)),
-                         (16, (1, 1, 1)), (19, (1.04, 1.04, 0.62))])
+    keys(turn, "scale", [(5, (0.38, 0.38, 0.48)), (10, (1, 1, 1)),
+                         (16, (1, 1, 1)), (19, (1.04, 1.04, 0.18))])
     for index, phase in enumerate((0, pi), 1):
-        layers = (
-            ("ion wake", 2.87, phase - 0.11, 2.57, 0.57, 0.54, soft),
-            ("cyan face", 2.98, phase, 2.24, 0.31, 0.56, blade),
-            ("white edge", 2.99, phase + 0.05, 2.15, 0.056, 0.575, edge),
-            ("lower echo", 2.57, phase - 0.27, 1.72, 0.09, 0.22, blade),
-        )
-        for label, *parameters in layers:
-            obj = crescent(group, f"Sweep {index} | {label}", *parameters)
-            obj.parent = turn
-            window(obj, 5, 18 if label == "ion wake" else 17)
-    for index in range(12):
-        angle = tau * index / 12
-        for radius, width, material in ((2.95, 0.012, blade), (2.69, 0.009, soft)):
-            line = stroke(group, f"Sweep floor | {radius} | {index + 1:02}",
-                          arc(radius, angle, angle + 0.34, 0.065, 8), width, material)
-            line.parent = turn
-            window(line, 8, 17)
+        # Tilt the wide face of each crest towards the outer lip. Both the
+        # floor camera and the three-quarter camera can read the brushwork.
+        surge = current(group, f"Sweep {index} | Raking crest", phase, 2.72, 2.44,
+                        0.79, 1.04, 1.02, 0.64, painted)
+        surge.parent = turn
+        window(surge, 5, 18)
 
 
-def shell(group, soft, blade, edge):
+def shell(group, painted):
     glass = spectral_glass()
     ward = pivot(group, "Ward | 20-tick guard")
     keys(ward, "scale", [(10, (0.72, 0.72, 0.63)), (12, (1, 1, 1)),
                         (26, (1, 1, 1)), (29, (1.075, 1.075, 0.9))])
+    keys(ward, "rotation_euler", [(10, (0, 0, -0.24)), (29, (0, 0, 2.38))], "LINEAR")
     tiers = ((1.04, 0.17), (1.24, 0.46), (1.23, 1.20), (1.05, 1.74), (0.79, 2.04))
     for index in range(8):
         angle = tau * index / 8
@@ -103,27 +94,11 @@ def shell(group, soft, blade, edge):
         panel = mesh(group, f"Ward facet {index + 1:02}", vertices, faces, glass)
         panel.parent = ward
         window(panel, 11, 28)
-        for side_index, side in enumerate(shell_angles, 1):
-            if side_index == 2 and index % 2:
-                continue
-            seam = stroke(group, f"Ward facet edge {index + 1:02}.{side_index}",
-                          [circle_point(side, radius, height) for radius, height in tiers], 0.012, blade)
-            seam.parent = ward
-            window(seam, 10, 29)
-        for radius, height, width, mat in ((1.04, 0.17, 0.021, edge), (1.24, 0.46, 0.012, soft),
-                                           (0.79, 2.04, 0.016, edge)):
-            rim = stroke(group, f"Ward rim {height} | {index + 1:02}",
-                         arc(radius, *shell_angles, height, 8), width, mat)
-            rim.parent = ward
-            window(rim, 10, 29)
-        # Gapped chevrons sit just in front of the transparent surface.
-        chevron = stroke(group, f"Ward facet rune {index + 1:02}",
-                         [circle_point(angle - 0.17, 1.28, 1.04),
-                          circle_point(angle, 1.29, 0.82),
-                          circle_point(angle + 0.17, 1.28, 1.04)], 0.014, blade)
-        chevron.parent = ward
-        window(chevron, 12, 28)
-
+    for index, phase in enumerate((0.36, pi + 0.36), 1):
+        coil = current(group, f"Ward | Rising current {index}", phase, 4.34,
+                       1.16, 1.03, -0.28, 0.71, 1.38, painted)
+        coil.parent = ward
+        window(coil, 10, 29)
 
 def moving_bolt(group, name, start, end, first, last, material, core):
     mover = pivot(group, name)
@@ -174,8 +149,9 @@ def build(scene, fx, caster, target):
         a = tau * index / 7
         priming = stroke(fx, f"Ward wind-up | {index + 1:02}", arc(0.58, a, a + 0.46, 0.12, 8), 0.014, blade)
         window(priming, 2, 5)
-    spin(fx, soft, blade, edge)
-    shell(fx, soft, blade, edge)
+    painted = image_material("Ward | Glacial current", "ward.png", 2.1)
+    spin(fx, painted)
+    shell(fx, painted)
     source = tuple(target.location + Vector((0.13, -0.24, 1.40)))
     contact = (0.69, 0.99, 1.27)
     escape = (2.88, 2.39, 1.91)
