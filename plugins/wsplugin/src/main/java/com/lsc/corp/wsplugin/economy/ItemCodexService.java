@@ -5,6 +5,7 @@ import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -49,6 +50,7 @@ public final class ItemCodexService implements Listener {
     private final PrototypeContent content;
     private final ProductionContentCatalog production;
     private final TelemetryService telemetry;
+    private final GuiPresentation gui;
     private final NamespacedKey itemIdKey;
     private final List<CodexEntry> entries;
     private final Set<String> fixedCodexIds;
@@ -66,12 +68,13 @@ public final class ItemCodexService implements Listener {
             Map.entry("TOOL-IRON-PICKAXE", "EQL-UT-RI-PICKAXE"));
 
     public ItemCodexService(JavaPlugin plugin, RunService runs, PrototypeContent content,
-                            ProductionContentCatalog production, TelemetryService telemetry) {
+                            ProductionContentCatalog production, TelemetryService telemetry, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
         this.production = production;
         this.telemetry = telemetry;
+        this.gui = gui;
         this.itemIdKey = new NamespacedKey(plugin, "item_id");
         this.entries = buildEntries(production);
         this.fixedCodexIds = entries.stream().map(CodexEntry::id)
@@ -773,19 +776,22 @@ public final class ItemCodexService implements Listener {
         int pageCount = Math.max(1, (entries.size() + ENTRY_SLOTS.length - 1) / ENTRY_SLOTS.length);
         int page = Math.max(0, Math.min(pageCount - 1, requestedPage));
         CodexHolder holder = new CodexHolder(player.getUniqueId(), page);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "아이템 도감");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.ITEM_CODEX,
+                ChatColor.DARK_AQUA + "아이템 도감");
         int unlocked = (int) entries.stream().filter(entry -> state.discoveredItemIds.contains(entry.id)).count();
         int start = page * ENTRY_SLOTS.length;
         for (int localIndex = 0; localIndex < ENTRY_SLOTS.length && start + localIndex < entries.size(); localIndex++) {
             CodexEntry entry = entries.get(start + localIndex);
             boolean known = state.discoveredItemIds.contains(entry.id);
-            inventory.setItem(ENTRY_SLOTS[localIndex], known ? knownItem(entry, state.detailedTooltips) : unknownItem(entry));
+            ItemStack preview = known ? knownItem(entry, state.detailedTooltips)
+                    : gui.icon(player, unknownItem(entry), "codex_undiscovered");
+            inventory.setItem(ENTRY_SLOTS[localIndex], preview);
         }
-        inventory.setItem(4, named(Material.KNOWLEDGE_BOOK, ChatColor.AQUA + "아이템 도감 " + unlocked + "/" + entries.size(),
-                List.of(ChatColor.GRAY + "항목 위치와 ID는 고정됩니다.", ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)));
-        if (page > 0) inventory.setItem(45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()));
-        inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
-        if (page + 1 < pageCount) inventory.setItem(53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()));
+        gui.setIcon(player, inventory, 4, named(Material.KNOWLEDGE_BOOK, ChatColor.AQUA + "아이템 도감 " + unlocked + "/" + entries.size(),
+                List.of(ChatColor.GRAY + "항목 위치와 ID는 고정됩니다.", ChatColor.WHITE + "페이지 " + (page + 1) + "/" + pageCount)), "menu_codex");
+        if (page > 0) gui.setIcon(player, inventory, 45, named(Material.ARROW, ChatColor.YELLOW + "이전 페이지", List.of()), "previous");
+        gui.setIcon(player, inventory, 49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()), "close");
+        if (page + 1 < pageCount) gui.setIcon(player, inventory, 53, named(Material.ARROW, ChatColor.YELLOW + "다음 페이지", List.of()), "next");
         player.openInventory(inventory);
     }
 

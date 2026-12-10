@@ -12,6 +12,7 @@ import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import com.lsc.corp.wsplugin.facility.FacilityPolicy;
 import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
 import com.lsc.corp.wsplugin.facility.ReconstructionState;
@@ -77,6 +78,7 @@ public final class EconomyService implements Listener {
     private final EquipmentService equipment;
     private final GrowthService growth;
     private final ItemCodexService codex;
+    private final GuiPresentation gui;
     private final FinalKeyService finalKeys;
     private final List<ProductionContentCatalog.RecipeEntry> productionRecipes;
     private final RawNormalizationService rawNormalization;
@@ -90,7 +92,7 @@ public final class EconomyService implements Listener {
 
     public EconomyService(JavaPlugin plugin, RunService runs, PrototypeContent content,
                           ProductionContentCatalog production, EquipmentService equipment,
-                          GrowthService growth, ItemCodexService codex) {
+                          GrowthService growth, ItemCodexService codex, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
@@ -98,6 +100,7 @@ public final class EconomyService implements Listener {
         this.equipment = equipment;
         this.growth = growth;
         this.codex = codex;
+        this.gui = gui;
         this.finalKeys = new FinalKeyService(runs, codex);
         this.productionRecipes = survival.recipes(production.recipes()).stream().map(FinalProgressionRules.S1::keyRecipe).toList();
         this.rawNormalization = new RawNormalizationService(runs, codex);
@@ -133,17 +136,18 @@ public final class EconomyService implements Listener {
             return;
         }
         CraftHolder holder = new CraftHolder(player.getUniqueId(), stationType, stationId);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "WildSurvival Craft");
-        ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.CRAFT,
+                ChatColor.DARK_AQUA + "WildSurvival Craft");
+        ItemStack border = gui.icon(player, named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, border);
-        inventory.setItem(4, named(Material.CRAFTING_TABLE, ChatColor.AQUA + "3×3 조합 제작",
+        gui.setIcon(player, inventory, 4, named(Material.CRAFTING_TABLE, ChatColor.AQUA + "3×3 조합 제작",
                 List.of(ChatColor.GRAY + "칸별 요구 수량·대체 태그 가치를 정확히 검사합니다.",
-                        ChatColor.GRAY + "도감에서 고정 조합법을 확인하세요.")));
-        inventory.setItem(23, named(Material.ARROW, ChatColor.GRAY + "→", List.of()));
-        inventory.setItem(49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()));
-        inventory.setItem(RAW_TAB, named(Material.CHEST, ChatColor.GOLD + "원자재 등록",
+                        ChatColor.GRAY + "도감에서 고정 조합법을 확인하세요.")), "menu_craft");
+        gui.setIcon(player, inventory, 23, named(Material.ARROW, ChatColor.GRAY + "→", List.of()), "craft_arrow");
+        gui.setIcon(player, inventory, 49, named(Material.OAK_DOOR, ChatColor.RED + "닫기", List.of()), "close");
+        gui.setIcon(player, inventory, RAW_TAB, named(Material.CHEST, ChatColor.GOLD + "원자재 등록",
                 List.of(ChatColor.GRAY + "바닐라 원자재를 개인 등록 자원으로 변환합니다.",
-                        ChatColor.GRAY + "보유 재료 차감 · 3×3 장비 제작은 이 화면")));
+                        ChatColor.GRAY + "보유 재료 차감 · 3×3 장비 제작은 이 화면")), "menu_ledger");
         for (int slot : INPUTS) inventory.setItem(slot, null);
         player.openInventory(inventory);
         renderCraft(player, inventory);
@@ -677,7 +681,8 @@ public final class EconomyService implements Listener {
         }
         ProductionRecipePolicy.Match match = productionMatch(player, inventory).orElse(null);
         if (match == null) {
-            inventory.setItem(RESULT, named(Material.GRAY_DYE, ChatColor.GRAY + "조합 결과 없음", List.of()));
+            gui.setIcon(player, inventory, RESULT,
+                    named(Material.GRAY_DYE, ChatColor.GRAY + "조합 결과 없음", List.of()), "craft_empty");
             return;
         }
         ProductionContentCatalog.RecipeEntry productionRecipe = match.recipe();
