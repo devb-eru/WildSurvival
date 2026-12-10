@@ -98,14 +98,13 @@
 
 `ACTSET-BOSS-D10/D20/D30/D40`의 구성원은 각 BOSS 문서 표의 명시적 패턴 ID다. `ENTSET-BOSS-D10/D20/D30/D40`은 §4의 같은 Day 접두 엔티티 ID를 배열로 저장하며 접두 검색으로 런타임 구성하지 않는다. D20 set에는 `EN-D20-A01~A04` 네 ID도 명시 배열로 포함한다.
 
-## 4. 보조·표현 엔티티 35종
+## 4. 보조·표현 엔티티 34종
 
 | ID | 종류 | Bukkit·표현 폴백 | 제거 조건 | loot |
 |---|---|---|---|---|
 | `ENT-PROJ-PLAYER-BOW` | PROJECTILE | ARROW | owner skill 종료/적중/60틱 | `LOOT-NONE` |
 | `ENT-PROJ-PLAYER-CROSSBOW` | PROJECTILE | ARROW | owner skill 종료/적중/60틱 | `LOOT-NONE` |
 | `ENT-PROJ-PLAYER-STAFF` | PROJECTILE | SNOWBALL+Display | 적중/40틱 | `LOOT-NONE` |
-| `ENT-PROJ-PLAYER-TRIDENT` | PROJECTILE | TRIDENT Display | 회수/80틱 | `LOOT-NONE` |
 | `ENT-PROJ-PLAYER-RESCUE-FLARE` | PROJECTILE | FIREWORK | 착탄/40틱 | `LOOT-NONE` |
 | `ENT-DEPLOY-EMERGENCY-COVER` | DEPLOYABLE | BLOCK_DISPLAY | HP0/12초/전투 종료 | `LOOT-NONE` |
 | `ENT-UI-DAMAGE-NUMBER` | UI_TRANSIENT | TEXT_DISPLAY | 12~18틱 | `LOOT-NONE` |

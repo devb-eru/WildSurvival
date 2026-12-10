@@ -46,6 +46,8 @@ content/ws-content-r1/
 
 ## 3. 파일별 책임
 
+이 절은 잠긴 `ws-content-r1`의 기준을 기록한다. 새 리비전의 무기군 범위와 등록 수량은 §9.1을 적용한다.
+
 | 파일 | 주요 책임 | 핵심 불변식 |
 |---|---|---|
 | `content-lock.yaml` | 진입점, 리비전·활성 정책 | `ws-content-r1`, `NEW_RUN_ONLY`, Story `EMPTY` |
@@ -172,6 +174,7 @@ content/ws-content-r1/
 - `budget-policy`: `BUDGET-001`의 프로필별 도메인 하한·상한, 잠금 결과, 반올림 규칙
 - `story-season1`: `STORY-001` 장면·기록·완료 연출과 `gorePresentation`
 - `season-bridge`: `STORY-S2-001`의 읽기 전용 이관 스냅샷 스키마
+- 플레이어 전투는 검·도끼·활·석궁·단검·지팡이·권투 7개 무기군을 등록한다. 적용 대상과 등록 수량은 `DATA-REVISION-002` §8.1을 따른다.
 - 새 회차 생성 시 `contentRevision`, `storyRevision`, `budgetPolicyRevision`을 함께 잠그고 활성 회차 핫스왑을 금지한다.
 - `ws-content-r1` 활성 회차에 소급 적용하지 않으며, 이관이 필요하면 별도 마이그레이션 계획과 백업을 요구한다.
 
