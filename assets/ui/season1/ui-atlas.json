@@ -1,0 +1,371 @@
+{
+  "coordinateOrigin": "top-left",
+  "cellSize": 32,
+  "pages": {
+    "ui": {
+      "image": "ui-glyphs.png",
+      "width": 256,
+      "height": 128
+    }
+  },
+  "glyphs": {
+    "equipment_offhand": {
+      "page": "ui",
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "equipment_accessory": {
+      "page": "ui",
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "equipment_charm": {
+      "page": "ui",
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "equipment_compare": {
+      "page": "ui",
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "equipment_set": {
+      "page": "ui",
+      "x": 128,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "equipment_ineligible": {
+      "page": "ui",
+      "x": 160,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "discovery_recorded": {
+      "page": "ui",
+      "x": 192,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "discovery_observation_needed": {
+      "page": "ui",
+      "x": 224,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "facility_power": {
+      "page": "ui",
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_fuel": {
+      "page": "ui",
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_contamination": {
+      "page": "ui",
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_damage": {
+      "page": "ui",
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_network": {
+      "page": "ui",
+      "x": 128,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_disconnected": {
+      "page": "ui",
+      "x": 160,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_repair": {
+      "page": "ui",
+      "x": 192,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "portable_analyzer": {
+      "page": "ui",
+      "x": 224,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "augment_emergency_hemostasis": {
+      "page": "ui",
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "augment_rescue_instinct": {
+      "page": "ui",
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "augment_emergency_shield": {
+      "page": "ui",
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "augment_rescue_wave": {
+      "page": "ui",
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "augment_last_rescue_line": {
+      "page": "ui",
+      "x": 128,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "party_augment_chain_rescue": {
+      "page": "ui",
+      "x": 160,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "party_augment_purification_circulation": {
+      "page": "ui",
+      "x": 192,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "party_augment_reconstruction_consensus": {
+      "page": "ui",
+      "x": 224,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    }
+  },
+  "externalAtlases": {
+    "world": {
+      "index": "../../world/season1/world-atlas.json"
+    }
+  },
+  "coverage": {
+    "UI-EQUIPMENT": {
+      "offhandSlot": "equipment_offhand",
+      "accessorySlot": "equipment_accessory",
+      "charmSlot": "equipment_charm",
+      "compare": "equipment_compare",
+      "set": "equipment_set",
+      "ineligible": "equipment_ineligible"
+    },
+    "UI-DISCOVERY": {
+      "recorded": "discovery_recorded",
+      "observationNeeded": "discovery_observation_needed"
+    },
+    "UI-RESEARCH": {
+      "specimen": "world:research_specimen",
+      "doctrine": "world:research_doctrine",
+      "facility": "world:research_facility",
+      "calibration": "world:research_calibration",
+      "purification": "world:research_purification",
+      "reconstruction": "world:research_reconstruction",
+      "locked": "world:state_locked",
+      "input": "world:input",
+      "hypothesis": "world:research_hypothesis",
+      "active": "world:state_active",
+      "complete": "world:state_complete",
+      "observe": "discovery_observation_needed",
+      "analyzer": "portable_analyzer"
+    },
+    "UI-FACILITY": {
+      "workbench": "world:facility_workbench",
+      "input": "world:input",
+      "operation": "world:state_active",
+      "output": "world:output",
+      "modify": "world:facility_modify",
+      "power": "facility_power",
+      "fuel": "facility_fuel",
+      "contamination": "facility_contamination",
+      "damage": "facility_damage",
+      "connected": "facility_network",
+      "disconnected": "facility_disconnected",
+      "repair": "facility_repair"
+    },
+    "UI-STORY-LOG": {
+      "record": "world:story_record",
+      "choiceHistory": "world:story_record",
+      "scene": "world:story_scene",
+      "ending": "world:story_ending",
+      "map": "world:story_map",
+      "back": "world:navigation_back",
+      "replay": "world:story_replay",
+      "locked": "world:state_locked",
+      "read": "world:story_read"
+    },
+    "UI-REBUILD": {
+      "reconstruction": "world:research_reconstruction",
+      "observationNeeded": "discovery_observation_needed",
+      "prerequisiteLocked": "world:state_locked",
+      "trial": "world:research_calibration",
+      "trialComplete": "world:state_complete",
+      "power": "facility_power",
+      "connected": "facility_network",
+      "disconnected": "facility_disconnected"
+    },
+    "UI-FINAL": {
+      "locked": "world:state_locked",
+      "start": "world:state_start",
+      "active": "world:state_active",
+      "recovery": "world:state_recovery",
+      "complete": "world:state_complete",
+      "calibrationOpen": "world:calibration_open",
+      "calibrationLatched": "world:calibration_latched"
+    },
+    "변이 표본 분석·휴대 분석 도구": {
+      "specimen": "world:research_specimen",
+      "analyzer": "portable_analyzer",
+      "observationNeeded": "discovery_observation_needed"
+    },
+    "Story 전환·Final 완료": {
+      "transition": "world:story_scene",
+      "record": "world:story_record",
+      "ending": "world:story_ending",
+      "complete": "world:state_complete"
+    },
+    "AUG-S-003": {
+      "icon": "augment_emergency_hemostasis"
+    },
+    "AUG-S-014": {
+      "icon": "augment_rescue_instinct"
+    },
+    "AUG-G-013": {
+      "icon": "augment_emergency_shield"
+    },
+    "AUG-G-015": {
+      "icon": "augment_rescue_wave"
+    },
+    "AUG-P-014": {
+      "icon": "augment_last_rescue_line"
+    },
+    "PAUG-004": {
+      "icon": "party_augment_chain_rescue"
+    },
+    "PAUG-008": {
+      "icon": "party_augment_purification_circulation"
+    },
+    "PAUG-014": {
+      "icon": "party_augment_reconstruction_consensus"
+    }
+  },
+  "reservedCustomModelData": {
+    "equipment": [
+      21100,
+      21199
+    ],
+    "facilityResearchFinal": [
+      21200,
+      21299
+    ],
+    "story": [
+      21300,
+      21399
+    ]
+  },
+  "generation": {
+    "tool": "built-in ImageGen",
+    "styleReference": "../../../docs/design/player-gui/mockups/player-menu.png",
+    "sources": [
+      {
+        "image": "sources/equipment-discovery.png",
+        "prompt": "sources/equipment-discovery-prompt.txt",
+        "sourceGrid": {
+          "columns": 4,
+          "rows": 2
+        },
+        "rowAcrossOutputPage": 0,
+        "sourceOrder": [
+          "equipment_offhand",
+          "equipment_accessory",
+          "equipment_charm",
+          "equipment_compare",
+          "equipment_set",
+          "equipment_ineligible",
+          "discovery_recorded",
+          "discovery_observation_needed"
+        ]
+      },
+      {
+        "image": "sources/facility-analysis.png",
+        "prompt": "sources/facility-analysis-prompt.txt",
+        "sourceGrid": {
+          "columns": 4,
+          "rows": 2
+        },
+        "rowAcrossOutputPage": 1,
+        "sourceOrder": [
+          "facility_power",
+          "facility_fuel",
+          "facility_contamination",
+          "facility_damage",
+          "facility_network",
+          "facility_disconnected",
+          "facility_repair",
+          "portable_analyzer"
+        ]
+      },
+      {
+        "image": "sources/augments.png",
+        "prompt": "sources/augments-prompt.txt",
+        "sourceGrid": {
+          "columns": 4,
+          "rows": 2
+        },
+        "rowAcrossOutputPage": 2,
+        "sourceOrder": [
+          "augment_emergency_hemostasis",
+          "augment_rescue_instinct",
+          "augment_emergency_shield",
+          "augment_rescue_wave",
+          "augment_last_rescue_line",
+          "party_augment_chain_rescue",
+          "party_augment_purification_circulation",
+          "party_augment_reconstruction_consensus"
+        ]
+      }
+    ]
+  }
+}
