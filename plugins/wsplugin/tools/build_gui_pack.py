@@ -1,4 +1,4 @@
-"""Build the WildSurvival GUI and skill VFX pack for Minecraft 26.2 (Pillow required)."""
+"""Build the WildSurvival GUI, entity, and skill VFX pack for Minecraft 26.2 (Pillow required)."""
 
 import argparse
 from hashlib import sha1
@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 
 NAMESPACE = "assets/wildsurvival"
+BASE_RELEASE = "plugins/wsplugin/resourcepacks/releases/ws-entity-art-26.2.zip"
+PACK_PATH = re.compile(r"[a-z0-9_.-]+(?:/[a-z0-9_.-]+)*")
 SCREEN_WIDTH, SCREEN_HEIGHT = 176, 222
 TOP_Y, PLAYER_Y, HOTBAR_Y = 18, 139, 197
 SLOT_X, PITCH, ITEM_SIZE = 8, 18, 16
@@ -320,22 +322,48 @@ def add_skins(entries, repo, *, cutouts):
     add_item(entries, "blank", None)
 
 
+def read_base_pack(path):
+    entries = {}
+    seen = set()
+    with ZipFile(path) as archive:
+        for member in archive.infolist():
+            name = member.orig_filename
+            canonical = name.removesuffix("/")
+            if (name != member.filename or PACK_PATH.fullmatch(canonical) is None
+                    or any(part in {".", ".."} for part in canonical.split("/"))):
+                raise ValueError(f"Invalid base resource path {name!r}")
+            if canonical in seen:
+                raise ValueError(f"Duplicate base resource path {name!r}")
+            seen.add(canonical)
+            entries[name] = archive.read(member)
+    if "pack.mcmeta" not in entries:
+        raise ValueError(f"Missing pack.mcmeta in {path}")
+    return entries
+
+
 def build_pack(repo, output, *, cutouts):
-    vfx_pack = repo / "plugins/wsplugin/resourcepacks/skill-vfx"
-    entries = {path.relative_to(vfx_pack).as_posix(): path.read_bytes()
-               for path in (vfx_pack / "assets").rglob("*") if path.is_file()}
-    metadata = read_json(vfx_pack / "pack.mcmeta")
-    metadata["pack"]["description"] = "WildSurvival S1 GUI and skill VFX for Minecraft 26.2"
+    base_pack = repo / BASE_RELEASE
+    if output.resolve() == base_pack.resolve():
+        raise ValueError("The merged pack must use a different path from its entity base")
+    entries = read_base_pack(base_pack)
+    metadata = json.loads(entries["pack.mcmeta"])
+    metadata["pack"]["description"] = "WildSurvival S1 GUI, entity visuals, and skill VFX for Minecraft 26.2"
     entries["pack.mcmeta"] = json_bytes(metadata)
-    add_atlas(entries, repo)
-    add_skins(entries, repo, cutouts=cutouts)
+
+    gui_entries = {}
+    add_atlas(gui_entries, repo)
+    add_skins(gui_entries, repo, cutouts=cutouts)
+    conflicts = sorted(gui_entries.keys() & {name.removesuffix("/") for name in entries})
+    if conflicts:
+        raise ValueError(f"GUI resource paths overlap the entity pack: {', '.join(conflicts)}")
+    entries.update(gui_entries)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w") as archive:
         for name, data in sorted(entries.items()):
             entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             entry.create_system = 3
-            entry.external_attr = 0o100644 << 16
+            entry.external_attr = (0o40755 << 16) | 0x10 if entry.is_dir() else 0o100644 << 16
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
     digest = sha1(output.read_bytes(), usedforsecurity=False).hexdigest()
     output.with_suffix(output.suffix + ".sha1").write_bytes(f"{digest}\n".encode("ascii"))

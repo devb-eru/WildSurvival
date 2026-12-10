@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.ops;
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
 import com.lsc.corp.wsplugin.content.ContentBundleService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.run.RunService;
@@ -33,10 +34,12 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
     private final TelemetryService telemetry;
     private final TestLabCommand testLab;
     private final PlayerMenuService menu;
+    private final EntityPresentationService entityPresentations;
 
     public PrototypeCommand(ContentBundleService content, RunService runs, EquipmentService equipment,
                             EconomyService economy, GrowthService growth, PrototypeBossService boss,
-                            TelemetryService telemetry, TestLabCommand testLab, PlayerMenuService menu) {
+                            TelemetryService telemetry, TestLabCommand testLab, PlayerMenuService menu,
+                            EntityPresentationService entityPresentations) {
         this.content = content;
         this.runs = runs;
         this.equipment = equipment;
@@ -46,6 +49,7 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
         this.telemetry = telemetry;
         this.testLab = testLab;
         this.menu = menu;
+        this.entityPresentations = entityPresentations;
     }
 
     @Override
@@ -65,6 +69,7 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
                 case "codex" -> menu.openCodex(requirePlayer(sender));
                 case "stats" -> menu.openStats(requirePlayer(sender));
                 case "settings" -> menu.openSettings(requirePlayer(sender));
+                case "storymode" -> storyMode(requirePlayer(sender), args);
                 case "skills" -> menu.openSkills(requirePlayer(sender));
                 case "guide" -> menu.openGuide(requirePlayer(sender));
                 case "ledger" -> economy.openLedger(requirePlayer(sender));
@@ -78,6 +83,14 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(ChatColor.RED + "WildSurvival: " + exception.getMessage());
         }
         return true;
+    }
+
+    private void storyMode(Player player, String[] args) {
+        if (args.length > 2 || (args.length == 2 && !entityPresentations.setStoryMode(player, args[1]))) {
+            throw new IllegalArgumentException("/ws storymode [full|reduced]");
+        }
+        player.sendMessage("스토리 연출 " + entityPresentations.storyMode(player)
+                + " · /ws storymode full|reduced");
     }
 
     private void content(CommandSender sender, String[] args) throws Exception {
@@ -221,7 +234,7 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
 
     private void help(CommandSender sender, String label) {
         sender.sendMessage(ChatColor.GOLD + "WildSurvival Season 1");
-        sender.sendMessage(ChatColor.WHITE + "/" + label + " menu | guide | equipment | skills | craft | ledger | status | augment | test");
+        sender.sendMessage(ChatColor.WHITE + "/" + label + " menu | guide | equipment | skills | craft | ledger | status | augment | storymode | test");
         if (sender.hasPermission("wildsurvival.season.admin") || sender.hasPermission("wildsurvival.prototype.admin")) {
             sender.sendMessage(ChatColor.GRAY + "/" + label + " season create [players...] | start | inspect | advance | boss");
             sender.sendMessage(ChatColor.GRAY + "/" + label + " season stop <reason> --dry-run|--confirm");
@@ -234,12 +247,15 @@ public final class PrototypeCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            List<String> roots = new ArrayList<>(List.of("season", "content", "menu", "guide", "equipment", "skills", "craft", "codex", "stats", "settings", "ledger", "status", "augment", "test"));
+            List<String> roots = new ArrayList<>(List.of("season", "content", "menu", "guide", "equipment", "skills", "craft", "codex", "stats", "settings", "ledger", "status", "augment", "storymode", "test"));
             if (sender.hasPermission("wildsurvival.test.mutate") && runs.realPartyEquipmentGrantEnabled()) roots.add("qa");
             return filter(args[0], roots);
         }
         if (args.length >= 2 && "test".equalsIgnoreCase(args[0])) {
             return testLab.complete(sender, args);
+        }
+        if (args.length == 2 && "storymode".equalsIgnoreCase(args[0])) {
+            return filter(args[1], List.of("full", "reduced"));
         }
         if (args.length == 2 && ("season".equalsIgnoreCase(args[0]) || "prototype".equalsIgnoreCase(args[0]))) {
             return filter(args[1], List.of("create", "start", "stop", "inspect", "advance", "boss"));

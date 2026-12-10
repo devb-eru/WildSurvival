@@ -58,12 +58,12 @@ Get-FileHash -Algorithm SHA1 .\build\distributions\ws-skill-vfx-26.2.zip
 
 ## 인게임 테스트
 
-1. Paper 26.2 개발 서버에 새 플러그인 JAR을 설치한다. 배포용 리소스팩은 [`ws-skill-vfx-26.2.zip`](../../plugins/wsplugin/resourcepacks/releases/ws-skill-vfx-26.2.zip)이다.
+1. Paper 26.2 개발 서버에 새 플러그인 JAR을 설치한다. 배포용 리소스팩은 [`ws-entity-art-26.2.zip`](../../plugins/wsplugin/resourcepacks/releases/ws-entity-art-26.2.zip)이다.
 2. 서버의 `server.properties`에 아래 값을 넣고 재시작한다. ZIP을 새로 배포하면 고정 다운로드 주소와 SHA-1을 함께 갱신한다.
 
    ```properties
-   resource-pack=https://raw.githubusercontent.com/devb-eru/WildSurvival/cfe2d3894ed39c2b92da947ae8f3a077ba1fbd97/plugins/wsplugin/resourcepacks/releases/ws-skill-vfx-26.2.zip
-   resource-pack-sha1=5bdac5c63994c700b328585305b87ef919ead30e
+   resource-pack=https://raw.githubusercontent.com/devb-eru/WildSurvival/bebdd21f604aa5da877e29322e0f353858bdef62/plugins/wsplugin/resourcepacks/releases/ws-entity-art-26.2.zip
+   resource-pack-sha1=979e815ba52cebf0271ee20723543a3d98801525
    resource-pack-id=d6b84e5f-2a97-4bc8-833a-4f5810861cee
    require-resource-pack=true
    ```

@@ -38,7 +38,7 @@ Windows:
 
 ## 시즌 1 GUI 리소스팩
 
-배포 ZIP에는 플레이어 메뉴·아이템 도감·제작의 슬롯용 텍스처와 공용 UI 아이콘, 기존 스킬 VFX가 들어 있다. Python과 Pillow 12.1 이상으로 저장소 루트에서 다시 만들 수 있다.
+배포 ZIP에는 플레이어 메뉴·아이템 도감·제작의 슬롯용 텍스처와 공용 UI 아이콘, 기존 엔티티 외형과 스킬 VFX가 들어 있다. Python과 Pillow 12.1 이상으로 저장소 루트에서 다시 만들 수 있다.
 
 ```powershell
 python plugins/wsplugin/tools/build_gui_pack.py --output plugins/wsplugin/resourcepacks/releases/ws-season1-gui-26.2.zip

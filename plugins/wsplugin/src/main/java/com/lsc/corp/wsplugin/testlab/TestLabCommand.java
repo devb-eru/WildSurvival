@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.testlab;
 
 import com.lsc.corp.wsplugin.combat.CombatService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.io.IOException;
@@ -20,15 +21,18 @@ public final class TestLabCommand {
     private final VirtualPartyService virtualParty;
     private final CombatService combat;
     private final RunService runs;
+    private final EntityPresentationService entityPresentations;
 
     public TestLabCommand(TestLabService lab, TestLabGui gui, TestScenarioService scenarios,
-                          VirtualPartyService virtualParty, CombatService combat, RunService runs) {
+                          VirtualPartyService virtualParty, CombatService combat, RunService runs,
+                          EntityPresentationService entityPresentations) {
         this.lab = lab;
         this.gui = gui;
         this.scenarios = scenarios;
         this.virtualParty = virtualParty;
         this.combat = combat;
         this.runs = runs;
+        this.entityPresentations = entityPresentations;
     }
 
     public void execute(CommandSender sender, String[] args) throws Exception {
@@ -96,7 +100,7 @@ public final class TestLabCommand {
                 case "facility" -> filter(args[2], List.of("place"));
                 case "fault" -> filter(args[2], List.of("transaction", "status", "clear"));
                 case "augment" -> filter(args[2], List.of("personal", "party", "redraw"));
-                case "mob" -> filter(args[2], List.of("spawn", "boss", "clear", "remove", "inspect", "set", "flag", "status", "attack", "phase", "pattern"));
+                case "mob" -> filter(args[2], List.of("spawn", "boss", "clear", "remove", "inspect", "set", "flag", "status", "attack", "phase", "pattern", "art"));
                 case "world" -> filter(args[2], List.of("day", "time", "weather"));
                 case "party" -> filter(args[2], List.of("size", "contribute", "boss-channel", "dummy"));
                 case "inspect" -> filter(args[2], List.of("run", "player", "target", "dummies", "transaction"));
@@ -118,6 +122,7 @@ public final class TestLabCommand {
                 case "augment:personal" -> filter(args[3], List.of("give", "remove", "clear"));
                 case "augment:party" -> filter(args[3], List.of("set", "clear"));
                 case "mob:spawn" -> filter(args[3], lab.enemyIds());
+                case "mob:art" -> filter(args[3], entityPresentations.previewIds());
                 case "mob:set" -> filter(args[3], List.of("health", "max-health", "defence", "break", "break-max", "attack"));
                 case "mob:flag" -> filter(args[3], List.of("ai", "invulnerable", "glowing"));
                 case "mob:status" -> filter(args[3], List.of("add", "clear"));
@@ -459,7 +464,7 @@ public final class TestLabCommand {
 
     private void mob(CommandSender sender, String[] args) throws IOException {
         requirePermission(sender, "wildsurvival.test.mutate");
-        requireArgs(args, 3, "/ws test mob <spawn|boss|clear|remove|inspect|set|flag|status|attack|phase|pattern>");
+        requireArgs(args, 3, "/ws test mob <spawn|boss|clear|remove|inspect|set|flag|status|attack|phase|pattern|art>");
         Player player = requirePlayer(sender);
         switch (lower(args[2])) {
             case "spawn" -> {
@@ -503,6 +508,17 @@ public final class TestLabCommand {
                 lab.forceBossPhaseTwo(player);
             }
             case "pattern" -> lab.forceBossPattern(player);
+            case "art" -> {
+                requireArgs(args, 4, "/ws test mob art <entityId|modelId|glyphId> [clip|variant]");
+                if (!lab.owner(player)) throw new IllegalArgumentException("Test Lab 세션 소유자만 미리볼 수 있습니다.");
+                if (!entityPresentations.hasPack(player)) {
+                    throw new IllegalArgumentException("엔티티 리소스팩 로드가 아직 확인되지 않았습니다.");
+                }
+                if (!entityPresentations.preview(player, args[3], args.length > 4 ? args[4] : null)) {
+                    throw new IllegalArgumentException("엔티티 표현을 찾을 수 없습니다. 입력한 ID를 확인하세요.");
+                }
+                player.sendMessage(ChatColor.GREEN + "Entity art " + args[3]);
+            }
             default -> throw new IllegalArgumentException("Unknown mob operation " + args[2]);
         }
     }

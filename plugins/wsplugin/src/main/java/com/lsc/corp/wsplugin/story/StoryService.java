@@ -1,8 +1,9 @@
 package com.lsc.corp.wsplugin.story;
 
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
-import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.finale.FinalCompletionPolicy;
+import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.GuiPresentation;
@@ -12,12 +13,16 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -40,6 +45,17 @@ public final class StoryService implements Listener {
             "BOSS-D10", "BOSS-001", "BOSS-D20", "BOSS-002", "BOSS-D30", "BOSS-003", "BOSS-D40", "BOSS-004");
     private static final Map<String, String> BOSS_PARTS = Map.of(
             "BOSS-D10", "A", "BOSS-D20", "B", "BOSS-D30", "C", "BOSS-D40", "D");
+    private static final Map<String, BossScenePresentation> BOSS_SCENE_PRESENTATIONS = Map.of(
+            "ST2-D20-AMALGAM-BEFORE", new BossScenePresentation(
+                    "BOSS-D20", "ACTIVE", "neural-junction", null),
+            "ST2-D20-AMALGAM-AFTER", new BossScenePresentation(
+                    "BOSS-D20", "DEFEATED", "boss-damage", "fracture"),
+            "ST3-D30-HEART-BEFORE", new BossScenePresentation(
+                    "BOSS-D30", "ACTIVE", "corruption-rebuild", "reconstruct"),
+            "ST4-D40-DEMOLISHER-AFTER", new BossScenePresentation(
+                    "BOSS-D40", "DEFEATED", "boss-damage", "fracture"));
+    private static final int SCENE_PRESENTATION_TICKS = 60;
+    private static final double SCENE_PRESENTATION_RANGE_SQUARED = 32.0 * 32.0;
 
     private static final String FINAL_COMPLETION_SCENE = "ST5-FINAL-COMPLETE";
     private static final Title.Times SCENE_TITLE_TIMES = Title.Times.times(
@@ -49,6 +65,7 @@ public final class StoryService implements Listener {
     private final ProductionContentCatalog production;
     private final GuiPresentation gui;
     private final List<ProductionContentCatalog.StorySceneEntry> ordered;
+    private EntityPresentationService entityPresentations;
 
     public StoryService(RunService runs, ProductionContentCatalog production, GuiPresentation gui) {
         this.runs = runs;
@@ -58,6 +75,10 @@ public final class StoryService implements Listener {
                 .sorted(Comparator.comparingInt((ProductionContentCatalog.StorySceneEntry value) ->
                                 StoryTriggerPolicy.priority(value.priority()))
                         .thenComparing(ProductionContentCatalog.StorySceneEntry::id)).toList();
+    }
+
+    public void setEntityPresentations(EntityPresentationService entityPresentations) {
+        this.entityPresentations = entityPresentations;
     }
 
     public void tick() {
@@ -223,6 +244,48 @@ public final class StoryService implements Listener {
                     + (scene.payloadText().isBlank() ? ChatColor.DARK_GRAY + " (" + scene.payloadKey() + ")" : ""));
         }
         runs.mutateAtomically(snapshot -> snapshot.story.activeSceneId = null);
+        presentBossScene(run.boss, scene.id(), players);
+    }
+
+    private void presentBossScene(RunSnapshot.BossState boss, String sceneId, List<Player> players) {
+        BossScenePresentation cue = BOSS_SCENE_PRESENTATIONS.get(sceneId);
+        if (entityPresentations == null || cue == null || boss == null || boss.world == null
+                || !cue.bossId().equals(boss.bossId) || !cue.bossState().equals(boss.state)) return;
+        World world = Bukkit.getWorld(boss.world);
+        if (world == null) return;
+        Location anchor = bossSceneAnchor(boss, world);
+        if (anchor == null || !world.isChunkLoaded(anchor.getBlockX() >> 4, anchor.getBlockZ() >> 4)) return;
+        for (Player player : players) {
+            if (!world.equals(player.getWorld())
+                    || player.getLocation().distanceSquared(anchor) > SCENE_PRESENTATION_RANGE_SQUARED) continue;
+            try {
+                entityPresentations.story(player, anchor.clone(), cue.model(), cue.animation(), SCENE_PRESENTATION_TICKS);
+            } catch (RuntimeException exception) {
+                Bukkit.getLogger().log(Level.WARNING, "Story entity presentation failed for " + sceneId, exception);
+            }
+        }
+    }
+
+    private static Location bossSceneAnchor(RunSnapshot.BossState boss, World world) {
+        if (!"ACTIVE".equals(boss.state)) return new Location(world, boss.x, boss.y, boss.z);
+        if (boss.entityUuid == null) return null;
+        UUID bossUuid;
+        try {
+            bossUuid = UUID.fromString(boss.entityUuid);
+        } catch (IllegalArgumentException exception) {
+            return null;
+        }
+        Entity entity = Bukkit.getEntity(bossUuid);
+        if (entity == null || !entity.isValid() || !world.equals(entity.getWorld())) return null;
+        Location anchor = entity.getLocation();
+        if ("BOSS-D20".equals(boss.bossId)) {
+            return anchor.add(0.0, entity.getHeight() * 0.40, 0.0);
+        }
+        var facing = anchor.getDirection().setY(0.0);
+        if (facing.lengthSquared() > 0.001) {
+            anchor.add(facing.normalize().multiply(entity.getWidth() * 0.5 + 0.5));
+        }
+        return anchor.add(0.0, 0.05, 0.0);
     }
 
     private ItemStack render(ProductionContentCatalog.StorySceneEntry scene, boolean played) {
@@ -281,4 +344,6 @@ public final class StoryService implements Listener {
         private StoryHolder(UUID owner, int page) { this.owner = owner; this.page = page; }
         @Override public Inventory getInventory() { return null; }
     }
+
+    private record BossScenePresentation(String bossId, String bossState, String model, String animation) { }
 }

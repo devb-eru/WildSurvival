@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.death;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.content.PrototypeContent;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -47,6 +49,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 /** Persistent, idempotent DEATH-003 remains storage and delivery runtime. */
 public final class GraveService implements Listener {
     private static final int PAGE_SIZE = 45;
+    private static final int DEATH_TRACE_TICKS = 60;
+    private static final double DEATH_TRACE_RANGE_SQUARED = 32.0 * 32.0;
     private final JavaPlugin plugin;
     private final RunService runs;
     private final PrototypeContent prototype;
@@ -57,6 +61,7 @@ public final class GraveService implements Listener {
     private final NamespacedKey remainsIdKey;
     private final NamespacedKey remainsRunKey;
     private final NamespacedKey deliveryIdKey;
+    private EntityPresentationService entityPresentations;
 
     public GraveService(JavaPlugin plugin, RunService runs, PrototypeContent prototype,
                         ProductionContentCatalog production, ItemCodexService codex,
@@ -71,6 +76,10 @@ public final class GraveService implements Listener {
         this.remainsIdKey = new NamespacedKey(plugin, "remains_id");
         this.remainsRunKey = new NamespacedKey(plugin, "remains_run_id");
         this.deliveryIdKey = new NamespacedKey(plugin, "remains_delivery_id");
+    }
+
+    public void setEntityPresentations(EntityPresentationService entityPresentations) {
+        this.entityPresentations = entityPresentations;
     }
 
     public boolean prepareDeath(Player player, String cause) {
@@ -172,9 +181,10 @@ public final class GraveService implements Listener {
                     state.pendingRegisteredItems.clear();
                 });
         if (!committed) return runs.current().map(run -> run.remains.containsKey(remainsId)).orElse(false);
-        restoreMarker(remains);
+        ArmorStand marker = restoreMarker(remains);
         telemetry.audit(snapshot.runId, owner.uuid, "death.remains_created",
                 "remainsId=" + remainsId + ",entries=" + remains.contents.size());
+        presentDeathTrace(marker);
         return true;
     }
 
@@ -445,15 +455,15 @@ public final class GraveService implements Listener {
         open(player, remainsId, 0);
     }
 
-    private void restoreMarker(RunSnapshot.RemainsState remains) {
-        if (remains == null) return;
+    private ArmorStand restoreMarker(RunSnapshot.RemainsState remains) {
+        if (remains == null) return null;
         Entity existing = findEntity(remains.markerEntityUuid);
         if (existing instanceof ArmorStand marker && marker.isValid()) {
             updateMarkerName(marker, remains);
-            return;
+            return marker;
         }
         World world = Bukkit.getWorld(remains.world);
-        if (world == null) return;
+        if (world == null) return null;
         Location location = new Location(world, remains.x, remains.y, remains.z);
         world.getChunkAt(location).load();
         ArmorStand marker = world.spawn(location.clone().add(0.5, 0.0, 0.5), ArmorStand.class, entity -> {
@@ -472,6 +482,22 @@ public final class GraveService implements Listener {
             updateMarkerName(entity, remains);
         });
         runs.mutate(run -> run.remains.get(remains.remainsId).markerEntityUuid = marker.getUniqueId().toString());
+        return marker;
+    }
+
+    private void presentDeathTrace(ArmorStand marker) {
+        if (entityPresentations == null || marker == null || !marker.isValid()) return;
+        Location anchor = marker.getLocation();
+        World world = marker.getWorld();
+        for (Player player : runs.onlineMembers()) {
+            if (!world.equals(player.getWorld())
+                    || player.getLocation().distanceSquared(anchor) > DEATH_TRACE_RANGE_SQUARED) continue;
+            try {
+                entityPresentations.story(player, anchor.clone(), "death-trace", null, DEATH_TRACE_TICKS);
+            } catch (RuntimeException exception) {
+                plugin.getLogger().log(Level.WARNING, "Death trace presentation failed for " + marker.getUniqueId(), exception);
+            }
+        }
     }
 
     private void refreshMarker(String remainsId) {
