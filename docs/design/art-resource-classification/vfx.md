@@ -98,7 +98,7 @@
 | `ED20-ALTERNATING-BARRIER` | `EN-D15-01` | 공격 축 교대 문자 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED20-AUGMENT-SIGNAL` | `EN-D15-02` | 연결된 아군 적과 효과 문자 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED20-BURROW-BURST` | `EN-D16-01` | 땅속 이동 방향과 출현점 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
-| `ED20-THERMAL-SHARD` | `EN-D16-02` | 지면 3갈래 직선 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 세 갈래 위험선 사이의 통로 식별 | [적 행동 원장][enemy-actions] |
+| `ED20-THERMAL-SHARD` | `EN-D16-02` | 지면 3갈래 직선 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 세 갈래 위험선 사이의 통로 식별 | [적 행동 원장][enemy-actions] |
 | `ED20-SILENCE-WAVE` | `EN-D17-01` | 넓은 직선 경계와 상태 문자 | 해당 없음 | 공용 입자·대응 문자 · [본체 모델 소유처](entities.md) `EN-D17-01` | [적 행동 원장][enemy-actions] |
 | `ED20-DISARM-CUT` | `EN-D17-02` | 전방 타격 경계와 상태 문자 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED20-SUTURE-LINK` | `EN-D18-E01` | 대상 플레이어 연결선 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
@@ -138,7 +138,7 @@
 | `ED50-SPLIT-TARGET` | `EN-D44-01` | 대상과 교체 위치 표식 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED50-BOSS-ECHO` | `EN-D46-E01` | 복제 보스 패턴의 방향·경계 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED50-RELAY-SEVER` | `EN-D47-01` | 중계 장치 연결선과 채널 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
-| `ED50-COLLAPSE-GATE` | `EN-D49-E01` | 두 축의 대응 문자 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 대응해야 할 두 축 식별 | [적 행동 원장][enemy-actions] |
+| `ED50-COLLAPSE-GATE` | `EN-D49-E01` | 두 축의 대응 문자 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 대응해야 할 두 축 식별 | [적 행동 원장][enemy-actions] |
 | `ED10-TOXIC-BITE` | `EN-D5-01` | 전방 타격 경계와 상태 문자 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED10-PULL-LINE` | `EN-D6-01` | 끌어오는 직선 | 해당 없음 | 공용 입자·대응 문자 · [침수 견인자 외형](entities.md) `EN-D6-01` | [적 행동 원장][enemy-actions] |
 | `ED10-DIVE` | `EN-D6-02` | 급강하 방향과 착지 원 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
@@ -148,7 +148,7 @@
 | `ED10-TRACK-CHARGE` | `EN-D8-E01` | 추적 돌진 방향 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED10-RESONANCE-MARK` | `EN-D8-E01` | 해제 대상 표식 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED10-CHILL-SHOT` | `EN-D9-E01` | 투사체 방향과 상태 문자 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
-| `ED10-LINE-BARRAGE` | `EN-D9-E01` | 3갈래 탄막 경계 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 탄막 위험선과 통로 구분 | [적 행동 원장][enemy-actions] |
+| `ED10-LINE-BARRAGE` | `EN-D9-E01` | 3갈래 탄막 경계 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 탄막 위험선과 통로 구분 | [적 행동 원장][enemy-actions] |
 | `ED10-ESCORT-SIGNAL` | `EN-D9-E01` | 소환 예정 위치 표식 | 해당 없음 | 공용 입자·대응 문자 · [엔티티 목록](entities.md) `EN-D1-01`, `EN-D2-01` | [적 행동 원장][enemy-actions] |
 | `ED50-CALIBRATION-INTRUDE` | `EN-F50-A01` | 말뚝 연결선과 채널 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
 | `ED50-OUTPUT-SABOTAGE` | `EN-F50-A02` | 출력 방해 대상 표식 | 해당 없음 | 공용 입자·대응 문자 | [적 행동 원장][enemy-actions] |
@@ -168,21 +168,21 @@
 | `B10-ECHO_CALL` | `BOSS-D10` | 지점 2개 1.20초 전조 | 해당 없음 | 공용 입자·대응 문자 | [Day 10 보스 기획][boss-d10] |
 | `B10-ADAPTIVE_CRASH` | `BOSS-D10` | 갑피 계열 표시 후 0.90초 부채꼴 | 해당 없음 | 공용 입자·대응 문자 | [Day 10 보스 기획][boss-d10] |
 | `B10-TRIPLE_PURSUIT` | `BOSS-D10` | 0.65초 직선 돌진 3회, 회당 방향 재선정 | 해당 없음 | 공용 입자·대응 문자 | [Day 10 보스 기획][boss-d10] |
-| `B10-COLLAPSE_RING` | `BOSS-D10` | 안·밖 안전 영역 1.20초, 2회 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 안·밖으로 교대하는 안전 구역을 공용 경계 무늬로 식별 | [Day 10 보스 기획][boss-d10] |
+| `B10-COLLAPSE_RING` | `BOSS-D10` | 안·밖 안전 영역 1.20초, 2회 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 안·밖으로 교대하는 안전 구역을 공용 경계 무늬로 식별 | [Day 10 보스 기획][boss-d10] |
 | `B10-CORE_OVERLOAD` | `BOSS-D10` | 5초 채널, 핵 3개 노출 | 해당 없음 | 공용 입자·대응 문자 | [Day 10 보스 기획][boss-d10] |
 | `B10-FINAL_PULSE` | `BOSS-D10` | HP 10% 최초 1회, 전장 4분할 | 해당 없음 | 공용 입자·대응 문자 | [Day 10 보스 기획][boss-d10] |
 | `B20-TOXIC_INCISE` | `BOSS-D20` | 0.80초 녹색 좌우 절개선 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
-| `B20-THERMAL_GRID` | `BOSS-D20` | 1.20초 바닥 격자, 2회 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 격자가 교대할 때 공용 경계 무늬로 위험 칸과 안전 칸을 구분 | [Day 20 보스 기획][boss-d20] |
+| `B20-THERMAL_GRID` | `BOSS-D20` | 1.20초 바닥 격자, 2회 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 격자가 교대할 때 공용 경계 무늬로 위험 칸과 안전 칸을 구분 | [Day 20 보스 기획][boss-d20] |
 | `B20-HEMATIC_LASH` | `BOSS-D20` | 0.75초 대상-보스 직선 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
 | `B20-TISSUE_SWEEP` | `BOSS-D20` | 0.70초 전방 150도 6블록 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
 | `B20-SILENCE_CHORUS` | `BOSS-D20` | 1.35초 120도 음파 부채꼴 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
 | `B20-GRAFT_CULTURE` | `BOSS-D20` | 생성점 2개 1.20초 표시 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
 | `B20-RESCUE_TRACE` | `BOSS-D20` | 구조자에게 1.10초 추적선 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
 | `B20-NEURAL_FAN` | `BOSS-D20` | 0.95초 3갈래 선 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
-| `B20-MULTI_REACTION` | `BOSS-D20` | 1.50초 후 독·열·혈 3영역 중 2개 활성 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 세 영역 중 활성화할 두 구역 구분 | [Day 20 보스 기획][boss-d20] |
-| `B20-BIO_RING` | `BOSS-D20` | 안·밖·안 3회, 각 1.05초 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 안·밖·안 순서로 교대할 때 공용 경계 무늬로 안전 방향을 확인 | [Day 20 보스 기획][boss-d20] |
+| `B20-MULTI_REACTION` | `BOSS-D20` | 1.50초 후 독·열·혈 3영역 중 2개 활성 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 세 영역 중 활성화할 두 구역 구분 | [Day 20 보스 기획][boss-d20] |
+| `B20-BIO_RING` | `BOSS-D20` | 안·밖·안 3회, 각 1.05초 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 안·밖·안 순서로 교대할 때 공용 경계 무늬로 안전 방향을 확인 | [Day 20 보스 기획][boss-d20] |
 | `B20-CORE_UNSPLICE` | `BOSS-D20` | 6초 채널, 접합핵 3개 노출 | 해당 없음 | 공용 입자·대응 문자 | [Day 20 보스 기획][boss-d20] |
-| `B20-FINAL_SUTURE` | `BOSS-D20` | HP 12% 최초 1회, 4분할 안전 구역 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 4분할 전장의 안전 구역 식별 | [Day 20 보스 기획][boss-d20] |
+| `B20-FINAL_SUTURE` | `BOSS-D20` | HP 12% 최초 1회, 4분할 안전 구역 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 4분할 전장의 안전 구역 식별 | [Day 20 보스 기획][boss-d20] |
 | `B30-CORRUPT_CUT` | `BOSS-D30` | 0.85초 부채꼴 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
 | `B30-FEED_LINE` | `BOSS-D30` | 1.20초 보스-웅덩이 선 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
 | `B30-RIFT_SPORE` | `BOSS-D30` | 1.10초 지점 2개 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
@@ -194,10 +194,10 @@
 | `B30-PURIFY_BACKFLOW` | `BOSS-D30` | 1.5초 정화 출력 역링 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
 | `B30-TRIPLE_RIFT` | `BOSS-D30` | 1.2초 균열 3개 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
 | `B30-CORE_SEPARATION` | `BOSS-D30` | 7초 채널, 핵 3개 | 해당 없음 | 공용 입자·대응 문자 | [Day 30 보스 기획][boss-d30] |
-| `B30-FINAL_FEED` | `BOSS-D30` | HP 10% 최초 1회, 4구역 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 네 구역의 경계와 오염 장판 입자 구분 | [Day 30 보스 기획][boss-d30] |
+| `B30-FINAL_FEED` | `BOSS-D30` | HP 10% 최초 1회, 4구역 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 네 구역의 경계와 오염 장판 입자 구분 | [Day 30 보스 기획][boss-d30] |
 | `B40-FRACTURE_SLAM` | `BOSS-D40` | 1.15초 십자 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
 | `B40-RESONANCE_CHANNEL` | `BOSS-D40` | 6초 채널 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
-| `B40-LOCK_RING` | `BOSS-D40` | 1.30초 안/밖 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 안·밖 경계가 겹칠 때 공용 경계 무늬로 안전 방향을 식별 | [Day 40 보스 기획][boss-d40] |
+| `B40-LOCK_RING` | `BOSS-D40` | 1.30초 안/밖 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 안·밖 경계가 겹칠 때 공용 경계 무늬로 안전 방향을 식별 | [Day 40 보스 기획][boss-d40] |
 | `B40-SHARD_FIRE` | `BOSS-D40` | 1.0초 직선 5개 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
 | `B40-PARRY_LEARN` | `BOSS-D40` | 0.85초 돌진 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
 | `B40-HALF_COLLAPSE` | `BOSS-D40` | 5초 채널 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
@@ -206,7 +206,7 @@
 | `B40-TRIPLE_DEMOLISH` | `BOSS-D40` | 3단 0.9초 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
 | `B40-RESONANCE_PRISON` | `BOSS-D40` | 대상 주변 핵 3개 1.4초 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
 | `B40-CORE_OVERDRIVE` | `BOSS-D40` | 7초 채널 | 해당 없음 | 공용 입자·대응 문자 | [Day 40 보스 기획][boss-d40] |
-| `B40-FINAL_BREAK` | `BOSS-D40` | HP 10%, 4선 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · **후보** 공용 경계 무늬로 네 방향에서 교대하는 경계를 구분 | [Day 40 보스 기획][boss-d40] |
+| `B40-FINAL_BREAK` | `BOSS-D40` | HP 10%, 4선 교대 | 2D 아틀라스 | 공용 입자·대응 문자 · ☑ [공용 경계 아틀라스][telegraph-atlas] · 공용 경계 무늬로 네 방향에서 교대하는 경계를 구분 | [Day 40 보스 기획][boss-d40] |
 
 ## 상태이상
 
@@ -263,7 +263,7 @@
 | 브레이크 0~79%·80~99% | 돌 파편, 임박 시 외곽 전기 불꽃과 `CRIT` | 해당 없음 | 바닐라 입자·공용 표시 | [전투 VFX][vfx-plan] |
 | 브레이크 성공·그로기·회복 예고 | 백색 섬광과 모루·심층암 파편, 머리 위 노란 `END_ROD`/먼지 공전. 회복 직전 가속·붉은 링 | 해당 없음 | 바닐라 입자·공용 표시 | [전투 VFX][vfx-plan] |
 | 플레이어·적 기본 동작 | 바닐라 엔티티의 이동·피격·손 장비 동작과 표식. 기술별 돌진·도약·투사체·채널 연출은 위치 변화와 입자 | 해당 없음 | 바닐라 입자·공용 표시 | [엔티티 목록](entities.md) · [전투 VFX][vfx-plan] |
-| 피아·위험·안전 구역 | 적과 아군의 선·호·부채꼴·원·고리·직선·격자·채널 연결선, 대응 문자와 남은 시간 | 2D 아틀라스 | **후보** 공용 경계 무늬 아틀라스. 직선·격자·안/밖 링과 두 축을 무늬로도 구분한다. 위의 11개 후보 행동에서 공유 | [전투 VFX][vfx-plan] · [UX][ux] |
+| 피아·위험·안전 구역 | 적과 아군의 선·호·부채꼴·원·고리·직선·격자·채널 연결선, 대응 문자와 남은 시간 | 2D 아틀라스 | ☑ [공용 경계 무늬 아틀라스][telegraph-atlas] · [셀·패턴 대응표][telegraph-cells]. 직선·격자·안/밖 링과 두 축을 무늬로도 구분한다. 위의 11개 후보 행동에서 공유 | [전투 VFX][vfx-plan] · [UX][ux] |
 | 보스 Day 10 | 청록 음파 링과 `SONIC_BOOM`, 대상 원과 `FLASH` | 해당 없음 | 바닐라 입자·공용 표시 | [전투 VFX][vfx-plan] |
 | 보스 Day 20 | 보라 전격망과 촉수 기둥의 연결선, `WITCH`·`ENTITY_EFFECT` 독무 | 해당 없음 | 바닐라 입자·공용 표시 | [전투 VFX][vfx-plan] |
 | 보스 Day 30 | 먹물 흡입 나선, 용암·연기로 표시하는 오염 장판 | 해당 없음 | 바닐라 입자·공용 표시 | [전투 VFX][vfx-plan] |
@@ -305,3 +305,6 @@
 [dagger-vfx]: <../skill-vfx/dagger-vfx.blend>
 [staff-vfx]: <../skill-vfx/staff-vfx.blend>
 [boxing-vfx]: <../skill-vfx/boxing-vfx.blend>
+
+[telegraph-atlas]: ../../../assets/vfx/season1/telegraph-atlas.png
+[telegraph-cells]: ../../../assets/vfx/season1/vfx-atlas.json
