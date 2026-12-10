@@ -1,6 +1,8 @@
 package com.lsc.corp.wsplugin.entity;
 
+import com.destroystokyo.paper.event.server.ServerTickEndEvent;
 import com.lsc.corp.wsplugin.combat.SwordSlashVfx;
+import com.lsc.corp.wsplugin.ui.ActionBarService;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,11 +46,13 @@ public final class EntityPresentationService implements Listener {
     private static final int MAX_DISPLAYS = 640;
     private static final int PREVIEW_TICKS = 140;
     private static final String DOWNED_BEACON = "player-downed-rescue-beacon";
+    private static final Set<String> FULL_BODY_RIGS = Set.of("EN-D17-01", "ENT-B10-CORE", "ENT-B10-ECHO", "ENT-B30-RIFT-SPORE");
     private static final Key GLYPH_FONT = Key.key("wildsurvival", "entity_glyphs");
 
     private final JavaPlugin plugin;
     private final NamespacedKey storyMode;
     private final EntityArtCatalog catalog;
+    private final VanillaBodyVisibility bodyVisibility;
     private final Set<UUID> loaded = new HashSet<>();
     private final Map<String, ItemStack> items = new HashMap<>();
     private final Map<OwnerRig, RigView> attachments = new HashMap<>();
@@ -62,6 +66,7 @@ public final class EntityPresentationService implements Listener {
         this.plugin = plugin;
         storyMode = new NamespacedKey(plugin, "story_presentation");
         catalog = loadCatalog(plugin);
+        bodyVisibility = VanillaBodyVisibility.create(plugin.getLogger());
     }
 
     private static EntityArtCatalog loadCatalog(JavaPlugin plugin) {
@@ -77,7 +82,8 @@ public final class EntityPresentationService implements Listener {
         var rig = rigFor(id);
         if (rig == null) return;
         var key = new OwnerRig(owner.getUniqueId(), id);
-        attachments.computeIfAbsent(key, ignored -> new RigView(owner, null, rig, Set.of(), 0, 0));
+        attachments.computeIfAbsent(key, ignored -> new RigView(owner, null, rig, Set.of(), 0, 0,
+                bodyVisibility != null && FULL_BODY_RIGS.contains(id)));
     }
 
     public void play(Entity owner, String id, String clip) {
@@ -102,7 +108,7 @@ public final class EntityPresentationService implements Listener {
     private boolean spawnTemporary(Location anchor, String id, String clip, int ticks, Set<UUID> viewers) {
         var rig = rigFor(id);
         if (rig == null || ticks <= 0 || anchor.getWorld() == null || transientRigs.size() >= 80) return false;
-        var view = new RigView(null, anchor.clone(), rig, viewers, tick + ticks, 0);
+        var view = new RigView(null, anchor.clone(), rig, viewers, tick + ticks, 0, false);
         view.play(clip, false);
         transientRigs.add(view);
         return true;
@@ -142,19 +148,19 @@ public final class EntityPresentationService implements Listener {
     public boolean preview(Player viewer, String id, String clip) {
         if (!loaded.contains(viewer.getUniqueId())) return false;
         if (catalog.glyphs().containsKey(id)) {
-            viewer.sendActionBar(Component.text(catalog.glyphs().get(id)).font(GLYPH_FONT));
+            previewGlyph(viewer, catalog.glyphs().get(id));
             return true;
         }
         if (catalog.entityGlyphs().containsKey(id)) {
             var variants = catalog.entityGlyphs().get(id);
             String single = variants.get(clip == null ? "" : clip.toUpperCase(Locale.ROOT));
             if (single != null) {
-                viewer.sendActionBar(Component.text(catalog.glyphs().get(single)).font(GLYPH_FONT));
+                previewGlyph(viewer, catalog.glyphs().get(single));
                 return true;
             }
             if (rigFor(id) == null) {
                 String text = String.join(" ", variants.values().stream().map(catalog.glyphs()::get).toList());
-                viewer.sendActionBar(Component.text(text).font(GLYPH_FONT));
+                previewGlyph(viewer, text);
                 return true;
             }
         }
@@ -165,6 +171,10 @@ public final class EntityPresentationService implements Listener {
         anchor.setPitch(0);
         anchor.setYaw(anchor.getYaw() + 180);
         return spawnTemporary(anchor, id, clip, PREVIEW_TICKS, Set.of(viewer.getUniqueId()));
+    }
+
+    private static void previewGlyph(Player viewer, String text) {
+        ActionBarService.important(viewer, Component.text(text).font(GLYPH_FONT), 55);
     }
 
     public List<String> previewIds() {
@@ -189,7 +199,7 @@ public final class EntityPresentationService implements Listener {
         if (rig != null) {
             var key = new OwnerRig(owner.getUniqueId(), DOWNED_BEACON);
             attachments.computeIfAbsent(key, ignored -> {
-                var view = new RigView(owner, null, rig, Set.of(), 0, 1.05);
+                var view = new RigView(owner, null, rig, Set.of(), 0, 1.05, false);
                 view.play("downed_marker", false);
                 return view;
             });
@@ -289,6 +299,14 @@ public final class EntityPresentationService implements Listener {
         advance(attachments.values().iterator());
         advance(transientRigs.iterator());
         advance(glyphViews.values().iterator());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onServerTickEnd(ServerTickEndEvent event) {
+        // Synchronize after vanilla has broadcast this tick's entity metadata.
+        for (RigView view : attachments.values()) {
+            if (view.replacesBody && !view.seen.isEmpty()) view.syncBaseBody();
+        }
     }
 
     private <View extends Visual> void advance(Iterator<View> views) {
@@ -431,22 +449,28 @@ public final class EntityPresentationService implements Listener {
         private final Set<UUID> explicit;
         private final long expires;
         private final double height;
+        private final boolean replacesBody;
         private final List<ItemDisplay> parts = new ArrayList<>();
         private final List<Set<UUID>> seen = new ArrayList<>();
+        private final Set<UUID> masked = new HashSet<>();
+        private Byte originalFlags;
         private EntityArtCatalog.Clip clip;
+        private EntityArtCatalog.Clip locomotion;
         private long started;
+        private long locomotionStart;
         private boolean resetAtEnd;
         private Location renderedAt;
         private float[][] renderedFrame;
 
         private RigView(Entity owner, Location anchor, EntityArtCatalog.Rig rig, Set<UUID> explicit,
-                        long expires, double height) {
+                        long expires, double height, boolean replacesBody) {
             this.owner = owner;
             this.anchor = anchor;
             this.rig = rig;
             this.explicit = explicit;
             this.expires = expires;
             this.height = height;
+            this.replacesBody = replacesBody;
         }
 
         private void play(String name, boolean reset) {
@@ -474,7 +498,7 @@ public final class EntityPresentationService implements Listener {
 
             long elapsed = tick - started;
             if (clip != null && elapsed > clip.ticks() && (resetAtEnd || "once".equals(clip.loop()))) clip = null;
-            float[][] frame = clip == null ? null : clip.at(elapsed);
+            float[][] frame = clip == null ? locomotionFrame() : clip.at(elapsed);
             var origin = displayLocation(where);
             World world = origin.getWorld();
             boolean spawn = parts.isEmpty();
@@ -519,7 +543,61 @@ public final class EntityPresentationService implements Listener {
             return true;
         }
 
+        private float[][] locomotionFrame() {
+            if (!replacesBody) return null;
+            var velocity = owner.getVelocity();
+            double speedSquared = velocity.getX() * velocity.getX() + velocity.getZ() * velocity.getZ();
+            var next = rig.clips().get("idle");
+            if (speedSquared > 0.0009) {
+                next = rig.clips().getOrDefault("walk", rig.clips().get("stagger_walk"));
+                if (speedSquared > 0.09) next = rig.clips().getOrDefault("run", next);
+            }
+            if (next != locomotion) {
+                locomotion = next;
+                locomotionStart = tick;
+            }
+            return locomotion == null ? null : locomotion.at(tick - locomotionStart);
+        }
+
+        private void syncBaseBody() {
+            var visible = seen.getFirst();
+            var tracked = owner.getTrackedBy();
+            if (tracked.isEmpty()) {
+                masked.clear();
+                return;
+            }
+            Byte flags = bodyVisibility.flags(owner);
+            if (flags == null) return;
+            var sendMask = new ArrayList<Player>();
+            var restore = new ArrayList<Player>();
+            var current = new HashSet<UUID>();
+            boolean refresh = !flags.equals(originalFlags) || tick % 20 == 0;
+            for (Player viewer : tracked) {
+                UUID id = viewer.getUniqueId();
+                if (visible.contains(id) && loaded.contains(id)) {
+                    current.add(id);
+                    if (refresh || !masked.contains(id)) sendMask.add(viewer);
+                } else if (masked.contains(id)) {
+                    restore.add(viewer);
+                }
+            }
+            if (!bodyVisibility.send(owner, restore, flags, false) || !bodyVisibility.send(owner, sendMask, flags, true)) {
+                return;
+            }
+            masked.clear();
+            masked.addAll(current);
+            originalFlags = flags;
+        }
+
         public void clear() {
+            if (!masked.isEmpty()) {
+                Byte flags = bodyVisibility.flags(owner);
+                if (flags != null) {
+                    var restore = owner.getTrackedBy().stream().filter(player -> masked.contains(player.getUniqueId())).toList();
+                    bodyVisibility.send(owner, restore, flags, false);
+                }
+                masked.clear();
+            }
             parts.forEach(Entity::remove);
             displayCount -= parts.size();
             parts.clear();
