@@ -372,6 +372,21 @@ public final class EntityPresentationService implements Listener {
         return location;
     }
 
+    private TextDisplay spawnText(Location point, Component text, boolean background) {
+        var display = point.getWorld().spawn(displayLocation(point), TextDisplay.class, entity -> {
+            entity.setVisibleByDefault(false);
+            entity.setPersistent(false);
+            entity.setGravity(false);
+            entity.setBillboard(Display.Billboard.CENTER);
+            entity.setDefaultBackground(background);
+            entity.setShadowed(true);
+            entity.setTeleportDuration(1);
+            entity.text(text);
+        });
+        displayCount++;
+        return display;
+    }
+
     private ItemStack stack(String key) {
         return items.computeIfAbsent(key, id -> {
             var stack = new ItemStack(Material.PAPER);
@@ -411,17 +426,7 @@ public final class EntityPresentationService implements Listener {
             if (display == null || !display.isValid()) {
                 clear();
                 if (displayCount >= MAX_DISPLAYS) return true;
-                display = point.getWorld().spawn(displayLocation(point), TextDisplay.class, entity -> {
-                    entity.setVisibleByDefault(false);
-                    entity.setPersistent(false);
-                    entity.setGravity(false);
-                    entity.setBillboard(Display.Billboard.CENTER);
-                    entity.setDefaultBackground(false);
-                    entity.setShadowed(true);
-                    entity.setTeleportDuration(1);
-                    entity.text(text);
-                });
-                displayCount++;
+                display = spawnText(point, text, false);
             } else if (!display.getWorld().equals(point.getWorld())) {
                 clear();
                 return true;
@@ -453,7 +458,10 @@ public final class EntityPresentationService implements Listener {
         private final List<ItemDisplay> parts = new ArrayList<>();
         private final List<Set<UUID>> seen = new ArrayList<>();
         private final Set<UUID> masked = new HashSet<>();
+        private final Set<UUID> nameplateSeen = new HashSet<>();
         private Byte originalFlags;
+        private TextDisplay nameplate;
+        private Component nameplateText;
         private EntityArtCatalog.Clip clip;
         private EntityArtCatalog.Clip locomotion;
         private long started;
@@ -564,6 +572,7 @@ public final class EntityPresentationService implements Listener {
             var tracked = owner.getTrackedBy();
             if (tracked.isEmpty()) {
                 masked.clear();
+                clearNameplate();
                 return;
             }
             Byte flags = bodyVisibility.flags(owner);
@@ -587,6 +596,41 @@ public final class EntityPresentationService implements Listener {
             masked.clear();
             masked.addAll(current);
             originalFlags = flags;
+            syncNameplate(tracked.stream().filter(player -> masked.contains(player.getUniqueId())).toList());
+        }
+
+        private void syncNameplate(List<Player> viewers) {
+            Component text = owner.isCustomNameVisible() ? owner.customName() : null;
+            if (viewers.isEmpty() || text == null) {
+                clearNameplate();
+                return;
+            }
+            Location point = owner.getLocation().add(0, owner.getHeight() + 0.35, 0);
+            if (nameplate == null || !nameplate.isValid() || !nameplate.getWorld().equals(point.getWorld())) {
+                clearNameplate();
+                if (displayCount >= MAX_DISPLAYS) return;
+                nameplate = spawnText(point, text, true);
+                nameplateText = text;
+            } else {
+                if (!text.equals(nameplateText)) {
+                    nameplate.text(text);
+                    nameplateText = text;
+                }
+                if (nameplate.getLocation().distanceSquared(point) > 0.000025) {
+                    nameplate.teleport(displayLocation(point));
+                }
+            }
+            audience(nameplate, nameplateSeen, viewers);
+        }
+
+        private void clearNameplate() {
+            if (nameplate != null) {
+                nameplate.remove();
+                nameplate = null;
+                nameplateText = null;
+                displayCount--;
+            }
+            nameplateSeen.clear();
         }
 
         public void clear() {
@@ -598,6 +642,7 @@ public final class EntityPresentationService implements Listener {
                 }
                 masked.clear();
             }
+            clearNameplate();
             parts.forEach(Entity::remove);
             displayCount -= parts.size();
             parts.clear();
