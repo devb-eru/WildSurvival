@@ -44,7 +44,7 @@
 | `EN-D16-02` | 열성 운반체 | 마그마 큐브 (`MAGMA_CUBE`) · 세 갈래 열성 지면선 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D16-02` |
 | `EN-D17-01` | 침묵 울음체 | 레비저 (`RAVAGER`), 크기·장비·입자 · 넓은 음파선과 침묵 표시 | Blockbench 모델 | 기존 · [Blockbench 원본][howler-bb]과 [Animated Java 블루프린트][howler-aj]. 두 파일에 128×128 몸체 텍스처가 있고 블루프린트에 애니메이션 15개가 있다. 리소스 팩 적용은 미확인. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D17-01` · [CombatService] |
 | `EN-D17-02` | 무장 절단자 | 위더 스켈레톤 (`WITHER_SKELETON`) · 봉쇄 절단 전조와 무장 해제 표시 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D17-02` |
-| `EN-D18-E01` | 상태 봉합 정예 | 엔더맨 (`ENDERMAN`) · 플레이어 연결선, 복제 상태, 포자 이동 궤적 | 해당 없음 | 후보 · 벽·천장 자세가 필요하면 바닐라 형상을 쓰는 Display 동작을 추가. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D18-E01` |
+| `EN-D18-E01` | 상태 봉합 정예 | 엔더맨 (`ENDERMAN`) · 플레이어 연결선, 복제 상태, 포자 이동 궤적 | Blockbench 모델 | ☑ 기존 · [벽·천장 자세](../../../assets/entities/season1/models/poses/en-d18-e01-stitch-clinger.bbmodel). 벽에 붙기, 천장 매달리기, 이탈 동작을 포함한다. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D18-E01` |
 | `EN-D18-E02` | 침묵 군락 정예 | 에보커 (`EVOKER`) · 합창 원형 범위, 추종체 생성점, 군락 파열 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D18-E02` |
 | `EN-D19-E01` | 신경 호위 정예 | 레비저 (`RAVAGER`) · 호위 연결선, 정면 갑피, 구조자 돌진선 | Blockbench 모델 | ☑ 기존 · [Blockbench 모델](../../../assets/entities/season1/models/enemies/en-d19-e01-neural-escort-barding.bbmodel) · 애니메이션 2개. 정면 갑피 부착물. 같은 레비저 기반의 침묵 울음체와 호위 정예를 구별하고 돌진 방향을 읽기 쉽게 한다. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D19-E01` |
 | `EN-D20-A01` | 독성 접합편 | 슬라임 (`SLIME`) · 원형 독 분사 | 해당 없음 | 재사용 · 바닐라 몹과 공용 전투 전조. | [ENEMY-DATA-D20-001], [적 Day 11–20] · `ACT-EN-D20-A01` |
@@ -178,10 +178,10 @@ Day 8·9의 `MUT_CARAPACE`는 이름표와 `ASH` 입자, `MUT_SKITTER`는 이름
 | --- | --- | --- | --- | --- |
 | 일반 플레이어·적 이동과 기본 공격 | 플레이어·몹 스킨과 이동·공격 자세, 무기·방어구 렌더링 | 해당 없음 | 재사용 · 바닐라 모델과 동작. 전용 장착 외형은 [아이템·장비 분류][item-assets] 참조. | [CORE-001] · [ENEMY-001] |
 | 피격·가드·패링·브레이크 | 바닐라 피격 자세와 적색 효과, 상태별 입자·문자·게이지 | 해당 없음 | 재사용 · 공용 입자와 게이지. 개별 VFX는 [전투·상태 효과 원문][art-vfx] 참조. | [CORE-001] · [ENTITY-LIST-001] · [DamageNumberService] |
-| 빈사 전환·이동·도움 요청 | 기존 스킨, 느려진 이동, 머리 위 표식, 구조 방위와 빈사 체력·부상 표시 | 해당 없음 | 후보 · 빈사 전환과 기어가기는 기존 스킨을 쓰는 Display 자세와 보간. 공용 자세가 필요할 때 검토. | [DEATH-001] · [CombatService] |
+| 빈사 전환·이동·도움 요청 | 기존 스킨, 느려진 이동, 머리 위 표식, 구조 방위와 빈사 체력·부상 표시 | Blockbench 모델 | ☑ 기존 · [빈사·기어가기 동작 원본](../../../assets/entities/season1/models/poses/player-downed-pose-study.bbmodel) · [구조 표식](../../../assets/entities/season1/models/poses/player-downed-rescue-beacon.bbmodel). 빈사 전환과 기어가기를 검수했다. 게임에서는 플레이어의 기존 스킨을 사용한다. | [DEATH-001] · [CombatService] |
 | 구조 진행·복귀 | 구조 대상과 구조자, 진행도, 남은 시간과 복귀 메시지 | 해당 없음 | 재사용 · 공용 구조 HUD와 진행 문자. | [DEATH-001] · [CombatService] |
 | 완전 사망·유품·관전 | 관전 모드, 소지품 외형의 유품함, 꺼진 신호와 손상 장비 | 해당 없음 | 재사용 · 관전 모드와 기존 아이템 외형. | [DEATH-001] · [STORY-001] |
-| Story의 접합·재구성·사망 흔적·보스 손상 | FULL은 붉은 가죽·레드스톤·스컬크·뿌리·Display·입자, REDUCED는 균열·회로와 손상 장비 | Blockbench 모델 | 기획 · 선택형 접합 외피와 조직·상처용 표면 텍스처. Story 장면의 공용 리소스로 공유하며 개별 파일은 미정. | [STORY-001] · [BOSS-D20] |
+| Story의 접합·재구성·사망 흔적·보스 손상 | FULL은 붉은 가죽·레드스톤·스컬크·뿌리·Display·입자, REDUCED는 균열·회로와 손상 장비 | Blockbench 모델 | ☑ 기존 · [신경 접합 FULL](../../../assets/entities/season1/models/story/story-neural-junction-full.bbmodel) · [신경 접합 REDUCED](../../../assets/entities/season1/models/story/story-neural-junction-reduced.bbmodel) · [오염 재구성 FULL](../../../assets/entities/season1/models/story/story-corruption-rebuild-full.bbmodel) · [오염 재구성 REDUCED](../../../assets/entities/season1/models/story/story-corruption-rebuild-reduced.bbmodel) · [사망 흔적 FULL](../../../assets/entities/season1/models/story/story-death-trace-full.bbmodel) · [사망 흔적 REDUCED](../../../assets/entities/season1/models/story/story-death-trace-reduced.bbmodel) · [보스 손상 FULL](../../../assets/entities/season1/models/story/story-boss-damage-full.bbmodel) · [보스 손상 REDUCED](../../../assets/entities/season1/models/story/story-boss-damage-reduced.bbmodel). FULL과 REDUCED의 약점과 전조 위치를 맞췄다. | [STORY-001] · [BOSS-D20] |
 | Story 기록 인물 | 텍스트, 장비 거치대와 Display 실루엣 | 해당 없음 | 재사용 · 바닐라 거치대와 공용 인물 실루엣. | [STORY-001] |
 | 훈련과 솔로 테스트 표적 | 기존 등록 적 재사용. 가상 파티원은 이름표를 단 Armor Stand이며 빈사 상태를 발광으로 표시 | 해당 없음 | 재사용 · 적 외형, Armor Stand와 기본 발광. | [TEST-LAB-001] · [CombatService] · [VirtualPartyService] |
 
