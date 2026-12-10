@@ -5,7 +5,7 @@
 ## 요구 환경
 
 - Java 25
-- Paper 26.1.2
+- Paper 26.2
 - 클라이언트 모드 없음
 - 리소스 팩 선택 사항
 
@@ -35,6 +35,26 @@ Windows:
 ```
 
 첫 실행에서는 Mojang EULA를 운영자가 직접 검토하고 `run/eula.txt`에 동의해야 한다. 저장소는 EULA 동의를 자동 작성하지 않는다.
+
+## 시즌 1 회차 월드
+
+`plugins/wsplugin`에서 데이터팩을 빌드한다.
+
+```powershell
+.\gradlew.bat seasonWorldgenPack
+```
+
+`build/distributions/ws-season-worldgen-26.2.zip`을 서버의 `<level-name>/datapacks/`에 복사하고 Paper를 재시작한다. `<level-name>`은 `server.properties`의 `level-name`에 지정한 기본 월드 폴더다.
+
+참가자가 접속한 뒤 운영자 권한으로 회차를 만들고 시작한다. 아래 예시에는 접속한 플레이어의 이름을 넣는다.
+
+```text
+/ws season create player1 player2
+/ws season start
+/ws season inspect
+```
+
+`inspect`의 `world`에는 회차 월드가 표시되며 `preparedSessions`에는 준비를 마친 세션의 시작 Day가 표시된다. Day 1에 만든 회차 월드에서 Day 11·21·31·41을 이어 간다. 서버를 재시작하면 같은 회차 월드를 열고 저장해 둔 준비 기록을 복구한다. [필드 배치 원장](../../docs/design/season1-field-layout.md) · [세션 맵 세팅 의도](../../docs/intent/season1-session-map-setup.md)
 
 ## 시즌 1 GUI 리소스팩
 

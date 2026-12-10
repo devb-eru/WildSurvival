@@ -1,0 +1,25 @@
+{
+  "attributes": {
+    "minecraft:visual/fog_color": "#878593",
+    "minecraft:visual/sky_color": "#858ca0",
+    "minecraft:visual/water_fog_color": "#404957"
+  },
+  "carvers": [],
+  "downfall": 0.35,
+  "effects": {
+    "foliage_color": "#807986",
+    "grass_color": "#828188",
+    "water_color": "#646581"
+  },
+  "features": [],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": [
+      {"type": "minecraft:zombie", "weight": 95, "minCount": 2, "maxCount": 4},
+      {"type": "minecraft:skeleton", "weight": 100, "minCount": 2, "maxCount": 4},
+      {"type": "minecraft:spider", "weight": 90, "minCount": 1, "maxCount": 3}
+    ]
+  },
+  "temperature": 0.55
+}

@@ -93,6 +93,16 @@ tasks {
         isReproducibleFileOrder = true
     }
 
+    register<Zip>("seasonWorldgenPack") {
+        group = "build"
+        description = "Packages the Season 1 Paper 26.2 biome datapack."
+        from(layout.projectDirectory.dir("datapacks/season-worldgen"))
+        archiveFileName.set("ws-season-worldgen-26.2.zip")
+        destinationDirectory.set(layout.buildDirectory.dir("distributions"))
+        isPreserveFileTimestamps = false
+        isReproducibleFileOrder = true
+    }
+
     processResources {
         val props = mapOf("version" to version )
         filesMatching("plugin.yml") {
