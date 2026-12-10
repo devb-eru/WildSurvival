@@ -1,0 +1,602 @@
+{
+  "coordinateOrigin": "top-left",
+  "cellSize": 32,
+  "pages": {
+    "markers": {
+      "image": "world-markers.png",
+      "width": 128,
+      "height": 256
+    },
+    "menus": {
+      "image": "world-menus.png",
+      "width": 128,
+      "height": 128
+    },
+    "story": {
+      "image": "world-story.png",
+      "width": 128,
+      "height": 64
+    }
+  },
+  "glyphs": {
+    "toxin_fog": {
+      "page": "markers",
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "thermal_warning": {
+      "page": "markers",
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "neural_silence": {
+      "page": "markers",
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "signal_bearing": {
+      "page": "markers",
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "purification_backflow": {
+      "page": "markers",
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "purification_success": {
+      "page": "markers",
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "signal_point": {
+      "page": "markers",
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "rift_bearing": {
+      "page": "markers",
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "rescue_objective": {
+      "page": "markers",
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "recoverable_belongings": {
+      "page": "markers",
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "rescue_available": {
+      "page": "markers",
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "rescue_unavailable": {
+      "page": "markers",
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "ark0_compass": {
+      "page": "markers",
+      "x": 0,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "number_1": {
+      "page": "markers",
+      "x": 32,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "number_2": {
+      "page": "markers",
+      "x": 64,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "number_3": {
+      "page": "markers",
+      "x": 96,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "strength_low": {
+      "page": "markers",
+      "x": 0,
+      "y": 128,
+      "width": 32,
+      "height": 32
+    },
+    "strength_medium": {
+      "page": "markers",
+      "x": 32,
+      "y": 128,
+      "width": 32,
+      "height": 32
+    },
+    "strength_high": {
+      "page": "markers",
+      "x": 64,
+      "y": 128,
+      "width": 32,
+      "height": 32
+    },
+    "calibration_open": {
+      "page": "markers",
+      "x": 96,
+      "y": 128,
+      "width": 32,
+      "height": 32
+    },
+    "calibration_latched": {
+      "page": "markers",
+      "x": 0,
+      "y": 160,
+      "width": 32,
+      "height": 32
+    },
+    "research_specimen": {
+      "page": "menus",
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "research_doctrine": {
+      "page": "menus",
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "research_facility": {
+      "page": "menus",
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "research_calibration": {
+      "page": "menus",
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "research_purification": {
+      "page": "menus",
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "research_reconstruction": {
+      "page": "menus",
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "facility_workbench": {
+      "page": "menus",
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "input": {
+      "page": "menus",
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "state_active": {
+      "page": "menus",
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "output": {
+      "page": "menus",
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "facility_modify": {
+      "page": "menus",
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "research_hypothesis": {
+      "page": "menus",
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "state_locked": {
+      "page": "menus",
+      "x": 0,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "state_start": {
+      "page": "menus",
+      "x": 32,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "state_complete": {
+      "page": "menus",
+      "x": 64,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "state_recovery": {
+      "page": "menus",
+      "x": 96,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "story_record": {
+      "page": "story",
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "story_scene": {
+      "page": "story",
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "story_ending": {
+      "page": "story",
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "story_map": {
+      "page": "story",
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "navigation_back": {
+      "page": "story",
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "story_replay": {
+      "page": "story",
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "story_read": {
+      "page": "story",
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    }
+  },
+  "world": {
+    "NODE-D20-TOXIN": {
+      "warning": "toxin_fog"
+    },
+    "NODE-D20-THERMAL": {
+      "warning": "thermal_warning"
+    },
+    "NODE-D20-NEURAL": {
+      "warning": "neural_silence"
+    },
+    "EVT-E10": {
+      "bearing": "signal_bearing",
+      "strength": {
+        "low": "strength_low",
+        "medium": "strength_medium",
+        "high": "strength_high"
+      }
+    },
+    "EVT-S03": {
+      "boundary": "toxin_fog"
+    },
+    "EVT-C03": {
+      "backflow": "purification_backflow",
+      "success": "purification_success"
+    },
+    "ARENA-02": {
+      "point": "signal_point",
+      "pointNumbers": [
+        "number_1",
+        "number_2",
+        "number_3"
+      ],
+      "calibration": {
+        "open": "calibration_open",
+        "latched": "calibration_latched"
+      }
+    },
+    "DISC-C10": {
+      "releasedObjective": "rescue_objective"
+    },
+    "DISC-C19": {
+      "bearing": "rift_bearing",
+      "orderNumbers": [
+        "number_1",
+        "number_2",
+        "number_3"
+      ],
+      "pending": "calibration_open",
+      "complete": "state_complete"
+    },
+    "DISC-C28": {
+      "partIcons": {
+        "A": "WSP-REBUILD-PART-A",
+        "B": "WSP-REBUILD-PART-B",
+        "C": "WSP-REBUILD-PART-C",
+        "D": "WSP-REBUILD-PART-D"
+      },
+      "progress": {
+        "locked": "state_locked",
+        "active": "state_active",
+        "complete": "state_complete"
+      }
+    },
+    "ST0-PROLOGUE-ARK0": {
+      "inventory": "ark0_compass"
+    },
+    "PRES-DEATH-TRACE": {
+      "belongings": "recoverable_belongings",
+      "rescue": {
+        "available": "rescue_available",
+        "unavailable": "rescue_unavailable"
+      }
+    },
+    "RS-D01-SAMPLE": {
+      "category": "research_specimen"
+    },
+    "RS-D03-SEPARATION": {
+      "category": "research_specimen"
+    },
+    "RS-D23-MUTATION-MAP": {
+      "category": "research_specimen"
+    },
+    "RS-D25-AUGMENT-RESONANCE": {
+      "category": "research_specimen"
+    },
+    "RS-D05-DOCTRINE-I": {
+      "category": "research_doctrine"
+    },
+    "RS-D15-DOCTRINE-II": {
+      "category": "research_doctrine"
+    },
+    "RS-D31-BREAK-TELEMETRY": {
+      "category": "research_doctrine"
+    },
+    "RS-D33-INTERRUPT": {
+      "category": "research_doctrine"
+    },
+    "RS-D36-PHASE-ARMOR": {
+      "category": "research_doctrine"
+    },
+    "RS-D39-RESONANT-BREAKER": {
+      "category": "research_doctrine"
+    },
+    "RS-D07-FIELD-REPAIR": {
+      "category": "research_facility"
+    },
+    "RS-D18-JAMMING": {
+      "category": "research_facility"
+    },
+    "RS-D09-RESONANCE": {
+      "category": "research_calibration"
+    },
+    "RS-D27-RIFT-STABILITY": {
+      "category": "research_calibration"
+    },
+    "RS-D29-CORE-SIGNAL": {
+      "category": "research_calibration"
+    },
+    "RS-D49-CALIBRATION": {
+      "category": "research_calibration"
+    },
+    "RS-D11-NEURAL": {
+      "category": "research_purification"
+    },
+    "RS-D13-TOXIN": {
+      "category": "research_purification"
+    },
+    "RS-D20-AMALGAM": {
+      "category": "research_purification"
+    },
+    "RS-D21-MOBILE-PURIFY": {
+      "category": "research_purification"
+    },
+    "RS-D41-REBUILD-A": {
+      "category": "research_reconstruction"
+    },
+    "RS-D42-REBUILD-B": {
+      "category": "research_reconstruction"
+    },
+    "RS-D43-REBUILD-C": {
+      "category": "research_reconstruction"
+    },
+    "RS-D44-REBUILD-D": {
+      "category": "research_reconstruction"
+    },
+    "RS-D47-SYNTHESIS": {
+      "category": "research_reconstruction"
+    },
+    "LOG-O01": {
+      "record": "story_record"
+    },
+    "LOG-O02": {
+      "record": "story_record"
+    },
+    "LOG-O03": {
+      "record": "story_record"
+    },
+    "LOG-O04": {
+      "record": "story_record"
+    },
+    "LOG-O05": {
+      "record": "story_record"
+    },
+    "LOG-O06": {
+      "record": "story_record"
+    },
+    "LOG-O07": {
+      "record": "story_record"
+    },
+    "LOG-O08": {
+      "record": "story_record"
+    },
+    "LOG-O09": {
+      "record": "story_record"
+    },
+    "시설·연구·Final GUI": {
+      "menus": [
+        "UI-FACILITY",
+        "UI-RESEARCH",
+        "UI-FINAL"
+      ]
+    },
+    "기록 GUI·보관함의 기록 아이콘": {
+      "menu": "UI-STORY-LOG",
+      "record": "story_record"
+    }
+  },
+  "menus": {
+    "UI-FACILITY": {
+      "workbench": "facility_workbench",
+      "input": "input",
+      "operation": "state_active",
+      "output": "output",
+      "modify": "facility_modify"
+    },
+    "UI-RESEARCH": {
+      "categories": [
+        "research_specimen",
+        "research_doctrine",
+        "research_facility",
+        "research_calibration",
+        "research_purification",
+        "research_reconstruction"
+      ],
+      "locked": "state_locked",
+      "input": "input",
+      "hypothesis": "research_hypothesis",
+      "active": "state_active",
+      "complete": "state_complete"
+    },
+    "UI-FINAL": {
+      "start": "state_start",
+      "progress": "state_active",
+      "recovery": "state_recovery",
+      "complete": "state_complete",
+      "F50-STAKE": {
+        "point": "signal_point",
+        "pointNumbers": [
+          "number_1",
+          "number_2",
+          "number_3"
+        ],
+        "calibration": {
+          "open": "calibration_open",
+          "latched": "calibration_latched"
+        }
+      }
+    },
+    "UI-STORY-LOG": {
+      "record": "story_record",
+      "scene": "story_scene",
+      "ending": "story_ending",
+      "map": "story_map",
+      "back": "navigation_back",
+      "replay": "story_replay",
+      "locked": "state_locked",
+      "read": "story_read"
+    }
+  },
+  "defaultBearingDirection": {
+    "signal_bearing": "EAST",
+    "rift_bearing": "EAST"
+  },
+  "externalItemIcons": {
+    "index": "../../items/season1/asset-index.json",
+    "ids": [
+      "WSP-REBUILD-PART-A",
+      "WSP-REBUILD-PART-B",
+      "WSP-REBUILD-PART-C",
+      "WSP-REBUILD-PART-D"
+    ]
+  },
+  "reservedCustomModelData": {
+    "facilityResearchFinal": [
+      21200,
+      21299
+    ],
+    "story": [
+      21300,
+      21399
+    ]
+  },
+  "generation": {
+    "tool": "Built-in ImageGen",
+    "transparentBackground": true,
+    "prompts": {
+      "field": "Use case: stylized-concept.\nAsset type: an original transparent pixel-art sprite atlas page of world signals for WildSurvival S1, a Minecraft server. This is production art for tiny in-world glyphs and inventory slots.\nA perfect square canvas with an invisible regular 4 by 4 grid. Exactly 16 separate sprites. First cell centers are at 12.5%, then 37.5%, 62.5%, 87.5% along each axis. Every sprite is centered in its own cell and fits within the middle 70% of that cell. Consider each sprite a single tightly grouped symbol. Spacious, entirely transparent gutters with no lines or marks. Read the following in row-major order, exactly one sprite in each slot.\nRow 1: (1) toxin fog boundary, a squat acid-green cluster of three flat fog ribbons with one broken boundary line below; (2) thermal warning, a tall orange ember flame with a pale central split like rising heat; (3) neural silence, a violet horizontal waveform severed into two visibly separated squared ends; (4) ancient signal bearing, an electric teal east-pointing arrow with small scan chevrons at the tail.\nRow 2: (1) purification backflow, stout copper-red return hooks curling inward toward a dark center; (2) purification success, pale aqua open ripples diverging outward from a clear ivory central drop, broad outside silhouette; (3) three-signal point pin, upright antique-gold map locator shape with a large dark middle; (4) rift observation bearing, lavender broken diamond with a pronounced pale east-pointing chevron.\nRow 3: (1) released rescue objective, off-white hooded head and shoulders with a single silver opened shackle at the side; (2) recoverable belongings, small russet field satchel with one gold square clasp; (3) rescue available, pale mint hand reaching diagonally upward and grasping one ivory wrist; (4) rescue unavailable, cool gray life ring with solid diagonal gray bar.\nRow 4: (1) damaged ARK-0 compass, worn brass octagonal instrument with chipped casing at upper right, a diagonal crack and tiny cyan needle, top-down, with no inscription; (2) one square pixel numeral 1 in pale amber; (3) one square pixel numeral 2 in the identical pale amber; (4) one square pixel numeral 3 in the identical pale amber. Numerals are plain hollow-free glyphs with a dark pixel outline, no disk or other elements.\nStyle: purposeful original retro 16-bit pixel sprites, each designed as if drawn on a coarse 22-by-22 native pixel grid, then magnified by nearest neighbor. Hard visible square pixel clusters, dark one-pixel outer contour, simple flat two- and three-tone material facets, muted teal/amber/violet accents and a single ivory highlight. Frontal UI symbols with consistent stroke weight and saturation. Make shapes distinct in grayscale at 16 pixels. Background is true alpha transparency including every gutter, corner, and interior cutout. Only the three specified digits are allowed as type. No visible grid, captions, sheet decoration, base disks, drop shadows, glow, fog outside the toxin icon, gradients, stray sparks, antialias fuzz or scene.",
+      "gui": "Use case: stylized-concept.\nAsset type: original transparent pixel-art sprite atlas page for facility, research and final reconstruction inventory menus in the Minecraft server WildSurvival S1.\nOne perfectly square composition with an invisible, evenly spaced four-column four-row grid. Exactly 16 independent sprites centered at 12.5%, 37.5%, 62.5%, 87.5% of each axis. Each fits inside the central 73% of its own cell. Generous empty gutters. Exact row-major order.\nRow 1: (1) specimen analysis, icy cyan specimen fragment held under a bronze magnifying lens; (2) doctrine research, slate folded tactics folio with a single pale pennant fixed across it; (3) facility response research, pale steel open-ended wrench diagonally crossing a squared copper cog; (4) signal calibration research, upright brass tuning fork with a small turquoise wave between its prongs.\nRow 2: (1) status and purification research, stoppered mint filtration vial with a distinct mesh band and blue lower chamber; (2) reconstruction research, chunky isometric square copper frame being joined at a gold corner; (3) facility workbench, compact isometric field bench with warm wood top and steel legs, original design; (4) input, pale cyan arrow pointing down into a small slate receiving tray, light inlet lip.\nRow 3: (1) active operation or progress, slate circular gauge with one clear bright cyan quadrant and hand; (2) output, pale amber arrow pointing UP from a small slate dispensing tray, bright outlet lip; (3) facility modify, three short parallel brass adjustment tracks with ivory knobs at different heights; (4) hypothesis, three lavender tiered crystalline junctions connected by a simple Y-shaped line.\nRow 4: (1) locked and unavailable, dark steel closed vertical padlock with gray squared shackle and pale keyhole; (2) start or ready, filled amber rightward triangle set into a small thin dark open frame; (3) completed, large bold two-tone mint checkmark with no backing; (4) recovery, amber curved U-turn arrow laid over a squat cracked slate plate.\nNative 22-by-22 pixel silhouettes enlarged by nearest neighbor. Visible crisp square pixels, limited two- or three-tone facets, dark single-pixel contour, ivory spot highlights, muted teal, copper, amber, violet and steel accents. Strong readable shapes and visibly different states including active gauge, curved recovery, completed check. True alpha transparency for all background and all open space around each independent glyph. No type, digits, lettering, labels, watermarks, visible grid, lighting effects, hard-to-see details or shadows outside sprites.",
+      "records": "Use case: stylized-concept.\nAsset type: original transparent pixel-art sprite atlas of Story archive menus and world calibration status badges, for the Minecraft server WildSurvival S1.\nPerfect square with invisible regular 4-by-4 grid. Place exactly 12 independent sprites, only in the first 3 rows of 4. Absolute conceptual centers at 12.5%, 37.5%, 62.5%, and 87.5% of the canvas in each direction. Every sprite centered in its own slot and contained in the middle 72% of that slot. Maintain large, fully transparent gutters. Below is the exact row-major ordering:\nRow 1: (1) shared archive record, a closed weathered umber field journal with two pale parchment corners, a single rust-red seal in a recessed lower corner and small brass clasp, no symbols or text; (2) story scene, open parchment folio with a tiny purple angular landscape vignette taking the center spread, no writing; (3) ending book, closed deep violet leather volume wearing one pale gold four-point terminal clasp; (4) story map, folded pale sage and ivory paper with a simple angular teal route.\nRow 2: (1) return, single square cream left-facing bent arrow; (2) replay, single curled amber circular clockwise arrow leaving broad air in the middle; (3) previously read, pale blue eye horizontal almond shape with one simple dark pupil; (4) calibration locked-in, a compact gold signal latch snapped around a cyan glowing geometric core with thick solid gold top bar, a closed openwork clamp silhouette.\nRow 3: (1) signal strength low, precisely ONE stout teal vertical bar of height SHORT above a dark baseline; (2) signal strength medium, precisely TWO teal bars side-by-side, first SHORT and second MEDIUM, over the same baseline; (3) signal strength high, precisely THREE teal bars of ascending height SHORT, MEDIUM, TALL over the same baseline; (4) calibration still open, an open angular desaturated gray-brass signal latch with distinctly separated left and right jaw and a dark empty center, same industrial design language as the closed latch above.\nRow 4: nothing at all, completely clear throughout.\nHandcrafted, original compact hard-pixel 16-bit game sprites. Treat each as if drawn into a native 22-by-22 square pixel grid before magnification by nearest neighbor. Dark thin contour, muted colors, pale single-pixel highlights, readable distinct silhouettes. Slots, margins and background truly transparent alpha, as are open spaces within sprites. No backplates, tile borders, grid marks, lettering, numbers, words, decoration, stray fragments, antialias fuzz, glow halo or shadows."
+    }
+  }
+}
