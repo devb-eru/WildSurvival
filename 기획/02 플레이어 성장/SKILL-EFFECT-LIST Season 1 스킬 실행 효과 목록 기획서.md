@@ -6,7 +6,7 @@
 |---|---|
 | 문서 ID | `SKILL-EFFECT-LIST-001` |
 | 상태 | `DATA_LOCKED` |
-| 적용 범위 | 기본 공격 10·무기 액티브 40·공용 액티브 10·상황 스킬 4의 operation 배열 |
+| 적용 범위 | 기본 공격 7·무기 액티브 28·공용 액티브 10·상황 스킬 4의 operation 배열 |
 | 상위 기준 | `SKILL-LIST-001`, `COMBAT-001`, `CORE-001`, `STATUS`, `BREAK` |
 | 데이터 리비전 | `skill-effect-s1-r2` |
 | 최종 수정일 | 2026-08-24 |
@@ -19,7 +19,7 @@
 - 모든 타격은 `castId+operationIndex+hitIndex+targetId`로 멱등 처리한다. 다단·왕복·연쇄가 같은 target hit 상한을 초과하면 후속 타격을 거부한다.
 - `SPAWN_*`는 `ENTITY-LIST-001`의 고정 엔티티 ID를 요구한다. 임시 Display·Particle도 parent cast 종료 시 정리한다.
 
-## 2. 기본 공격 10개
+## 2. 기본 공격 7개
 
 | skillId | operationIds |
 |---|---|
@@ -28,13 +28,10 @@
 | `ws.basic.bow.v1` | `CHARGE_STATE_RESOLVE`, `AMMO_CONSUME`, `SPAWN_PROJECTILE`, `DAMAGE`, `DURABILITY_SPEND` |
 | `ws.basic.crossbow.v1` | `LOADED_STATE_REQUIRE`, `AMMO_CONSUME`, `SPAWN_PROJECTILE`, `DAMAGE`, `BREAK_DAMAGE`, `DURABILITY_SPEND` |
 | `ws.basic.dagger.v1` | `DAMAGE`, `COMBO_ADVANCE`, `DURABILITY_SPEND` |
-| `ws.basic.blunt.v1` | `DAMAGE`, `BREAK_DAMAGE`, `IMPACT_RESOLVE`, `DURABILITY_SPEND` |
 | `ws.basic.staff.v1` | `SPAWN_PROJECTILE`, `DAMAGE`, `BREAK_DAMAGE`, `DURABILITY_SPEND` |
-| `ws.basic.pickaxe.v1` | `TARGET_OR_MINING_BRANCH`, `DAMAGE`, `BREAK_DAMAGE`, `DURABILITY_SPEND` |
-| `ws.basic.trident.v1` | `DAMAGE`, `BREAK_DAMAGE`, `DURABILITY_SPEND` |
 | `ws.basic.unarmed.v1` | `DAMAGE`, `COMBO_ADVANCE` |
 
-## 3. 무기 액티브 40개
+## 3. 무기 액티브 28개
 
 ### 3.1 검·도끼
 
@@ -62,7 +59,7 @@
 | `ws.crossbow.suppressive_bolt.v1` | `AMMO_CONSUME`, `SPAWN_PROJECTILE`, `SPAWN_ENEMY_AREA`, `APPLY_OUTGOING_DAMAGE_MODIFIER` |
 | `ws.crossbow.snap_reload.v1` | `AMMO_CONSUME`, `LOADED_STATE_ADD` |
 
-### 3.3 단검·둔기
+### 3.3 단검
 
 | skillId | operationIds |
 |---|---|
@@ -70,12 +67,8 @@
 | `ws.dagger.venom_flurry.v1` | `MULTIHIT_DAMAGE`, `APPLY_POISON_WITH_CAST_CAP` |
 | `ws.dagger.hemorrhage_cut.v1` | `DAMAGE`, `BLEED_STACK_DAMAGE_SCALE_NO_REFRESH` |
 | `ws.dagger.fading_feint.v1` | `MOVE_SELF_BACK`, `APPLY_THREAT_PRIORITY_MODIFIER`, `QUEUE_NEXT_ATTACK_DAMAGE` |
-| `ws.blunt.quake_break.v1` | `AREA_DAMAGE`, `BREAK_DAMAGE`, `NORMAL_AIRBORNE_OR_BOSS_BREAK_BRANCH` |
-| `ws.blunt.shattering_guard.v1` | `DAMAGE`, `BREAK_DAMAGE`, `APPLY_VULNERABLE` |
-| `ws.blunt.bulwark_strike.v1` | `DAMAGE`, `BREAK_DAMAGE`, `APPLY_SELF_DAMAGE_REDUCTION` |
-| `ws.blunt.resonance_bell.v1` | `AREA_DAMAGE`, `BREAK_DAMAGE`, `HIGH_BREAK_BONUS_BRANCH` |
 
-### 3.4 지팡이·곡괭이
+### 3.4 지팡이
 
 | skillId | operationIds |
 |---|---|
@@ -83,19 +76,11 @@
 | `ws.staff.purifying_field.v1` | `SPAWN_PARTY_AREA`, `HEAL`, `CORRUPTION_GAIN_MODIFIER`, `CLEANSE_WEAK_STATUS` |
 | `ws.staff.frost_ring.v1` | `AREA_DAMAGE`, `APPLY_SLOW`, `CENTER_NORMAL_ROOT_BRANCH` |
 | `ws.staff.chain_spark.v1` | `CHAIN_TARGET_SELECT`, `MULTITARGET_DAMAGE_SEQUENCE`, `BREAK_DAMAGE` |
-| `ws.pickaxe.armor_drill.v1` | `MULTIHIT_DAMAGE`, `BREAK_DAMAGE`, `APPLY_DEFENCE_MODIFIER` |
-| `ws.pickaxe.fault_line.v1` | `SPAWN_LINE_AREA`, `DAMAGE`, `BREAK_DAMAGE` |
-| `ws.pickaxe.expose_seam.v1` | `DAMAGE`, `APPLY_MARK`, `APPLY_PARTY_PENETRATION_MODIFIER` |
-| `ws.pickaxe.anchor_breaker.v1` | `OBJECTIVE_OR_ARMOR_TARGET_BRANCH`, `DAMAGE`, `BREAK_DAMAGE`, `NORMAL_TARGET_DAMAGE_SCALE` |
 
-### 3.5 삼지창·권투
+### 3.5 권투
 
 | skillId | operationIds |
 |---|---|
-| `ws.trident.cast_recall.v1` | `TRIDENT_STATE_BRANCH`, `TRIDENT_THROW`, `TRIDENT_RECALL_PATH_DAMAGE` |
-| `ws.trident.anchor_thrust.v1` | `DAMAGE`, `BREAK_DAMAGE`, `MARK_TARGET_ROOT_BRANCH` |
-| `ws.trident.returning_crescent.v1` | `SPAWN_OUTBOUND_RETURN_PROJECTILE`, `DAMAGE`, `PER_TARGET_HIT_CAP` |
-| `ws.trident.current_cage.v1` | `SPAWN_ENEMY_AREA`, `APPLY_SLOW`, `BOUNDARY_CROSS_DAMAGE` |
 | `ws.unarmed.slip_counter.v1` | `PRECISION_DEFENCE_REQUIRE`, `DAMAGE`, `AP_RESTORE_ON_HIT` |
 | `ws.unarmed.breaker_rush.v1` | `MULTIHIT_DAMAGE`, `BREAK_DAMAGE` |
 | `ws.unarmed.guard_intercept.v1` | `QUEUE_PARTY_DIRECT_DAMAGE_SHARE` |
@@ -131,17 +116,17 @@
 
 | 범위 | 스킬 수 | 빈 operation 배열 |
 |---|---:|---:|
-| 기본 공격 | 10 | 0 |
-| 무기 액티브 | 40 | 0 |
+| 기본 공격 | 7 | 0 |
+| 무기 액티브 | 28 | 0 |
 | 공용 액티브 | 10 | 0 |
 | 상황 스킬 | 4 | 0 |
-| 전체 | 64 | 0 |
+| 전체 | 49 | 0 |
 
-L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하는 `*_RESERVE/*_COMMIT`, 자식 개체 참조, 상태 ID 참조와 빈 배열 0을 검사한다. L1은 operation별 정상·거부·롤백과 같은 cast 멱등성을 검사한다. L2는 실제 slot 0 입력, projectile/area 표현, 다단 hit 상한, 리소스 팩 거부 폴백을 검증한다. 64개 중 하나라도 설명문 파싱이나 `effect=DAMAGE/SUPPORT` 단일 분기로만 실행되면 스킬 도메인을 `VERIFIED`로 승격하지 않는다.
+L0는 skill ID 49개 1:1, operation ID 허용 목록, 비용 자원에 대응하는 `*_RESERVE/*_COMMIT`, 자식 개체 참조, 상태 ID 참조와 빈 배열 0을 검사한다. L1은 operation별 정상·거부·롤백과 같은 cast 멱등성을 검사한다. L2는 실제 slot 0 입력, projectile/area 표현, 다단 hit 상한, 리소스 팩 거부 폴백을 검증한다. 49개 중 하나라도 설명문 파싱이나 `effect=DAMAGE/SUPPORT` 단일 분기로만 실행되면 스킬 도메인을 `VERIFIED`로 승격하지 않는다.
 
 ## 7. 명시 실행 파라미터 계약
 
-아래 64행은 `SKILL-LIST-001`의 자연어를 실행 단위로 정규화한 컴파일 권위다. `targetSpec`의 거리·반경은 block, 각도는 degree, 시간은 tick, 비율은 소수다. `costSpec`의 AP·탄약·아이템·내구는 공통 `validate→reserve→resolve→commit` 거래가 처리하며 operation 이름이나 태그에서 추론하지 않는다.
+아래 49행은 `SKILL-LIST-001`의 자연어를 실행 단위로 정규화한 컴파일 권위다. `targetSpec`의 거리·반경은 block, 각도는 degree, 시간은 tick, 비율은 소수다. `costSpec`의 AP·탄약·아이템·내구는 공통 `validate→reserve→resolve→commit` 거래가 처리하며 operation 이름이나 태그에서 추론하지 않는다.
 
 | failurePolicy | 규칙 |
 |---|---|
@@ -151,7 +136,7 @@ L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하
 | `SKFP-CHANNEL` | AP·쿨다운은 채널 시작 commit, 아이템은 reserve 후 효과 성공 시 commit; 중단 시 아이템 반환 |
 | `SKFP-CONTEXT` | 상황 행동의 대상 원장이 소유하며 성공 effect와 수량 이전을 같은 TX로 commit |
 
-### 7.1 기본 공격 10행
+### 7.1 기본 공격 7행
 
 | skillId | executionProfile·timing | targetSpec | costSpec | parameterPayload | failurePolicy |
 |---|---|---|---|---|---|
@@ -160,13 +145,10 @@ L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하
 | `ws.basic.bow.v1` | `CHARGE_RELEASE charge=7..20 recovery=13` | `RAY range=32 projectileRadius=0.25 max=1` | `AP=8 DUR=1 AMMO_NORMAL=1 interval=14` | `damageCoeff=0.65..1.10; break=25; velocity=2.4..3.2; projectileEntity=ENT-PROJ-PLAYER-BOW` | `SKFP-CAST` |
 | `ws.basic.crossbow.v1` | `PROJECTILE 6/1/11` | `RAY range=32 projectileRadius=0.25 max=1` | `AP=9 DUR=1 AMMO_SELECTED=1 LOADED=1 interval=18` | `damageCoeff=1.15; break=65; magazineSpend=1; projectileEntity=ENT-PROJ-PLAYER-CROSSBOW` | `SKFP-CAST` |
 | `ws.basic.dagger.v1` | `BASIC_MELEE 2/1/4` | `ARC range=2.8 angle=65 max=1` | `AP=4 DUR=1 interval=7` | `damageCoeff=0.55; break=18; comboMax=4; comboWindow=16` | `SKFP-V0` |
-| `ws.basic.blunt.v1` | `BASIC_HEAVY 6/3/7` | `ARC range=3.3 angle=100 max=1` | `AP=9 DUR=1 interval=16` | `damageCoeff=1.10; break=120; impact=true` | `SKFP-V0` |
 | `ws.basic.staff.v1` | `PROJECTILE 4/1/9` | `RAY range=24 projectileRadius=0.40 max=1` | `AP=7 DUR=1 interval=14` | `damageCoeff=0.95; break=40; velocity=2.0; blockCollision=DESPAWN; projectileEntity=ENT-PROJ-PLAYER-STAFF` | `SKFP-CAST` |
-| `ws.basic.pickaxe.v1` | `BASIC_MELEE 5/2/8` | `ARC range=3.2 angle=70 max=1` | `AP=8 DUR=1 interval=15` | `damageCoeff=1.05; break=95; noTargetMineBranch=true` | `SKFP-V0` |
-| `ws.basic.trident.v1` | `BASIC_MELEE 4/2/8` | `THRUST range=3.8 width=0.65 max=1` | `AP=7 DUR=1 interval=14` | `damageCoeff=0.95; break=50; vanillaThrow=false` | `SKFP-V0` |
 | `ws.basic.unarmed.v1` | `BASIC_MELEE 2/1/3` | `ARC range=2.7 angle=60 max=1` | `AP=3 interval=6` | `damageCoeff=0.45; break=22; comboMax=4; comboWindow=14` | `SKFP-V0` |
 
-### 7.2 무기 액티브 40행
+### 7.2 무기 액티브 28행
 
 | skillId | executionProfile | targetSpec | costSpec | parameterPayload | failurePolicy |
 |---|---|---|---|---|---|
@@ -190,22 +172,10 @@ L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하
 | `ws.dagger.venom_flurry.v1` | `MELEE_LIGHT` | `ARC range=2.8 angle=65 max=1 hits=5` | `AP=30 CD=160 DUR=1` | `perHitDamageCoeff=0.32; hitInterval=2; poisonApplyHitMax=2; castTargetHitMax=5` | `SKFP-V0` |
 | `ws.dagger.hemorrhage_cut.v1` | `MELEE_LIGHT` | `ARC range=2.9 angle=70 max=1` | `AP=24 CD=120 DUR=1` | `damageCoeff=1.20; perBleedStackBonus=0.06; bonusCap=0.30; refreshBleed=false` | `SKFP-V0` |
 | `ws.dagger.fading_feint.v1` | `MOBILITY` | `BACK_PATH range=4 self` | `AP=26 CD=200 DUR=1` | `threatPriorityMultiplier=0.40; threatTicks=40; nextAttackBonusCoeff=0.90; bonusExpiryTicks=100` | `SKFP-PATH` |
-| `ws.blunt.quake_break.v1` | `MELEE_HEAVY` | `SELF_CONE radius=3 angle=120 max=6` | `AP=42 CD=160 DUR=2` | `damageCoeff=2.00; break=350; normalAirborneTicks=16; bossBreakConvert=120` | `SKFP-V0` |
-| `ws.blunt.shattering_guard.v1` | `MELEE_HEAVY` | `ARC range=3.6 angle=75 max=1` | `AP=52 CD=240 DUR=2` | `damageCoeff=2.60; break=480; vulnerableStacks=1; vulnerableTicks=120` | `SKFP-V0` |
-| `ws.blunt.bulwark_strike.v1` | `MELEE_STANDARD` | `ARC range=3.4 angle=80 max=1` | `AP=34 CD=160 DUR=1` | `damageCoeff=1.50; break=180; selfDamageTakenMultiplier=0.85; buffTicks=40` | `SKFP-V0` |
-| `ws.blunt.resonance_bell.v1` | `AREA_CAST` | `SELF_RADIUS radius=5 max=10` | `AP=46 CD=260 DUR=2` | `damageCoeff=0.80; break=260; targetBreakRatioThreshold=0.80; damageAndBreakMultiplier=1.25` | `SKFP-CAST` |
 | `ws.staff.ember_orb.v1` | `PROJECTILE` | `GROUND_RADIUS range=24 radius=3 max=8` | `AP=26 CD=100 DUR=1` | `damageCoeff=1.40; burnStacks=2; projectileEntity=ENT-PROJ-PLAYER-STAFF; areaProfile=AREA-SKILL-EMBER-IMPACT` | `SKFP-CAST` |
 | `ws.staff.purifying_field.v1` | `AREA_CAST` | `SELF_RADIUS radius=4 partyOnly max=4` | `AP=50 CD=280 DUR=2` | `areaTicks=100; healPerSecondMaxHp=0.02; healFlatPerSecond=15; corruptionGainMultiplier=0.70; weakCleansePerTarget=1` | `SKFP-CAST` |
 | `ws.staff.frost_ring.v1` | `AREA_CAST` | `SELF_RADIUS radius=4 centerRadius=1.5 max=10` | `AP=32 CD=160 DUR=2` | `damageCoeff=0.90; slowRatio=0.35; slowTicks=80; centerNormalRootTicks=16; bossRootConvertBreak=80` | `SKFP-CAST` |
 | `ws.staff.chain_spark.v1` | `PROJECTILE` | `CHAIN firstRange=24 jumpRange=6 max=4` | `AP=40 CD=200 DUR=1` | `damageCoefficients=1.10,0.90,0.75,0.60; breakEach=55; uniqueTargets=true` | `SKFP-CAST` |
-| `ws.pickaxe.armor_drill.v1` | `MELEE_HEAVY` | `THRUST range=3.5 width=0.7 max=1 hits=2` | `AP=28 CD=120 DUR=2` | `perHitDamageCoeff=0.70; totalBreak=220; defenceDelta=-24; debuffTicks=120` | `SKFP-V0` |
-| `ws.pickaxe.fault_line.v1` | `AREA_CAST` | `LINE range=8 width=1.5 max=8` | `AP=44 CD=220 DUR=2` | `damageCoeff=2.20; break=320; areaProfile=AREA-SKILL-FAULT-LINE; blockDamage=false` | `SKFP-CAST` |
-| `ws.pickaxe.expose_seam.v1` | `MELEE_STANDARD` | `THRUST range=3.5 width=0.8 max=1` | `AP=25 CD=140 DUR=1` | `damageCoeff=1.00; markTicks=120; partyPenetrationDelta=6` | `SKFP-V0` |
-| `ws.pickaxe.anchor_breaker.v1` | `MELEE_HEAVY` | `ARC range=3.8 angle=70 max=1` | `AP=48 CD=240 DUR=2` | `damageCoeff=2.50; break=420; objectiveOrArmorRequiredForFull=true; normalDamageMultiplier=0.70; blockDropBonus=0` | `SKFP-V0` |
-| `ws.trident.cast_recall.v1` | `PROJECTILE_STATEFUL` | `THROW_RAY range=24; RECALL_PATH width=1 maxPerTarget=1` | `HELD AP=34 CD=120 DUR=2; THROWN AP=20 CD=80 DUR=0` | `throwDamageCoeff=1.60; throwBreak=120; recallDamageCoeff=0.75; thrownMaxTicks=120; maxDistance=32; projectileEntity=ENT-PROJ-PLAYER-TRIDENT` | `SKFP-CAST` |
-| `ws.trident.anchor_thrust.v1` | `MELEE_STANDARD` | `THRUST range=4 width=0.75 max=1` | `AP=30 CD=120 DUR=1` | `damageCoeff=1.65; break=130; markedTargetRootTicks=16; bossRootConvertBreak=80` | `SKFP-V0` |
-| `ws.trident.returning_crescent.v1` | `PROJECTILE` | `OUTBOUND_RETURN range=18 width=1.2 perTargetMax=2` | `AP=38 CD=180 DUR=1` | `damageCoeffPerPass=0.90; passCount=2; projectileEntity=ENT-PROJ-PLAYER-TRIDENT` | `SKFP-CAST` |
-| `ws.trident.current_cage.v1` | `AREA_CAST` | `GROUND_RADIUS range=16 radius=4 max=10` | `AP=46 CD=260 DUR=2` | `areaTicks=80; slowRatio=0.25; boundaryDamageCoeff=0.60; boundaryHitMaxPerTarget=1; areaProfile=AREA-SKILL-CURRENT-CAGE` | `SKFP-CAST` |
 | `ws.unarmed.slip_counter.v1` | `MELEE_LIGHT` | `ARC range=2.9 angle=70 max=1` | `AP=14 CD=60` | `precisionDefenceAgeMax=20; damageCoeff=1.50; apRestoreOnHit=8` | `SKFP-V0` |
 | `ws.unarmed.breaker_rush.v1` | `MELEE_LIGHT` | `ARC range=2.8 angle=70 max=1 hits=4` | `AP=26 CD=140` | `perHitDamageCoeff=0.30; perHitBreak=28; hitInterval=2; castTargetHitMax=4` | `SKFP-V0` |
 | `ws.unarmed.guard_intercept.v1` | `UTILITY` | `PARTY range=3 max=1` | `AP=20 CD=160` | `durationTicks=40; nextDirectHitShareRatio=0.25; excluded=ENVIRONMENT,WIPE,POSITIONAL; forcedMove=false` | `SKFP-V0` |
@@ -239,7 +209,7 @@ L0는 skill ID 64개 1:1, operation ID 허용 목록, 비용 자원에 대응하
 
 ## 8. 파라미터 완료 검증
 
-- 위 표의 skill ID는 정확히 64개이며 `SKILL-LIST-001`·operation 표와 1:1이다.
+- 위 표의 skill ID는 정확히 49개이며 `SKILL-LIST-001`·operation 표와 1:1이다.
 - 모든 행은 `executionProfile`, `targetSpec`, `costSpec`, `parameterPayload`, `failurePolicy`를 가지며 공백이 없다.
 - `AP`, `CD`, `DUR`, `AMMO`, `ITEM`, `LOADED`는 공통 거래 필드다. effect operation이 비용을 중복 소비하지 않는다.
 - 자식 entity ID는 `ENTITY-LIST-001`에 존재해야 하며 P0 종료 전 고아를 0으로 만든다.

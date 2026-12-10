@@ -82,7 +82,7 @@
 | ID | 표시명 | Tier | 최초 | 출력 레시피 | 대표 Material | 주요 소비 |
 |---|---|---:|---:|---|---|---|
 | `WSR-HARDWOOD_PART` | 경목 부품 | T1 | 1 | `WSRCP-P01` | STICK | 무기·시설 |
-| `WSR-SINTERED_AGGREGATE` | 소결 골재 | T1 | 2 | `WSRCP-P02` | ANDESITE | 둔기·시설 |
+| `WSR-SINTERED_AGGREGATE` | 소결 골재 | T1 | 2 | `WSRCP-P02` | ANDESITE | 시설 |
 | `WSR-METAL_PLATE` | 금속 판재 | T1 | 2 | `WSRCP-P03` | IRON_NUGGET | 무기·방어구 |
 | `WSR-COPPER_COIL` | 구리 코일 | T2 | 4 | `WSRCP-P04` | LIGHTNING_ROD | 정밀·장비 |
 | `WSR-REFINED_ALLOY` | 정련 합금 | T2 | 5 | `WSRCP-P05` | IRON_INGOT | 희귀 장비 |

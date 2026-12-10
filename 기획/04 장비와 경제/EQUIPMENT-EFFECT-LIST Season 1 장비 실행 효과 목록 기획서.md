@@ -6,7 +6,7 @@
 |---|---|
 | 문서 ID | `EQUIPMENT-EFFECT-LIST-001` |
 | 상태 | `DATA_LOCKED` |
-| 역할 | 등록 장비·도구 214개의 고유 효과를 설명문 파싱 없이 실행하는 프로필 원장 |
+| 역할 | 등록 장비·도구 178개의 고유 효과를 설명문 파싱 없이 실행하는 프로필 원장 |
 | ID 권위 | `TOOL-LIST-001`, `WEAPON-EQUIPMENT-LIST-001`, `ARMOR-ACCESSORY-LIST-001`, `UTILITY-TOOL-LIST-001` |
 | 수치 권위 | `EQUIP-LIST-001`, `EQUIP-DATA-D20-001`, `EQUIP-DATA-D50-001` |
 | 데이터 리비전 | `equipment-effects-s1-r1` |
@@ -18,18 +18,18 @@
 
 ```yaml
 equipment-effect-profile:
-  id: EQFX-EQD20-TR-R01
-  trigger: RECALL_PATH_ALLY_PASS
-  conditions: [OWNER_UNARMED_OR_MATCHING_WEAPON]
-  target: PASSED_ALLY
+  id: EQFX-EQL-D10-AR
+  trigger: TELEGRAPH_RESPONSE_SUCCESS
+  conditions: [VALID_BOSS_PATTERN]
+  target: OWNER
   operations:
-    - opcode: STAT_ADD
-      stat: RES
-      value: 6
-      durationTicks: 80
+    - opcode: DAMAGE_TAKEN_MULTIPLY
+      damageScope: ALL
+      value: 0.90
+      durationTicks: 100
   cooldown:
-    scope: TARGET
-    ticks: 200
+    scope: OWNER
+    ticks: 0
   stackPolicy: HIGHEST_ONLY
 ```
 
@@ -63,8 +63,6 @@ equipment-effect-profile:
 | `CORRUPTION_GAIN_MULTIPLY` | value, duration | 개인 오염 획득 배율 |
 | `CORRUPTION_ADD` | value | 개인 오염 수치 가감 |
 | `RELOAD_TIME_MULTIPLY` | value | 석궁 장전시간 배율 |
-| `RECALL_SPEED_MULTIPLY` | value | 삼지창 회수속도 배율 |
-| `RECALL_WIDTH_MULTIPLY` | value | 삼지창 회수 판정 폭 배율 |
 | `RESCUE_MODIFY` | field, value, duration | 구조 시간·속도·중단 임계 보정 |
 | `INTERACTION_TOLERANCE_ADD` | value | 교정 상호작용 허용 오차 가산 |
 | `TELEGRAPH_LEAD_ADD` | ticks | 전조 조기 표시 |
@@ -72,7 +70,6 @@ equipment-effect-profile:
 | `PATH_MARK` | duration | 피해 없는 경로 표식 생성 |
 | `EVENT_PROGRESS_ADD` | eventTag, value | 허용 사건 진행도 가산 |
 | `INTERRUPT_METHOD_REGISTER` | methodId, duration | 중단 수단 기록 |
-| `REPETITION_DECAY_DELAY` | stages | 반복 수단 감쇠 지연 |
 | `SHARE_DAMAGE` | ratio, floorHp, duration | 두 플레이어 피해 분담 |
 | `VIRTUAL_STORAGE_ADD` | category, slots | 가상 보관 칸 추가 |
 | `CONSUMABLE_MODIFY` | itemTag, field, value | 소모품 사용 보정 |
@@ -88,7 +85,6 @@ equipment-effect-profile:
 | `EFFECT_MULTIPLY` | value, effectScope | 비피해 효과량 배율 |
 | `INTERRUPT_THRESHOLD_MULTIPLY` | value | 채널 피격 중단 임계 배율 |
 | `MEASURE_TIME_MULTIPLY` | value | 자원 노드 측정시간 배율 |
-| `NEXT_WEAK_CONTROL_DURATION_MULTIPLY` | value, duration | 대상의 다음 약한 제어 지속 배율 |
 | `PARRY_ARC_ADD` | degrees | 패링 허용 각도 가산 |
 | `POISON_SOURCE_CAP_ADD` | value | 소유자 독 출처 상한 가산 |
 | `RECEIVED_PURIFY_MULTIPLY` | value | 받는 정화량 배율 |
@@ -104,11 +100,11 @@ equipment-effect-profile:
 |---|---:|---|---|
 | `EQL-UT-(RI/RS/HD/RC)-(PICKAXE/AXE/SHOVEL/HOE)` | 16 | `EQFX-UTILITY-<tier>-<tool>` | `UTILITY-TOOL-LIST-001`의 `VANILLA_HARVEST_WITH_WS_TIER_GATE`; T3/4/5/6, 수율 1.00, 성공 내구 1 |
 
-## 3. Day 1~10 장비 71개
+## 3. Day 1~10 장비 59개
 
 | selector | 수 | `effectProfileId` | trigger → conditions → operations → limit |
 |---|---:|---|---|
-| `EQL-W01~W09` | 9 | `EQFX-STATIC-CHASSIS` | `STAT_QUERY → ALWAYS → STATIC_STATS_ONLY` |
+| `EQL-W01~W05/W07` | 6 | `EQFX-STATIC-CHASSIS` | `STAT_QUERY → ALWAYS → STATIC_STATS_ONLY` |
 | `EQL-SW-U01` | 1 | `EQFX-EQL-SW-U01` | `STAT_QUERY/PARRY_HIT → ALWAYS → STAT_ADD(DEF,6), BREAK_MULTIPLY(1.04,PARRY)` |
 | `EQL-SW-R01` | 1 | `EQFX-EQL-SW-R01` | `COMBO_HIT → comboStep=3 → STATUS_APPLY(VULNERABLE,4%,80t) → TARGET 120t` |
 | `EQL-AX-U01` | 1 | `EQFX-EQL-AX-U01` | `ATTACK_RESOLVE → distinctTargets>=2 → AP_ADD(3) → EXECUTION_ONCE` |
@@ -119,14 +115,8 @@ equipment-effect-profile:
 | `EQL-CB-R01` | 1 | `EQFX-EQL-CB-R01` | `MAGAZINE_FIRST_HIT → validHostile → STATUS_APPLY(ARMOR_BREAK,DEF-12,80t)` |
 | `EQL-DG-U01` | 1 | `EQFX-EQL-DG-U01` | `HIT_QUERY → targetHas(BLEED) → STAT_ADD(HIT,6), DAMAGE_MULTIPLY(1.06,COMBO_STEP_4)` |
 | `EQL-DG-R01` | 1 | `EQFX-EQL-DG-R01` | `POISON_QUERY → ownerSource → POISON_SOURCE_CAP_ADD(1), DAMAGE_MULTIPLY(1.08,POISON)` |
-| `EQL-BL-U01` | 1 | `EQFX-EQL-BL-U01` | `BASIC_ATTACK_QUERY → MACE → BREAK_MULTIPLY(1.08,BASIC)` |
-| `EQL-BL-R01` | 1 | `EQFX-EQL-BL-R01` | `BREAK_SUCCESS → ownerContributed → DAMAGE_MULTIPLY(1.08,ALL,100t)` |
 | `EQL-ST-U01` | 1 | `EQFX-EQL-ST-U01` | `STATUS_QUERY → BURN → STATUS_CHANCE_ADD(6pp,BURN), DAMAGE_MULTIPLY(1.06,BURN_STACK_1)` |
 | `EQL-ST-R01` | 1 | `EQFX-EQL-ST-R01` | `CORRUPTION_GAIN_QUERY → allyInsideOwnerSupportArea → CORRUPTION_GAIN_MULTIPLY(0.92)` |
-| `EQL-PK-U01` | 1 | `EQFX-EQL-PK-U01` | `HIT_QUERY → targetTag=ARMORED → PEN_ADD(8)` |
-| `EQL-PK-R01` | 1 | `EQFX-EQL-PK-R01` | `HIT_QUERY → targetBreakRatio>=0.80 → DAMAGE_MULTIPLY(1.10,ALL)` |
-| `EQL-TR-U01` | 1 | `EQFX-EQL-TR-U01` | `RECALL_QUERY → CUSTOM_RECALL → AP_COST_ADD(-3,RECALL), RECALL_SPEED_MULTIPLY(1.10)` |
-| `EQL-TR-R01` | 1 | `EQFX-EQL-TR-R01` | `THROW_HIT/RECALL_HIT → hostile → STATUS_APPLY(MARK,authority,80t), BREAK_MULTIPLY(1.10,RECALL_PATH)` |
 | `EQL-UA-U01` | 1 | `EQFX-EQL-UA-U01` | `STAT_QUERY/COUNTER_COST → UNARMED_ACTIVE → STAT_ADD(DEF,4), AP_COST_ADD(-2,UNARMED_COUNTER)` |
 | `EQL-UA-R01` | 1 | `EQFX-EQL-UA-R01` | `EXACT_DODGE_SUCCESS → UNARMED_ACTIVE → BREAK_MULTIPLY(1.20,NEXT_UNARMED_HIT)` |
 | `EQL-OH-C01` | 1 | `EQFX-EQL-OH-C01` | `GUARD_QUERY → equippedOffhand → COMBAT-004_BASE_GUARD_PARRY` |
@@ -145,14 +135,14 @@ equipment-effect-profile:
 | `EQL-AR-U-SCOUT-*` | 4 | `EQFX-SET-SCOUT` | `DAMAGE_QUERY/NODE_MEASURE_QUERY → movingFirstHit → DAMAGE_TAKEN_MULTIPLY(0.96,80t); MEASURE_TIME_MULTIPLY(0.85)` |
 | `EQL-AR-U-VANGUARD-*` | 4 | `EQFX-SET-VANGUARD` | `GUARD_COST/DAMAGE_QUERY → guarding or rescuing → AP_COST_MULTIPLY(0.95,GUARD_IMPACT); DAMAGE_TAKEN_MULTIPLY(0.92,RESCUE)` |
 | `EQL-AR-R-OBSERVER-*` | 4 | `EQFX-SET-OBSERVER` | `CORRUPTION_GAIN_QUERY/SAMPLE_CHANNEL_QUERY → equipped → CORRUPTION_GAIN_MULTIPLY(0.94); INTERRUPT_THRESHOLD_MULTIPLY(1.20)` |
-| `EQL-D10-W-(SW/AX/BO/CB/DG/BL/ST/PK/TR)` | 9 | `EQFX-EQL-D10-W` | `CORE_ACTIVE_HIT → sameWeapon,nextCoreActive<=120t → BREAK_MULTIPLY(1.18,NEXT_CORE_ACTIVE) → OWNER 200t` |
+| `EQL-D10-W-(SW/AX/BO/CB/DG/ST)` | 6 | `EQFX-EQL-D10-W` | `CORE_ACTIVE_HIT → sameWeapon,nextCoreActive<=120t → BREAK_MULTIPLY(1.18,NEXT_CORE_ACTIVE) → OWNER 200t` |
 | `EQL-D10-AC` | 1 | `EQFX-EQL-D10-AC` | `STATUS_CHANCE_QUERY → targetStatusesFromOtherPlayersDistinct=1..3 → STATUS_CHANCE_ADD(3pp_each,max9pp)` |
 | `EQL-D10-AR` | 1 | `EQFX-EQL-D10-AR` | `TELEGRAPH_RESPONSE_SUCCESS → validBossPattern → DAMAGE_TAKEN_MULTIPLY(0.90,ALL,100t)` |
 | `EQL-D10-CH` | 1 | `EQFX-EQL-D10-CH` | `BREAK_QUERY → targetBreakRatio>=0.80 → BREAK_MULTIPLY(1.12,ALL) → deactivate100tAfterBreakSuccess` |
 | `EQL-D10-OH` | 1 | `EQFX-EQL-D10-OH` | `BOSS_PARRY_SUCCESS → allies<=4m → AP_ADD(3) → PATTERN 160t` |
 | `EQL-D10-UA` | 1 | `EQFX-EQL-D10-UA` | `EXACT_DODGE_COUNTER → UNARMED_ACTIVE → PEN_ADD(12,80t) → OWNER 160t` |
 
-## 4. Day 11~20 장비 55개
+## 4. Day 11~20 장비 46개
 
 | selector | 수 | `effectProfileId` | trigger → conditions → operations → limit |
 |---|---:|---|---|
@@ -161,12 +151,9 @@ equipment-effect-profile:
 | `EQD20-BO-R01` | 1 | `EQFX-EQD20-BO-R01` | `RANGED_HIT → distance>=12,targetHas(BURN) → STATUS_REMOVE(BURN,1), BREAK_MULTIPLY(1.12,HIT)` |
 | `EQD20-CB-R01` | 1 | `EQFX-EQD20-CB-R01` | `MAGAZINE_FIRST_HIT → targetHas(POISON or BLEED) → SOURCE_STATUS_CHANCE_ADD(-8pp,POISON_BLEED,100t)` |
 | `EQD20-DG-R01` | 1 | `EQFX-EQD20-DG-R01` | `EXACT_DODGE_SUCCESS → for80t,targetHas(BLEED) → STAT_ADD(HIT,8),BREAK_MULTIPLY(1.10,COMBO_STEP_4)` |
-| `EQD20-BL-R01` | 1 | `EQFX-EQD20-BL-R01` | `HEAVY_HIT → hostile → NEXT_WEAK_CONTROL_DURATION_MULTIPLY(0.80,160t); effectBenefitsAllies` |
 | `EQD20-ST-R01` | 1 | `EQFX-EQD20-ST-R01` | `AREA_DAMAGE_QUERY → targetDistinctStatuses>=3 → DAMAGE_MULTIPLY(1.08,AREA) → CAST_TARGET_ONCE` |
-| `EQD20-PK-R01` | 1 | `EQFX-EQD20-PK-R01` | `HIT_QUERY → targetTag=BIOLOGICAL or ARMORED → PEN_ADD(10), additional PEN_ADD(4) if breakRatio>=0.80` |
-| `EQD20-TR-R01` | 1 | `EQFX-EQD20-TR-R01` | `RECALL_PATH_ALLY_PASS → ally → STATUS_RES_ADD(6,80t) → TARGET 200t` |
 | `EQD20-UA-R01` | 1 | `EQFX-EQD20-UA-R01` | `EXACT_DODGE_COUNTER → UNARMED_ACTIVE → STATUS_REMOVE(WEAK_SLOW_OR_WEAKEN,1) → OWNER 240t` |
-| `EQD20-EP-W01-(9 classes)` | 9 | `EQFX-EQD20-EP-W01` | `COOP_STATUS_REACTION → sourceOtherPlayer,nextCoreActive<=120t → BREAK_MULTIPLY(1.14,NEXT_CORE_ACTIVE) → OWNER 200t` |
+| `EQD20-EP-W01-(SW/AX/BO/CB/DG/ST)` | 6 | `EQFX-EQD20-EP-W01` | `COOP_STATUS_REACTION → sourceOtherPlayer,nextCoreActive<=120t → BREAK_MULTIPLY(1.14,NEXT_CORE_ACTIVE) → OWNER 200t` |
 | `EQD20-EP-OH01` | 1 | `EQFX-EQD20-EP-OH01` | `RESCUE_INTERRUPT_QUERY/PARRY_SUCCESS → guarding,allyBehind<=4m → RESCUE_MODIFY(INTERRUPT_THRESHOLD,1.20); onParry duration60t` |
 | `EQD20-EP-AR01` | 1 | `EQFX-EQD20-EP-AR01` | `STRONG_STATUS_APPLIED → firstFamilyPerCombat → DAMAGE_TAKEN_MULTIPLY(0.88,ALL,40t)` |
 | `EQD20-EP-AC01` | 1 | `EQFX-EQD20-EP-AC01` | `ALLY_STATUS_CLEANSED_BY_ALLOWED_CONSUMABLE → cleanser+target → AP_ADD(4 each) → TARGET 240t` |
@@ -180,16 +167,16 @@ equipment-effect-profile:
 | `EQD20-AC-R02` | 1 | `EQFX-EQD20-AC-R02` | `ALLY_DOWNED → distance<=8m → RESCUE_MODIFY(START_SPEED,1.12,100t) → OWNER 600t` |
 | `EQD20-CH-R01` | 1 | `EQFX-EQD20-CH-R01` | `STATUS_CLEANSE_CONSUMABLE_COMPLETE → sameStatusReapplyWithin80t → DURATION_MULTIPLY(0.80) → OWNER 300t` |
 | `EQD20-CH-R02` | 1 | `EQFX-EQD20-CH-R02` | `STRONG_CC_TELEGRAPH_START → hostileDistance>8m → DIRECTION_WARNING → TARGET 200t` |
-| `EQD20-LG-W01-(9 classes)` | 9 | `EQFX-EQD20-LG-W01` | `CORE_ACTIVE_HIT → coopReactionSameTargetWithin160t → BREAK_MULTIPLY(1.20),doNotConsumeReaction → OWNER 240t` |
+| `EQD20-LG-W01-(SW/AX/BO/CB/DG/ST)` | 6 | `EQFX-EQD20-LG-W01` | `CORE_ACTIVE_HIT → coopReactionSameTargetWithin160t → BREAK_MULTIPLY(1.20),doNotConsumeReaction → OWNER 240t` |
 | `EQD20-LG-UA01` | 1 | `EQFX-EQD20-LG-UA01` | `TRACKING_PATTERN_INTERRUPTED_BY_EXACT_COUNTER → targetWasAlly → AP_ADD(5,PARTY) → PATTERN 300t` |
 | `EQD20-LG-OH01` | 1 | `EQFX-EQD20-LG-OH01` | `PARRY_STRONG_STATUS_PATTERN → allies<=4m → STATUS_RES_ADD(12,60t),notImmunity → OWNER 300t` |
 | `EQD20-LG-AR01` | 1 | `EQFX-EQD20-LG-AR01` | `DOWNED_TRANSITION → firstPerCombat → RESCUE_WINDOW_ADD(80t), PAUSE_OWN_WEAK_STATUS; notReviveOrPreventDowned` |
 | `EQD20-LG-AC01` | 1 | `EQFX-EQD20-LG-AC01` | `PARTY_STATUS_RECORD → distinctStatuses>=4 → DAMAGE_MULTIPLY(1.10,STATUS_REACTION),BREAK_MULTIPLY(1.10,STATUS_REACTION,160t) → PARTY 400t` |
 | `EQD20-LG-CH01` | 1 | `EQFX-EQD20-LG-CH01` | `RESCUE_SUCCESS → rescuer+target → SHARE_DAMAGE(0.10,floorHp=1,120t) → PAIR 600t` |
 
-## 5. Day 21~50 장비 72개
+## 5. Day 21~50 장비 57개
 
-### 5.1 Day 21~30 10개
+### 5.1 Day 21~30 7개
 
 | selector | `effectProfileId` | trigger → conditions → operations → limit |
 |---|---|---|
@@ -198,13 +185,10 @@ equipment-effect-profile:
 | `EQD50-BO-E21` | `EQFX-EQD50-BO-E21` | `STATUS_CHANCE_QUERY → targetOutsidePurifyArea → STATUS_CHANCE_ADD(8pp,ALL) → TARGET 160t authorityCap` |
 | `EQD50-CB-E21` | `EQFX-EQD50-CB-E21` | `MAGAZINE_FIRST_HIT → targetChannel=PURIFY_DISRUPT → BREAK_ADD(180) → CHANNEL_ONCE` |
 | `EQD50-DG-E21` | `EQFX-EQD50-DG-E21` | `COMBO_STEP_4_HIT → behindMutationWeakpoint → STATUS_APPLY(REFINED_MARK,1,200t),forbidResourceCreation` |
-| `EQD50-BL-E21` | `EQFX-EQD50-BL-E21` | `BREAK_QUERY → targetHas(PURIFY_SHIELD) → BREAK_MULTIPLY(1.14) → TARGET 160t` |
 | `EQD50-ST-E21` | `EQFX-EQD50-ST-E21` | `PURIFY_FIELD_REPOSITION_QUERY → ownerField → COOLDOWN_MULTIPLY(0.90),globalFloor` |
-| `EQD50-PK-E21` | `EQFX-EQD50-PK-E21` | `HIT_QUERY → targetTag=MUTATION_CARAPACE → PEN_ADD(12),globalPenCap` |
-| `EQD50-TR-E21` | `EQFX-EQD50-TR-E21` | `RECALL_PATH_QUERY → intersectsPurifyArea → RECALL_WIDTH_MULTIPLY(1.10) → RECALL_ONCE` |
 | `EQD50-UA-E21` | `EQFX-EQD50-UA-E21` | `EXACT_DODGE_SUCCESS → UNARMED_ACTIVE,outsidePurifyArea → CORRUPTION_ADD(-1pp) → OWNER 300t,noReward` |
 
-### 5.2 Day 31~40 10개
+### 5.2 Day 31~40 7개
 
 | selector | `effectProfileId` | trigger → conditions → operations → limit·대가 |
 |---|---|---|
@@ -213,13 +197,10 @@ equipment-effect-profile:
 | `EQD50-BO-L31` | `EQFX-EQD50-BO-L31` | `BREAK_QUERY → targetChanneling,distance>=12m → BREAK_MULTIPLY(1.12) → TARGET 160t; distance<12m DAMAGE_MULTIPLY(0.94)` |
 | `EQD50-CB-L31` | `EQFX-EQD50-CB-L31` | `MAGAZINE_HIT → distinctTargets>=2 → BREAK_MULTIPLY(1.10) → MAGAZINE_ONCE; sameTargetOrdinal=3 DAMAGE_MULTIPLY(0.92)` |
 | `EQD50-DG-L31` | `EQFX-EQD50-DG-L31` | `BREAK_QUERY → exactDodgeWithin160t,targetWeakpoint → BREAK_MULTIPLY(1.16); nonWeakpoint BREAK_MULTIPLY(0.92)` |
-| `EQD50-BL-L31` | `EQFX-EQD50-BL-L31` | `REPETITION_DECAY_QUERY → partyHasNoSameProfile → REPETITION_DECAY_DELAY(1) → PARTY_HIGHEST_ONLY; STAT_MULTIPLY(SPD,0.95)` |
 | `EQD50-ST-L31` | `EQFX-EQD50-ST-L31` | `HOSTILE_AREA_DURATION_QUERY → interruptSuccess → DURATION_MULTIPLY(0.85,HOSTILE_RESIDUAL_AREA) → AREA_ONCE; DAMAGE_MULTIPLY(0.95,DIRECT)` |
-| `EQD50-PK-L31` | `EQFX-EQD50-PK-L31` | `BREAK_QUERY → targetChannelingOrHeavyArmor → BREAK_MULTIPLY(1.15) → TARGET 120t; nonArmored DAMAGE_MULTIPLY(0.94)` |
-| `EQD50-TR-L31` | `EQFX-EQD50-TR-L31` | `RECALL_EXECUTION_RESOLVE → throwAndRecallHitDifferentTargets → BREAK_MULTIPLY(1.12) → EXECUTION_ONCE; recallFailed AP_ADD(-6)` |
 | `EQD50-UA-L31` | `EQFX-EQD50-UA-L31` | `EXACT_DODGE_COUNTER → UNARMED_ACTIVE → BREAK_MULTIPLY(1.18),patternDecayApplies; DAMAGE_TAKEN resetsPendingBonus` |
 
-### 5.3 Day 41~50 10개
+### 5.3 Day 41~50 7개
 
 | selector | `effectProfileId` | trigger → conditions → operations → limit·대가 |
 |---|---|---|
@@ -228,10 +209,7 @@ equipment-effect-profile:
 | `EQD50-BO-A41` | `EQFX-EQD50-BO-A41` | `PROJECTILE_PATH_QUERY → crossesActiveRelayLine → PATH_MARK(120t) → RELAY_LINE 200t,noDirectDamage` |
 | `EQD50-CB-A41` | `EQFX-EQD50-CB-A41` | `OBJECTIVE_OWNER_SWITCH → facilityOrPartyObjective → RELOAD_TIME_MULTIPLY(0.88,NEXT_RELOAD,200t),noDamageBonus` |
 | `EQD50-DG-A41` | `EQFX-EQD50-DG-A41` | `DODGE_COUNTER_RESOLVE → movementPressureActive → AP_ADD(5) → OWNER 20t,NO_RETRIGGER` |
-| `EQD50-BL-A41` | `EQFX-EQD50-BL-A41` | `BREAK_QUERY → targetTag=SPLICE_CORE or SIEGE → BREAK_MULTIPLY(1.12); targetTag=NORMAL DAMAGE_MULTIPLY(0.96)` |
 | `EQD50-ST-A41` | `EQFX-EQD50-ST-A41` | `STAT_QUERY → allyInsideStatusOrCorruptionReactionArea → STAT_ADD(RES,6) → AREA_ONE,HIGHEST_ONLY` |
-| `EQD50-PK-A41` | `EQFX-EQD50-PK-A41` | `HIT_QUERY → targetTag=SIEGE,distanceToReconstructionFacility<=20m → PEN_ADD(10),noHarvestBonus` |
-| `EQD50-TR-A41` | `EQFX-EQD50-TR-A41` | `RECALL_PATH_QUERY → followsActiveRelayLine → RECALL_SPEED_MULTIPLY(1.15),vanillaRiptideLoyaltyDisabled` |
 | `EQD50-UA-A41` | `EQFX-EQD50-UA-A41` | `RESCUE_MOVE_QUERY → UNARMED_ACTIVE,rescueCounterAlternationWithin160t → RESCUE_MODIFY(MOVE_PENALTY,0.50); disableImmediatelyOnMainWeaponEquip` |
 
 ### 5.4 방어구·보조 16개
@@ -246,21 +224,21 @@ equipment-effect-profile:
 | `EQD50-AC-CALIBRATE` | 1 | `EQFX-EQD50-AC-CALIBRATE` | `CALIBRATION_QUERY → objective=C29 → INTERACTION_TOLERANCE_ADD(5pp),HIGHEST_ONLY,noAutoComplete` |
 | `EQD50-CH-RELAY` | 1 | `EQFX-EQD50-CH-RELAY` | `RELAY_LINE_BREAK/FIRST_REPAIR_QUERY → range<=20m → DIRECTION_WARNING, FACILITY_ACTION_MODIFY(REPAIR_TIME,0.90) → FIRST_REPAIR_ONLY` |
 
-### 5.5 Day 30 보스 고유 13개
+### 5.5 Day 30 보스 고유 10개
 
 | selector | 수 | `effectProfileId` | trigger → conditions → operations → limit·대가 |
 |---|---:|---|---|
-| `EQD50-B30-W01-(9 classes)` | 9 | `EQFX-EQD50-B30-W01` | `CORE_ACTIVE_QUERY → targetPurifyVulnerableWithin160t → DAMAGE_MULTIPLY(1.14),BREAK_MULTIPLY(1.14); otherwise AP_REGEN_MULTIPLY(0.95)` |
+| `EQD50-B30-W01-(SW/AX/BO/CB/DG/ST)` | 6 | `EQFX-EQD50-B30-W01` | `CORE_ACTIVE_QUERY → targetPurifyVulnerableWithin160t → DAMAGE_MULTIPLY(1.14),BREAK_MULTIPLY(1.14); otherwise AP_REGEN_MULTIPLY(0.95)` |
 | `EQD50-B30-UA01` | 1 | `EQFX-EQD50-B30-UA01` | `EXACT_DODGE_COUNTER → UNARMED_ACTIVE,eventTag=PURIFY_CHARGE → EVENT_PROGRESS_ADD(1) → OWNER 300t,noOutOfCombatOrResource` |
 | `EQD50-B30-OH01` | 1 | `EQFX-EQD50-B30-OH01` | `PARRY_MUTATION_PATTERN → nextPartyDamageFromPattern DAMAGE_TAKEN_MULTIPLY(0.90,200t); ownerOnly uses0.95` |
 | `EQD50-B30-AR01` | 1 | `EQFX-EQD50-B30-AR01` | `DAMAGE_QUERY/CLEANSE_QUERY → personalCorruptionStage>=3 → DAMAGE_TAKEN_MULTIPLY(0.90); RECEIVED_PURIFY_MULTIPLY(0.85)` |
 | `EQD50-B30-AC01` | 1 | `EQFX-EQD50-B30-AC01` | `ALLY_MUTATION_RESPONSE_SUCCESS → sourceOtherPlayer → PEN_ADD(8,120t),selfSoloCannotTrigger` |
 
-### 5.6 Day 40 보스 고유 13개
+### 5.6 Day 40 보스 고유 10개
 
 | selector | 수 | `effectProfileId` | trigger → conditions → operations → limit·대가 |
 |---|---:|---|---|
-| `EQD50-B40-W01-(9 classes)` | 9 | `EQFX-EQD50-B40-W01` | `INTERRUPT_CONTRIBUTION_QUERY → channelTag=INTERRUPTIBLE,firstOwnerContribution → CONTRIBUTION_MULTIPLY(1.18) → PATTERN_ONCE; UNBREAKABLE DAMAGE_MULTIPLY(0.94)` |
+| `EQD50-B40-W01-(SW/AX/BO/CB/DG/ST)` | 6 | `EQFX-EQD50-B40-W01` | `INTERRUPT_CONTRIBUTION_QUERY → channelTag=INTERRUPTIBLE,firstOwnerContribution → CONTRIBUTION_MULTIPLY(1.18) → PATTERN_ONCE; UNBREAKABLE DAMAGE_MULTIPLY(0.94)` |
 | `EQD50-B40-UA01` | 1 | `EQFX-EQD50-B40-UA01` | `EXACT_DODGE_COUNTER → UNARMED_ACTIVE → INTERRUPT_METHOD_REGISTER(COUNTER) independent; failedCounter AP_REGEN_DELAY_ADD(20t)` |
 | `EQD50-B40-OH01` | 1 | `EQFX-EQD50-B40-OH01` | `RESIDUAL_AREA_DAMAGE_QUERY → patternResult=PARTIAL,guarding → DAMAGE_TAKEN_MULTIPLY(0.88); AP_COST_ADD(2_per_second,GUARD_HOLD)` |
 | `EQD50-B40-AR01` | 1 | `EQFX-EQD50-B40-AR01` | `PHASE_TRANSITION → afterTransition80t BREAK_MULTIPLY(1.10); duringTransition AP_REGEN_MULTIPLY(0)` |
@@ -271,10 +249,10 @@ equipment-effect-profile:
 | 범주 | 실제 템플릿 | 프로필 투영 |
 |---|---:|---|
 | 유틸리티 | 16 | Tier×도구 16개 |
-| Day 1~10 | 71 | 표 §3의 모든 selector 전개 |
-| Day 11~20 | 55 | 표 §4의 모든 selector 전개 |
-| Day 21~50 | 72 | 표 §5의 모든 selector 전개 |
-| 합계 | `214` | 누락·중복 `0` |
+| Day 1~10 | 59 | 표 §3의 모든 selector 전개 |
+| Day 11~20 | 46 | 표 §4의 모든 selector 전개 |
+| Day 21~50 | 57 | 표 §5의 모든 selector 전개 |
+| 합계 | `178` | 누락·중복 `0` |
 
 ## 7. 검증 게이트
 

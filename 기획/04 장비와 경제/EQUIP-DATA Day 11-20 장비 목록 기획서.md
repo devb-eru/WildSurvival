@@ -18,9 +18,8 @@
 - 장착과 해제는 커스텀 장비 GUI에서만 확정한다.
 - `MAIN_WEAPON`은 바닐라 핫바 슬롯 `0`, `OFF_WEAPON`은 오프핸드 슬롯 `-106`에 서버가 동기화한다.
 - 두 주무기 원장이 모두 비어 있으면 아이템을 생성하지 않고 권투 가상 프로필을 자동 활성화한다.
-- 곡괭이는 공격 가능한 개체 판정을 먼저 처리하고 대상이 없을 때만 블록 채집으로 전환한다.
-- 삼지창의 바닐라 투척·충성·급류는 실행하지 않고 커스텀 투척·회수 스킬로 변환한다.
-- 단검은 검, 둔기는 철퇴를 기반 아이템으로 사용하고 `CustomModelData` 리소스 팩 외형을 적용한다.
+- 곡괭이는 채집 슬롯에서 `TOOL-LIST-001` §2의 채굴 규칙을 적용한다.
+- 단검은 검을 기반 아이템으로 사용하고 `CustomModelData` 리소스 팩 외형을 적용한다.
 - 직접 드롭, 제작, 개조 모두 현재 Day 희귀도·아이템 레벨·강화 상한을 넘을 수 없다.
 
 ## 2. Day 11~20 상한과 권장선
@@ -59,10 +58,7 @@
 | `EQD20-BO-R01` | 냉각선 활 | BOW | RARE 14 | 12블록 이상 적중 시 화상 1중첩 제거 후 브레이크 +12%, 적에게만 적용 | 탄성 직조 2, 열성 표본 2 | `RANGED`, `COOLING` |
 | `EQD20-CB-R01` | 격리 볼트 석궁 | CROSSBOW | RARE 14 | 첫 볼트가 독·출혈 중첩 원천의 상태 적중 -8%p, 5초 | 강화 합금 2, 독성 표본 2 | `MAGAZINE`, `SUPPRESS` |
 | `EQD20-DG-R01` | 봉합 단검 | DAGGER | RARE 14 | 정확 회피 후 4초간 출혈 대상 HIT +8, 4타 브레이크 +10% | 탄성 직조 2, 혈성 표본 2 | `AGILE`, `BLEED` |
-| `EQD20-BL-R01` | 신경 차단 철퇴 | BLUNT | RARE 14 | 강공 적중 시 적의 다음 약한 제어 지속시간 -20%, 아군 보호 효과, 8초 | 강화 합금 3, 신경 표본 2 | `IMPACT`, `CONTROL` |
 | `EQD20-ST-R01` | 분류 지팡이 | STAFF | RARE 14 | 서로 다른 상태 3종 대상 영역 피해 +8%, 같은 시전 1회 | 상태 분류판 1, 신경 회로 1 | `MAGIC`, `REACTION` |
-| `EQD20-PK-R01` | 조직 천공 곡괭이 | PICKAXE | RARE 14 | 생체·장갑 태그 대상 PEN +10, 브레이크 80% 이상이면 +4 추가 | 강화 합금 3, 생체 조직 1 | `PENETRATE`, `BREAK` |
-| `EQD20-TR-R01` | 회수선 삼지창 | TRIDENT | RARE 14 | 커스텀 회수 경로가 아군을 통과하면 그 아군 상태 저항 +6, 4초, 아군별 10초 | 탄성 직조 2, 신경 회로 1 | `THROW`, `RECALL` |
 | `EQD20-UA-R01` | 반격 붕대 | UNARMED 보조 ACCESSORY | RARE 14 | 빈손 정확 회피 반격 시 자기 약한 둔화·약화 1개 제거, 12초 | 탄성 직조 2, 멸균 젤 2 | `UNARMED`, `COUNTER` |
 
 ### 4.1 Lv15 공명 개조
@@ -152,24 +148,16 @@
 
 ```yaml
 equipment-template:
-  id: "EQD20-TR-R01"
+  id: "EQD20-CB-R01"
   revision: "equip-d11-d20-r1"
-  weapon-class: "TRIDENT"
-  material: "TRIDENT"
-  custom-model-data: 21091
+  weapon-class: "CROSSBOW"
+  material: "CROSSBOW"
   rarity: "RARE"
   item-level: 14
   equip-slot: "MAIN_WEAPON"
   mirror-slot: 0
-  execution-profile: "CUSTOM_THROW_RECALL"
-  tags: ["THROW", "RECALL"]
-  effects:
-    - trigger: "RECALL_PATH_ALLY_PASS"
-      target: "ALLY"
-      stat: "STATUS_RES"
-      value: 6
-      duration-ticks: 80
-      target-cooldown-ticks: 200
+  tags: ["MAGAZINE", "SUPPRESS"]
+  effect-profile-id: "EQFX-EQD20-CB-R01"
   upgrade-inherits: ["owner", "enhancement", "reforge", "durability"]
 ```
 
@@ -177,8 +165,8 @@ equipment-template:
 
 - GUI 장착 원장과 실제 슬롯 `0`·`-106`의 재접속·사망·월드 이동 동기화
 - 빈 주무기 상태가 실제 아이템 없이 권투 프로필을 활성화
-- 곡괭이 대상 우선 판정과 삼지창 바닐라 실행 차단
-- 단검 검 기반, 둔기 철퇴 기반 모델과 공격 실행 ID 분리
+- 채집 곡괭이의 전투 슬롯 장착 제한과 허용 블록의 채굴 판정
+- 검 기반 단검의 모델과 공격 실행 ID 분리
 - Day별 희귀도·iLv·강화 상한 초과 제작·드롭 거부
 - 파티 EPIC 제작 상한 2개와 Day 20 전설 최초 1개 원장 멱등성
 - 상태 제거 효과의 허용 목록과 강한 CC·보스 상태 제외
@@ -188,7 +176,7 @@ equipment-template:
 
 ## 12. 완료 기준
 
-- 10개 무기군이 Day 11~20 상태·구조·브레이크 루프에 실제 장비 선택지를 가진다.
+- Day 11~20의 상태·구조·브레이크에 주무기 장비 6개 군과 권투 보조 장신구를 선택할 수 있다.
 - Day 20 전까지의 RARE·EPIC 상한과 최초 LEGENDARY 보상이 수치로 구분된다.
 - 장비가 특정 무기군이나 특정 상태 담당자를 파티 필수로 만들지 않는다.
 - 제작·개조·드롭·강화·재련이 기존 자원 원장과 소프트락 복구 계약에 연결된다.

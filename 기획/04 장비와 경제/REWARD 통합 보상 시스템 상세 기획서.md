@@ -625,7 +625,7 @@ reward:
       exp-policy: DEAD_AT_REWARD
       personal-supply-state: PENDING_VAULT
   unique:
-    candidates: [EQL-D10-W-PICKAXE, EQL-D10-AR, EQL-D10-CH]
+    candidates: [EQL-D10-W-AX, EQL-D10-AR, EQL-D10-CH]
     selected-template: EQL-D10-CH
     first-item-instance-id: "item-uuid"
     recipient-player: "player-b"

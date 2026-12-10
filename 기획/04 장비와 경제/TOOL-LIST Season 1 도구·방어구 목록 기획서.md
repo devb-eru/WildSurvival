@@ -18,7 +18,7 @@
 - `EQL-W10`은 권투 가상 프로필이며 아이템·도감 칸을 만들지 않는다.
 - `EQD20-AUG-R01/R02`는 기존 장비에 붙는 개조 규칙이며 아이템이 아니다.
 - 세트 정의 `EQD20-SET-*`, `EQD50-SET-*`는 효과 묶음이고 실제 아이템은 아래 4부위 ID다.
-- `현재 주무기군`으로 적힌 D10·D20·D30·D40 보상은 저장 시 무기군이 빠지지 않도록 9개 실제 ID로 전개한다.
+- `현재 주무기군`으로 적힌 D10·D20·D30·D40 보상은 저장 시 무기군이 빠지지 않도록 6개 실제 ID로 전개한다.
 - 등록 장비는 커스텀 장비 GUI에서만 장착한다. 주무기는 slot 0, 보조무기는 slot -106에 미러링한다.
 - 유틸리티 도구는 장비 GUI 주무기에 넣을 수 없으며 slot 1~8에서 바닐라 채집 행동만 수행한다.
 
@@ -29,14 +29,14 @@
 `tags`는 장비 효과표의 마지막 열을 임의로 정제하지 않고 아래 값만 허용한다. 희귀도·아이템 레벨·AP 비용·해금 표기와 같은 값은 별도 필드이며 태그가 아니다.
 
 ```text
-SWORD, AXE, BOW, CROSSBOW, DAGGER, MACE, STAFF, PICKAXE, TRIDENT, UNARMED,
+SWORD, AXE, BOW, CROSSBOW, DAGGER, STAFF, UNARMED,
 COMBO, GUARD, HEAVY, EXECUTE, RANGED, AIM, MAGAZINE, BREACH, AGILE, BLEED,
-IMPACT, BREAK, MAGIC, AREA, PENETRATE, THROW, RECALL, REACTION, CONTROL,
+IMPACT, BREAK, MAGIC, AREA, PENETRATE, THROW, REACTION, CONTROL,
 COOLING, SUPPRESS, STATUS_EXTEND, COUNTER, MUTATION, STATUS, INTERRUPT,
 BACKSTAB, CORRUPTION, NO_RETRIGGER
 ```
 
-- 무기군 9종의 실제 장비에는 해당 무기군 태그를 정확히 하나 포함한다.
+- 주무기 장비 6개 군의 장비에는 해당 무기군 태그를 정확히 하나 포함한다.
 - `RARE`, `AP5`, `AB41`, `LG25`, `SPD3`, `UNBREAKABLE6`처럼 다른 열의 값을 합친 문자열은 거부한다.
 - 새 태그는 이 목록과 증강 태그 권위를 함께 개정한 뒤에만 생산 데이터에 들어갈 수 있다.
 
@@ -70,8 +70,7 @@ instanceBaseStats
 ```text
 slot 0 + 전투 장비
   공격 가능한 대상 있음 → 커스텀 기본 공격
-  대상 없음 + 전투 곡괭이 + 허용 블록 → 바닐라 채굴 폴백
-  그 외 블록 → 블록 손상 취소
+  블록 입력 → 블록 손상 취소
 
 slot 1~8 + 바닐라/WS 유틸리티 도구
   → 바닐라 채굴·벌목·경작·상호작용
@@ -79,8 +78,7 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 ```
 
 - 유틸리티 도구의 좌클릭은 스킬로 변환하지 않는다. 전투 장비로 등록되지 않았기 때문이다.
-- slot 0의 검·도끼·활·석궁·단검·둔기·지팡이·삼지창은 블록 파괴를 허용하지 않는다.
-- slot 0 전투 곡괭이는 유효 전투 대상이 없을 때만 블록 파괴를 허용한다.
+- slot 0의 검·도끼·활·석궁·단검·지팡이는 블록 파괴를 허용하지 않는다.
 - 권투는 slot 0과 MAIN_WEAPON이 모두 비었을 때 자동 활성화하며 별도 아이템이 없다.
 
 ## 3. 상위 채집 도구 16종
@@ -98,7 +96,7 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 
 ## 4. 생산 장비·도구 레지스트리
 
-아래 순서와 codexIndex는 고정이다. 표시명·스탯·효과는 정의 원장을 따르며, 리소스 팩이 없으면 대표 Material+이름+로어+PDC로 구분한다.
+아래 순서와 codexIndex는 고정이다. 폐기한 장비의 도감 번호는 새 항목에 재사용하지 않는다. 표시명·스탯·효과는 정의 원장을 따르며, 리소스 팩이 없으면 대표 Material+이름+로어+PDC로 구분한다.
 
 | codex | ID | 무기군·종류 | 슬롯 | 대표 Material | 정의 |
 |---:|---|---|---|---|---|
@@ -129,8 +127,6 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1024 | `EQL-AR-C04` | ARMOR | ARMOR_FEET | IRON_ARMOR | EQUIP-LIST-001 |
 | 1025 | `EQL-AX-R01` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-LIST-001 |
 | 1026 | `EQL-AX-U01` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-LIST-001 |
-| 1027 | `EQL-BL-R01` | BL | MAIN_WEAPON | MACE | EQUIP-LIST-001 |
-| 1028 | `EQL-BL-U01` | BL | MAIN_WEAPON | MACE | EQUIP-LIST-001 |
 | 1029 | `EQL-BO-R01` | BO | MAIN_WEAPON | BOW | EQUIP-LIST-001 |
 | 1030 | `EQL-BO-U01` | BO | MAIN_WEAPON | BOW | EQUIP-LIST-001 |
 | 1031 | `EQL-CB-R01` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-LIST-001 |
@@ -149,14 +145,10 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1044 | `EQL-OH-C01` | OFF | OFF_WEAPON | SHIELD | EQUIP-LIST-001 |
 | 1045 | `EQL-OH-R01` | OFF | OFF_WEAPON | SHIELD | EQUIP-LIST-001 |
 | 1046 | `EQL-OH-U01` | OFF | OFF_WEAPON | SHIELD | EQUIP-LIST-001 |
-| 1047 | `EQL-PK-R01` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-LIST-001 |
-| 1048 | `EQL-PK-U01` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-LIST-001 |
 | 1049 | `EQL-ST-R01` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-LIST-001 |
 | 1050 | `EQL-ST-U01` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-LIST-001 |
 | 1051 | `EQL-SW-R01` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-LIST-001 |
 | 1052 | `EQL-SW-U01` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-LIST-001 |
-| 1053 | `EQL-TR-R01` | TR | MAIN_WEAPON | TRIDENT | EQUIP-LIST-001 |
-| 1054 | `EQL-TR-U01` | TR | MAIN_WEAPON | TRIDENT | EQUIP-LIST-001 |
 | 1055 | `EQL-UA-R01` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-LIST-001 |
 | 1056 | `EQL-UA-U01` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-LIST-001 |
 | 1057 | `EQL-W01` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-LIST-001 |
@@ -164,10 +156,7 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1059 | `EQL-W03` | BO | MAIN_WEAPON | BOW | EQUIP-LIST-001 |
 | 1060 | `EQL-W04` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-LIST-001 |
 | 1061 | `EQL-W05` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-LIST-001 |
-| 1062 | `EQL-W06` | BL | MAIN_WEAPON | MACE | EQUIP-LIST-001 |
 | 1063 | `EQL-W07` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-LIST-001 |
-| 1064 | `EQL-W08` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-LIST-001 |
-| 1065 | `EQL-W09` | TR | MAIN_WEAPON | TRIDENT | EQUIP-LIST-001 |
 | 1066 | `EQL-AR-U-SCOUT-HEAD` | ARMOR | ARMOR_HEAD | IRON_ARMOR | EQUIP-LIST-001 |
 | 1067 | `EQL-AR-U-SCOUT-CHEST` | ARMOR | ACCESSORY/CHARM | IRON_ARMOR | EQUIP-LIST-001 |
 | 1068 | `EQL-AR-U-SCOUT-LEGS` | ARMOR | ARMOR_LEGS | IRON_ARMOR | EQUIP-LIST-001 |
@@ -185,14 +174,10 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1080 | `EQL-D10-W-BO` | BO | MAIN_WEAPON | BOW | EQUIP-LIST-001 |
 | 1081 | `EQL-D10-W-CB` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-LIST-001 |
 | 1082 | `EQL-D10-W-DG` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-LIST-001 |
-| 1083 | `EQL-D10-W-BL` | BL | MAIN_WEAPON | MACE | EQUIP-LIST-001 |
 | 1084 | `EQL-D10-W-ST` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-LIST-001 |
-| 1085 | `EQL-D10-W-PK` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-LIST-001 |
-| 1086 | `EQL-D10-W-TR` | TR | MAIN_WEAPON | TRIDENT | EQUIP-LIST-001 |
 | 1087 | `EQD20-AC-R01` | ACCESSORY | ACCESSORY/CHARM | RECOVERY_COMPASS | EQUIP-DATA-D20-001 |
 | 1088 | `EQD20-AC-R02` | ACCESSORY | ACCESSORY/CHARM | RECOVERY_COMPASS | EQUIP-DATA-D20-001 |
 | 1089 | `EQD20-AX-R01` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-DATA-D20-001 |
-| 1090 | `EQD20-BL-R01` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D20-001 |
 | 1091 | `EQD20-BO-R01` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D20-001 |
 | 1092 | `EQD20-CB-R01` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-DATA-D20-001 |
 | 1093 | `EQD20-CH-R01` | CHARM | ACCESSORY/CHARM | AMETHYST_SHARD | EQUIP-DATA-D20-001 |
@@ -209,29 +194,21 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1104 | `EQD20-LG-OH01` | OFF | OFF_WEAPON | SHIELD | EQUIP-DATA-D20-001 |
 | 1105 | `EQD20-LG-UA01` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D20-001 |
 | 1106 | `EQD20-OH-R01` | OFF | OFF_WEAPON | SHIELD | EQUIP-DATA-D20-001 |
-| 1107 | `EQD20-PK-R01` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D20-001 |
 | 1108 | `EQD20-ST-R01` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D20-001 |
 | 1109 | `EQD20-SW-R01` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D20-001 |
-| 1110 | `EQD20-TR-R01` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D20-001 |
 | 1111 | `EQD20-UA-R01` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D20-001 |
 | 1112 | `EQD20-EP-W01-SW` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D20-001 |
 | 1113 | `EQD20-EP-W01-AX` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-DATA-D20-001 |
 | 1114 | `EQD20-EP-W01-BO` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D20-001 |
 | 1115 | `EQD20-EP-W01-CB` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-DATA-D20-001 |
 | 1116 | `EQD20-EP-W01-DG` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D20-001 |
-| 1117 | `EQD20-EP-W01-BL` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D20-001 |
 | 1118 | `EQD20-EP-W01-ST` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D20-001 |
-| 1119 | `EQD20-EP-W01-PK` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D20-001 |
-| 1120 | `EQD20-EP-W01-TR` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D20-001 |
 | 1121 | `EQD20-LG-W01-SW` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D20-001 |
 | 1122 | `EQD20-LG-W01-AX` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-DATA-D20-001 |
 | 1123 | `EQD20-LG-W01-BO` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D20-001 |
 | 1124 | `EQD20-LG-W01-CB` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-DATA-D20-001 |
 | 1125 | `EQD20-LG-W01-DG` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D20-001 |
-| 1126 | `EQD20-LG-W01-BL` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D20-001 |
 | 1127 | `EQD20-LG-W01-ST` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D20-001 |
-| 1128 | `EQD20-LG-W01-PK` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D20-001 |
-| 1129 | `EQD20-LG-W01-TR` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D20-001 |
 | 1130 | `EQD20-AR-MED-HEAD` | ARMOR | ARMOR_HEAD | IRON_ARMOR | EQUIP-DATA-D20-001 |
 | 1131 | `EQD20-AR-MED-CHEST` | ARMOR | ACCESSORY/CHARM | IRON_ARMOR | EQUIP-DATA-D20-001 |
 | 1132 | `EQD20-AR-MED-LEGS` | ARMOR | ARMOR_LEGS | IRON_ARMOR | EQUIP-DATA-D20-001 |
@@ -256,9 +233,6 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1151 | `EQD50-B40-AR01` | ARMOR | ARMOR_CHEST | IRON_ARMOR | EQUIP-DATA-D50-001 |
 | 1152 | `EQD50-B40-OH01` | OFF | OFF_WEAPON | SHIELD | EQUIP-DATA-D50-001 |
 | 1153 | `EQD50-B40-UA01` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D50-001 |
-| 1154 | `EQD50-BL-A41` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D50-001 |
-| 1155 | `EQD50-BL-E21` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D50-001 |
-| 1156 | `EQD50-BL-L31` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D50-001 |
 | 1157 | `EQD50-BO-A41` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D50-001 |
 | 1158 | `EQD50-BO-E21` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D50-001 |
 | 1159 | `EQD50-BO-L31` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D50-001 |
@@ -271,18 +245,12 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1166 | `EQD50-DG-L31` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
 | 1167 | `EQD50-OH-INTERRUPT` | OFF | OFF_WEAPON | SHIELD | EQUIP-DATA-D50-001 |
 | 1168 | `EQD50-OH-PURIFY` | OFF | OFF_WEAPON | SHIELD | EQUIP-DATA-D50-001 |
-| 1169 | `EQD50-PK-A41` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D50-001 |
-| 1170 | `EQD50-PK-E21` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D50-001 |
-| 1171 | `EQD50-PK-L31` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D50-001 |
 | 1172 | `EQD50-ST-A41` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D50-001 |
 | 1173 | `EQD50-ST-E21` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D50-001 |
 | 1174 | `EQD50-ST-L31` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D50-001 |
 | 1175 | `EQD50-SW-A41` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
 | 1176 | `EQD50-SW-E21` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
 | 1177 | `EQD50-SW-L31` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
-| 1178 | `EQD50-TR-A41` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D50-001 |
-| 1179 | `EQD50-TR-E21` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D50-001 |
-| 1180 | `EQD50-TR-L31` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D50-001 |
 | 1181 | `EQD50-UA-A41` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D50-001 |
 | 1182 | `EQD50-UA-E21` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D50-001 |
 | 1183 | `EQD50-UA-L31` | UNARMED_SUPPORT | ACCESSORY/CHARM | TRIPWIRE_HOOK | EQUIP-DATA-D50-001 |
@@ -291,19 +259,13 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | 1186 | `EQD50-B30-W01-BO` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D50-001 |
 | 1187 | `EQD50-B30-W01-CB` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-DATA-D50-001 |
 | 1188 | `EQD50-B30-W01-DG` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
-| 1189 | `EQD50-B30-W01-BL` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D50-001 |
 | 1190 | `EQD50-B30-W01-ST` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D50-001 |
-| 1191 | `EQD50-B30-W01-PK` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D50-001 |
-| 1192 | `EQD50-B30-W01-TR` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D50-001 |
 | 1193 | `EQD50-B40-W01-SW` | SW | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
 | 1194 | `EQD50-B40-W01-AX` | AX | MAIN_WEAPON | IRON_AXE | EQUIP-DATA-D50-001 |
 | 1195 | `EQD50-B40-W01-BO` | BO | MAIN_WEAPON | BOW | EQUIP-DATA-D50-001 |
 | 1196 | `EQD50-B40-W01-CB` | CB | MAIN_WEAPON | CROSSBOW | EQUIP-DATA-D50-001 |
 | 1197 | `EQD50-B40-W01-DG` | DG | MAIN_WEAPON | IRON_SWORD | EQUIP-DATA-D50-001 |
-| 1198 | `EQD50-B40-W01-BL` | BL | MAIN_WEAPON | MACE | EQUIP-DATA-D50-001 |
 | 1199 | `EQD50-B40-W01-ST` | ST | MAIN_WEAPON | BLAZE_ROD | EQUIP-DATA-D50-001 |
-| 1200 | `EQD50-B40-W01-PK` | PK | MAIN_WEAPON | IRON_PICKAXE | EQUIP-DATA-D50-001 |
-| 1201 | `EQD50-B40-W01-TR` | TR | MAIN_WEAPON | TRIDENT | EQUIP-DATA-D50-001 |
 | 1202 | `EQD50-AR-PURIFIER-HEAD` | ARMOR | ARMOR_HEAD | IRON_ARMOR | EQUIP-DATA-D50-001 |
 | 1203 | `EQD50-AR-PURIFIER-CHEST` | ARMOR | ACCESSORY/CHARM | IRON_ARMOR | EQUIP-DATA-D50-001 |
 | 1204 | `EQD50-AR-PURIFIER-LEGS` | ARMOR | ARMOR_LEGS | IRON_ARMOR | EQUIP-DATA-D50-001 |
@@ -335,10 +297,7 @@ slot 1~8 + 바닐라/WS 유틸리티 도구
 | BO | BOW | BOW | custom projectile | 없음 |
 | CB | CROSSBOW | CROSSBOW | custom magazine/projectile | 없음 |
 | DG | DAGGER | IRON_SWORD | custom | 없음 |
-| BL | BLUNT | MACE | custom | 없음 |
 | ST | STAFF | BLAZE_ROD | custom projectile/area | 없음 |
-| PK | PICKAXE | IRON_PICKAXE | custom | 대상 없을 때 허용 블록 |
-| TR | TRIDENT | TRIDENT | custom throw/recall | 없음 |
 | UA | UNARMED | item 없음 | custom | 빈손 허용 블록 |
 
 D10·D20 EP/LG·D30·D40의 `W01-<class>`는 이 표의 Material과 무기군을 사용한다. 권투 후보는 별도 `UA01` 액세서리이며 주무기를 생성하지 않는다.
@@ -357,7 +316,7 @@ D10·D20 EP/LG·D30·D40의 `W01-<class>`는 이 표의 Material과 무기군을
 - `currentDurability/maxDurability`는 서버 원장이 권위다. 실제 ItemStack은 `Unbreakable=false`로 두어 채굴 손상 이벤트를 받을 수 있게 한다.
 - `PlayerItemDamageEvent`는 관찰 가능하게 두되 적용 damage를 0으로 중화한 뒤 서버 원장을 정확히 한 번 차감하고, 바닐라 damage 표시는 원장 비율로 직접 갱신한다.
 - 표시 damage는 항상 `maxVanillaDamage-1` 이하로 제한한다. 바닐라 삭제를 발생시키지 않고 0에 도달하면 `BROKEN`으로 전환한다.
-- 커스텀 기본 공격은 성공한 실행당 1, 일반 액티브는 1, 강공·투척·영역 핵심기는 실행 데이터의 2~3을 차감한다. 빗나감 비용은 각 스킬 데이터가 명시한다.
+- 커스텀 기본 공격은 성공한 실행당 1, 일반 액티브는 1, 강공·영역 핵심기는 실행 데이터의 2~3을 차감한다. 빗나감 비용은 각 스킬 데이터가 명시한다.
 - 방어구는 최종 피해가 1 이상인 피격에서 1을 차감하되 초당 부위별 1회 상한을 둔다. 방패는 가드 피해 흡수·패링 시 실행 데이터 비용을 쓴다.
 - `BROKEN`은 아이템 인스턴스를 보존하고 장비 스탯·공격·세트 효과를 비활성화한다. 장착 미러 클릭 시 수리 GUI로 이동한다.
 - `ACTIVE → BROKEN` 전이마다 권위 `EquipmentBrokenEvent`, 감사 `EQUIPMENT_BROKEN`, Bukkit 호환용 합성 `PlayerItemBreakEvent`를 각각 한 번 발행한다. 합성 이벤트는 전이 직전 ItemStack 복사본을 전달하며 실제 삭제 권위가 아니다.
@@ -371,32 +330,32 @@ D10·D20 EP/LG·D30·D40의 `W01-<class>`는 이 표의 Material과 무기군을
 |---|---|
 | `EQL-W10` | `UNARMED_COMBAT` 가상 프로필로 변환, 아이템 생성 금지 |
 | `EQL-AR-U-SCOUT-*` 등 3개 | 부위 Material을 읽어 명시적 HEAD/CHEST/LEGS/FEET ID로 1회 변환 |
-| `EQL-D10-W-{class}` | 저장된 weaponClass로 9개 ID 중 하나 선택 |
-| `EQD20-EP-W01`, `EQD20-LG-W01` | instance weaponClass를 접미사 ID로 이동 |
-| `EQD50-B30-W01`, `EQD50-B40-W01` | instance weaponClass를 접미사 ID로 이동 |
+| `EQL-D10-W-{class}` | 저장된 weaponClass에 해당하는 현행 6개 ID 중 하나 선택 |
+| `EQD20-EP-W01`, `EQD20-LG-W01` | 현행 instance weaponClass를 접미사 ID로 이동 |
+| `EQD50-B30-W01`, `EQD50-B40-W01` | 현행 instance weaponClass를 접미사 ID로 이동 |
 | `EQD20-AUG-R01/R02` | 장비 ID가 아니라 reforge modifier로 이동 |
 | `EQD20/50-SET-*` | set definition으로만 보존, ItemStack 생성 금지 |
 
-무기군을 복구할 수 없는 과거 인스턴스는 임의 추정하지 않고 관리자 복구함에 격리한다.
+현재 템플릿에 대응하지 않는 과거 인스턴스는 관리자 복구함에 격리한다.
 
 ## 9. 합계와 검증
 
 | 범주 | 수량 |
 |---|---:|
 | 상위 유틸리티 도구 | 16 |
-| EQL 실제 장비(초반 세트·D10 전개 포함) | 71 |
-| EQD20 실제 장비(무기·세트 전개 포함) | 55 |
-| EQD50 실제 장비(무기·세트 전개 포함) | 72 |
-| 생산 인벤토리 템플릿 합계 | 214 |
+| EQL 실제 장비(초반 세트·D10 전개 포함) | 59 |
+| EQD20 실제 장비(무기·세트 전개 포함) | 46 |
+| EQD50 실제 장비(무기·세트 전개 포함) | 57 |
+| 생산 인벤토리 템플릿 합계 | 178 |
 | 비아이템 가상/개조/세트 정의 | 10 |
 
 필수 검증:
 
-- 생산 레지스트리 214개와 codex 1000~1213가 정확히 1:1
+- 생산 레지스트리 178개와 등록 codexIndex가 1:1이며 이전 번호의 재사용은 0건
 - 와일드카드·`현재 주무기군` 저장 ID·세트 정의 ItemStack 생성 0
 - slot 0 전투 장비와 slot 1~8 유틸리티 도구의 입력 충돌 0
-- 곡괭이 전투 대상 우선, 대상 없음 채굴 폴백, 1스윙 1커밋
+- 채집 슬롯 곡괭이의 허용 블록 채굴, 한 번의 채굴당 자원 원장 커밋 1회
 - `PlayerItemDamageEvent` 1회당 원장 차감 1회, 바닐라 영구 삭제 0
 - slot 0 파손 전이당 `EquipmentBrokenEvent`·호환 `PlayerItemBreakEvent` 각 1회, 재발행 0
 - BROKEN 장비 효과·공격 0, 수리 뒤 동일 instanceUuid 복구
-- 단검은 IRON_SWORD, 둔기는 MACE, 삼지창은 커스텀 투척 상태 기계
+- 단검은 IRON_SWORD를 사용하고 PDC 무기군 값으로 검과 구분

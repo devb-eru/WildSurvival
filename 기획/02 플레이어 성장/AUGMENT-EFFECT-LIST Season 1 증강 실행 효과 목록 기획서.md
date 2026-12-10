@@ -6,7 +6,7 @@
 |---|---|
 | 문서 ID | `AUGMENT-EFFECT-LIST-001` |
 | 상태 | `DATA_LOCKED` |
-| 적용 범위 | 개인 증강 50개·공통 파티 증강 16개·신규 1인 전용 4개의 고유 effect opcode, 명시 trigger와 상태 범위 |
+| 적용 범위 | 개인 증강 49개·공통 파티 증강 16개·신규 1인 전용 4개의 고유 effect opcode, 명시 trigger와 상태 범위 |
 | 상위 기준 | `AUG-LIST-001`, `AUG-LIST-002`, `PARTY-SYNERGY-001` |
 | 데이터 리비전 | `augment-effect-s1-r2` |
 | 최종 수정일 | 2026-08-24 |
@@ -65,7 +65,7 @@
 | `AUG-G-017` | `PATTERN_RESPONSE_EARLY_TELEGRAPH` | `PATTERN_RESPONSE_COMMITTED`, `TELEGRAPH_PRESENTING` | `PLAYER_PATTERN` |
 | `AUG-G-018` | `HARD_CC_END_AP_AND_DODGE_DISCOUNT` | `HARD_CC_ENDED`, `DODGE_COST_QUERY` | `PLAYER` |
 
-## 4. PRISM 개인 증강 14개
+## 4. PRISM 개인 증강 13개
 
 | ID | effectOpcode | triggerIds | stateScope |
 |---|---|---|---|
@@ -77,7 +77,6 @@
 | `AUG-P-006` | `BLEED_LIFESTEAL_AND_OVERHEAL_SHIELD` | `STATUS_DAMAGE_COMMITTED` | `PLAYER_SECOND` |
 | `AUG-P-007` | `TWO_ELEMENT_STATUS_FUSION` | `STATUS_APPLIED` | `PLAYER_TARGET` |
 | `AUG-P-008` | `AMMO_CONSERVE_AND_ACTION_COST_TRADE` | `AMMO_CONSUME_REQUESTED`, `RELOAD_COST_QUERY`, `SHOT_COST_QUERY` | `PLAYER_CAST` |
-| `AUG-P-009` | `TRIDENT_RECALL_PATH_REHIT` | `TRIDENT_RECALL_HIT` | `PLAYER_TARGET_CAST` |
 | `AUG-P-010` | `UNARMED_COUNTER_DEFENCE_IGNORE_AND_BREAK` | `UNARMED_COUNTER_HIT` | `PLAYER_TARGET` |
 | `AUG-P-011` | `SHORT_GUARD_PROJECTILE_PARTY_AURA_WITH_PARRY_SURCHARGE` | `SHORT_GUARD_STARTED`, `PROJECTILE_DAMAGE_QUERY`, `MOVEMENT_QUERY`, `PARRY_COST_QUERY` | `PLAYER_ACTION` |
 | `AUG-P-012` | `CORRUPTION_STAGE_OFFENCE_AND_PURIFY_TRADE` | `CORRUPTION_STAGE_CHANGED`, `DAMAGE_OUTPUT_QUERY`, `PURIFY_EFFECT_QUERY` | `PLAYER` |
@@ -115,10 +114,10 @@
 |---|---:|---:|---:|---:|
 | SILVER | 18 | 18 | 18 | 18 |
 | GOLD | 18 | 18 | 18 | 18 |
-| PRISM | 14 | 14 | 14 | 14 |
+| PRISM | 13 | 13 | 13 | 13 |
 | 공통 PARTY | 16 | 16 | 16 | 16 |
 | 신규 1인 전용 PARTY | 4 | 4 | 4 | 4 |
-| 전체 기획 정의 | 70 | 70 | 70 | 70 |
+| 전체 기획 정의 | 69 | 69 | 69 | 69 |
 
 L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그` 0을 검사한다. L1은 ID별 정상 발동·무효 조건·ICD·상한을 검사하고, L2는 같은 root event의 재귀 발동·보상 생성·재접속 ICD 초기화를 0으로 증명한다. 공통과 신규 1인 설계의 발행·실행 검증은 별도다. 한 ID라도 범용 태그 디스패치나 설명문 출력만 남으면 해당 리비전의 증강 도메인을 `VERIFIED`로 승격하지 않는다.
 
@@ -172,7 +171,7 @@ L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그
 | `AUG-G-017` | `telegraphAdvanceTicks=3` | `perPatternLearning=true; bossSafetyMinimum=true` |
 | `AUG-G-018` | `hardCcEndAp=10; nextDodgeApFlat=-5; expiryTicks=160` | `icdTicks=160; immuneCcDoesNotTrigger=true` |
 
-### 7.3 PRISM 14행
+### 7.3 PRISM 13행
 
 | ID | parameterPayload | limitFallback |
 |---|---|---|
@@ -184,7 +183,6 @@ L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그
 | `AUG-P-006` | `bleedHealRatio=0.08; overhealShieldTicks=80; areaHealMultiplier=0.50` | `healPerSecondMaxHp=0.02; globalLifestealCap=true` |
 | `AUG-P-007` | `distinctElementStatuses=2; fusionDamageCoeff=0.65` | `targetIcdTicks=120; extraHardCc=false; evolutionFamily=ELEMENT` |
 | `AUG-P-008` | `ammoConserveChanceDelta=0.45; reloadApMultiplier=1.20; shotApMultiplier=1.20` | `finalConserveChanceCap=0.75; ammoWeaponRequired=true` |
-| `AUG-P-009` | `recallRehitDamageCoeff=0.60; recallApFlat=8` | `perTargetCastMax=1; tridentOnly=true; evolutionFamily=TRIDENT` |
 | `AUG-P-010` | `counterDefenceIgnoreRatio=0.35; counterBreakMultiplier=2.00; nonCounterDamageMultiplier=0.92` | `unarmedOnly=true; evolutionFamily=UNARMED` |
 | `AUG-P-011` | `rearPartyRadius=4; projectileDamageTakenMultiplier=0.75; guardMoveMultiplier=0.80; parryApFlat=5` | `offShieldRequired=true; shortGuardOnly=true` |
 | `AUG-P-012` | `perCorruptionStageAttack=0.04; perStageStatusHit=0.04; maximumBonus=0.16; purifyReceivedMultiplier=0.75` | `stage5AdditionalBonus=0` |
@@ -257,7 +255,7 @@ L0는 ID·opcode 중복 0, 빈 trigger/stateScope 0, `effectOpcode == 첫 태그
 
 ## 8. 파라미터 완료 검증
 
-- 기획 ID 70개가 §2~5 및 `AUG-LIST-001~002`와 1:1이고 `parameterPayload/limitFallback` 공백이 0이다. 등록 명단 1명인 회차의 공통 14개와 전용 4개, 다인 잔존 및 기존 공유 ID 경계를 확인한다.
+- 기획 ID 69개가 §2~5 및 `AUG-LIST-001~002`와 1:1이고 `parameterPayload/limitFallback` 공백이 0이다. 등록 명단 1명인 회차의 공통 14개와 전용 4개, 다인 잔존 및 기존 공유 ID 경계를 확인한다.
 - 확률은 `[0,1]`, multiplier는 양수, tick·거리·상한은 음수가 아니며 최종 전역 하드캡을 우회하지 않는다.
 - ICD·스택·패턴 학습·대상별 상태는 `stateScope`에 맞춰 저장하고 재접속·서버 재시작으로 초기화하지 않는다.
 - 모든 파생 피해·회복·자원 변화는 `NO_AUGMENT_RETRIGGER/NO_REWARD/NO_CONTRIBUTION`을 유지한다.

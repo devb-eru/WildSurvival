@@ -855,7 +855,7 @@ status:
 | 탈진 | `EXHAUSTION` | AP 회복 감소 또는 AP 비용 증가 | 스킬 목록에서 확정 |
 | 표식 | `MARK` | 후속 스킬 조건, 추가 피해, 추적, 기믹 연결용 상태 | `SKILL-LIST-001`에서 확정: 기본 6초·최대 8초·1중첩·보스 FULL |
 
-`MARK`는 `SKILL-LIST-001`의 검·곡괭이·공용 액티브가 실제 참조하므로 생산 기준선으로 승격한다. `FREEZE`, `BLIND`, `EXHAUSTION`은 실제 수치가 확정될 때까지 `TEMPLATE_LOCKED`를 유지한다.
+`MARK`는 `SKILL-LIST-001`의 검·공용 액티브가 실제 참조하므로 생산 기준선으로 승격한다. `FREEZE`, `BLIND`, `EXHAUSTION`은 실제 수치가 확정될 때까지 `TEMPLATE_LOCKED`를 유지한다.
 
 ## 8. 연속 CC 방지
 

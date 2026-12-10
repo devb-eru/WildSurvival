@@ -67,4 +67,4 @@
 - 실제 방어구 부위 ID와 세트 정의 ID 혼입 0
 - 장신구·부적의 slot 0/-106 미러링 0
 - `BROKEN` 상태의 스탯·세트·고유 효과 기여 0
-- 이 목록 79개와 `WEAPON-EQUIPMENT-LIST-001` 119개, `UTILITY-TOOL-LIST-001` 16개의 합집합이 정확히 생산 장비 214개다.
+- 이 목록 79개와 `WEAPON-EQUIPMENT-LIST-001` 83개, `UTILITY-TOOL-LIST-001` 16개의 합집합이 정확히 생산 장비 178개다.
