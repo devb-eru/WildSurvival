@@ -1,6 +1,6 @@
 # WildSurvival S1 아이템·장비 아트 목록
 
-확정 기획의 도감 항목 336개(재료·증명 60개, 비장비 아이템 62개, 장비·도구 214개)를 모두 싣는다. 현재 플러그인이 읽는 r2.1 번들에는 335개가 있다. 기억의 결정은 도감 0060번으로 기획에서 확정됐다. [기획 통합 색인][content-index] · [r2.1 도감][codex-json] · [번들 로더][bundle-loader]
+확정 기획의 도감 항목 300개(재료·증명 60개, 비장비 아이템 62개, 장비·도구 178개)를 싣는다. 잠긴 r2.1의 335개는 해당 번들의 집계다. 기억의 결정은 도감 0060번으로 기획에서 확정됐다. [기획 통합 색인][content-index] · [r2.1 도감][codex-json] · [번들 로더][bundle-loader]
 
 | 제작 표기 | 의미 |
 | --- | --- |
@@ -14,8 +14,8 @@
 
 | 범위 | 신규 제작 항목 | 범위와 개별 행의 차이 | 근거 |
 | --- | --- | --- | --- |
-| `21000~21099` | **신규 · 선택 팩** 단검 모델과 텍스처, 둔기 모델과 텍스처 | 각 12개 ID에 전용 외형 계획을 표시했다. 공용 모델과 색상·텍스처 변형의 배분과 숫자 ID는 미정이다. | [무기군 기획 §5][weapon-appearance] · [리소스 팩 계약 §10][model-contract] |
-| `21000~21099` | **신규 · 선택 팩** 지팡이와 특수 무기 외형 | 범위에는 지팡이·특수 무기가 들어간다. 지팡이 12개 ID 중 개별 제작 대상과 공유 단위는 미정이다. 삼지창 `EQD20-TR-R01`의 `21091`은 설정 예시다. | [리소스 팩 계약 §10][model-contract] · [Day 11~20 장비 §10][trident-example] |
+| `21000~21099` | **신규 · 선택 팩** 단검 모델과 텍스처 | 12개 ID에 전용 외형 계획을 표시했다. 공용 모델과 색상·텍스처 변형의 배분과 숫자 ID는 미정이다. | [무기군 기획 §5][weapon-appearance] · [리소스 팩 계약 §10][model-contract] |
+| `21000~21099` | **신규 · 선택 팩** 지팡이 외형 | 지팡이 12개 ID 중 개별 제작 대상과 공유 단위는 미정이다. | [리소스 팩 계약 §10][model-contract] |
 | `21100~21199` | **신규 · 선택 팩** 보조무기·장신구 GUI 아이콘 | 방패, 장신구, 부적, 장신구 슬롯의 권투 보조품별 적용 여부와 숫자 ID는 미정이다. 계약에는 UI 아이콘 범위가 있다. | [리소스 팩 계약 §10][model-contract] · [방어구·장신구 목록][armor-plan] |
 | `21200~21299` | **신규 · 선택 팩** 시설·연구·Final GUI 아이콘 | 시설 키트·휴대 장치의 `customModelKey`는 아래 아이템 행에서 확인한다. 시설 UI 아이콘과 손에 든 키트 외형의 파일 공유 여부는 미정이다. | [리소스 팩 계약 §10][model-contract] · [기획][item-plan] |
 | 번호 미지정 | **신규 · 선택 팩** 재건 채집 도구 외형 | 곡괭이·도끼·삽·괭이 4개 ID에 네더라이트 기반 CustomModelData 외형을 명시했다. | [도구 목록 기획 §3][equipment-plan] |
@@ -177,20 +177,18 @@
 | `WSI-CALL-D30` | 오염 섭식핵 호출 세트 | `HEART_OF_THE_SEA` | [기획][item-plan] · [r2.1][item-data] | 후보 · 아이템 모델·아이콘 `wildsurvival:item/wsi_call_d30` |
 | `WSI-CALL-D40` | 공진 파괴자 호출 세트 | `HEAVY_CORE` | [기획][item-plan] · [r2.1][item-data] | 후보 · 아이템 모델·아이콘 `wildsurvival:item/wsi_call_d40` |
 
-## 장비·도구 214개
+## 장비·도구 178개
 
-방어구는 철 방어구 아이템과 장착 텍스처를 함께 사용한다. 기획의 `IRON_ARMOR`는 번들에서 부위별 Material로 해석한다. 활·석궁의 당기기·장전 화면, 방패의 방어 자세, 삼지창의 투척·회수 연출은 바닐라 표현을 기본으로 쓴다. 삼지창은 전투 코드가 엔티티로 생성한다. 무기별 이펙트는 전투 연출 목록에서 확인한다. [장비 표시 코드][gear-java] · [전투 투사체 코드][combat-java]
+방어구는 철 방어구 아이템과 장착 텍스처를 함께 사용한다. 기획의 `IRON_ARMOR`는 번들에서 부위별 Material로 해석한다. 활·석궁의 당기기·장전 화면과 방패의 방어 자세는 바닐라 표현을 기본으로 쓴다. 무기별 이펙트는 전투 연출 목록에서 확인한다. [장비 표시 코드][gear-java] · [전투 투사체 코드][combat-java]
 
 권투 기본 공격은 손만 쓰는 가상 프로필이다. 아래 권투 보조품은 장신구 칸에 들어간다. [무기군 기획 §5][weapon-appearance] · [방어구·장신구 슬롯 기획][armor-plan]
 
-### 주무기·보조무기 119개
+### 주무기·보조무기 83개
 
 | 도감 ID | 콘텐츠 | 리소스 팩 미적용 외형 | 근거 | 신규 제작 |
 | --- | --- | --- | --- | --- |
 | `EQL-AX-R01` | 처형 표식 도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-AX-U01` | 벌목 전투도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-BL-R01` | 취약 유도 철퇴 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQL-BL-U01` | 충격 둔기 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQL-BO-R01` | 가시비 활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-BO-U01` | 장거리 활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-CB-R01` | 장갑 파쇄 석궁 (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
@@ -201,70 +199,48 @@
 | `EQL-OH-C01` | 야전 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQL-OH-R01` | 구조 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQL-OH-U01` | 반응 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · GUI 아이콘 `21100~21199` |
-| `EQL-PK-R01` | 단층 탐지 곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-PK-U01` | 장갑 굴착 곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-ST-R01` | 정화 파동 지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQL-ST-U01` | 잔불 지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQL-SW-R01` | 균열 추적 검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-SW-U01` | 수비대 검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-TR-R01` | 정박 삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-TR-U01` | 회귀 삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-W01` | 개척 검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-W02` | 개척 도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-W03` | 개척 활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-W04` | 개척 석궁 (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-W05` | 개척 단검 (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQL-W06` | 개척 둔기 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQL-W07` | 개척 지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQL-W08` | 개척 전투 곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-W09` | 개척 삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-D10-W-SW` | 공명 추적 무기 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-D10-W-AX` | 공명 추적 무기 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-D10-W-BO` | 공명 추적 무기 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-D10-W-CB` | 공명 추적 무기 (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQL-D10-W-DG` | 공명 추적 무기 (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQL-D10-W-BL` | 공명 추적 무기 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day01-10] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQL-D10-W-ST` | 공명 추적 무기 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQL-D10-W-PK` | 공명 추적 무기 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
-| `EQL-D10-W-TR` | 공명 추적 무기 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day01-10] | 없음 |
 | `EQD20-AX-R01` | 절제 도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
-| `EQD20-BL-R01` | 신경 차단 철퇴 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD20-BO-R01` | 냉각선 활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-CB-R01` | 격리 볼트 석궁 (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-DG-R01` | 봉합 단검 (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD20-EP-OH01` | 구조 중계 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQD20-LG-OH01` | 접합 차단막 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQD20-OH-R01` | 정화 투사 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · GUI 아이콘 `21100~21199` |
-| `EQD20-PK-R01` | 조직 천공 곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-ST-R01` | 분류 지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQD20-SW-R01` | 중재자 검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
-| `EQD20-TR-R01` | 회수선 삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [예시][trident-example] | 후보 · 특수 무기 외형 `21091` 예시 |
 | `EQD20-EP-W01-SW` | 상태 전환 코어 (검) (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-EP-W01-AX` | 상태 전환 코어 (도끼) (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-EP-W01-BO` | 상태 전환 코어 (활) (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-EP-W01-CB` | 상태 전환 코어 (석궁) (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-EP-W01-DG` | 상태 전환 코어 (단검) (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD20-EP-W01-BL` | 상태 전환 코어 (둔기) (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD20-EP-W01-ST` | 상태 전환 코어 (지팡이) (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQD20-EP-W01-PK` | 상태 전환 코어 (곡괭이) (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
-| `EQD20-EP-W01-TR` | 상태 전환 코어 (삼지창) (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-LG-W01-SW` | 신경 절합 무기 (검) (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-LG-W01-AX` | 신경 절합 무기 (도끼) (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-LG-W01-BO` | 신경 절합 무기 (활) (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-LG-W01-CB` | 신경 절합 무기 (석궁) (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD20-LG-W01-DG` | 신경 절합 무기 (단검) (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD20-LG-W01-BL` | 신경 절합 무기 (둔기) (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day11-20] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD20-LG-W01-ST` | 신경 절합 무기 (지팡이) (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQD20-LG-W01-PK` | 신경 절합 무기 (곡괭이) (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
-| `EQD20-LG-W01-TR` | 신경 절합 무기 (삼지창) (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day11-20] | 없음 |
 | `EQD50-AX-A41` | 잔향 절단도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-AX-E21` | 변이 절단도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-AX-L31` | 중단 집행도끼 (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-OH01` | 변이 차단막 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQD50-B40-OH01` | 잔류 차폐막 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · GUI 아이콘 `21100~21199` |
-| `EQD50-BL-A41` | 재건 파쇄철퇴 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD50-BL-E21` | 정화 파쇄철퇴 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD50-BL-L31` | 감쇠 지연철퇴 (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD50-BO-A41` | 중계선 관측활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-BO-E21` | 경계 관측활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-BO-L31` | 채널 관통활 (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
@@ -276,36 +252,24 @@
 | `EQD50-DG-L31` | 틈새 반격단검 (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD50-OH-INTERRUPT` | 공진 방패 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · GUI 아이콘 `21100~21199` |
 | `EQD50-OH-PURIFY` | 정화 차단막 (방패) | `SHIELD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · GUI 아이콘 `21100~21199` |
-| `EQD50-PK-A41` | 시설 천공곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-PK-E21` | 변이 천공곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-PK-L31` | 중장 천공곡괭이 (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-ST-A41` | 반응 유지지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQD50-ST-E21` | 이동 정화지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQD50-ST-L31` | 잔류 단절지팡이 (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · 지팡이 외형 `21000~21099` |
 | `EQD50-SW-A41` | 귀환 중재검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-SW-E21` | 정화 중재검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-SW-L31` | 교대 패링검 (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-TR-A41` | 중계 회귀삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-TR-E21` | 정화 회수삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-TR-L31` | 왕복 파쇄삼지창 (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-W01-SW` | 섭식 역류 무기 (검) (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-W01-AX` | 섭식 역류 무기 (도끼) (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-W01-BO` | 섭식 역류 무기 (활) (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-W01-CB` | 섭식 역류 무기 (석궁) (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B30-W01-DG` | 섭식 역류 무기 (단검) (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD50-B30-W01-BL` | 섭식 역류 무기 (둔기) (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD50-B30-W01-ST` | 섭식 역류 무기 (지팡이) (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQD50-B30-W01-PK` | 섭식 역류 무기 (곡괭이) (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-B30-W01-TR` | 섭식 역류 무기 (삼지창) (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B40-W01-SW` | 공진 중단 무기 (검) (검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B40-W01-AX` | 공진 중단 무기 (도끼) (도끼) | `IRON_AXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B40-W01-BO` | 공진 중단 무기 (활) (활) | `BOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B40-W01-CB` | 공진 중단 무기 (석궁) (석궁) | `CROSSBOW` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 | `EQD50-B40-W01-DG` | 공진 중단 무기 (단검) (단검) | `IRON_SWORD` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
-| `EQD50-B40-W01-BL` | 공진 중단 무기 (둔기) (둔기) | `MACE` | [기획][equipment-plan] · [r2.1][gear-day21-50] · [외형][weapon-appearance] | **신규 · 선택 팩** · 전용 모델·텍스처 |
 | `EQD50-B40-W01-ST` | 공진 중단 무기 (지팡이) (지팡이) | `BLAZE_ROD` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 후보 · 지팡이 외형 `21000~21099` |
-| `EQD50-B40-W01-PK` | 공진 중단 무기 (곡괭이) (전투 곡괭이) | `IRON_PICKAXE` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
-| `EQD50-B40-W01-TR` | 공진 중단 무기 (삼지창) (삼지창) | `TRIDENT` | [기획][equipment-plan] · [r2.1][gear-day21-50] | 없음 |
 
 ### 방어구 45개
 
@@ -437,9 +401,9 @@ Craft 등록 탭에서 활성 버튼은 등록 결과의 Material을 아이콘�
 | `WSN-RAW-LEATHER` | LEATHER ×1 | `LEATHER` (`WSR-LEATHER`) | [기획][raw-plan] · [입력 정책][raw-java] | 없음 |
 | `WSN-RAW-RATION` | `APPLE`, `BREAD`, `CARROT`, `POTATO`, `BAKED_POTATO`, `COOKED_BEEF`, `COOKED_PORKCHOP`, `COOKED_CHICKEN`, `COOKED_MUTTON`, `COOKED_RABBIT`, `COOKED_COD`, `COOKED_SALMON`, `SWEET_BERRIES`, `GLOW_BERRIES`, `MELON_SLICE`, `PUMPKIN_PIE`, `BEETROOT`, `COOKIE`, `DRIED_KELP` | `BREAD` (`WSR-RATION`) | [기획][raw-plan] · [입력 정책][raw-java] | 없음 |
 
-## 현재 초반 회차에서 쓰는 r1.1 아이템·무기
+## r1.1의 초반 아이템·무기 기록
 
-플러그인 로더는 r2.1 생산 콘텐츠와 초반 회차용 r1.1 데이터를 함께 읽는다. 아래는 r1.1의 별도 표시·실물이다. 도감 336개 집계에서 별도 도감 항목으로 더하지 않는다. [번들 로더][bundle-loader] · [도감과 실물 아이템 코드][codex-java]
+플러그인 로더는 r2.1 생산 콘텐츠와 초반 회차용 r1.1 데이터를 함께 읽는다. 아래 표는 이전 리비전 r1.1의 표시와 실물을 기록한다. 확정 기획의 도감 300개와 별도로 제시한다. [번들 로더][bundle-loader] · [도감과 실물 아이템 코드][codex-java]
 
 | ID | 콘텐츠 | 리소스 팩 미적용 외형 | 근거 | 신규 제작 |
 | --- | --- | --- | --- | --- |
@@ -460,9 +424,9 @@ Craft 등록 탭에서 활성 버튼은 등록 결과의 Material을 아이콘�
 | `CROSSBOW` | 석궁 | `CROSSBOW` | [r1.1][prototype-bundle] | 없음 |
 | `DAGGER` | 단검 | `IRON_SWORD` | [r1.1][prototype-bundle] · [외형][weapon-appearance] | 후보 · 생산 장비의 전용 외형 공유 |
 | `STAFF` | 지팡이 | `BLAZE_ROD` | [r1.1][prototype-bundle] · [리소스 팩 계약 §10][model-contract] | 후보 · 생산 장비의 지팡이 외형 공유 |
-| `PICKAXE` | 곡괭이 | `IRON_PICKAXE` | [r1.1][prototype-bundle] | 없음 |
-| `MACE` | 둔기 | `MACE` | [r1.1][prototype-bundle] · [외형][weapon-appearance] | 후보 · 생산 장비의 전용 외형 공유 |
-| `TRIDENT` | 삼지창 | `TRIDENT` | [r1.1][prototype-bundle] | 없음 |
+| `PICKAXE` | 곡괭이 | `IRON_PICKAXE` | [r1.1][prototype-bundle] | r1.1 전투 등록 기록 |
+| `MACE` | 둔기 | `MACE` | [r1.1][prototype-bundle] | r1.1 전투 등록 기록 |
+| `TRIDENT` | 삼지창 | `TRIDENT` | [r1.1][prototype-bundle] | r1.1 전투 등록 기록 |
 | `UNARMED` | 권투 | 맨손 | [r1.1][prototype-bundle] | 없음 |
 
 | 바닐라 전용 사례 | 외형·동작 | 신규 제작 | 근거 |
@@ -478,8 +442,7 @@ Craft 등록 탭에서 활성 버튼은 등록 결과의 Material을 아이콘�
 [material-data]: <../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/items/materials.json>
 [item-data]: <../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/items/non-equipment-items.json>
 [model-contract]: <../10 기술과 운영/DATA-REVISION-002 Season 1 전체 콘텐츠 번들 계약.md>
-[weapon-appearance]: <../03 전투/WEAPON 10개 무기군 역할 비교 기획서.md>
-[trident-example]: <../04 장비와 경제/EQUIP-DATA Day 11-20 장비 목록 기획서.md>
+[weapon-appearance]: <../03 전투/WEAPON 7개 무기군 역할 비교 기획서.md>
 [codex-java]: <../../plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/economy/ItemCodexService.java>
 [gear-java]: <../../plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/player/EquipmentService.java>
 [raw-java]: <../../plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/economy/RawNormalizationPolicy.java>
