@@ -52,12 +52,12 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `FAC-D02` | 감속 함정 | `TRIPWIRE_HOOK`. 배치 Material·공통 렌더. 기획 거미줄/트립와이어. | 둘 다 | 기존 · `WSI-FAC-D02-KIT` 아이콘과 [월드 모델](<../../../assets/items/season1/models/wsi-fac-d02-kit.bbmodel>)을 공유한다. | [시설] · [시설-2] · [시설-3] |
 | `FAC-D03` | 충격 함정 | `PISTON`. 배치 Material·공통 렌더. 기획 피스톤/압력판. | 둘 다 | 기존 · `WSI-FAC-D03-KIT` 아이콘과 [월드 모델](<../../../assets/items/season1/models/wsi-fac-d03-kit.bbmodel>)을 공유한다. | [시설] · [시설-2] · [시설-3] |
 | `FAC-D04` | 유도 신호기 | `REDSTONE_TORCH`. 배치 Material·공통 렌더. 기획 피뢰침/레드스톤 횃불. | 둘 다 | 기존 · `WSI-FAC-D04-KIT` 아이콘과 [월드 모델](<../../../assets/items/season1/models/wsi-fac-d04-kit.bbmodel>)을 공유한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R01` | 재건 조립 프레임 | `SMITHING_TABLE`. 배치 Material·공통 렌더. 기획 철·구리·석영 다중 블록. | Blockbench 모델 | 후보 · 조립 프레임의 개방형 골조로 제작대와 재건 조립 위치를 구별한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R02` | 안정 동력 핵 | `REDSTONE_LAMP`. 배치 Material·공통 렌더. 기획 레드스톤 램프+자수정. | Blockbench 모델 | 후보 · 동력 핵의 발광 중심과 보호각. 켜진 동력 장치와 꺼진 장치를 빠르게 구별한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R03` | 신호 렌즈 배열 | `BEACON`. 배치 Material·공통 렌더. 기획 비콘 유리+피뢰침. | Blockbench 모델 | 후보 · 렌즈가 향하는 방향을 조형에 드러내 관측 배열과 교정 장치를 구별한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R04` | 정화 매질실 | `TINTED_GLASS`. 배치 Material·공통 렌더. 기획 유리+물+자수정. | Blockbench 모델 | 후보 · 매질실의 유체 입구와 출구를 구별해 정화 운반·투입점을 찾기 쉽게 한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R05` | 교정 말뚝 | `LODESTONE`. 배치 Material·공통 렌더. 기획 자석석/엔드 막대. | Blockbench 모델 | 후보 · 말뚝 머리와 잠금부. 교정 가능 상태와 완료 상태는 형태를 달리한다. `F50-STAKE`와 모델을 공유한다. | [시설] · [시설-2] · [시설-3] |
-| `FAC-R06` | 첫 재건 장치 | `RESPAWN_ANCHOR`. 배치 Material·공통 렌더. 기획 R01~R05 결합 상태. | Blockbench 모델 | 후보 · 네 부품이 모인 본체와 출력부. 접근 위치와 방해 채널을 구별한다. `FAC-R06-OUTPUT`와 모델을 공유한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R01` | 재건 조립 프레임 | `SMITHING_TABLE`. 배치 Material·공통 렌더. 기획 철·구리·석영 다중 블록. | Blockbench 모델 | ☑ 제작 · [재건 조립 프레임][world-model-fac-r01] · 애니메이션 1개. 개방형 골조와 정렬 턱으로 조립 위치를 구별한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R02` | 안정 동력 핵 | `REDSTONE_LAMP`. 배치 Material·공통 렌더. 기획 레드스톤 램프+자수정. | Blockbench 모델 | ☑ 제작 · [안정 동력 핵][world-model-fac-r02] · 애니메이션 3개. 보호각과 중심부의 자세로 동력 상태를 구별한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R03` | 신호 렌즈 배열 | `BEACON`. 배치 Material·공통 렌더. 기획 비콘 유리+피뢰침. | Blockbench 모델 | ☑ 제작 · [신호 렌즈 배열][world-model-fac-r03] · 애니메이션 3개. 돌출된 렌즈로 관측 방향을 표시한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R04` | 정화 매질실 | `TINTED_GLASS`. 배치 Material·공통 렌더. 기획 유리+물+자수정. | Blockbench 모델 | ☑ 제작 · [정화 매질실][world-model-fac-r04] · 애니메이션 2개. 넓은 유입구와 낮은 배출구로 투입·회수 위치를 구별한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R05` | 교정 말뚝 | `LODESTONE`. 배치 Material·공통 렌더. 기획 자석석/엔드 막대. | Blockbench 모델 | ☑ 제작 · [교정 말뚝][world-model-fac-r05] · 애니메이션 3개. 말뚝 머리와 잠금부로 교정 가능·완료 상태를 구별한다. | [시설] · [시설-2] · [시설-3] |
+| `FAC-R06` | 첫 재건 장치 | `RESPAWN_ANCHOR`. 배치 Material·공통 렌더. 기획 R01~R05 결합 상태. | Blockbench 모델 | ☑ 제작 · [첫 재건 장치][world-model-fac-r06] · 애니메이션 5개. 네 하위 장치를 결합했다. 전면 조작 위치와 출력 채널을 구별한다. | [시설] · [시설-2] · [시설-3] |
 
 ## 월드 채집과 연결되는 아이템 ID
 
@@ -105,10 +105,10 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `NODE-D50-RESONANCE-LOOP` | 후기 채집 노드 · 32~50일 | 기획의 바닐라 조합 · 실행 Material 미확인. 단서 자수정·구리 문맥 · 중단 가능 파동. | 해당 없음 | 바닐라·공용 재사용. 블록, 표시 개체와 예정 전조를 조합한다. | [후기 자원] |
 | `NODE-D50-PATTERN-ECHO` | 후기 채집 노드 · 34~50일 | 기획의 바닐라 조합 · 실행 Material 미확인. 단서 유효 패턴 종료 위치 · 축약 패턴 1회. | 해당 없음 | 바닐라·공용 재사용. 블록, 표시 개체와 예정 전조를 조합한다. | [후기 자원] |
 | `NODE-D50-DENSE-ALLOY` | 후기 채집 노드 · 37~50일 | 기획의 바닐라 조합 · 실행 Material 미확인. 단서 고열·광맥·시설 잔해 · 열·중장갑 압박. | 해당 없음 | 바닐라·공용 재사용. 블록, 표시 개체와 예정 전조를 조합한다. | [후기 자원] |
-| `NODE-D50-POWER-RIFT` | 후기 채집 노드 · 41~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 균열 에너지 3점 · 3지점 순차 방어. | Blockbench 모델 | 후보 · 전력 균열의 세 방어점을 공통 시험대의 세 갈래 표식으로 구별한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
-| `NODE-D50-CALIBRATION` | 후기 채집 노드 · 42~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 세 방향 신호 · 방향 오류·이동. | Blockbench 모델 | 후보 · 방향 지시형 상단을 공통 시험대에 붙여 접근 방향을 읽게 한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
-| `NODE-D50-PURIFY-TRIAD` | 후기 채집 노드 · 43~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 물/광물/생체 정화 3범주 · 정화 역류. | Blockbench 모델 | 후보 · 공통 시험대의 삽입구 표식으로 물·광물·생체의 투입점을 구별한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
-| `NODE-D50-FRAME-RECOVERY` | 후기 채집 노드 · 44~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 보스·시설 잔해 · 공성 추적. | Blockbench 모델 | 후보 · 프레임형 상단으로 회수 노드를 다른 자수정 표식 시험과 구별한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
+| `NODE-D50-POWER-RIFT` | 후기 채집 노드 · 41~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 균열 에너지 3점 · 3지점 순차 방어. | Blockbench 모델 | ☑ 제작 · [전력 균열 시험대][world-model-node-d50-power-rift] · 애니메이션 3개. 공용 시험대에 세 방어점을 배치했다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
+| `NODE-D50-CALIBRATION` | 후기 채집 노드 · 42~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 세 방향 신호 · 방향 오류·이동. | Blockbench 모델 | ☑ 제작 · [방향 교정 시험대][world-model-node-d50-calibration] · 애니메이션 1개. 방향을 가리키는 상단으로 다음 관측점을 표시한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
+| `NODE-D50-PURIFY-TRIAD` | 후기 채집 노드 · 43~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 물/광물/생체 정화 3범주 · 정화 역류. | Blockbench 모델 | ☑ 제작 · [세 범주 정화 시험대][world-model-node-d50-purify-triad] · 애니메이션 3개. 물·광물·생체의 투입구를 형태로 구별한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
+| `NODE-D50-FRAME-RECOVERY` | 후기 채집 노드 · 44~50일 | `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 보스·시설 잔해 · 공성 추적. | Blockbench 모델 | ☑ 제작 · [프레임 회수 시험대][world-model-node-d50-frame-recovery] · 애니메이션 1개. 비어 있는 프레임 상단으로 회수 시험을 구별한다. | [후기 자원] · [재건 현장 시험] · [재건 현장 시험-2] |
 
 ## 사건 유형 52개와 전장 6개
 
@@ -437,9 +437,9 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | ID | 콘텐츠 | 현재 표현 또는 기획 표현 | 분류 | 필요한 리소스·판단 | 근거 |
 | --- | --- | --- | --- | --- | --- |
 | `FINAL-D50-FIRST-RECONSTRUCTION-SIGNAL` | Final 장치·전장 | FAC-R06 중심 동적 전장, 말뚝 3기, 순환·접근 경로, 임시 엄폐와 대체 중계선 | 해당 없음 | 공용 재사용. `FAC-R06`·`F50-STAKE` 등 하위 ID를 참조한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
-| `FINAL-BOSS-WORLD-COLLAPSE-CORE` | Final 장치·전장 | 실행 Ravager·보라 보스바·`DUST_PLUME`. 기획 Ravager 이동 코어에 다중 Display 외피 | Blockbench 모델 | 후보 · 이동 핵과 다중 외피의 조형은 [엔티티](entities.md) `ENT-F50-COLLAPSE-CORE`와 같은 에셋을 쓴다. 페이즈 약점 외피를 구별한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
-| `F50-STAKE` | Final 장치·전장 | 교정 말뚝 3개. R05의 자석석/엔드 막대 표현과 진행·잠김 상태 | Blockbench 모델 | 후보 · `FAC-R05` 모델과 잠김 상태를 공유한다. 셋의 교정 여부가 보이면 다음 지점을 찾기 쉽다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
-| `FAC-R06-OUTPUT` | Final 장치·전장 | 재생 앵커 기반 R06 출력·방해 채널·진행 수치 | Blockbench 모델 | 후보 · `FAC-R06` 본체의 출력부와 같은 에셋이다. 방해 채널의 시작점이 구별되도록 한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
+| `FINAL-BOSS-WORLD-COLLAPSE-CORE` | Final 장치·전장 | 실행 Ravager·보라 보스바·`DUST_PLUME`. 기획 Ravager 이동 코어에 다중 Display 외피 | Blockbench 모델 | ☑ 공용 재사용 · [기존 Final 보스 외피][world-model-final-boss-world-collapse-core]. `ENT-F50-COLLAPSE-CORE`의 페이즈 외피를 공유한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
+| `F50-STAKE` | Final 장치·전장 | 교정 말뚝 3개. R05의 자석석/엔드 막대 표현과 진행·잠김 상태 | Blockbench 모델 | ☑ 공용 재사용 · [교정 말뚝][world-model-fac-r05]. 교정 말뚝의 열림·잠김 상태를 공유한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
+| `FAC-R06-OUTPUT` | Final 장치·전장 | 재생 앵커 기반 R06 출력·방해 채널·진행 수치 | Blockbench 모델 | ☑ 공용 재사용 · [첫 재건 장치][world-model-fac-r06]. 재건 장치의 출력부와 방해 채널을 공유한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
 | `FINAL-ST1-PURSUIT` | Final 공세 | 등록 추적 적 출현 방향과 전장 공통 표식 | 해당 없음 | 바닐라·공용 재사용. 장치, HUD와 전장 전조를 조합한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
 | `FINAL-ST1-STAKES` | Final 공세 | 말뚝 3곳 방어 표식, 기존 적·지원체 외형 | 해당 없음 | 바닐라·공용 재사용. 장치, HUD와 전장 전조를 조합한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
 | `FINAL-ST1-OUTPUT` | Final 공세 | R06 출력 방해 표시, 기존 공성체 외형 | 해당 없음 | 바닐라·공용 재사용. 장치, HUD와 전장 전조를 조합한다. | [Final] · [Final-2] · [Final-3] · [Final-4] |
@@ -490,19 +490,19 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `ST1-D09-NOT-A-RESPONSE` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `BOSS_SIGNAL:DAY_10:TELEGRAPHED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST1-D10-PURSUER-BEFORE` | Day 1~20 | 전투 전 타이틀·채팅과 해당 보스 전조 · 조건 `BOSS_STATE:BOSS-001:ACTIVE` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST1-D10-PURSUER-AFTER` | Day 1~20 | 정산 뒤 채팅·기록 재생 · 조건 `BOSS_REWARD:PART_A:COMMITTED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D11-REMAINING-RESPONSE` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D11` · 조건 `DISCOVERY:C08:CLUE_FOUND` | Blockbench 모델 | 공용 후보. `PRES-ST2-D11`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D12-STITCHED-TERMINATION` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D12` · 조건 `STATUS_REACTION_FIRST_RECORDED` | Blockbench 모델 | 공용 후보. `PRES-ST2-D12`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D11-REMAINING-RESPONSE` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D11` · 조건 `DISCOVERY:C08:CLUE_FOUND` | Blockbench 모델 | ☑ 공용 재사용 · [생체 신호 접합부][world-model-pres-st2-d11]. `PRES-ST2-D11`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D12-STITCHED-TERMINATION` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D12` · 조건 `STATUS_REACTION_FIRST_RECORDED` | Blockbench 모델 | ☑ 공용 재사용 · [독·열 절단면 외피][world-model-pres-st2-d12]. `PRES-ST2-D12`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST2-D13-DISTINCTION` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C09:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D14-RESCUER-MARK` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D14` · 조건 `DISCOVERY:C10:CLUE_FOUND` | Blockbench 모델 | 공용 후보. `PRES-ST2-D14`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D14-RESCUER-MARK` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D14` · 조건 `DISCOVERY:C10:CLUE_FOUND` | Blockbench 모델 | ☑ 공용 재사용 · [비대칭 구조 대상 외피][world-model-pres-st2-d14]. `PRES-ST2-D14`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST2-D15-LEARNED-TIER` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `AUGMENT_TIER_LOCKED:LEVEL_15` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D16-BREATHING-CLOUD` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D16` · 조건 `EVENT:EV20-16-BREATHING-FOG:ACTIVE` | Blockbench 모델 | 공용 후보. `PRES-ST2-D16`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D16-BREATHING-CLOUD` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST2-D16` · 조건 `EVENT:EV20-16-BREATHING-FOG:ACTIVE` | Blockbench 모델 | ☑ 공용 재사용 · [갈비뼈형 포자막][world-model-pres-st2-d16]. `PRES-ST2-D16`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST2-D17-EMPTY-HANDS` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `EVENT:EV20-17-SILENT-HANDS:OBJECTIVE` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST2-D18-THREE-SECONDS` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C12:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST2-D19-LETTING-GO` | Day 1~20 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C13:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D20-AMALGAM-BEFORE` | Day 1~20 | 전투 전 타이틀·채팅과 해당 보스 전조 · `PRES-ST2-D20` · 조건 `BOSS_STATE:BOSS-002:ACTIVE` | Blockbench 모델 | 공용 후보. `PRES-ST2-D20`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST2-D20-AMALGAM-AFTER` | Day 1~20 | 정산 뒤 채팅·기록 재생 · `PRES-ST2-D20` · 조건 `BOSS_REWARD:PART_B:COMMITTED` | Blockbench 모델 | 공용 후보. `PRES-ST2-D20`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D20-AMALGAM-BEFORE` | Day 1~20 | 전투 전 타이틀·채팅과 해당 보스 전조 · `PRES-ST2-D20` · 조건 `BOSS_STATE:BOSS-002:ACTIVE` | Blockbench 모델 | ☑ 공용 재사용 · [신경 접합 외피][world-model-pres-st2-d20]. `PRES-ST2-D20`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST2-D20-AMALGAM-AFTER` | Day 1~20 | 정산 뒤 채팅·기록 재생 · `PRES-ST2-D20` · 조건 `BOSS_REWARD:PART_B:COMMITTED` | Blockbench 모델 | ☑ 공용 재사용 · [신경 접합 외피][world-model-pres-st2-d20]. `PRES-ST2-D20`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D21-MOVING-BORDER` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C14:CLUE_FOUND` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST3-D22-SAME-BODY-DIFFERENT-ANSWER` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST3-D22` · 조건 `SKILL:ED50-MIMIC-MUTATION:OBSERVED` | Blockbench 모델 | 공용 후보. `PRES-ST3-D22`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST3-D22-SAME-BODY-DIFFERENT-ANSWER` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · `PRES-ST3-D22` · 조건 `SKILL:ED50-MIMIC-MUTATION:OBSERVED` | Blockbench 모델 | ☑ 공용 재사용 · [변이 교대 외피][world-model-pres-st3-d22]. `PRES-ST3-D22`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D23-EATING-SAFETY` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `EVENT:EV50-D23-PURIFIER-PARASITE:ACTIVE` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D24-STORED-HISTORY` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `EVENT:EV50-D24-LEDGER-TRACK:MARKED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D25-ARBOR` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `RESEARCH:RS-D23-MUTATION-MAP:UNLOCKED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
@@ -510,8 +510,8 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `ST3-D27-PURIFY-JAM` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C19:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D28-COST` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `ABYSSAL_COST_PREVIEWED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST3-D29-WHAT-NOT-TO-FIX` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C20:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST3-D30-HEART-BEFORE` | Day 21~40 | 전투 전 타이틀·채팅과 해당 보스 전조 · `PRES-ST3-D30` · 조건 `BOSS_STATE:BOSS-003:ACTIVE` | Blockbench 모델 | 공용 후보. `PRES-ST3-D30`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST3-D30-HEART-AFTER` | Day 21~40 | 정산 뒤 채팅·기록 재생 · `PRES-ST3-D30` · 조건 `BOSS_REWARD_STEP:B30-RW-PART-C` | Blockbench 모델 | 공용 후보. `PRES-ST3-D30`의 FULL 리소스를 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST3-D30-HEART-BEFORE` | Day 21~40 | 전투 전 타이틀·채팅과 해당 보스 전조 · `PRES-ST3-D30` · 조건 `BOSS_STATE:BOSS-003:ACTIVE` | Blockbench 모델 | ☑ 공용 재사용 · [섭식·정화 외피][world-model-pres-st3-d30]. `PRES-ST3-D30`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST3-D30-HEART-AFTER` | Day 21~40 | 정산 뒤 채팅·기록 재생 · `PRES-ST3-D30` · 조건 `BOSS_REWARD_STEP:B30-RW-PART-C` | Blockbench 모델 | ☑ 공용 재사용 · [섭식·정화 외피][world-model-pres-st3-d30]. `PRES-ST3-D30`의 FULL 외형을 공유한다. REDUCED 대체 표현을 유지한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST4-D31-BLACKOUT` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `DISCOVERY:C21:DISCOVERED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST4-D32-INTERRUPTIBLE-ORDER` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `PATTERN_TAGS_ALL_OBSERVED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST4-D33-WHAT-COULD-NOT-BREAK` | Day 21~40 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `SKILL:ED50-FACILITY-BORE:OBSERVED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
@@ -535,7 +535,7 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `ST5-D50-AVAILABLE` | Day 41~50 | 채팅·기록 보관함과 트리거 콘텐츠의 표식 · 조건 `FINAL_STATE:AVAILABLE` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-ACTIVATE` | Final·에필로그 | 승인 투표 안내 · 조건 `FINAL_STATE:ACTIVATING` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-STAGE1-START` | Final·에필로그 | BLACKOUT 경계·세 교정점 표식 · 조건 `FINAL_STATE:ACTIVE_STAGE_1` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST5-FINAL-STAGE1-COMPLETE` | Final·에필로그 | 세 말뚝에서 이어지는 지면선 · 조건 `FINAL_STAKES_ALL_LOCKED` | Blockbench 모델 | 공용 후보. `F50-STAKE` 모델을 재사용하고 지면선은 별도 연출로 둔다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST5-FINAL-STAGE1-COMPLETE` | Final·에필로그 | 세 말뚝에서 이어지는 지면선 · 조건 `FINAL_STAKES_ALL_LOCKED` | Blockbench 모델 | ☑ 공용 재사용 · [교정 말뚝][world-model-fac-r05]. `F50-STAKE`의 잠긴 말뚝을 공유한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-CORE-ARRIVAL` | Final·에필로그 | 보스 등장 타이틀·채팅 · 조건 `FINAL_PHASE:F50-P1` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-FIRST-BREAK` | Final·에필로그 | 브레이크 확인과 첫 승인 반박 문구 · 조건 `FINAL_BOSS_BREAK_COUNT:1` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-CORE-60` | Final·에필로그 | 구조 기록 대조 문구 · 조건 `FINAL_BOSS_HP_BELOW:60` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
@@ -546,20 +546,20 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | `ST5-FINAL-PURIFY-120` | Final·에필로그 | 정화 120초·도윤 기록 문구 · 조건 `PURIFICATION_CHECKPOINT:120` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-PURIFY-180` | Final·에필로그 | 정화 180초·승인 자료 완료 표시 · 조건 `PURIFICATION_CHECKPOINT:180` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-FINAL-CONFIRM` | Final·에필로그 | 최종 생존자 확인 입력과 문구 · 조건 `FINAL_CONFIRMATION_OPENED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| `ST5-FINAL-COMPLETE` | Final·에필로그 | C30, 비콘형 첫 송신 빔과 Display·입자 · 조건 `FINAL_COMPLETION_STEP:F50-TX-05` | Blockbench 모델 | 공용 후보. `FAC-R06` 송신부를 공유한다. 송신 빔·입자는 모델 제작에서 따로 다룬다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| `ST5-FINAL-COMPLETE` | Final·에필로그 | C30, 비콘형 첫 송신 빔과 Display·입자 · 조건 `FINAL_COMPLETION_STEP:F50-TX-05` | Blockbench 모델 | ☑ 공용 재사용 · [첫 재건 장치][world-model-fac-r06]. 첫 재건 장치의 송신부를 공유한다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 | `ST5-EPILOGUE-FIRST-EMBER` | Final·에필로그 | ‘첫불씨 기록’ 결과 책·타이틀·응답 헤더 3개 · 조건 `RUN_STATE:COMPLETED` | 해당 없음 | 바닐라·공용 재사용. 기록·타이틀·트리거 장치의 기존 표현을 쓴다. | [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
 
 ## FULL·REDUCED 표현 8개
 
 | ID | 콘텐츠 | 현재 표현 또는 기획 표현 | 분류 | 필요한 리소스·판단 | 근거 |
 | --- | --- | --- | --- | --- | --- |
-| `PRES-ST2-D11` | 표현 변형 | 기획 FULL 노출 조직·잘못 연결된 손가락 Display. REDUCED 스컬크 케이블·붕대 묶음. 공통 단서 생체 신호 중첩·표본 위치. | Blockbench 모델 | 후보 · 생체 신호가 중첩되는 연결부의 형태를 뚜렷하게 잡는다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST2-D12` | 표현 변형 | 기획 FULL 절단면·낭종 입자. REDUCED 갈라진 외피·연결선. 공통 단서 독/열 두 범주. | Blockbench 모델 | 후보 · 파티클로 구분이 어려운 절단면 외피만 모델로 두고 독·열 전조는 바닐라 대체와 공유한다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST2-D14` | 표현 변형 | 기획 FULL 잘못 붙은 팔의 구조 자세. REDUCED 갑옷 거치대 실루엣·결박선. 공통 단서 구조자 추적 전조. | Blockbench 모델 | 후보 · 구조 대상 외피에서 팔의 위치를 비대칭으로 잡아 구조자를 따라붙는 전조를 구별한다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST2-D16` | 표현 변형 | 기획 FULL 갈비뼈형 포자막·젖은 조직. REDUCED 스컬크 막·회색 포자. 공통 단서 구름 열림·닫힘 타이밍. | Blockbench 모델 | 후보 · 개폐 가능한 포자막 실루엣으로 위험 타이밍을 짚게 한다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST2-D20` | 표현 변형 | 기획 FULL 여러 몸통·사지·턱 접합 외피. REDUCED 케이블·붕대·갑피 접합. 공통 단서 소환·재접합·핵 약점. | Blockbench 모델 | 후보 · 접합 외피와 비어 있는 핵 슬롯으로 핵 약점과 재접합을 구별한다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST3-D22` | 표현 변형 | 기획 FULL 얼굴·손·갑피가 자라 찢어짐. REDUCED 블록성 외피가 갈라져 교체. 공통 단서 변이 축·교대 타이밍. | Blockbench 모델 | 후보 · 교체 가능한 갑피 외피로 변이 축이 교대하는 타이밍을 보여 준다. | [Story 장면-2] · [Story 장면-3] |
-| `PRES-ST3-D30` | 표현 변형 | 기획 FULL 살·뿌리·광물 액화. REDUCED 오염 유체·뿌리·결정. 공통 단서 섭식선·정화 렌즈. | Blockbench 모델 | 후보 · 뿌리·광물 외피의 렌즈 방향을 비교해 섭식선과 정화 렌즈를 구별한다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST2-D11` | 표현 변형 | 기획 FULL 노출 조직·잘못 연결된 손가락 Display. REDUCED 스컬크 케이블·붕대 묶음. 공통 단서 생체 신호 중첩·표본 위치. | Blockbench 모델 | ☑ 제작 · [생체 신호 접합부][world-model-pres-st2-d11] · 애니메이션 1개. 겹친 생체 신호의 연결부와 표본 위치를 드러낸다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST2-D12` | 표현 변형 | 기획 FULL 절단면·낭종 입자. REDUCED 갈라진 외피·연결선. 공통 단서 독/열 두 범주. | Blockbench 모델 | ☑ 제작 · [독·열 절단면 외피][world-model-pres-st2-d12] · 애니메이션 1개. 두 절단면의 형태로 독·열 전조를 구별한다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST2-D14` | 표현 변형 | 기획 FULL 잘못 붙은 팔의 구조 자세. REDUCED 갑옷 거치대 실루엣·결박선. 공통 단서 구조자 추적 전조. | Blockbench 모델 | ☑ 제작 · [비대칭 구조 대상 외피][world-model-pres-st2-d14] · 애니메이션 1개. 비대칭 팔의 자세로 구조자 추적 전조를 드러낸다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST2-D16` | 표현 변형 | 기획 FULL 갈비뼈형 포자막·젖은 조직. REDUCED 스컬크 막·회색 포자. 공통 단서 구름 열림·닫힘 타이밍. | Blockbench 모델 | ☑ 제작 · [갈비뼈형 포자막][world-model-pres-st2-d16] · 애니메이션 1개. 포자막이 열리고 닫히는 시점을 자세로 드러낸다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST2-D20` | 표현 변형 | 기획 FULL 여러 몸통·사지·턱 접합 외피. REDUCED 케이블·붕대·갑피 접합. 공통 단서 소환·재접합·핵 약점. | Blockbench 모델 | ☑ 제작 · [신경 접합 외피][world-model-pres-st2-d20] · 애니메이션 3개. 빈 핵 슬롯과 관절 자세로 약점과 재접합을 구별한다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST3-D22` | 표현 변형 | 기획 FULL 얼굴·손·갑피가 자라 찢어짐. REDUCED 블록성 외피가 갈라져 교체. 공통 단서 변이 축·교대 타이밍. | Blockbench 모델 | ☑ 제작 · [변이 교대 외피][world-model-pres-st3-d22] · 애니메이션 3개. 외피가 바뀌는 방향으로 변이 축과 교대 시점을 알린다. | [Story 장면-2] · [Story 장면-3] |
+| `PRES-ST3-D30` | 표현 변형 | 기획 FULL 살·뿌리·광물 액화. REDUCED 오염 유체·뿌리·결정. 공통 단서 섭식선·정화 렌즈. | Blockbench 모델 | ☑ 제작 · [섭식·정화 외피][world-model-pres-st3-d30] · 애니메이션 3개. 뿌리 방향과 돌출된 렌즈로 섭식선과 정화 방향을 구별한다. | [Story 장면-2] · [Story 장면-3] |
 | `PRES-DEATH-TRACE` | 표현 변형 | 기획 FULL 짧은 혈흔·장비 잔해. REDUCED 회색 입자·장비 표식. 공통 단서 유품·구조 가능 여부. | 2D 아틀라스 | ☑ 제작 · [유품·구조 가능·구조 불가 표식][world-markers]. | [Story 장면-2] · [Story 장면-3] |
 
 ## 선택 기록 9개
@@ -584,7 +584,7 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | 시설 경고·운전 상태 | 이름·로어·레벨·HP·색·숫자. 전력 부족, 연료 없음, 손상, 오염, 연결 끊김 표시 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [시설] · [시설-2] · [시설-3] |
 | 기지 시설망·외곽 방어 | 네트워크 경계와 접근 경로, 공세 진입점·균열 예고, 철창·압력판·피스톤 등 방어 조합 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [기지] · [시설-2] |
 | 시설·연구·Final GUI | 바닐라 아이템·로어·수치로 작업대, 표본, 진행도와 조작 표시 | 2D 아틀라스 | ☑ 제작 · [시설·연구·Final 공용 아이콘][world-menus]. 슬롯 `21200~21299`, 개별 번호는 미지정이다. | [팩 계약] · [팩 계약-2] |
-| 후반 장치 외형 | 시설 목록의 다중 블록, 정화 장치, 교정 말뚝, 첫 재건 장치 | Blockbench 모델 | 확정 범위. `FAC-R01`~`FAC-R06` 후보의 월드 모델과 표면 텍스처. 기기별 키는 미지정이다. | [Story 감사] · [시설] · [시설-2] · [시설-3] |
+| 후반 장치 외형 | 시설 목록의 다중 블록, 정화 장치, 교정 말뚝, 첫 재건 장치 | Blockbench 모델 | ☑ 공용 재사용 · [재건 조립 프레임][world-model-fac-r01] · [안정 동력 핵][world-model-fac-r02] · [신호 렌즈 배열][world-model-fac-r03] · [정화 매질실][world-model-fac-r04] · [교정 말뚝][world-model-fac-r05] · [첫 재건 장치][world-model-fac-r06]. | [Story 감사] · [시설] · [시설-2] · [시설-3] |
 | 세계·시설망·플레이어·지역 오염 | 단계 0 안정, 1 노출, 2 침식, 3 변이, 4 붕괴, 5 포화. 액션바·타이틀·숫자·아이콘 아이템 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [오염] · [오염-2] |
 | 균열·밀집지·오염 군락 | 지형별 입자, 균열 중심 표시, 변색 잎·버섯·스컬크 같은 기존 블록 조합. 위험 범위와 채집 표식 표시 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [오염] · [오염-2] · [초기 사건] · [초기 사건-2] · [후기 자원] |
 | 시설 정화장·휴대 정화장 | 표준/집중/절약 모드, 정화 범위와 정화 성공 피드백. 정상·손상·동력 부족 시 표시 구분 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [오염] · [오염-2] · [시설] · [시설-2] · [시설-3] |
@@ -596,8 +596,8 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 | Day 나머지 4 · 정예 공명 | 정예 공명과 브레이크 표식 · `EV50-D49-THREE-CALIBRATIONS` | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [Day 51+] · [Day 51+-2] · [Day 51+-3] |
 | Day 나머지 0 · 붕괴 파동 | 교정 말뚝과 복합 공세 · `EV50-D49-THREE-CALIBRATIONS` | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [Day 51+] · [Day 51+-2] · [Day 51+-3] |
 | 기록 GUI·보관함의 기록 아이콘 | `BOOK`/`WRITTEN_BOOK`과 이름·문자·서명된 책 | 2D 아틀라스 | ☑ 제작 · [기록 GUI·보관함 공용 아이콘][world-story]. 신호 오브젝트와 `21300~21399` 범위를 공유한다. | [팩 계약] · [팩 계약-2] · [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| 월드 신호·기록 장치 | 신호 방향 표식, Text/Item/Block Display, 갑옷 거치대 실루엣, 비콘형 송신 빔·입자 | Blockbench 모델 | 확정 범위. 기기별 키는 미지정이다. `FAC-R06` 등 이미 분류된 신호 장치를 공유한다. | [팩 계약] · [팩 계약-2] · [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
-| FULL 조직·상처 외형 | 붉은 가죽 장비·레드스톤·스컬크·늘어진 뿌리·Item/Block Display·입자 | Blockbench 모델 | 확정 범위. `PRES-*`의 FULL 표현 후보를 참조한다. 생명 상태나 전조를 나타내는 REDUCED 대체를 함께 유지한다. | [Story 장면-3] |
+| 월드 신호·기록 장치 | 신호 방향 표식, Text/Item/Block Display, 갑옷 거치대 실루엣, 비콘형 송신 빔·입자 | Blockbench 모델 | ☑ 공용 재사용 · [신호 렌즈 배열][world-model-fac-r03] · [교정 말뚝][world-model-fac-r05] · [첫 재건 장치][world-model-fac-r06]. | [팩 계약] · [팩 계약-2] · [Story 장면] · [Story 장면-2] · [Story 장면-3] · [Story 장면-4] |
+| FULL 조직·상처 외형 | 붉은 가죽 장비·레드스톤·스컬크·늘어진 뿌리·Item/Block Display·입자 | Blockbench 모델 | ☑ 공용 재사용 · [생체 신호 접합부][world-model-pres-st2-d11] · [독·열 절단면 외피][world-model-pres-st2-d12] · [비대칭 구조 대상 외피][world-model-pres-st2-d14] · [갈비뼈형 포자막][world-model-pres-st2-d16] · [신경 접합 외피][world-model-pres-st2-d20] · [변이 교대 외피][world-model-pres-st3-d22] · [섭식·정화 외피][world-model-pres-st3-d30]. REDUCED 대체 표현을 유지한다. | [Story 장면-3] |
 | REDUCED 공통 대체 표현 | 스컬크·케이블·붕대·갑피·회색 입자·장비 표식. 약점·구조·상태 전조는 계속 표시 | 해당 없음 | 바닐라·공용 재사용. 기존 블록·입자·이름과 진행 표식을 조합한다. | [Story 장면-2] · [Story 장면-3] |
 | 기존 지형·생물군계·일반 건축 블록 | 월드의 기본 텍스처와 블록 모델 | 해당 없음 | 바닐라·공용 재사용. | [세계 목록](<../../../기획/09 데이터와 밸런스/ART-WORLD 세계·시설·연출.md>) |
 
@@ -606,6 +606,24 @@ Material과 설치 표현은 바닐라 폴백에 해당한다. 팩 에셋 재사
 [world-menus]: <../../../assets/world/season1/world-menus.png>
 [world-story]: <../../../assets/world/season1/world-story.png>
 [world-item-icons]: <../../../assets/items/season1/inventory.png>
+[world-model-fac-r01]: <../../../assets/world/season1/models/facilities/fac-r01-reconstruction-frame.bbmodel>
+[world-model-fac-r02]: <../../../assets/world/season1/models/facilities/fac-r02-stable-power-core.bbmodel>
+[world-model-fac-r03]: <../../../assets/world/season1/models/facilities/fac-r03-signal-lens-array.bbmodel>
+[world-model-fac-r04]: <../../../assets/world/season1/models/facilities/fac-r04-purification-medium-chamber.bbmodel>
+[world-model-fac-r05]: <../../../assets/world/season1/models/facilities/fac-r05-calibration-stake.bbmodel>
+[world-model-fac-r06]: <../../../assets/world/season1/models/facilities/fac-r06-first-reconstruction-signal.bbmodel>
+[world-model-node-d50-power-rift]: <../../../assets/world/season1/models/nodes/node-d50-power-rift.bbmodel>
+[world-model-node-d50-calibration]: <../../../assets/world/season1/models/nodes/node-d50-calibration.bbmodel>
+[world-model-node-d50-purify-triad]: <../../../assets/world/season1/models/nodes/node-d50-purify-triad.bbmodel>
+[world-model-node-d50-frame-recovery]: <../../../assets/world/season1/models/nodes/node-d50-frame-recovery.bbmodel>
+[world-model-pres-st2-d11]: <../../../assets/world/season1/models/story/pres-st2-d11-remaining-response.bbmodel>
+[world-model-pres-st2-d12]: <../../../assets/world/season1/models/story/pres-st2-d12-stitched-termination.bbmodel>
+[world-model-pres-st2-d14]: <../../../assets/world/season1/models/story/pres-st2-d14-rescuer-mark.bbmodel>
+[world-model-pres-st2-d16]: <../../../assets/world/season1/models/story/pres-st2-d16-breathing-cloud.bbmodel>
+[world-model-pres-st2-d20]: <../../../assets/world/season1/models/story/pres-st2-d20-amalgam.bbmodel>
+[world-model-pres-st3-d22]: <../../../assets/world/season1/models/story/pres-st3-d22-same-body.bbmodel>
+[world-model-pres-st3-d30]: <../../../assets/world/season1/models/story/pres-st3-d30-corruption-heart.bbmodel>
+[world-model-final-boss-world-collapse-core]: <../../../assets/entities/season1/models/bosses/ent-f50-world-collapse-shell.bbmodel>
 [시설]: <../../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/facilities/season1-facilities.json>
 [시설-2]: <../../../기획/05 세계와 생존/FACILITY 플레이어 시설 목록 기획서.md>
 [시설-3]: <../../../기획/05 세계와 생존/FACILITY-DATA Day 11-50 시설 실행 데이터 기획서.md>
