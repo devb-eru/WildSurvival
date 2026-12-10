@@ -41,6 +41,8 @@ import com.lsc.corp.wsplugin.world.StatusDiscoveryService;
 import com.lsc.corp.wsplugin.world.ResourceNodeService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
+import com.lsc.corp.wsplugin.ui.GuiResourcePack;
 import com.lsc.corp.wsplugin.ui.PlayerMenuService;
 import com.lsc.corp.wsplugin.research.ResearchService;
 import com.lsc.corp.wsplugin.status.StatusService;
@@ -74,8 +76,10 @@ public final class Main extends JavaPlugin {
             runService = new RunService(this, seasonRepository, legacyPrototypeRepository, testRepository,
                     content.content(), content.productionRevision(), telemetry);
             tutorial = new TutorialService(this, runService);
+            GuiResourcePack guiPack = new GuiResourcePack(this);
+            GuiPresentation gui = new GuiPresentation(guiPack::isLoaded);
 
-            ItemCodexService codex = new ItemCodexService(this, runService, content.content(), content.productionCatalog(), telemetry);
+            ItemCodexService codex = new ItemCodexService(this, runService, content.content(), content.productionCatalog(), telemetry, gui);
             runService.setPersonalResourceReconciler(codex::reconcilePersonalResources);
             GrowthService growth = new GrowthService(this, runService, content.content(), content.productionCatalog(), telemetry);
             EquipmentService equipment = new EquipmentService(this, runService, content.content(),
@@ -94,7 +98,7 @@ public final class Main extends JavaPlugin {
             graves.setEntityPresentations(entityPresentations);
             combat.setDeathHandlers(graves::prepareDeath, graves::prepareOfflineDeath, graves::captureDownedInventory);
             EconomyService economy = new EconomyService(this, runService, content.content(),
-                    content.productionCatalog(), equipment, growth, codex);
+                    content.productionCatalog(), equipment, growth, codex, gui);
             LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry);
             PlayerStatService stats = new PlayerStatService(this, runService, growth, equipment);
             equipment.setStatRefresher(stats::apply);
@@ -142,7 +146,7 @@ public final class Main extends JavaPlugin {
             finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story);
             finale.setEntityPresentations(entityPresentations);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
-                    growth, tutorial, discoveries, story, finale, research, ammo);
+                    growth, tutorial, discoveries, story, finale, research, ammo, gui);
             combat.setMenuOpener(menu::open);
             combat.setBossDamageHandler((attacker, entity, damage, breakDamage, executionId) -> {
                 if (finale.handles(entity)) finale.damage(attacker, entity, damage, breakDamage, executionId);
@@ -176,7 +180,7 @@ public final class Main extends JavaPlugin {
                     runService, entityPresentations);
 
             runService.attach(loop, equipment, growth);
-            registerListeners(equipment, skills, statuses, combat, swordSlashVfx, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
+            registerListeners(guiPack, equipment, skills, statuses, combat, swordSlashVfx, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
                     research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
                     revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries, entityPresentations);
 

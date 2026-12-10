@@ -20,3 +20,7 @@ test-lab:
   max-snapshots: 20
   virtual-revive-ticks: 60
   default-movement-speed: 0.11
+
+gui-resource-pack:
+  # Set this to the SHA-1 of the combined Season 1 GUI and skill VFX server ZIP.
+  sha1: ""

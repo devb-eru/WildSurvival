@@ -53,11 +53,13 @@ public final class PlayerMenuService implements Listener {
     private final FinalService finale;
     private final ResearchService research;
     private final PartyAmmoMenu partyAmmo;
+    private final GuiPresentation gui;
 
     public PlayerMenuService(RunService runs, EconomyService economy, ItemCodexService codex,
                              PlayerStatService stats, EquipmentService equipment, SkillLoadoutService skills,
                              GrowthService growth, TutorialService tutorial, DiscoveryService discoveries,
-                             StoryService story, FinalService finale, ResearchService research, AmmoService ammo) {
+                             StoryService story, FinalService finale, ResearchService research, AmmoService ammo,
+                             GuiPresentation gui) {
         this.runs = runs; this.economy = economy; this.codex = codex;
         this.stats = stats; this.equipment = equipment; this.growth = growth;
         this.skills = skills;
@@ -67,6 +69,7 @@ public final class PlayerMenuService implements Listener {
         this.finale = finale;
         this.research = research;
         this.partyAmmo = new PartyAmmoMenu(runs, ammo, this::open);
+        this.gui = gui;
     }
 
     public void open(Player player) {
@@ -84,37 +87,37 @@ public final class PlayerMenuService implements Listener {
         if (!runs.isMember(player)) { player.sendMessage(ChatColor.RED + "현재 회차 멤버가 아닙니다."); return; }
         RunSnapshot run = runs.current().orElseThrow();
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-        Inventory inventory = Bukkit.createInventory(new MenuHolder(player.getUniqueId()), 54,
-                ChatColor.DARK_AQUA + "WildSurvival 플레이어 메뉴");
+        Inventory inventory = gui.createInventory(player, new MenuHolder(player.getUniqueId()),
+                GuiPresentation.Screen.PLAYER_MENU, ChatColor.DARK_AQUA + "WildSurvival 플레이어 메뉴");
         inventory.setItem(4, named(Material.PLAYER_HEAD, ChatColor.GOLD + player.getName(), List.of(
                 ChatColor.WHITE + "Lv." + state.level + "  AP " + Math.round(state.ap) + "/" + Math.round(state.maxAp),
                 ChatColor.GRAY + "Shift+F로 열기")));
-        inventory.setItem(19, named(Material.CRAFTING_TABLE, ChatColor.AQUA + "Craft",
-                List.of(run.craftUnlocked ? ChatColor.GREEN + "해금됨" : ChatColor.RED + "원목 4개로 해금")));
-        inventory.setItem(21, named(Material.KNOWLEDGE_BOOK, ChatColor.AQUA + "아이템 도감", List.of(ChatColor.GRAY + "고정 ID 항목 확인")));
-        inventory.setItem(23, named(Material.NETHER_STAR, ChatColor.AQUA + "스탯 찍기", List.of(ChatColor.GRAY + "남은 포인트와 효과 확인")));
-        inventory.setItem(25, named(Material.IRON_CHESTPLATE, ChatColor.AQUA + "장비 장착",
-                List.of(ChatColor.GRAY + "주무기·보조무기·방어구·장신구·부적", ChatColor.GRAY + "Q1~Q4 커스텀 소모품 바인딩")));
-        inventory.setItem(27, named(Material.BLAZE_POWDER, ChatColor.LIGHT_PURPLE + "스킬",
-                List.of(ChatColor.GRAY + "W1~W3 무기 스킬 · C1~C4 공용 액티브")));
-        inventory.setItem(29, named(Material.AMETHYST_SHARD, ChatColor.LIGHT_PURPLE + "증강",
-                List.of(ChatColor.GRAY + "보유 개인·파티 증강 확인", ChatColor.YELLOW + "미선택 증강이 있으면 선택 화면 표시")));
-        inventory.setItem(31, named(Material.BARREL, ChatColor.GREEN + "공용 자원 원장",
-                List.of(run.sharedLedgerUnlocked ? ChatColor.GREEN + "저장소 가동 중" : ChatColor.RED + "공용 보급 저장소 제작·설치 필요")));
-        inventory.setItem(33, named(Material.COMPARATOR, ChatColor.YELLOW + "설정",
-                List.of(ChatColor.GRAY + "피해량 표시·도감/증강/스킬 설명")));
-        inventory.setItem(35, named(Material.BOOK, ChatColor.GOLD + "초반 생존 길잡이", List.of(ChatColor.GRAY + "L키 Advancement 탭 안내")));
-        inventory.setItem(37, named(Material.SPYGLASS, ChatColor.LIGHT_PURPLE + "발견 기록",
-                List.of(ChatColor.GRAY + "파티 공유 단서·가설·실험·해금 확인")));
-        inventory.setItem(39, named(Material.WRITTEN_BOOK, ChatColor.GOLD + "Story 기록",
-                List.of(ChatColor.GRAY + "재생된 장면·선택 기록 확인")));
-        inventory.setItem(41, named(Material.BEACON, ChatColor.GOLD + "첫 재건 신호",
-                List.of(ChatColor.GRAY + "Day 50 Final 조건·단계·확정 확인")));
-        inventory.setItem(43, named(Material.LECTERN, ChatColor.GREEN + "파티 연구",
-                List.of(ChatColor.GRAY + "연구 상태·비교 입력·비용·해금 확인")));
-        inventory.setItem(45, named(Material.PLAYER_HEAD, ChatColor.GREEN + "파티",
-                List.of(ChatColor.GRAY + "탄약 전달")));
-        inventory.setItem(49, named(Material.BARRIER, ChatColor.RED + "닫기", List.of()));
+        gui.setIcon(player, inventory, 19, named(Material.CRAFTING_TABLE, ChatColor.AQUA + "Craft",
+                List.of(run.craftUnlocked ? ChatColor.GREEN + "해금됨" : ChatColor.RED + "원목 4개로 해금")), "menu_craft");
+        gui.setIcon(player, inventory, 21, named(Material.KNOWLEDGE_BOOK, ChatColor.AQUA + "아이템 도감", List.of(ChatColor.GRAY + "고정 ID 항목 확인")), "menu_codex");
+        gui.setIcon(player, inventory, 23, named(Material.NETHER_STAR, ChatColor.AQUA + "스탯 찍기", List.of(ChatColor.GRAY + "남은 포인트와 효과 확인")), "menu_stats");
+        gui.setIcon(player, inventory, 25, named(Material.IRON_CHESTPLATE, ChatColor.AQUA + "장비 장착",
+                List.of(ChatColor.GRAY + "주무기·보조무기·방어구·장신구·부적", ChatColor.GRAY + "Q1~Q4 커스텀 소모품 바인딩")), "menu_equipment");
+        gui.setIcon(player, inventory, 27, named(Material.BLAZE_POWDER, ChatColor.LIGHT_PURPLE + "스킬",
+                List.of(ChatColor.GRAY + "W1~W3 무기 스킬 · C1~C4 공용 액티브")), "menu_skills");
+        gui.setIcon(player, inventory, 29, named(Material.AMETHYST_SHARD, ChatColor.LIGHT_PURPLE + "증강",
+                List.of(ChatColor.GRAY + "보유 개인·파티 증강 확인", ChatColor.YELLOW + "미선택 증강이 있으면 선택 화면 표시")), "menu_augments");
+        gui.setIcon(player, inventory, 31, named(Material.BARREL, ChatColor.GREEN + "공용 자원 원장",
+                List.of(run.sharedLedgerUnlocked ? ChatColor.GREEN + "저장소 가동 중" : ChatColor.RED + "공용 보급 저장소 제작·설치 필요")), "menu_ledger");
+        gui.setIcon(player, inventory, 33, named(Material.COMPARATOR, ChatColor.YELLOW + "설정",
+                List.of(ChatColor.GRAY + "피해량 표시·도감/증강/스킬 설명")), "menu_settings");
+        gui.setIcon(player, inventory, 35, named(Material.BOOK, ChatColor.GOLD + "초반 생존 길잡이", List.of(ChatColor.GRAY + "L키 Advancement 탭 안내")), "menu_guide");
+        gui.setIcon(player, inventory, 37, named(Material.SPYGLASS, ChatColor.LIGHT_PURPLE + "발견 기록",
+                List.of(ChatColor.GRAY + "파티 공유 단서·가설·실험·해금 확인")), "discovery_observation_needed");
+        gui.setIcon(player, inventory, 39, named(Material.WRITTEN_BOOK, ChatColor.GOLD + "Story 기록",
+                List.of(ChatColor.GRAY + "재생된 장면·선택 기록 확인")), "world:story_record");
+        gui.setIcon(player, inventory, 41, named(Material.BEACON, ChatColor.GOLD + "첫 재건 신호",
+                List.of(ChatColor.GRAY + "Day 50 Final 조건·단계·확정 확인")), "world:research_reconstruction");
+        gui.setIcon(player, inventory, 43, named(Material.LECTERN, ChatColor.GREEN + "파티 연구",
+                List.of(ChatColor.GRAY + "연구 상태·비교 입력·비용·해금 확인")), "world:research_facility");
+        gui.setIcon(player, inventory, 45, named(Material.PLAYER_HEAD, ChatColor.GREEN + "파티",
+                List.of(ChatColor.GRAY + "탄약 전달")), "menu_party");
+        gui.setIcon(player, inventory, 49, named(Material.BARRIER, ChatColor.RED + "닫기", List.of()), "close");
         player.openInventory(inventory);
     }
 
