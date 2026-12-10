@@ -1,4 +1,4 @@
-"""Guard cut: steel-blue catch, asymmetric violet sweep and break sparks."""
+"""Guard cut: scarlet catch, asymmetric crimson sweep and break sparks."""
 
 import math
 import random
@@ -34,11 +34,11 @@ def catch(fx, steel, white):
         reveal(trace, 2 + index, 4 + index)
     shape = [(-0.48, 0, 0), (-0.07, 0, 0.07), (0, 0, 0.48), (0.07, 0, 0.07),
              (0.48, 0, 0), (0.07, 0, -0.07), (0, 0, -0.48), (-0.07, 0, -0.07)]
-    star = mesh(fx, "Parry | White cross flash", shape, [tuple(range(8))], white)
+    star = mesh(fx, "Parry | Hot cross flash", shape, [tuple(range(8))], white)
     star.location = origin
     window(star, 4, 8)
     keys(star, "scale", [(4, (0.2,) * 3), (5, (1.15,) * 3), (8, (0.01,) * 3)])
-    light = point_light(fx, "Parry | Light spill", origin, (0.32, 0.75, 1.0), 0, 0.22)
+    light = point_light(fx, "Parry | Light spill", origin, (1.0, 0.025, 0.03), 0, 0.22)
     keys(light.data, "energy", [(1, 0), (4, 0), (5, 65), (8, 0)])
 
 
@@ -61,11 +61,11 @@ def sparks(fx, mat, glint):
 
 
 def build(scene, fx, caster, target):
-    steel = emit("Counter | Cold steel", (0.07, 0.62, 1.0), 3.8)
-    white = emit("Counter | Parry white", (0.68, 0.90, 1.0), 4.8)
-    violet = emit("Counter | Amethyst fragments", (0.39, 0.018, 0.94), 2.2)
-    glint = emit("Counter | Lilac glint", (0.90, 0.48, 1.0), 3.4)
-    textured = image_material("Counter | Orchid cut", "counter.png", 2.35)
+    steel = emit("Counter | Scarlet guard", (0.85, 0.012, 0.020), 3.8)
+    white = emit("Counter | Parry flare", (1.0, 0.26, 0.22), 4.8)
+    crimson = emit("Counter | Garnet fragments", (0.55, 0.008, 0.015), 2.2)
+    glint = emit("Counter | Scarlet glint", (1.0, 0.11, 0.10), 3.4)
+    textured = image_material("Counter | Ruby cut", "counter.png", 2.35)
     catch(fx, steel, white)
     poses = [(5, 5, 0.00, 0.23, 0.42), (6, 6, 0.00, 0.53, 0.58),
              (7, 7, 0.00, 0.82, 0.70), (8, 9, 0.00, 1.00, 0.76),
@@ -78,10 +78,10 @@ def build(scene, fx, caster, target):
         if 2 <= index <= 6:
             trace_lo = max(0.0, lo - 0.06)
             echo_inner, echo_outer = cut_outline(trace_lo, max(trace_lo + 0.01, hi - 0.13), 3.55, width * 0.65, -0.37)
-            echo = ribbon(fx, f"Counter | Violet aftertrail {index:02}", echo_inner, echo_outer, textured)
+            echo = ribbon(fx, f"Counter | Crimson aftertrail {index:02}", echo_inner, echo_outer, textured)
             window(echo, birth, end + 1)
-    sparks(fx, violet, glint)
-    light = point_light(fx, "Counter | Orchid light spill", (0, 3.35, 1.45), (0.65, 0.07, 1.0), 0, 0.50)
+    sparks(fx, crimson, glint)
+    light = point_light(fx, "Counter | Ruby light spill", (0, 3.35, 1.45), (1.0, 0.018, 0.025), 0, 0.50)
     keys(light.data, "energy", [(1, 0), (6, 0), (8, 95), (11, 24), (18, 0)])
     keys(caster, "rotation_euler", [(1, (0, 0, -0.15)), (4, (0, 0, -0.36)),
                                       (8, (0, 0, 0.57)), (20, (0, 0, 0.00))])

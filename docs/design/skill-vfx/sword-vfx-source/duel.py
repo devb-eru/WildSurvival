@@ -29,12 +29,12 @@ def circle_arc(radius, start, end, elevation, steps):
     ]
 
 
-def target_seal(fx, target, violet, hot):
+def target_seal(fx, target, scarlet, hot):
     ground = socket(fx, "Duel | seal footprint", target, (0, 0, 0.043))
     for index in range(4):
         bearing = index * 90
         rim = stroke(fx, f"Duel | footprint arc {index + 1}",
-                     circle_arc(0.72, bearing + 12, bearing + 70, 0, 18), 0.009, violet)
+                     circle_arc(0.72, bearing + 12, bearing + 70, 0, 18), 0.009, scarlet)
         angle = math.radians(bearing)
         radial = Vector((math.cos(angle), math.sin(angle), 0))
         across = Vector((-math.sin(angle), math.cos(angle), 0))
@@ -50,7 +50,7 @@ def target_seal(fx, target, violet, hot):
     # sides can occlude and pass behind the armor as the review camera moves.
     pivot = socket(fx, "Duel | orbit bearing", target, (0, 0, 1.02))
     pivot.rotation_euler = Vector((-0.46, 0.60, 0.65)).to_track_quat("Z", "Y").to_euler()
-    ink = image_material("Duel | Amethyst orbit", "duel.png", strength=2.3)
+    ink = image_material("Duel | Ruby orbit", "duel.png", strength=2.3)
     radius = 1.25
     orbit = ribbon(fx, "Duel | Challenge orbit", [(-radius, -radius, 0), (radius, -radius, 0)],
                    [(-radius, radius, 0), (radius, radius, 0)], ink)
@@ -62,7 +62,7 @@ def target_seal(fx, target, violet, hot):
                                    (32, (0, 0, 0.53)), (35, (0, 0, 0.93))))
 
 
-def claimant_badge(fx, caster, azure, ice):
+def claimant_badge(fx, caster, outline, glint_material):
     pivot = socket(fx, "Duel | claimant badge pivot", caster, (0, 0, 2.02))
     sword_outline = [
         (-0.028, 0, -0.12), (0.028, 0, -0.12), (0.028, 0, -0.049),
@@ -71,9 +71,9 @@ def claimant_badge(fx, caster, azure, ice):
         (-0.043, 0, -0.012), (-0.104, 0, -0.012), (-0.104, 0, -0.049),
         (-0.028, 0, -0.049),
     ]
-    badge = stroke(fx, "Duel | claimant sword outline", sword_outline, 0.012, azure, cyclic=True)
+    badge = stroke(fx, "Duel | claimant sword outline", sword_outline, 0.012, outline, cyclic=True)
     glint = stroke(fx, "Duel | claimant sword spine",
-                   [(0, -0.005, 0.007), (0, -0.005, 0.111), (0, -0.005, 0.144)], 0.008, ice)
+                   [(0, -0.005, 0.007), (0, -0.005, 0.111), (0, -0.005, 0.144)], 0.008, glint_material)
     badge.parent = glint.parent = pivot
     for obj in (badge, glint):
         window(obj, LOCK_START + 1, CANCEL_START - 1)
@@ -83,7 +83,7 @@ def claimant_badge(fx, caster, azure, ice):
     keys(pivot, "scale", ((8, (0.06,) * 3), (11, (1.07,) * 3), (15, (1,) * 3), (34, (0.65,) * 3)))
 
 
-def targeting_line(fx, caster, target, violet, shell, hot):
+def targeting_line(fx, caster, target, scarlet, shell, hot):
     source = caster.location + Vector((0.32, 0.75, 1.12))
     destination = target.location + Vector((0, -0.21, 1.03))
     route = [
@@ -91,7 +91,7 @@ def targeting_line(fx, caster, target, violet, shell, hot):
         for fraction, offset, direction in ((0, 0, 0), (0.16, 0.036, -1), (0.33, 0.023, 1),
                                             (0.56, 0.028, -1), (0.74, 0.018, 1), (1, 0, 0))
     ]
-    signal = stroke(fx, "Duel | challenge thread", route, 0.022, violet)
+    signal = stroke(fx, "Duel | challenge thread", route, 0.022, scarlet)
     flash = stroke(fx, "Duel | thread core", route, 0.008, hot)
     guide = stroke(fx, "Duel | etched return streak",
                    [point + Vector((0.032, 0, -0.040)) for point in route[1:]], 0.009, shell)
@@ -112,10 +112,10 @@ def targeting_line(fx, caster, target, violet, shell, hot):
         keys(ring, "scale", ((first, (0.28,) * 3), (first + 2, (1,) * 3), (last + 1, (0.06,) * 3)))
 
 
-def cancel_shards(fx, target, hot, violet, shell):
+def cancel_shards(fx, target, hot, scarlet, shell):
     randomizer = random.Random(4105)
     for index in range(16):
-        material = (shell, violet, hot, shell)[index % 4]
+        material = (shell, scarlet, hot, shell)[index % 4]
         angle = math.tau * index / 16 + randomizer.uniform(-0.13, 0.13)
         radial = Vector((math.cos(angle), math.sin(angle), 0))
         height = randomizer.uniform(0.05, 0.93)
@@ -138,15 +138,15 @@ def cancel_shards(fx, target, hot, violet, shell):
 
 
 def build(scene, fx, caster, target):
-    violet = emit("Duel | Amethyst", (0.43, 0.035, 0.95), 2.5)
-    shell = emit("Duel | Indigo afterimage", (0.15, 0.032, 0.54), 1.6)
-    hot = emit("Duel | Lilac core", (0.79, 0.43, 1.0), 3.4)
-    azure = emit("Duel | sapphire claimant", (0.025, 0.35, 0.93), 2.8)
-    ice = emit("Duel | claimant glint", (0.35, 0.76, 1.0), 3.4)
-    target_seal(fx, target, violet, hot)
-    claimant_badge(fx, caster, azure, ice)
-    targeting_line(fx, caster, target, violet, shell, hot)
-    cancel_shards(fx, target, hot, violet, shell)
+    scarlet = emit("Duel | Ruby", (0.80, 0.012, 0.018), 2.5)
+    shell = emit("Duel | Garnet afterimage", (0.33, 0.004, 0.012), 1.6)
+    hot = emit("Duel | Flare core", (1.0, 0.16, 0.14), 3.4)
+    outline = emit("Duel | claimant outline", (0.65, 0.014, 0.019), 2.8)
+    glint = emit("Duel | claimant glint", (1.0, 0.26, 0.22), 3.4)
+    target_seal(fx, target, scarlet, hot)
+    claimant_badge(fx, caster, outline, glint)
+    targeting_line(fx, caster, target, scarlet, shell, hot)
+    cancel_shards(fx, target, hot, scarlet, shell)
     scene.frame_end = 49
     scene["design_duration_ticks"] = 160
     scene["review_playback"] = "Shows an example early cancel at frame 35; normal mark: 160 ticks."

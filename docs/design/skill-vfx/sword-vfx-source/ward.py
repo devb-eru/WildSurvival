@@ -38,15 +38,15 @@ def current(group, name, start, extent, radius, height, radial_width, vertical_w
     return ribbon(group, name, inner, outer, mat)
 
 def spectral_glass():
-    mat = bpy.data.materials.new("Ward | translucent teal")
+    mat = bpy.data.materials.new("Ward | ruby glass")
     mat.use_nodes = True
-    mat.diffuse_color = (0.04, 0.45, 0.72, 0.14)
+    mat.diffuse_color = (0.65, 0.011, 0.018, 0.14)
     if hasattr(mat, "surface_render_method"):
         mat.surface_render_method = "DITHERED"
     nodes = mat.node_tree.nodes
     nodes.clear()
     emission = nodes.new("ShaderNodeEmission")
-    emission.inputs["Color"].default_value = (0.008, 0.48, 0.68, 1)
+    emission.inputs["Color"].default_value = (0.72, 0.008, 0.014, 1)
     emission.inputs["Strength"].default_value = 1.15
     transparent = nodes.new("ShaderNodeBsdfTransparent")
     weight = nodes.new("ShaderNodeLayerWeight")
@@ -139,17 +139,17 @@ def scatter(group, name, center, palette, first, amount, velocity):
 
 def build(scene, fx, caster, target):
     """Ward establishes a 20-frame barrier and visibly deflects a warm test bolt."""
-    soft = emit("Ward | deep ion blue", (0.012, 0.22, 0.63), 1.45)
-    blade = emit("Ward | cyan body", (0.014, 0.62, 0.82), 2.30)
-    edge = emit("Ward | ice cutting edge", (0.36, 0.92, 1.0), 3.1)
-    bright = emit("Ward | deflection core", (0.65, 0.98, 1.0), 5.0)
-    bolt = emit("Ward | hostile amber", (1.0, 0.24, 0.035), 2.15)
-    warm_core = emit("Ward | hostile core", (1.0, 0.68, 0.25), 3.5)
+    soft = emit("Ward | garnet trail", (0.39, 0.004, 0.011), 1.45)
+    blade = emit("Ward | scarlet body", (0.81, 0.012, 0.018), 2.30)
+    edge = emit("Ward | hot cutting edge", (1.0, 0.10, 0.09), 3.1)
+    bright = emit("Ward | deflection core", (1.0, 0.24, 0.21), 5.0)
+    bolt = emit("Ward | hostile ruby", (0.58, 0.006, 0.014), 2.15)
+    warm_core = emit("Ward | hostile core", (0.90, 0.06, 0.055), 3.5)
     for index in range(7):
         a = tau * index / 7
         priming = stroke(fx, f"Ward wind-up | {index + 1:02}", arc(0.58, a, a + 0.46, 0.12, 8), 0.014, blade)
         window(priming, 2, 5)
-    painted = image_material("Ward | Glacial current", "ward.png", 2.1)
+    painted = image_material("Ward | Scarlet current", "ward.png", 2.1)
     spin(fx, painted)
     shell(fx, painted)
     source = tuple(target.location + Vector((0.13, -0.24, 1.40)))
@@ -157,7 +157,7 @@ def build(scene, fx, caster, target):
     escape = (2.88, 2.39, 1.91)
     moving_bolt(fx, "Incoming bolt", source, contact, 11, 15, bolt, warm_core)
     moving_bolt(fx, "Deflected bolt", contact, escape, 16, 24, blade, bright)
-    pulse = point_light(fx, "Deflection light", contact, (0.13, 0.75, 1), 0, 0.28)
+    pulse = point_light(fx, "Deflection light", contact, (1.0, 0.024, 0.030), 0, 0.28)
     keys(pulse.data, "energy", [(15, 0), (16, 78), (18, 29), (23, 0)])
     scatter(fx, "Deflection shard", contact, (bright, blade, edge, warm_core), 16, 19, (0.87, 0.57))
     scatter(fx, "Waning ward", (0, 0, 1.28), (soft, blade, edge), 28, 11, (-0.28, 0.68))

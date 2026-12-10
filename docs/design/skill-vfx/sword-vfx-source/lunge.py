@@ -84,18 +84,18 @@ def shards(group, materials):
         window(shard, start, end)
 
 
-def target_mark(group, target, violet, core, blue):
+def target_mark(group, target, scarlet, core, ember):
     # Faceted pin suspended above the actor, with a dark gap around the bright central chevron.
     icon = stroke(group, "FX_Target | faceted diamond",
                   [(0.0, 0, 0.27), (0.20, 0, 0.0), (0.0, 0, -0.23), (-0.20, 0, 0)],
-                  0.026, violet, cyclic=True)
+                  0.026, scarlet, cyclic=True)
     icon.parent = target
     icon.location = (0, -0.22, 2.10)
     pin = stroke(group, "FX_Target | glowing chevron",
                  [(-0.090, -0.01, 0.05), (0, -0.01, -0.07), (0.09, -0.01, 0.05)], 0.019, core)
     pin.parent = icon
     flecks = stroke(group, "FX_Target | upper ticks",
-                    [(-0.095, 0, 0.23), (0, 0, 0.34), (0.095, 0, 0.23)], 0.011, blue)
+                    [(-0.095, 0, 0.23), (0, 0, 0.34), (0.095, 0, 0.23)], 0.011, ember)
     flecks.parent = icon
     keys(icon, "scale", [(10, (0.25, 0.8, 0.35)), (12, (1.12, 1.0, 1.16)),
                          (15, (0.80, 1.0, 0.82)), (29, (0.89, 1.0, 0.93)),
@@ -107,9 +107,9 @@ def target_mark(group, target, violet, core, blue):
 def build(scene, fx, caster, target):
     bolt = image_material("Lunge | Electric blade", "lunge.png", 2.55)
     wake = image_material("Lunge | Afterimage", "lunge.png", 1.22)
-    violet = emit("Lunge | Ion violet", (0.28, 0.038, 0.90), 2.15)
-    core = emit("Lunge | Ice-white contact", (0.50, 0.82, 1.0), 2.80)
-    blue = emit("Lunge | Cobalt sparks", (0.025, 0.19, 0.93), 2.00)
+    scarlet = emit("Lunge | Scarlet charge", (0.75, 0.011, 0.018), 2.15)
+    core = emit("Lunge | Hot contact", (1.0, 0.20, 0.18), 2.80)
+    ember = emit("Lunge | Ember sparks", (0.48, 0.006, 0.014), 2.00)
     keys(caster, "location",
          [(1, (0, 0, 0)), (6, (0, 0, 0)), (7, (0, 1.15, 0)),
           (8, (0, 2.95, 0)), (9, (0, 4.65, 0)), (48, (0, 4.65, 0))], "LINEAR")
@@ -143,7 +143,7 @@ def build(scene, fx, caster, target):
                               (14, (1.37, 1.37, 0.20))])
         window(flare, 10, 13)
 
-    shards(fx, (blue, core, violet))
-    target_mark(fx, target, violet, core, blue)
+    shards(fx, (ember, core, scarlet))
+    target_mark(fx, target, scarlet, core, ember)
     scene.frame_end = 48
     return 11
