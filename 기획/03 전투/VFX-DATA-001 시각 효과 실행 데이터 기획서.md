@@ -6,7 +6,7 @@
 |---|---|
 | 문서 ID | `VFX-DATA-001` |
 | 상태 | `DATA_LOCKED` |
-| 적용 범위 | 기본 공격 10·무기 액티브 40·공용 액티브 10·상황 스킬 4의 vfxSpec 컴파일 권위 |
+| 적용 범위 | 기본 공격 7·무기 액티브 28·공용 액티브 10·상황 스킬 4의 vfxSpec 컴파일 권위 |
 | 상위 기준 | `VFX-001`, `SKILL-EFFECT-LIST-001`, `SKILL-LIST-001`, `WEAPON-002`, `COMBAT-001`, `STATUS`, `BREAK` |
 | 데이터 리비전 | `vfx-data-s1-r1` |
 | 최종 수정일 | 2026-09-21 |
@@ -68,7 +68,7 @@
 
 ---
 
-## 2. 기본 공격 10개 정규화 실행 데이터
+## 2. 기본 공격 7개 정규화 실행 데이터
 
 | skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
 |---|---|---|---|---|---|
@@ -77,15 +77,12 @@
 | `ws.basic.bow.v1` | `RAY r=28 step=0.5` | `CLOUD 3+END_ROD 1 charge=7..20; pulse=FLASH 1` | `CRIT 1/tick; sub=SWEEP_ATTACK[mini] every 4m` | `ITEM_CRACK[FEATHER] 4` | `snd=ARROW_SHOOT v=0.9 p=1.0..1.3; hitSnd=ARROW_HIT_PLAYER v=0.85 p=1.1` |
 | `ws.basic.crossbow.v1` | `RAY r=32 step=0.3` | `none` | `DUST[#FF6D00, s=0.6] 24; sub=SMOKE 6+SONIC_BOOM[mini] 1` | `ELECTRIC_SPARK 12; sub=ITEM_CRACK[IRON_INGOT] 5` | `snd=CROSSBOW_SHOOT v=1.0 p=0.9; hitSnd=CROSSBOW_HIT v=1.0 p=1.2` |
 | `ws.basic.dagger.v1` | `ARC r=2.5 a=60` | `none` | `DUST[#B0BEC5, s=0.5] 5; sub=SWEEP_ATTACK[mini] 1` | `ENCHANTED_HIT 4; finisher=DAMAGE_INDICATOR 2+DUST[#8B0000] 6` | `snd=PLAYER_ATTACK_WEAK v=0.7 p=1.4..1.6; finSnd=PLAYER_ATTACK_CRIT v=0.9 p=1.3` |
-| `ws.basic.blunt.v1` | `ARC r=3.2 a=80` | `DUST[#37474F, s=1.0] 8 t=6` | `DUST_PLUME 6` | `DUST_PLUME 10[ring r=1.5]; sub=BLOCK_CRACK[POLISHED_ANDESITE] 16` | `snd=PLAYER_ATTACK_KNOCKBACK v=1.0 p=0.7; hitSnd=BLOCK_STONE_BREAK v=0.9 p=0.8` |
 | `ws.basic.staff.v1` | `RAY r=24 step=0.4` | `DUST[#AB47BC, s=0.8] 8+END_ROD 1 t=4` | `GLOW 2; sub=DUST[#8E24AA, s=0.6] 6[spiral r=0.3]` | `DUST_TRANSITION[#AB47BC->#E1BEE7] 14; sub=WITCH 8` | `snd=AMETHYST_BLOCK_RESONATE v=0.8 p=1.3; hitSnd=AMETHYST_CLUSTER_BREAK v=0.9 p=1.1` |
-| `ws.basic.pickaxe.v1` | `ARC r=3.0 a=45` | `none` | `CRIT 8` | `ELECTRIC_SPARK 10; sub=ITEM_CRACK[IRON_PICKAXE] 4; mineFallback=BLOCK_CRACK[TARGET]` | `snd=BLOCK_ANVIL_HIT v=0.8 p=1.4; hitSnd=PLAYER_ATTACK_WEAK v=0.7 p=0.9` |
-| `ws.basic.trident.v1` | `THRUST r=3.6 w=0.6` | `none` | `DUST[#00ACC1, s=0.8] 10; sub=BUBBLE_POP 6` | `DUST_TRANSITION[#00E5FF->#1A237E] 12; sub=SPLASH 8` | `snd=TRIDENT_THROW[mini] v=0.7 p=1.4; hitSnd=TRIDENT_HIT v=0.85 p=1.2` |
 | `ws.basic.unarmed.v1` | `ARC r=1.8 a=60` | `none` | `CLOUD 2; sub=CRIT 4` | `DAMAGE_INDICATOR 1; finisher=DUST[#FFB300] 8+DUST_PLUME 8` | `snd=PLAYER_ATTACK_NODAMAGE v=0.8 p=1.3..1.5; finSnd=PLAYER_ATTACK_KNOCKBACK v=1.0 p=1.1` |
 
 ---
 
-## 3. 무기 액티브 40개 정규화 실행 데이터
+## 3. 무기 액티브 28개 정규화 실행 데이터
 
 ### 3.1 검 액티브 4행
 | skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
@@ -127,14 +124,6 @@
 | `ws.dagger.hemorrhage_cut.v1` | `ARC r=2.9 a=70` | `none` | `DUST[#B71C1C] 14` | `BLOCK_CRACK[REDSTONE_BLOCK] 6..30[bleed-scale]`| `snd=HONEY_BLOCK_BREAK v=0.9 p=0.9; hitSnd=PLAYER_ATTACK_STRONG v=0.95 p=1.0` |
 | `ws.dagger.fading_feint.v1` | `PATH r=4.0 back` | `none` | `CLOUD 12+DUST[#E0E0E0] 10[decoy]` | `ENCHANTED_HIT 8[buff t=40]` | `snd=PHANTOM_FLAP v=0.8 p=1.3; buffSnd=ILLUSIONER_MIRROR_MOVE v=0.7 p=1.5` |
 
-### 3.6 둔기 액티브 4행
-| skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
-|---|---|---|---|---|---|
-| `ws.blunt.quake_break.v1` | `CONE r=3.0 a=120`| `DUST[#795548] 12 t=6` | `none` | `BLOCK_CRACK[DEEPSLATE] 32+DUST_PLUME 24[ring]` | `snd=GENERIC_EXPLODE v=1.0 p=0.8; cue=AIRBORNE[SWEEP_VERT 1 t=16]` |
-| `ws.blunt.shattering_guard.v1` | `ARC r=3.6 a=75` | `DUST[#263238] 18 t=8` | `CRIT 20+SONIC_BOOM[mini] 1` | `DUST[#AA00FF] 16[shatter]` | `snd=ANVIL_LAND v=1.0 p=0.7; hitSnd=SHIELD_BREAK v=1.0 p=0.8; cue=VULN[t=120]` |
-| `ws.blunt.bulwark_strike.v1` | `ARC r=3.4 a=80` | `none` | `DUST[#CFD8DC] 12` | `BLOCK_CRACK[GRANITE] 14[shield-plane]` | `snd=SHIELD_BLOCK v=1.0 p=0.9; buffSnd=IRON_GOLEM_HURT v=0.8 p=1.1` |
-| `ws.blunt.resonance_bell.v1` | `RING r=5.0` | `none` | `DUST[#FFD54F] 40+SONIC_BOOM[mini] 2[ring]` | `highBreak=FLASH 1` | `snd=BLOCK_BELL_USE 2-chime v=1.0 p=0.6,1.2` |
-
 ### 3.7 지팡이 액티브 4행
 | skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
 |---|---|---|---|---|---|
@@ -142,22 +131,6 @@
 | `ws.staff.purifying_field.v1` | `DOME r=4.0` | `none` | `none` | `DUST[#00E676] 32[ring]+COMPOSTER 8+END_ROD 8[t=100]`| `snd=BEACON_ACTIVATE v=1.0 p=1.2; chimeSnd=AMETHYST_BLOCK_CHIME v=0.7 p=1.4` |
 | `ws.staff.frost_ring.v1` | `RING r=4.0` | `none` | `none` | `SNOWFLAKE 36+DUST[#80D8FF] 28; center=ICE 16` | `snd=GLASS_BREAK v=0.9 p=1.4; cue=SLOW[t=80]+ROOT[center t=16]` |
 | `ws.staff.chain_spark.v1` | `CHAIN r=24 jump=6`| `none` | `ELECTRIC_SPARK 16+DUST[#00B0FF] 12` | `ELECTRIC_SPARK 12[between 4 targets]` | `snd=LIGHTNING_BOLT_THUNDER v=0.8 p=1.8; chainSnd=COPPER_BULB_ON v=0.9 p=1.5` |
-
-### 3.8 곡괭이 액티브 4행
-| skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
-|---|---|---|---|---|---|
-| `ws.pickaxe.armor_drill.v1` | `THRUST r=3.2` | `none` | `ELECTRIC_SPARK 14[spiral]` | `CRIT 8 then BLOCK_CRACK[IRON_BLOCK] 12` | `snd=GRINDSTONE_USE 2-hit v=0.9 p=1.4; hitSnd=SHIELD_BREAK v=0.85 p=1.2` |
-| `ws.pickaxe.fault_line.v1` | `LINE r=8.0 w=1.0` | `none` | `BLOCK_CRACK[DEEPSLATE] 48+DUST_PLUME 16[line]`| `CRIT 12[per target]` | `snd=ZOMBIE_BREAK_WOOD v=1.0 p=0.7; hitSnd=STONE_BREAK 4-hit v=0.85 p=0.9` |
-| `ws.pickaxe.expose_seam.v1` | `THRUST r=3.0` | `none` | `DUST[#FFD600] 10` | `DUST_TRANSITION[#FFD600->#FF6D00] 14` | `snd=AMETHYST_CLUSTER_HIT v=1.0 p=1.6; cue=MARK[t=120]` |
-| `ws.pickaxe.anchor_breaker.v1` | `ARC r=3.2 a=60` | `DUST[#3E2723] 16 t=6` | `CRIT 16` | `FLASH 1+BLOCK_CRACK[OBSIDIAN] 20` | `snd=GENERIC_EXPLODE v=0.9 p=1.3; hitSnd=ANVIL_LAND v=1.0 p=0.6` |
-
-### 3.9 삼지창 액티브 4행
-| skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
-|---|---|---|---|---|---|
-| `ws.trident.cast_recall.v1` | `RAY then LINE` | `none` | `DUST[#00E5FF] 18+BUBBLE 10; recall=ELECTRIC 24` | `ELECTRIC_SPARK 12[ground]` | `snd=TRIDENT_THROW v=1.0 p=1.0; recallSnd=TRIDENT_RETURN v=1.0 p=1.2` |
-| `ws.trident.anchor_thrust.v1` | `THRUST r=3.8` | `none` | `DUST[#1A237E] 16` | `DUST_PLUME 10; markHit=BUBBLE_COLUMN_UP 12` | `snd=TRIDENT_RIPTIDE_1 v=0.9 p=1.3; hitSnd=ANVIL_PLACE v=0.8 p=1.2` |
-| `ws.trident.returning_crescent.v1`| `ARC_PATH r=12` | `none` | `DUST[#80DEEA] 20+WATER_WAKE 12[boomerang]` | `SPLASH 8[2-hits per target]` | `snd=TRIDENT_THROW[mini] v=0.8 p=1.6; windSnd=BREEZE_WHIRLWIND v=0.7 p=1.4` |
-| `ws.trident.current_cage.v1` | `DOME r=4.0` | `none` | `none` | `ELECTRIC_SPARK 32[ring]+DUST[#00B0FF] 24[t=80]`| `snd=TRIDENT_THUNDER v=0.9 p=1.2; loopSnd=COPPER_BULB_ON v=0.6 p=1.4` |
 
 ### 3.10 권투 액티브 4행
 | skillId | geometry | startupVfxSpec | activeVfxSpec | impactVfxSpec | soundAndCueSpec |
@@ -219,7 +192,7 @@
 
 ## 7. 정적 검증 및 완료 기준
 
-- [x] 기본 10·무기 40·공용 10·상황 4 등 총 64개 스킬 vfxSpec 100% 매핑.
+- [x] 기본 7·무기 28·공용 10·상황 4 등 총 49개 스킬 vfxSpec 100% 매핑.
 - [x] 빈 필드 0, 런타임 JSON 스키마 규격 정합성 확보.
 - [x] 판정 피드백 9종, 생명 상태 3종 정규화 파라미터 완비.
 - [x] Bukkit Particle/Sound 네임스페이스 1:1 일치 검증.

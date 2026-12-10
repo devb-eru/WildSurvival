@@ -36,11 +36,11 @@
 | 증강의 화염·전격·독/부식·흡혈/처형 변형 | 판정 형태 유지. 작은 불꽃과 주황 먼지, 전기 불꽃, 녹색 입자와 잔상, 적중·처치 시 붉은 흡수선 | 없음 | [VFX §12][vfx] · [UI의 증강 아이콘](<ART-UI UI·HUD.md#증강-아이콘>) |
 | 입자량·색각·섬광·고어 설정 | 낮은 입자량에서도 경계 블록·문자·보스바를 유지. 고대비 팔레트와 형상, 섬광 축소, 붉은 파편과 잔해 밀도 조정 | 없음 | [VFX §13][vfx] · [UX §12][ux] |
 
-## 플레이어 스킬 64개
+## 플레이어 스킬 49개
 
-전조부터 실행·적중 순서로 기획의 바닐라 입자를 적었다. 입자 이름과 조합식은 VFX 기획서 표기다. 스킬 ID와 이름은 r2.1 번들의 64개 레코드와 일치한다. [스킬 데이터][skills]
+전조부터 실행·적중 순서로 기획의 바닐라 입자를 적었다. 입자 이름과 조합식은 VFX 기획서 표기다. 아래 49개는 현행 기획의 스킬 ID다. 이전 범위의 64개 레코드는 잠긴 r2.1 번들에서 확인할 수 있다. [스킬 데이터][skills]
 
-### 기본 공격 10개
+### 기본 공격 7개
 
 | 스킬 ID | 스킬 | 형태 | 바닐라 파티클·표식 | 신규 제작 | 근거 |
 | --- | --- | --- | --- | --- | --- |
@@ -49,13 +49,10 @@
 | `ws.basic.bow.v1` | BOW 기본 공격 | `RAY r=28 step=0.5` | `CLOUD 3+END_ROD 1 charge=7..20; pulse=FLASH 1` → `CRIT 1/tick; sub=SWEEP_ATTACK[mini] every 4m` → `ITEM_CRACK[FEATHER] 4` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.basic.crossbow.v1` | CROSSBOW 기본 공격 | `RAY r=32 step=0.3` | `DUST[#FF6D00, s=0.6] 24; sub=SMOKE 6+SONIC_BOOM[mini] 1` → `ELECTRIC_SPARK 12; sub=ITEM_CRACK[IRON_INGOT] 5` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.basic.dagger.v1` | DAGGER 기본 공격 | `ARC r=2.5 a=60` | `DUST[#B0BEC5, s=0.5] 5; sub=SWEEP_ATTACK[mini] 1` → `ENCHANTED_HIT 4; finisher=DAMAGE_INDICATOR 2+DUST[#8B0000] 6` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.basic.blunt.v1` | MACE 기본 공격 | `ARC r=3.2 a=80` | `DUST[#37474F, s=1.0] 8 t=6` → `DUST_PLUME 6` → `DUST_PLUME 10[ring r=1.5]; sub=BLOCK_CRACK[POLISHED_ANDESITE] 16` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.basic.staff.v1` | STAFF 기본 공격 | `RAY r=24 step=0.4` | `DUST[#AB47BC, s=0.8] 8+END_ROD 1 t=4` → `GLOW 2; sub=DUST[#8E24AA, s=0.6] 6[spiral r=0.3]` → `DUST_TRANSITION[#AB47BC->#E1BEE7] 14; sub=WITCH 8` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.basic.pickaxe.v1` | PICKAXE 기본 공격 | `ARC r=3.0 a=45` | `CRIT 8` → `ELECTRIC_SPARK 10; sub=ITEM_CRACK[IRON_PICKAXE] 4; mineFallback=BLOCK_CRACK[TARGET]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.basic.trident.v1` | TRIDENT 기본 공격 | `THRUST r=3.6 w=0.6` | `DUST[#00ACC1, s=0.8] 10; sub=BUBBLE_POP 6` → `DUST_TRANSITION[#00E5FF->#1A237E] 12; sub=SPLASH 8` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.basic.unarmed.v1` | UNARMED 기본 공격 | `ARC r=1.8 a=60` | `CLOUD 2; sub=CRIT 4` → `DAMAGE_INDICATOR 1; finisher=DUST[#FFB300] 8+DUST_PLUME 8` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 
-### 무기 액티브 40개
+### 무기 액티브 28개
 
 | 스킬 ID | 스킬 | 형태 | 바닐라 파티클·표식 | 신규 제작 | 근거 |
 | --- | --- | --- | --- | --- | --- |
@@ -79,22 +76,10 @@
 | `ws.dagger.venom_flurry.v1` | 맹독 난무 | `ARC r=2.8 a=65` | `DUST[#00E676] 30+SWEEP 5[fast interval=2]` → `ENTITY_EFFECT[green] 16` · POISON[t=100] | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.dagger.hemorrhage_cut.v1` | 개방 상처 | `ARC r=2.9 a=70` | `DUST[#B71C1C] 14` → `BLOCK_CRACK[REDSTONE_BLOCK] 6..30[bleed-scale]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.dagger.fading_feint.v1` | 이탈 기만 | `PATH r=4.0 back` | `CLOUD 12+DUST[#E0E0E0] 10[decoy]` → `ENCHANTED_HIT 8[buff t=40]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.blunt.quake_break.v1` | 지진 파쇄 | `CONE r=3.0 a=120` | `DUST[#795548] 12 t=6` → `BLOCK_CRACK[DEEPSLATE] 32+DUST_PLUME 24[ring]` · AIRBORNE[SWEEP_VERT 1 t=16] | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.blunt.shattering_guard.v1` | 분쇄 강타 | `ARC r=3.6 a=75` | `DUST[#263238] 18 t=8` → `CRIT 20+SONIC_BOOM[mini] 1` → `DUST[#AA00FF] 16[shatter]` · VULN[t=120] | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.blunt.bulwark_strike.v1` | 버팀 타격 | `ARC r=3.4 a=80` | `DUST[#CFD8DC] 12` → `BLOCK_CRACK[GRANITE] 14[shield-plane]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.blunt.resonance_bell.v1` | 공명 종타 | `RING r=5.0` | `DUST[#FFD54F] 40+SONIC_BOOM[mini] 2[ring]` → `highBreak=FLASH 1` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.staff.ember_orb.v1` | 잔불 구체 | `RAY r=24 to DOME` | `FLAME 12[spiral] t=6` → `LAVA 1+FLAME 6+SMOKE 4` → `FLAME 24+EXPLOSION 1+SMALL_FLAME 6[t=60]` · BURN | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.staff.purifying_field.v1` | 정화장 | `DOME r=4.0` | `DUST[#00E676] 32[ring]+COMPOSTER 8+END_ROD 8[t=100]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.staff.frost_ring.v1` | 냉각 고리 | `RING r=4.0` | `SNOWFLAKE 36+DUST[#80D8FF] 28; center=ICE 16` · SLOW[t=80]+ROOT[center t=16] | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.staff.chain_spark.v1` | 연쇄 전류 | `CHAIN r=24 jump=6` | `ELECTRIC_SPARK 16+DUST[#00B0FF] 12` → `ELECTRIC_SPARK 12[between 4 targets]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.pickaxe.armor_drill.v1` | 장갑 천공 | `THRUST r=3.2` | `ELECTRIC_SPARK 14[spiral]` → `CRIT 8 then BLOCK_CRACK[IRON_BLOCK] 12` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.pickaxe.fault_line.v1` | 단층선 | `LINE r=8.0 w=1.0` | `BLOCK_CRACK[DEEPSLATE] 48+DUST_PLUME 16[line]` → `CRIT 12[per target]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.pickaxe.expose_seam.v1` | 약층 노출 | `THRUST r=3.0` | `DUST[#FFD600] 10` → `DUST_TRANSITION[#FFD600->#FF6D00] 14` · MARK[t=120] | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.pickaxe.anchor_breaker.v1` | 고정점 파쇄 | `ARC r=3.2 a=60` | `DUST[#3E2723] 16 t=6` → `CRIT 16` → `FLASH 1+BLOCK_CRACK[OBSIDIAN] 20` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.trident.cast_recall.v1` | 공명 투창/회수 전류 | `RAY then LINE` | `DUST[#00E5FF] 18+BUBBLE 10; recall=ELECTRIC 24` → `ELECTRIC_SPARK 12[ground]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.trident.anchor_thrust.v1` | 정박 찌르기 | `THRUST r=3.8` | `DUST[#1A237E] 16` → `DUST_PLUME 10; markHit=BUBBLE_COLUMN_UP 12` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.trident.returning_crescent.v1` | 회귀 초승달 | `ARC_PATH r=12` | `DUST[#80DEEA] 20+WATER_WAKE 12[boomerang]` → `SPLASH 8[2-hits per target]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
-| `ws.trident.current_cage.v1` | 전류 우리 | `DOME r=4.0` | `ELECTRIC_SPARK 32[ring]+DUST[#00B0FF] 24[t=80]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.unarmed.slip_counter.v1` | 흘리기 반격 | `THRUST r=2.0` | `CLOUD 4` → `SWEEP_ATTACK[mini] 1+CRIT 16` → `DUST[#FFD700] 8[absorb]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.unarmed.breaker_rush.v1` | 파쇄 연타 | `ARC r=2.2 a=60` | `DUST[#FFA000] 24+DUST_PLUME 4[4-bursts]` → `BLOCK_CRACK[CRACKED_STONE_BRICKS] 14` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |
 | `ws.unarmed.guard_intercept.v1` | 가로막기 | `LINE r=3.0` | `DUST[#FFC107] 14[tether]` → `ENCHANTED_HIT 12[barrier t=40]` | 없음 | [VFX-DATA](<../03 전투/VFX-DATA-001 시각 효과 실행 데이터 기획서.md>) |

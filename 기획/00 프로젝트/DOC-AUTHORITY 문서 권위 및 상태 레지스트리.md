@@ -26,6 +26,8 @@
 
 2026-12-09 완주 조건 개정. `VISION-001`과 `GAME-003`은 1인 정규 시작과 2~4인 협동을 허용한다. 전원 빈사와 등록 효과 예외는 `DEATH-003 §8`이 소유한다. Day 20 준비까지 이어지는 C10 모의 구조는 `DISC-LIST C10`과 `EVENT-DATA-D20 §3.1`을 따른다. C29 진입과 완료, 최종 신호 키 제작, R06 조립과 Final 키 소비는 각각 `DISC-LIST C29`, `RESOURCE-DATA-D50 §3`, `RECIPE-LIST §8`, `FINAL §4`가 소유한다. 발행 번들과 진행 중 회차에는 기존에 잠근 리비전을 적용한다.
 
+2026-12-10 전투 무기군 개정. 현행 기획의 전투 무기군은 검·도끼·활·석궁·단검·지팡이·권투다. C03·C21의 필수 증거는 `DISC-LIST-001`, 현행 ID 수량은 `CONTENT-CATALOG-INDEX-001`을 따른다. 사용자 결정은 [전투 무기군 폐기 의도](<../../docs/intent/season1-weapon-class-retirement.md>)에 기록했다.
+
 ## 2. 상태 값
 
 | 상태 | 의미 | 구현 사용 |
@@ -79,18 +81,18 @@
 | `STAT-001~002` | `BASELINE_LOCKED` | 전투 스탯·계산 | G0 |
 | `AUG-001` | `BASELINE_LOCKED` | 개인·파티 증강 드로우 | G0 |
 | `AUG-LIST-001~002` | `DATA_LOCKED` | 증강 후보 풀 | G0 |
-| `AUGMENT-EFFECT-LIST-001` | `DATA_LOCKED` | 증강 66개 고유 opcode·trigger·stateScope·명시 파라미터·상한/폴백 | DEV-500 |
+| `AUGMENT-EFFECT-LIST-001` | `DATA_LOCKED` | 증강 69개 고유 opcode·trigger·stateScope·명시 파라미터·상한/폴백 | DEV-500 |
 | `SKILL-001~002` | `BASELINE_LOCKED` | 스킬 실행·범위·백엔드 | G0 |
 | `SKILL-LIST-001` | `DATA_LOCKED` | 스킬 ID 목록 | G0 |
-| `SKILL-EFFECT-LIST-001` | `DATA_LOCKED` | 스킬 64개 operation 배열·대상·비용·명시 파라미터·실패 정책 | DEV-300~500 |
+| `SKILL-EFFECT-LIST-001` | `DATA_LOCKED` | 스킬 49개 operation 배열·대상·비용·명시 파라미터·실패 정책 | DEV-300~500 |
 | `DEATH-001~003` | `BASELINE_LOCKED` | 빈사·구조·사망·부활 | G0 |
 | `CORE-001~002` | `BASELINE_LOCKED` | 서버 권위 피해·일반 공격 | G0 |
 | `COMBAT-001~004` | `BASELINE_LOCKED` | AP·회피·방어·패링 | G0 |
 | `STATUS-001~002` | `BASELINE_LOCKED` | 상태·CC 보호 | G0 |
 | `BREAK-001~002` | `BASELINE_LOCKED` | 브레이크·그로기·중단 | G0 |
-| `WEAPON-001` | `BASELINE_LOCKED` | 10개 무기군 역할 | G0 |
+| `WEAPON-001` | `BASELINE_LOCKED` | 7개 무기군 역할 | G0 |
 | `WEAPON-002` | `DATA_LOCKED` | 무기 실행 기초값 | G0 |
-| `VFX-001` | `BASELINE_LOCKED` | 스킬 64종 VFX 및 전투·보스·환경 시각 효과 | G0 |
+| `VFX-001` | `BASELINE_LOCKED` | 스킬 49종 VFX 및 전투·보스·환경 시각 효과 | G0 |
 | `VFX-DATA-001` | `DATA_LOCKED` | 시각 효과 64종 실행 파라미터·피드백 규격 | DEV-300~500 |
 | `EQUIP-001` | `BASELINE_LOCKED` | 장착·슬롯·인스턴스 | G0 |
 | `EQUIP-LIST-001` | `DATA_LOCKED` | Day 1~20 장비·후반 방향 | G0 |
@@ -101,10 +103,10 @@
 | `RAW-NORMALIZATION-001` | `IMPLEMENTATION_CONTRACT` | MATERIAL의 원장 1단위를 PDC 없는 바닐라 원자재에서 Craft 전용 탭으로 개인 등록, Day 1 활동 4분 비용·환경 보장·장애 복구 | P2·E2E-17/20 |
 | `RECIPE-LIST-001` | `DATA_LOCKED` | 제작식 ID·출력·소유 권위 | DEV-300~400 |
 | `RESOURCE-REQUIREMENT-LIST-001` | `DATA_LOCKED` | 작업 폴더의 아이템 리소스 요구 명세. 등록 ID·도감 순서는 MATERIAL·ITEM·TOOL에서 관리 | 리소스 제작 |
-| `TOOL-LIST-001` | `DATA_LOCKED` | 장비·도구 214개 ID·장착 분류 | DEV-300~500 |
-| `WEAPON-EQUIPMENT-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 주무기108·보조무기11 분리 투영 | DEV-300~500 |
-| `ARMOR-ACCESSORY-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 방어구45·장신구24·부적10 분리 투영 | DEV-300~500 |
-| `UTILITY-TOOL-LIST-001` | `DATA_LOCKED` | TOOL 214개 중 상위 채집 도구16 분리 투영 | DEV-300~500 |
+| `TOOL-LIST-001` | `DATA_LOCKED` | 장비·도구 178개 ID·장착 분류 | DEV-300~500 |
+| `WEAPON-EQUIPMENT-LIST-001` | `DATA_LOCKED` | TOOL 178개 중 주무기72·보조무기11 분리 투영 | DEV-300~500 |
+| `ARMOR-ACCESSORY-LIST-001` | `DATA_LOCKED` | TOOL 178개 중 방어구45·장신구24·부적10 분리 투영 | DEV-300~500 |
+| `UTILITY-TOOL-LIST-001` | `DATA_LOCKED` | TOOL 178개 중 상위 채집 도구16 분리 투영 | DEV-300~500 |
 | `HIGH-TIER-MATERIAL-LIST-001` | `DATA_LOCKED` | MATERIAL 59개 중 T3~T6 상위 재료23 분리 투영 | DEV-300~500 |
 | `LOOT-LIST-001` | `DATA_LOCKED` | 획득·드롭 62개 ID·보상 경계 | DEV-400~700 |
 | `CONSUMABLE-RUNTIME-STATUS-001` | `ACTIVE_CONTROL` | 소모품 13개 DATA·RUNTIME·TEST 개별 상태 | DEV-300~400 |
@@ -124,7 +126,7 @@
 | `CORR-001~003` | `BASELINE_LOCKED` | 오염 수치·확산·정화 | G0 |
 | `CORR-LIST-001` | `DATA_LOCKED` | 오염 변이 목록 | G0 |
 | `EVENT-LIST-001` | `DATA_LOCKED` | 사건 유형·후보 정책 | G0 |
-| `ENTITY-LIST-001` | `DATA_LOCKED` | 적·보스·지원 개체 92개 ID·수명·보상 경계; 현재 r2 런타임 91 | DEV-600~700 |
+| `ENTITY-LIST-001` | `DATA_LOCKED` | 적·보스·지원 개체 91개 ID·수명·보상 경계 | DEV-600~700 |
 | `ENEMY-ACTION-LIST-001` | `DATA_LOCKED` | 적 53종 bundle·행동 69개 영구 ID와 전조/대상/피해/상태/child/대응 명시 행 | DEV-600~700 |
 | `ENEMY-001` | `BASELINE_LOCKED` | 적 역할·템플릿 | G0 |
 | `BOSS-001~004` | `BASELINE_LOCKED` | Day 10·20·30·40 보스 설계 | G0 |
@@ -140,8 +142,8 @@
 | `RESOURCE-DATA-D20-001` | `PARTIAL_R1` | Day 11~20 자원 데이터 | 기존 r1·G2 입력 |
 | `EQUIP-DATA-D20-001` | `PARTIAL_R1` | Day 11~20 장비 데이터 | 기존 r1·G2 입력 |
 | `ENEMY-DATA-D20-001` | `PARTIAL_R1` | Day 11~20 적 데이터 | 기존 r1·G2 입력 |
-| `BALANCE-D10-001` | `VALIDATED_STATIC` | Day 1~10 정적 원장 | G0 |
-| `BALANCE-D20-001` | `VALIDATED_STATIC` | Day 11~20 정적 원장 | G0 |
+| `BALANCE-D10-001` | `VALIDATED_STATIC` | Day 1~10 자원·EXP 정적 원장, 개정 전투 목표 실측 대기 | G0 |
+| `BALANCE-D20-001` | `VALIDATED_STATIC` | Day 11~20 자원·EXP 정적 원장, 개정 전투 목표 실측 대기 | G0 |
 | `CONTENT-DATA-D50-001` | `BASELINE_LOCKED` | Day 21~50 통합 기준 수치 | G0 |
 | `TECH-001` | `IMPLEMENTATION_CONTRACT` | Paper 모듈·저장·성능 | G0 |
 | `OPS-001` | `IMPLEMENTATION_CONTRACT` | 명령·권한·복구 | G0 |

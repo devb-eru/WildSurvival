@@ -79,7 +79,7 @@
 
 후보·보유 화면은 등급별 바닐라 아이템, 이름과 로어를 공유한다. 1인 전용 4종은 기획의 파티 목록에 있고 번들에는 없다. 전용 그림은 지정돼 있지 않다. [GrowthService](<../../plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/growth/GrowthService.java>)
 
-### 개인 증강 50개
+### 개인 증강 49개
 
 | 증강 ID | 증강 | 등급 | 바닐라 아이콘 | 신규 제작 | 근거 |
 | --- | --- | --- | --- | --- | --- |
@@ -127,7 +127,6 @@
 | `AUG-P-006` | 피의 박동 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
 | `AUG-P-007` | 원소 융합 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
 | `AUG-P-008` | 무한 탄창의 역설 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
-| `AUG-P-009` | 회귀하는 창 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
 | `AUG-P-010` | 맨손의 증명 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
 | `AUG-P-011` | 이동하는 요새 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |
 | `AUG-P-012` | 오염 공생 | PRISM | `AMETHYST_SHARD` | 없음 | [기획](<../02 플레이어 성장/AUGMENT-PERSONAL-LIST Season 1 개인 증강 목록 기획서.md>) · [번들](<../../plugins/wsplugin/src/main/resources/content/ws-content-r2.1/augments/personal-augments.json>) |

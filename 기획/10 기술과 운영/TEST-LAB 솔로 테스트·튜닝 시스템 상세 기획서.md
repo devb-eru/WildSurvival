@@ -226,11 +226,11 @@ Test Lab은 실제 벽시계 대신 저장 가능한 논리 시계를 사용한�
 | ID | 준비 상태 |
 |---|---|
 | `SANDBOX` | 빈 테스트 회차 |
-| `GATHER` | 전투 곡괭이·Day 1 채집 판정 |
+| `GATHER` | 채굴 곡괭이·Day 1 채집 판정 |
 | `CRAFT-UNLOCK` | Craft 잠금·참나무 원목 4개·메뉴 경유 해금 준비 |
 | `CRAFT` | 개인 PDC 자원 각 50·Craft 해금·3×3 제작 GUI 준비 |
 | `COMBAT` | 검·AP 재생·근접 2·원거리 1 |
-| `STATUS-BREAK` | 곡괭이·장갑 적·브레이크 75%·둔화 |
+| `STATUS-BREAK` | 도끼·장갑 적·브레이크 75%·둔화 |
 | `AUGMENT` | 레벨 3 실버 개인 증강 재추첨 |
 | `BOSS-PHASE-1` | 가상 4인 Day 10 보스 1페이즈 |
 | `BOSS-PHASE-2` | 가상 4인 보스 2페이즈·협동 기여 1/2 |

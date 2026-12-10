@@ -1,6 +1,6 @@
 # S1 적·보스·엔티티 아트 리소스
 
-S1 등록 엔티티는 총 92종이다. 적 53종, 보스 4종, 보조·표현 엔티티 35종이 [ENTITY-LIST-001]과 현재 로드하는 `ws-content-r2.1`에 모두 있다. Final 세계 붕괴 핵은 보조·표현 엔티티에 포함한다. `enabled: true`는 데이터 등록 상태를 뜻한다. [ContentBundleService]
+현행 기획의 엔티티는 적 53종, 보스 4종, 보조·표현 34종을 합해 91종이다. [ENTITY-LIST-001]을 따르며, 잠긴 `ws-content-r2.1`의 등록 기록은 아래에서 대조한다. Final 세계 붕괴 핵은 보조·표현 엔티티에 포함한다. `enabled: true`는 데이터 등록 상태를 뜻한다. [ContentBundleService]
 
 **신규 · 선택 팩**은 기획에 명시된 선택형 에셋 제작이다. **후보**는 전용 모델·텍스처·동작을 채택할 때 생기는 작업이다. **없음**은 바닐라 외형, 기존 블록·아이템을 쓰는 Display, 입자와 문자로 표현할 수 있는 항목이다. 기본 외형에서는 이름표·보스바·입자 전조와 대응 정보를 유지한다. [ENTITY-LIST-001] §1·9, [DATA-REVISION-002] §10
 
@@ -89,7 +89,7 @@ S1 등록 엔티티는 총 92종이다. 적 53종, 보스 4종, 보조·표현 �
 | `BOSS-D30` 오염 섭식핵 | 레비저 이동 코어에 비충돌 슬라임과 Display 외피. 발동 변이 축·정화 취약·분리핵·균열·안전 구역 표시 | r2.1은 마그마 큐브와 Display를 적는다. 생성 코드는 마그마 큐브와 이름표·보스바, 패턴은 공통 범위 경로 | **후보** · 섭식 외피·균열 외관 모델/텍스처와 변이 상태 전환. 기존 블록/입자로 구성 가능 | [BOSS-D30], [BOSS-DATA-001], [Day 30 보스 데이터], [PrototypeBossService] |
 | `BOSS-D40` 공진 파괴자 | 아이언 골렘 이동 코어와 레비저 충돌 외곽, Display 장갑. 보호핵 연결·감옥·장갑/물리·상태 축·교대 안전선 | r2.1은 레비저와 Display를 적는다. 생성 코드는 레비저와 이름표·보스바, 패턴은 공통 범위 경로 | **후보** · 장갑·균열 표시물 모델/텍스처와 장갑 전환. 기존 블록/입자로 구성 가능 | [BOSS-D40], [BOSS-DATA-001], [Day 40 보스 데이터], [PrototypeBossService] |
 
-## 보조·표현 엔티티 35종
+## 보조·표현 엔티티 34종
 
 `Interaction`은 상호작용 판정에 쓰인다. 플레이어에게 보이는 부분은 Item/Block/Text Display, 모체 몹 또는 파티클이다. 아래 기본 표현은 현재 소재를 코드에서 확인한 행과 기획에서 지정한 행을 함께 담는다. 템플릿 등록과 개별 표현의 구현 여부는 각 행의 근거에서 확인한다. 노드의 바닐라 블록·아이템과 채집 장면은 세계·시설 목록에 있다. [ENTITY-LIST-001] §4·8, [보조 엔티티 데이터]
 
@@ -98,7 +98,6 @@ S1 등록 엔티티는 총 92종이다. 적 53종, 보스 4종, 보조·표현 �
 | `ENT-PROJ-PLAYER-BOW` 활 화살 | 화살 모델과 비행 궤적 · `ARROW` | 없음 | [ENTITY-LIST-001] |
 | `ENT-PROJ-PLAYER-CROSSBOW` 석궁 화살 | 화살 모델과 비행 궤적 · `ARROW` | 없음 | [ENTITY-LIST-001] |
 | `ENT-PROJ-PLAYER-STAFF` 지팡이 투사체 | 눈덩이와 Display 투사체 · `SNOWBALL` | **후보** · 별도 탄체 모델을 채택할 경우 | [ENTITY-LIST-001] |
-| `ENT-PROJ-PLAYER-TRIDENT` 삼지창 투사체 | 삼지창 Display와 회수 표현 · `TRIDENT` | 없음 | [ENTITY-LIST-001], [CombatService] |
 | `ENT-PROJ-PLAYER-RESCUE-FLARE` 구조 신호탄 | 폭죽 비행과 착탄 · `FIREWORK_ROCKET` | 없음 | [ENTITY-LIST-001] |
 | `ENT-DEPLOY-EMERGENCY-COVER` 비상 엄폐물 | Block Display와 파괴/소멸 · `BLOCK_DISPLAY` | **후보** · 엄폐물 전용 외관을 채택할 경우 모델·텍스처 | [ENTITY-LIST-001] |
 | `ENT-UI-DAMAGE-NUMBER` 피해 숫자 | Text Display 기본 글꼴, 기획상 피해·보호막·치명타·브레이크 구분. 현재는 합산 일반 피해를 붉은 숫자와 타수로 표시해 위로 이동 후 제거 · `TEXT_DISPLAY` | 없음 | [ENTITY-LIST-001] §7, [DamageNumberService] |
@@ -193,10 +192,10 @@ S1 등록 엔티티는 총 92종이다. 적 53종, 보스 4종, 보조·표현 �
 | --- | ---: | ---: | ---: |
 | 적 | 53 | 53 | 53 |
 | 보스 | 4 | 4 | 4 |
-| 보조·표현 엔티티 | 35 | 35 | 35 |
-| 합계 | 92 | 92 | 92 |
+| 보조·표현 엔티티 | 34 | 35 | 34 |
+| 합계 | 91 | 92 | 91 |
 
-등록 엔티티 ID의 누락과 중복은 0건이다. 옛 r2 감사의 보조 엔티티 34개에 더해 `ENT-D18-SILENT-FOLLOWER`가 r2.1에 들어 있다. `ENT-F50-COLLAPSE-CORE`는 보조 35행에 한 번 집계하며, `FINAL-BOSS-WORLD-COLLAPSE-CORE`는 같은 장면의 Final 실행 레코드다. 적·보스 액션 데이터는 57개 묶음 117개 행동을 확인했다. 오염 변이 상태 36행과 캐릭터 동작 표는 엔티티 합계와 별도로 적었다. [ENTITY-LIST-001], [보조 엔티티 데이터], [액션 데이터], [Final 데이터]
+현행 기획의 엔티티 ID를 기준으로 행을 집계했다. 옛 r2 감사의 보조 엔티티 34개에 더해 `ENT-D18-SILENT-FOLLOWER`가 r2.1에 들어 있다. 현재 아트 목록은 존치하는 보조 엔티티 34종을 담고 있다. `ENT-F50-COLLAPSE-CORE`는 보조 엔티티에 한 번 집계하며, `FINAL-BOSS-WORLD-COLLAPSE-CORE`는 같은 장면의 Final 실행 레코드다. 적·보스 액션 데이터는 57개 묶음 117개 행동을 확인했다. 오염 변이 상태 36행과 캐릭터 동작 표는 엔티티 합계와 별도로 적었다. [ENTITY-LIST-001], [보조 엔티티 데이터], [액션 데이터], [Final 데이터]
 
 [ENTITY-LIST-001]: <../06 사건과 적/ENTITY-LIST Season 1 엔티티 목록 기획서.md>
 [ENEMY-001]: <../06 사건과 적/ENEMY 적 역할 및 템플릿 기획서.md>
