@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin.combat;
 
 import com.lsc.corp.wsplugin.content.PrototypeContent;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.facility.FacilityService;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.growth.GrowthService;
@@ -89,6 +90,7 @@ import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -113,6 +115,7 @@ public final class CombatService implements Listener {
     private final StatusService statuses;
     private final SkillVfx skillVfx;
     private SwordSlashVfx swordSlashVfx;
+    private EntityPresentationService entityPresentations;
     private final NamespacedKey enemyIdKey;
     private final NamespacedKey enemyRunIdKey;
     private final NamespacedKey pressureEncounterKey;
@@ -277,6 +280,10 @@ public final class CombatService implements Listener {
         return runs.isRunningMember(player) && !isActionRestricted(player);
     }
 
+    public void setEntityPresentations(EntityPresentationService presentations) {
+        this.entityPresentations = Objects.requireNonNull(presentations);
+    }
+
     public void setSwordSlashVfx(SwordSlashVfx swordSlashVfx) {
         this.swordSlashVfx = Objects.requireNonNull(swordSlashVfx);
     }
@@ -300,6 +307,7 @@ public final class CombatService implements Listener {
             maxHealth.setBaseValue(Math.max(1.0, Math.min(maxHealth.getBaseValue(), 40.0)));
             entity.setHealth(maxHealth.getBaseValue());
         }
+        attachEnemyPresentation(entity);
         return entity;
     }
 
@@ -353,7 +361,30 @@ public final class CombatService implements Listener {
             maxHealth.setBaseValue(Math.max(1.0, Math.min(maxHealth.getBaseValue(), 40.0)));
             entity.setHealth(maxHealth.getBaseValue());
         }
+        attachEnemyPresentation(entity);
         return entity;
+    }
+
+    private void attachEnemyPresentation(LivingEntity entity) {
+        if (entityPresentations == null) return;
+        String id = enemyId(entity);
+        if (id == null || !id.startsWith("EN-")) return;
+        // A wall-cling pose is meaningful only when the dedicated cling action actually runs.
+        if (!"EN-D18-E01".equals(id)) entityPresentations.attach(entity, id);
+        String mutation = entity.getPersistentDataContainer().get(enemyMutationKey, PersistentDataType.STRING);
+        if ("MUT_CARAPACE".equals(mutation)) entityPresentations.attach(entity, mutation);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onCombatEntitiesLoad(EntitiesLoadEvent event) {
+        if (entityPresentations == null) return;
+        List<LivingEntity> enemies = event.getEntities().stream()
+                .filter(LivingEntity.class::isInstance).map(LivingEntity.class::cast)
+                .filter(this::isCombatEntity).toList();
+        if (enemies.isEmpty()) return;
+        Bukkit.getScheduler().runTask(plugin, () -> enemies.forEach(entity -> {
+            if (entity.isValid() && !entity.isDead() && isCombatEntity(entity)) attachEnemyPresentation(entity);
+        }));
     }
 
     private String resolveEnemyVariant(String requested, String encounterId, int spawnSlot) {
@@ -523,7 +554,10 @@ public final class CombatService implements Listener {
     public boolean hasActiveEnemies() {
         if (!scannedPersistedEntities) {
             for (org.bukkit.World world : Bukkit.getWorlds()) {
-                world.getLivingEntities().stream().filter(this::isCombatEntity).map(Entity::getUniqueId).forEach(activeCombatEntities::add);
+                world.getLivingEntities().stream().filter(this::isCombatEntity).forEach(entity -> {
+                    activeCombatEntities.add(entity.getUniqueId());
+                    attachEnemyPresentation(entity);
+                });
             }
             scannedPersistedEntities = true;
         }
@@ -607,18 +641,28 @@ public final class CombatService implements Listener {
                 growth.attackMultiplier(attacker) * reactive.damageMultiplier() * weaknessMultiplier,
                 groggyMultiplier * vulnerableMultiplier, testDamageMultiplier);
         if ("MUT_CARAPACE".equals(pdc.get(enemyMutationKey, PersistentDataType.STRING))) {
-            EnemyVariantPolicy.CarapaceResult result = EnemyVariantPolicy.carapace(
-                    new EnemyVariantPolicy.CarapaceState(
-                            pdc.getOrDefault(carapaceLastAxisKey, PersistentDataType.STRING, ""),
-                            pdc.getOrDefault(carapaceHitsKey, PersistentDataType.INTEGER, 0),
-                            pdc.getOrDefault(carapaceResistedAxisKey, PersistentDataType.STRING, ""),
-                            pdc.getOrDefault(carapaceResistedUntilKey, PersistentDataType.LONG, 0L)),
+            EnemyVariantPolicy.CarapaceState previous = new EnemyVariantPolicy.CarapaceState(
+                    pdc.getOrDefault(carapaceLastAxisKey, PersistentDataType.STRING, ""),
+                    pdc.getOrDefault(carapaceHitsKey, PersistentDataType.INTEGER, 0),
+                    pdc.getOrDefault(carapaceResistedAxisKey, PersistentDataType.STRING, ""),
+                    pdc.getOrDefault(carapaceResistedUntilKey, PersistentDataType.LONG, 0L));
+            EnemyVariantPolicy.CarapaceResult result = EnemyVariantPolicy.carapace(previous,
                     damageAxis(attacker), Instant.now().toEpochMilli());
             finalDamage *= result.damageMultiplier();
             pdc.set(carapaceLastAxisKey, PersistentDataType.STRING, result.next().lastAxis());
             pdc.set(carapaceHitsKey, PersistentDataType.INTEGER, result.next().consecutiveHits());
             pdc.set(carapaceResistedAxisKey, PersistentDataType.STRING, result.next().resistedAxis());
             pdc.set(carapaceResistedUntilKey, PersistentDataType.LONG, result.next().resistedUntilEpochMs());
+            if (entityPresentations != null && (previous.resistedUntilEpochMs() != result.next().resistedUntilEpochMs()
+                    || !previous.resistedAxis().equals(result.next().resistedAxis()))) {
+                String clip = switch (result.next().resistedAxis()) {
+                    case "PHYSICAL" -> "adapt_melee";
+                    case "PROJECTILE" -> "adapt_projectile";
+                    case "ARCANE" -> "adapt_magic";
+                    default -> "neutral_ash";
+                };
+                entityPresentations.play(target, "MUT_CARAPACE", clip);
+            }
             if (result.damageMultiplier() < 1.0) {
                 target.getWorld().spawnParticle(Particle.ASH, target.getEyeLocation(),
                         8, 0.35, 0.35, 0.35, 0.01);
@@ -1334,6 +1378,7 @@ public final class CombatService implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        if (entityPresentations != null) entityPresentations.downed(player, false);
         cancelQuickUse(player, "접속 종료로 사용 취소");
         cancelShortGuard(player);
         restoreArmedTestProductionAction(armedTestProductionActions.remove(player.getUniqueId()));
@@ -1402,6 +1447,7 @@ public final class CombatService implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onVanillaDeath(EntityDeathEvent event) {
         if (isCombatEntity(event.getEntity())) {
+            if (entityPresentations != null) entityPresentations.remove(event.getEntity());
             event.getDrops().clear();
             event.setDroppedExp(0);
             recordPressureDefeat(event.getEntity());
@@ -2782,6 +2828,7 @@ public final class CombatService implements Listener {
     }
 
     private void applyLifeMovementProfile(Player player, String lifeState) {
+        if (entityPresentations != null) entityPresentations.downed(player, true);
         var speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speed == null) return;
         speed.setBaseValue(activeMovementSpeed(player) * DeathRuntimePolicy.movementFraction(lifeState));
@@ -2789,6 +2836,7 @@ public final class CombatService implements Listener {
     }
 
     private void restoreActiveMovementProfile(Player player) {
+        if (entityPresentations != null) entityPresentations.downed(player, false);
         var speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(activeMovementSpeed(player));
         lifeMovementProfiles.remove(player.getUniqueId());
@@ -2919,10 +2967,12 @@ public final class CombatService implements Listener {
                 .helpSignalCooldownUntilEpochMs = now + 10_000L);
         player.getWorld().spawnParticle(Particle.END_ROD, player.getLocation().add(0, 1, 0),
                 28, 0.45, 0.8, 0.45, 0.02);
+        List<Player> presentationViewers = new ArrayList<>();
         for (Player member : runs.onlineMembers()) {
             if (member.equals(player)) continue;
             RunSnapshot.PlayerState memberState = runs.playerState(member.getUniqueId()).orElse(null);
             if (memberState == null || !"ACTIVE".equals(memberState.lifeState)) continue;
+            if (member.getWorld().equals(player.getWorld())) presentationViewers.add(member);
             String locationText = member.getWorld().equals(player.getWorld())
                     ? Math.round(member.getLocation().distance(player.getLocation())) + "m · "
                     + compassDirection(member.getLocation(), player.getLocation())
@@ -2932,6 +2982,7 @@ public final class CombatService implements Listener {
                     NamedTextColor.RED), 60);
             member.playSound(member.getLocation(), Sound.BLOCK_BELL_USE, 0.75f, 1.2f);
         }
+        if (entityPresentations != null) entityPresentations.help(player, presentationViewers);
         ActionBarService.critical(player, Component.text("도움 요청을 보냈습니다.", NamedTextColor.YELLOW), 60);
         telemetry.event(runs.current().orElseThrow().runId, "DOWNED_HELP_SIGNAL",
                 "{\"player\":\"" + player.getUniqueId() + "\"}");
@@ -3060,6 +3111,7 @@ public final class CombatService implements Listener {
             runs.commitOnce("enemy-defeat:" + entityId, "ENEMY_DEFEATED",
                     "{\"enemyId\":\"" + enemyId + "\",\"contributors\":" + contributors.size() + "}", run -> { });
         }
+        if (entityPresentations != null) entityPresentations.remove(target);
         target.remove();
         activeCombatEntities.remove(entityId);
         enemyContributions.remove(entityId);
@@ -3300,6 +3352,7 @@ public final class CombatService implements Listener {
                         state.testForced, tick, Bukkit.getCurrentTick());
                 Player target = Bukkit.getPlayer(state.targetUuid);
                 if (!lockedProductionTargetValid(enemy, definition, target, action.range())) {
+                    clearEnemyTelegraphGlyph(enemy, action);
                     finishTestProductionAction(enemy, state);
                     state.targetUuid = null;
                     state.executeAtTick = 0L;
@@ -3307,9 +3360,13 @@ public final class CombatService implements Listener {
                     continue;
                 }
                 if (actionTick < state.executeAtTick) {
-                    if (actionTick % 5L == 0L) telegraphEnemyAction(enemy, target, action);
+                    if (actionTick % 5L == 0L) {
+                        showEnemyTelegraphGlyph(enemy, action, state.executeAtTick - actionTick);
+                        telegraphEnemyAction(enemy, target, action);
+                    }
                     continue;
                 }
+                clearEnemyTelegraphGlyph(enemy, action);
                 executeProductionEnemyAction(enemy, target, action, actionTick);
                 finishTestProductionAction(enemy, state);
                 state.targetUuid = null;
@@ -3327,6 +3384,8 @@ public final class CombatService implements Listener {
             String augment = enemy.getPersistentDataContainer().getOrDefault(
                     enemyAugmentKey, PersistentDataType.STRING, "");
             state.executeAtTick = tick + EnemyVariantPolicy.telegraphTicks(action.telegraphTicks(), augment);
+            beginEnemyPresentation(enemy, definition.id(), action);
+            showEnemyTelegraphGlyph(enemy, action, state.executeAtTick - tick);
             telegraphEnemyAction(enemy, target, action);
         }
         productionActionStates.keySet().removeIf(uuid -> !live.contains(uuid));
@@ -3384,6 +3443,8 @@ public final class CombatService implements Listener {
         state.executeAtTick = serverTick + plan.offsetTicks();
         state.nextReadyTick = logicalTick;
         enemy.setAI(false);
+        beginEnemyPresentation(enemy, enemyId(enemy), action);
+        showEnemyTelegraphGlyph(enemy, action, plan.offsetTicks());
         telegraphEnemyAction(enemy, target, action);
         telemetry.event(runs.current().orElseThrow().runId, "TEST_ENEMY_ACTION_SCHEDULED",
                 "{\"enemyId\":\"" + enemyId(enemy) + "\",\"actionId\":\"" + action.id()
@@ -3450,6 +3511,25 @@ public final class CombatService implements Listener {
                 .filter(player -> player.getLocation().distanceSquared(enemy.getLocation())
                         <= Math.max(3.0, range) * Math.max(3.0, range))
                 .noneMatch(enemy::hasLineOfSight);
+    }
+
+    private void beginEnemyPresentation(LivingEntity enemy, String id, ProductionContentCatalog.ActionEntry action) {
+        if (entityPresentations != null && (!"EN-D18-E01".equals(id) || "ED20-CLING-TRAIL".equals(action.id()))) {
+            entityPresentations.telegraph(enemy, id, action.id());
+        }
+    }
+
+    private void showEnemyTelegraphGlyph(LivingEntity enemy, ProductionContentCatalog.ActionEntry action,
+                                         long ticksUntilResolution) {
+        if (entityPresentations != null && "ED50-PURIFY-JAM".equals(action.id()) && ticksUntilResolution > 0L) {
+            entityPresentations.glyph(enemy, "purifier_jamming", (int) Math.min(ticksUntilResolution, 5L));
+        }
+    }
+
+    private void clearEnemyTelegraphGlyph(LivingEntity enemy, ProductionContentCatalog.ActionEntry action) {
+        if (entityPresentations != null && "ED50-PURIFY-JAM".equals(action.id())) {
+            entityPresentations.clearGlyph(enemy, "purifier_jamming");
+        }
     }
 
     private void telegraphEnemyAction(LivingEntity enemy, Player target,

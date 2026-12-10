@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.boss;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.LootService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
@@ -11,6 +12,7 @@ import com.lsc.corp.wsplugin.ui.ActionBarService;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -34,6 +36,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -57,6 +60,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     private long nextPatternAtTick;
     private long channelEndsAtTick;
     private boolean cooperationChannelActive;
+    private EntityPresentationService entityPresentations;
 
     public PrototypeBossService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                                 CombatService combat, GrowthService growth, LootService loot,
@@ -74,6 +78,10 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         this.overloadCoreIndexKey = new NamespacedKey(plugin, "boss_overload_core_index");
         this.overloadCoreHpKey = new NamespacedKey(plugin, "boss_overload_core_hp");
         this.overloadCoreBreakKey = new NamespacedKey(plugin, "boss_overload_core_break");
+    }
+
+    public void setEntityPresentations(EntityPresentationService presentations) {
+        this.entityPresentations = Objects.requireNonNull(presentations);
     }
 
     public LivingEntity spawn() {
@@ -298,8 +306,29 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     @EventHandler
     public void onEchoDeath(EntityDeathEvent event) {
         if (!event.getEntity().getPersistentDataContainer().has(echoInstanceKey, PersistentDataType.STRING)) return;
+        if (entityPresentations != null) entityPresentations.remove(event.getEntity());
         event.getDrops().clear();
         event.setDroppedExp(0);
+    }
+
+    @EventHandler
+    public void onBossEntityLoad(EntitiesLoadEvent event) {
+        if (entityPresentations == null || runs.current().map(run -> run.boss).isEmpty()) return;
+        List<LivingEntity> living = event.getEntities().stream()
+                .filter(LivingEntity.class::isInstance).map(LivingEntity.class::cast).toList();
+        if (living.isEmpty()) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            RunSnapshot.BossState state = runs.current().map(run -> run.boss).orElse(null);
+            if (state == null || !"ACTIVE".equals(state.state)) return;
+            for (LivingEntity entity : living) {
+                if (!entity.isValid() || entity.isDead()) continue;
+                if (entity.getUniqueId().toString().equals(state.entityUuid)) {
+                    entityPresentations.attach(entity, state.bossId);
+                } else if ("BOSS-D10".equals(state.bossId)) {
+                    attachExistingDay10Child(entity, state);
+                }
+            }
+        });
     }
 
     public void forcePhaseTwoForTest() {
@@ -356,6 +385,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         entity.setCustomName(ChatColor.DARK_PURPLE + definition.name() + ChatColor.GRAY + " [P2 적응]");
         entity.setAI(false);
         cooperationChannelActive = false;
+        playPhasePresentation(entity, definition.id());
         runs.broadcast(ChatColor.LIGHT_PURPLE + "[보스 P2] 갑피 적응 — 2.5초 동안 위치를 재정비하세요.");
         for (Player player : runs.onlineMembers()) {
             player.sendTitle(ChatColor.LIGHT_PURPLE + "갑피 적응",
@@ -416,8 +446,18 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
             run.boss.phaseTransitionUntilEpochMs = transitionEnds;
         });
         entity.setCustomName(ChatColor.DARK_RED + definition.name() + ChatColor.GRAY + " [P3 과부하]");
+        playPhasePresentation(entity, definition.id());
         runs.broadcast(ChatColor.DARK_RED + "[보스 P3] 최종 패턴 풀 진입 — 위치 교대와 브레이크 집중");
         nextPatternAtTick = runs.clockTick() + 50L;
+    }
+
+    private void playPhasePresentation(LivingEntity entity, String bossId) {
+        if (entityPresentations == null) return;
+        switch (bossId) {
+            case "BOSS-D20", "BOSS-D30" -> entityPresentations.play(entity, bossId, "phase_transition");
+            case "BOSS-D40" -> entityPresentations.play(entity, bossId, "phase_armor_reconfigure");
+            default -> { }
+        }
     }
 
     private void restoreCooperationChannel(LivingEntity entity, RunSnapshot.BossState state) {
@@ -444,6 +484,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
 
     private void executePattern(LivingEntity entity, ProductionContentCatalog.BossEntry definition,
                                 ProductionContentCatalog.ActionEntry action) {
+        if (entityPresentations != null) entityPresentations.telegraph(entity, definition.id(), action.id());
         telegraph(entity, action);
         switch (action.id()) {
             case "B10-SWIPE" -> scheduleCone(entity, action, 130.0, 5.0);
@@ -520,7 +561,16 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         Location origin = entity.getLocation().clone();
         Vector facing = horizontal(entity.getLocation().getDirection());
         double[] angles = {-32.0, -16.0, 0.0, 16.0, 32.0};
-        for (double angle : angles) drawLine(origin, rotate(facing, angle), 14.0, Particle.CRIT);
+        for (double angle : angles) {
+            Vector lane = rotate(facing, angle);
+            drawLine(origin, lane, 14.0, Particle.CRIT);
+            if (entityPresentations != null && !lane.isZero()) {
+                Location shard = origin.clone().add(lane.clone().multiply(1.5)).add(0.0, 0.8, 0.0);
+                shard.setDirection(lane);
+                entityPresentations.flash(shard, "ENT-B10-SHARD", "orient_and_release",
+                        Math.max(1, action.telegraphTicks()));
+            }
+        }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!mayResolve(entity)) return;
             Map<UUID, Integer> hits = new HashMap<>();
@@ -594,6 +644,10 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         core.getPersistentDataContainer().set(overloadCoreHpKey, PersistentDataType.DOUBLE, 1_000.0);
         core.getPersistentDataContainer().set(overloadCoreBreakKey, PersistentDataType.DOUBLE, 0.0);
         combat.tagCombatEntity(core, "BOSS-D10-OVERLOAD-CORE", 1_000.0, 0.0, 800.0);
+        if (entityPresentations != null) {
+            entityPresentations.attach(core, "ENT-B10-CORE");
+            entityPresentations.play(core, "ENT-B10-CORE", "overload_channel");
+        }
         core.getWorld().spawnParticle(Particle.END_ROD, core.getLocation(), 20, 0.8, 0.8, 0.8, 0.04);
     }
 
@@ -623,7 +677,11 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         if (destroyed) {
             core.getWorld().playSound(core.getLocation(), Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 1.0f, 0.6f);
             core.getWorld().spawnParticle(Particle.EXPLOSION, core.getLocation(), 2, 0.3, 0.3, 0.3, 0.0);
+            if (entityPresentations != null) {
+                entityPresentations.flash(core.getLocation(), "ENT-B10-CORE", "overload_interrupted", 16);
+            }
         }
+        if (entityPresentations != null) entityPresentations.remove(core);
         core.remove();
     }
 
@@ -631,14 +689,19 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         if (instanceId == null) return;
         Bukkit.getWorlds().stream().flatMap(world -> world.getLivingEntities().stream())
                 .filter(entity -> instanceId.equals(entity.getPersistentDataContainer()
-                        .get(overloadCoreOwnerKey, PersistentDataType.STRING))).forEach(Entity::remove);
+                        .get(overloadCoreOwnerKey, PersistentDataType.STRING))).forEach(this::removeBossEntity);
     }
 
     private void removeEchoes(String instanceId) {
         if (instanceId == null) return;
         Bukkit.getWorlds().stream().flatMap(world -> world.getLivingEntities().stream())
                 .filter(entity -> instanceId.equals(entity.getPersistentDataContainer()
-                        .get(echoInstanceKey, PersistentDataType.STRING))).forEach(Entity::remove);
+                        .get(echoInstanceKey, PersistentDataType.STRING))).forEach(this::removeBossEntity);
+    }
+
+    private void removeBossEntity(Entity entity) {
+        if (entityPresentations != null) entityPresentations.remove(entity);
+        entity.remove();
     }
 
     private void scheduleSplitLance(LivingEntity entity, ProductionContentCatalog.ActionEntry action) {
@@ -678,6 +741,10 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                 echo.setRemoveWhenFarAway(false);
                 echo.getPersistentDataContainer().set(echoInstanceKey, PersistentDataType.STRING,
                         runs.current().orElseThrow().boss.instanceId);
+                if (entityPresentations != null) {
+                    entityPresentations.attach(echo, "ENT-B10-ECHO");
+                    entityPresentations.play(echo, "ENT-B10-ECHO", "manifest");
+                }
             }
             entity.getWorld().playSound(entity.getLocation(), Sound.BLOCK_RESPAWN_ANCHOR_DEPLETE, 1.0f, 0.8f);
         }, Math.max(1L, action.telegraphTicks()));
@@ -894,7 +961,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         ProductionContentCatalog.BossEntry definition = definition(snapshot.boss.bossId);
         removeOverloadCores(snapshot.boss.instanceId);
         removeEchoes(snapshot.boss.instanceId);
-        entity.remove();
+        removeBossEntity(entity);
         cleanup();
         boolean committed = runs.commitOnceAtomically("boss-defeat:day" + dayNumber, "BOSS_DEFEATED",
                 "{\"bossId\":\"" + definition.id() + "\"}", run -> {
@@ -930,6 +997,31 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         healthBar.setVisible(true);
         RunSnapshot snapshot = runs.current().orElse(null);
         if (snapshot != null && snapshot.boss != null) updateHealthBar(snapshot.boss, definition);
+        if (entityPresentations != null) {
+            entityPresentations.attach(entity, definition.id());
+            if (snapshot != null && snapshot.boss != null
+                    && "BOSS-D10".equals(definition.id()) && snapshot.boss.instanceId != null) {
+                attachExistingDay10Children(entity, snapshot.boss);
+            }
+        }
+    }
+
+    private void attachExistingDay10Children(LivingEntity owner, RunSnapshot.BossState state) {
+        for (LivingEntity child : owner.getWorld().getLivingEntities()) {
+            if (child.isValid() && !child.isDead()) attachExistingDay10Child(child, state);
+        }
+    }
+
+    private void attachExistingDay10Child(LivingEntity child, RunSnapshot.BossState state) {
+        if (state.instanceId == null) return;
+        var tags = child.getPersistentDataContainer();
+        if (state.instanceId.equals(tags.get(echoInstanceKey, PersistentDataType.STRING))) {
+            entityPresentations.attach(child, "ENT-B10-ECHO");
+        } else if ("B10-CORE_OVERLOAD".equals(state.activePatternId)
+                && state.activePatternEndsAtEpochMs > runs.clockNowMillis()
+                && state.instanceId.equals(tags.get(overloadCoreOwnerKey, PersistentDataType.STRING))) {
+            entityPresentations.attach(child, "ENT-B10-CORE");
+        }
     }
 
     private void updateHealthBar(RunSnapshot.BossState state, ProductionContentCatalog.BossEntry definition) {

@@ -11,6 +11,7 @@ import com.lsc.corp.wsplugin.content.ContentBundleService;
 import com.lsc.corp.wsplugin.economy.EconomyService;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.economy.LootService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.death.GraveService;
 import com.lsc.corp.wsplugin.facility.FacilityService;
 import com.lsc.corp.wsplugin.facility.ReconstructionTrials;
@@ -56,6 +57,7 @@ public final class Main extends JavaPlugin {
     private StatusService statuses;
     private CombatService combat;
     private SwordSlashVfx swordSlashVfx;
+    private EntityPresentationService entityPresentations;
     private BetterHudCombatBridge combatHud;
     private MockRescueDiscovery mockRescue;
 
@@ -84,9 +86,12 @@ public final class Main extends JavaPlugin {
                     equipment, growth, skills, telemetry, statuses);
             swordSlashVfx = new SwordSlashVfx(this);
             combat.setSwordSlashVfx(swordSlashVfx);
+            entityPresentations = new EntityPresentationService(this);
+            combat.setEntityPresentations(entityPresentations);
             equipment.setSkillVfx(combat.skillVfx());
             GraveService graves = new GraveService(this, runService, content.content(),
                     content.productionCatalog(), codex, equipment, telemetry);
+            graves.setEntityPresentations(entityPresentations);
             combat.setDeathHandlers(graves::prepareDeath, graves::prepareOfflineDeath, graves::captureDownedInventory);
             EconomyService economy = new EconomyService(this, runService, content.content(),
                     content.productionCatalog(), equipment, growth, codex);
@@ -121,6 +126,7 @@ public final class Main extends JavaPlugin {
             ResourceNodeService resourceNodes = new ResourceNodeService(this, runService,
                     content.productionCatalog(), codex);
             StoryService story = new StoryService(runService, content.productionCatalog());
+            story.setEntityPresentations(entityPresentations);
             damageNumbers = new DamageNumberService(this, runService);
             combat.setItemRewardHandler((player, resourceId, amount) -> codex.grantResource(player, resourceId, amount));
             combat.setProductionLootHandler(loot::rewardEnemy);
@@ -130,9 +136,11 @@ public final class Main extends JavaPlugin {
             facility.setCombatService(combat);
             PrototypeBossService boss = new PrototypeBossService(this, runService, content.productionCatalog(),
                     combat, growth, loot, telemetry);
+            boss.setEntityPresentations(entityPresentations);
             BossCallService bossCalls = new BossCallService(runService, content.productionCatalog(), codex,
                     combat, boss, telemetry, discoveries);
             finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story);
+            finale.setEntityPresentations(entityPresentations);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
                     growth, tutorial, discoveries, story, finale, research, ammo);
             combat.setMenuOpener(menu::open);
@@ -164,14 +172,16 @@ public final class Main extends JavaPlugin {
             VirtualPartyService virtualParty = new VirtualPartyService(this, runService);
             TestScenarioService scenarios = new TestScenarioService(testLab, runService, growth, combat, boss, virtualParty, economy);
             TestLabGui testLabGui = new TestLabGui(this, testLab, scenarios, virtualParty, runService);
-            TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat, runService);
+            TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat,
+                    runService, entityPresentations);
 
             runService.attach(loop, equipment, growth);
             registerListeners(equipment, skills, statuses, combat, swordSlashVfx, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
                     research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
-                    revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries);
+                    revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries, entityPresentations);
 
-            PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss, telemetry, testLabCommand, menu);
+            PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss,
+                    telemetry, testLabCommand, menu, entityPresentations);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setExecutor(command);
             Objects.requireNonNull(getCommand("wildsurvival"), "wildsurvival command").setTabCompleter(command);
 
@@ -203,6 +213,7 @@ public final class Main extends JavaPlugin {
             getServer().getScheduler().runTaskTimer(this, revival::tick, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, survivalTrials::tick, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, statuses::tick, 1L, 1L);
+            getServer().getScheduler().runTaskTimer(this, entityPresentations::tick, 1L, 1L);
             tutorial.start();
             for (org.bukkit.entity.Player player : runService.onlineMembers()) {
                 ammo.reconcilePendingInventory(player);
@@ -230,6 +241,7 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (entityPresentations != null) entityPresentations.close();
         if (combatHud != null) combatHud.close();
         if (swordSlashVfx != null) swordSlashVfx.close();
         if (mockRescue != null) mockRescue.cleanup();

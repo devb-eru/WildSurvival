@@ -109,7 +109,7 @@ public final class SwordSlashVfx implements Listener {
             return;
         }
         ResourcePackRequest request = ResourcePackRequest.resourcePackRequest().packs(info)
-                .required(true).replace(false).build();
+                .required(serverPack.isRequired()).replace(false).build();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (player.isOnline()) player.sendResourcePacks(request);
         });

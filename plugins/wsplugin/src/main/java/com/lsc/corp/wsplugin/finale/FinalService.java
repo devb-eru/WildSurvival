@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
+import com.lsc.corp.wsplugin.entity.EntityPresentationService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.story.StoryService;
@@ -16,6 +17,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
@@ -50,6 +52,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class FinalService implements Listener, CombatService.BossDamageHandler {
     private static final String OBJECTIVE_ID = "FINAL-D50-FIRST-RECONSTRUCTION-SIGNAL";
     private static final String FINAL_BOSS_COMBAT_ID = "BOSS-FINAL-WORLD-COLLAPSE-CORE";
+    private static final String FINAL_BOSS_PRESENTATION_ID = "ENT-F50-COLLAPSE-CORE";
     private static final List<String> PHASE_ONE = List.of("F50-COLLAPSE_CUT", "F50-STATUS_QUADRANT",
             "F50-TRACK_LINE", "F50-ECHO_SUMMON");
     private static final List<String> PHASE_TWO = List.of("F50-MUTATION_ROTATE", "F50-PURIFY_BACKFLOW",
@@ -68,6 +71,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private final Set<String> activeChannels = new HashSet<>();
     private final Map<UUID, ConfirmationChannel> confirmationChannels = new java.util.HashMap<>();
     private BossBar bossBar;
+    private EntityPresentationService entityPresentations;
 
     public FinalService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                         ItemCodexService codex, CombatService combat,
@@ -80,6 +84,10 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         this.story = story;
         this.keys = new FinalKeyService(runs, codex);
         this.recovery = new FinalRecoveryService(runs, codex, production);
+    }
+
+    public void setEntityPresentations(EntityPresentationService presentations) {
+        this.entityPresentations = Objects.requireNonNull(presentations);
     }
 
     public void tickRecovery() {
@@ -266,6 +274,10 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
                 run.finalObjective.nextPatternAtTick = runs.clockTick() + 80L;
             });
             story.trigger("FINAL_PHASE", "F50-P" + phase);
+            if (entityPresentations != null) {
+                String clip = phase == 2 ? "phase_corruption_graft" : "phase_resonance_fracture";
+                entityPresentations.play(boss, FINAL_BOSS_PRESENTATION_ID, clip);
+            }
             boss.getWorld().playSound(boss.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 1.2f, 0.6f);
         }
     }
@@ -434,6 +446,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             run.finalObjective.nextPatternAtTick = runs.clockTick() + cooldown;
         });
         runs.broadcast(ChatColor.RED + "⚠ " + id + " — " + data.get("responseText").getAsString());
+        if (entityPresentations != null) entityPresentations.telegraph(boss, FINAL_BOSS_PRESENTATION_ID, id);
         boss.getWorld().spawnParticle(Particle.DUST_PLUME, boss.getLocation(), 30, 8.0, 0.4, 8.0, 0.0);
         for (Player player : activePlayers()) player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1.0f, 0.55f);
         Bukkit.getScheduler().runTaskLater(plugin, () -> resolveFinalPattern(boss, id, parameters, damage), telegraph);
@@ -471,8 +484,12 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         RunSnapshot before = runs.current().orElseThrow();
         for (String id : new ArrayList<>(before.finalObjective.activeEntityUuids)) {
             Entity active = Bukkit.getEntity(UUID.fromString(id));
-            if (active != null) active.remove();
+            if (active != null) {
+                if (entityPresentations != null) entityPresentations.remove(active);
+                active.remove();
+            }
         }
+        if (entityPresentations != null) entityPresentations.remove(boss);
         boss.remove();
         cleanupBossBar();
         runs.commitOnce("final-core-subdued:" + runs.current().orElseThrow().runId, "FINAL_CORE_SUBDUED", "{}", run -> {
@@ -766,7 +783,16 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         RunSnapshot run = runs.current().orElse(null);
         if (run == null) return;
         for (Entity entity : event.getEntities()) {
-            if (run.finalObjective.withdrawnEntityUuids.contains(entity.getUniqueId().toString())) entity.remove();
+            if (run.finalObjective.withdrawnEntityUuids.contains(entity.getUniqueId().toString())) {
+                entity.remove();
+            } else if (entityPresentations != null && entity instanceof LivingEntity living && handles(living)
+                    && "ACTIVE_STAGE_2".equals(run.finalObjective.state) && !run.finalObjective.coreSubdued) {
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (living.isValid() && !living.isDead() && handles(living)) {
+                        entityPresentations.attach(living, FINAL_BOSS_PRESENTATION_ID);
+                    }
+                });
+            }
         }
     }
 
@@ -887,6 +913,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         bossBar = Bukkit.createBossBar("세계 붕괴 핵", BarColor.PURPLE, BarStyle.SEGMENTED_10);
         runs.onlineMembers().forEach(bossBar::addPlayer);
         updateBossBar(runs.current().orElseThrow().finalObjective);
+        if (entityPresentations != null) entityPresentations.attach(boss, FINAL_BOSS_PRESENTATION_ID);
     }
 
     private void updateBossBar(RunSnapshot.FinalState state) {
