@@ -1,0 +1,128 @@
+{
+  "image": "entity-glyphs.png",
+  "width": 128,
+  "height": 128,
+  "coordinateOrigin": "top-left",
+  "glyphs": {
+    "barrier_physical": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "barrier_status": {
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "purifier_jamming": {
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "mutation_status": {
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "mutation_corruption": {
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "mutation_break": {
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "adaptation_melee": {
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "adaptation_projectile": {
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "adaptation_magic": {
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "adaptation_dot": {
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "corruption_mark": {
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "symbiotic_shield": {
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "facility_corrosion": {
+      "x": 0,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    }
+  },
+  "entities": {
+    "EN-D15-01": {
+      "PHYSICAL": "barrier_physical",
+      "STATUS": "barrier_status"
+    },
+    "EN-D27-01": {
+      "CHANNEL": "purifier_jamming"
+    },
+    "EN-D28-E01": {
+      "STATUS": "mutation_status",
+      "CORRUPTION": "mutation_corruption",
+      "BREAK": "mutation_break"
+    },
+    "EN-D49-E01": {
+      "STATUS": "mutation_status",
+      "CORRUPTION": "mutation_corruption",
+      "BREAK": "mutation_break"
+    },
+    "BOSS-D10": {
+      "MELEE": "adaptation_melee",
+      "PROJECTILE": "adaptation_projectile",
+      "MAGIC": "adaptation_magic",
+      "DOT": "adaptation_dot"
+    },
+    "MUT_CORRUPT_MARK": {
+      "MARK": "corruption_mark"
+    },
+    "MUT_SHIELD_NODE": {
+      "PROTECTION": "symbiotic_shield"
+    },
+    "MUT_PURIFIER_JAMMER": {
+      "CHANNEL": "purifier_jamming"
+    },
+    "MUT_FACILITY_CORRODER": {
+      "WARNING": "facility_corrosion"
+    }
+  },
+  "generation": {
+    "tool": "Built-in ImageGen",
+    "transparentBackground": true,
+    "prompt": "Use case: stylized-concept.\nAsset type: one transparent source sprite atlas of tiny combat HUD and overhead enemy glyphs for WildSurvival S1, a Minecraft server. Generate a new original atlas.\nSquare canvas divided conceptually into precisely four equal columns by four equal rows. There are NO visible grid lines. Place exactly one outlined pixel-art glyph centered in each cell described below. Each glyph occupies approximately 65 to 70 percent of its own cell in its larger dimension; independently centered in both dimensions. Large perfectly clear space around each glyph, no overlap, all four margins equally spaced. All other pixels are truly transparent. Reading order:\nRow 1: [solid slate-blue angular tower shield with a raised pale steel center rib, physical barrier] [a pale teal hollow hexagonal force field frame with a small filled dot inside, status barrier] [amber interference symbol, two stout signal chevrons stopping at a dark upright interrupted bar, purifier jamming channel] [cyan medicine vial with a bright stopper and simple stepped bottle silhouette, status axis].\nRow 2: [purple faceted pointed crystal with pale central facet, corruption axis] [two orange separated angular halves of a fractured square block, break axis] [one pale gold diagonal broad sword with a short guard, boss adapts to melee] [one pale blue horizontal rightward flying arrow with a solid triangular head and fletching, boss adapts to projectiles].\nRow 3: [one pale lilac four-point magical star with long vertical points, boss adapts to magic] [one dark red teardrop joined to a short stack of two square time ticks, boss adapts to damage over time] [a jagged horizontal magenta rift with two serrated lips framing a narrow near-black opening, corruption mark] [one mint three-lobed shield made from three clearly fused protective plates, symbiotic protection].\nRow 4: [orange warning triangle containing a dark block being eaten away at the upper corner, facility corrosion] [blank fully transparent] [blank fully transparent] [blank fully transparent].\nStyle: crisp hand-crafted 16-bit pixel art stretched in hard square pixels, flat orthographic silhouettes, subtle two-tone clustered shading, one deliberate thin near-black pixel outline and a few light highlights, entirely legible when reduced to 16 by 16 pixels. Cohesive muted aqua, amber, lilac, slate, muted crimson accents. Distinguish through outer silhouette and interior voids even in grayscale. Preserve gaps inside symbols. Transparent alpha throughout the background and all empty margins. No text, letters, words, numbers, backing disks, tile borders, checkerboard texture, shadows beyond outlines, floaters, textures, gradients, bloom or scene."
+  }
+}
