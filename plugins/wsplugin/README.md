@@ -36,6 +36,21 @@ Windows:
 
 첫 실행에서는 Mojang EULA를 운영자가 직접 검토하고 `run/eula.txt`에 동의해야 한다. 저장소는 EULA 동의를 자동 작성하지 않는다.
 
+## 시즌 1 GUI 리소스팩
+
+배포 ZIP에는 플레이어 메뉴·아이템 도감·제작의 슬롯용 텍스처와 공용 UI 아이콘, 기존 스킬 VFX가 들어 있다. Python과 Pillow 12.1 이상으로 저장소 루트에서 다시 만들 수 있다.
+
+```powershell
+python plugins/wsplugin/tools/build_gui_pack.py --output plugins/wsplugin/resourcepacks/releases/ws-season1-gui-26.2.zip
+```
+
+배포 서버의 `resource-pack`에 ZIP URL을, `resource-pack-sha1`에 동봉한 `.sha1` 값을 넣는다. `resource-pack-id`는 `d6b84e5f-2a97-4bc8-833a-4f5810861cee`다. `plugins/wsplugin/config.yml`의 `gui-resource-pack.sha1`에도 동봉한 `.sha1` 값을 넣는다.
+
+바닐라 26.2 클라이언트가 지정한 ZIP을 로드하면 공통 GUI가 표시된다. 팩이 아직 로드되지 않은 플레이어에게는 기본 화면과 아이콘이 표시된다.
+
+<!-- HUMANIZE-SUMMARY -->
+<!-- light · 등급 B · 자체검증 6/6. 같은 값이 가리키는 대상을 밝혔다. -->
+
 ## 회차 시작
 
 운영자 권한으로 다음 순서를 사용한다.

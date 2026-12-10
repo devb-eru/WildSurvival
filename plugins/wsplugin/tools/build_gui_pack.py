@@ -303,6 +303,12 @@ def add_skins(entries, repo, *, cutouts):
         providers.append({"type": "bitmap", "file": f"wildsurvival:{resource}", "ascent": 13,
                           "height": SCREEN_HEIGHT, "chars": [code]})
         entries[f"{NAMESPACE}/textures/{resource}"] = png_bytes(chest_skin(screen, cutouts=cutouts))
+    for code, glyph in (("\ue100", "story_scene"), ("\ue101", "state_complete")):
+        resource = f"item/gui/world/{glyph}.png"
+        if f"{NAMESPACE}/textures/{resource}" not in entries:
+            raise ValueError(f"Missing shared notice glyph {glyph}")
+        providers.append({"type": "bitmap", "file": f"wildsurvival:{resource}", "ascent": 7,
+                          "height": 8, "chars": [code]})
     entries[f"{NAMESPACE}/font/gui.json"] = json_bytes({"providers": providers})
     with Image.open(repo / "docs/design/player-gui/mockups/player-menu.png") as image:
         if image.size != (1254, 1254):
