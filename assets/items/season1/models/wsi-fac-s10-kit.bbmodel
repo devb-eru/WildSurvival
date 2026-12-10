@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s10-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Dummy footing",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "28e5c800-f14d-5bcd-a6ab-d37230c4fa82"
+    },
+    {
+      "name": "Stand",
+      "from": [
+        7,
+        2,
+        6
+      ],
+      "to": [
+        9,
+        15,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            1,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            1,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            1,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            1,
+            25,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8cb325c5-e353-5ce3-b057-090c2d754d79"
+    },
+    {
+      "name": "Manipulable arms",
+      "from": [
+        2,
+        9,
+        6
+      ],
+      "to": [
+        14,
+        11,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e0d09f41-0cb0-536d-85c1-4b0d730b0956"
+    },
+    {
+      "name": "Target frame",
+      "from": [
+        3,
+        5,
+        8
+      ],
+      "to": [
+        13,
+        15,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            35,
+            3,
+            45,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            3,
+            45,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8af29e2b-8e40-52c7-96e3-83fd5abd960c"
+    },
+    {
+      "name": "Ring scoring board",
+      "from": [
+        4,
+        6,
+        10
+      ],
+      "to": [
+        12,
+        14,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            52,
+            4,
+            60,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            4,
+            57,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            4,
+            60,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            4,
+            57,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "64660419-f2dc-5799-bf93-1dde026fa147"
+    },
+    {
+      "name": "Head guard",
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3c151184-4438-5cd4-a5c7-c335a8c2c9a5"
+    }
+  ],
+  "outliner": [
+    "28e5c800-f14d-5bcd-a6ab-d37230c4fa82",
+    "8cb325c5-e353-5ce3-b057-090c2d754d79",
+    "e0d09f41-0cb0-536d-85c1-4b0d730b0956",
+    "8af29e2b-8e40-52c7-96e3-83fd5abd960c",
+    "64660419-f2dc-5799-bf93-1dde026fa147",
+    "3c151184-4438-5cd4-a5c7-c335a8c2c9a5"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s10-kit-materials.png",
+      "id": "0",
+      "uuid": "a5ed3883-c5b0-5160-b8fb-543cdb5935b7",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAD1UlEQVR42u3ZT0gUURzA8Z8gSaBnD4pC2MKOS6CBKB1UKPBmh+jgQcKKoFOXghC6ZKcuQiQYEiIlIR70liRkUCQKK8Q4gojgX9CToNeyQ73t7cx7M7OzXRy/n9Pu/Fl3fb/3+/3em4rXQy9PJaG3UzMyfC+T9HZ58mZJHg8NJb5/8OlzWX5/N/H9fQOT8m7yfvK//2xMXk1/rZAzrFJExNvYtF7gNF0qvLZdl1/ZLbxubakPHNOp87rPC0slfenurrai9+7EoszmT0REpLe1uuR/wqq7JudVpT7QpgHWj23vHYiISE9nR6xgsJ13t46Ng6oHwrrniYhIxnGMnzM6Ml48G4evl/TD3YnFwLE1r/i7Z516ac5lC0GiXhdMfUtHAKhZrgY4in/w9VltygZRwaFmtBp0nemYCoztnZ3EPzzX3y6yYA7irPPve09PfUp/BlAD2tPZYRzoqMCYmDGnUHcrXmq1lQDb7PebzZ9Irv/P6xeP5sPr9t9MoWcA/8z3v486nooSENULKA11tYWSsZj/UXSu/2Y29h/Or+yKe3hsHXC9zuvpPuM4gayQpO6bZnwgxUdYccfSFQD+xk8FhBp0W7DkGmuKMoF6H8wIx6HnbVkhbiYICwrVJNre+5tBfbarXkCVg1u3b6SmcayMU+P1MmAKBlXrVcr3N3lxBtxU8x88vGMMChUQUT1Arr/d2vANDl+XvoHJyKxgWyk057LpawKVj1++BwbbNPD+5i5qoOMEgp7iR0fGrbO/u6tN5ufmEv/wuKsAfcD1EpGqDOBtbAaCwDbg+nX+HsC0ItCzQdxMECfl6yVCbwKjBjlOL2AKDBUcaUr/1gwQNttN5UEf5LDO37T+t6V/UxD4N4BUBjA1gaYabztfSneftmWhcSfQv+zTA0IFiyoT+sw27fL9j1WAKgfrnicZxwmcS6K3tVpWFw4TrwJW3TVZcbfS1QTa1vv68e29A2moq5WGulrZPzgw9gK2DaCoVYCeAWwbQLbjSXcEz/uWcNFWsH/5JyHPB8KusdV+feBbW+rlw/K+dcZLxLOAUp8fJKHXfX+gpGVTqFLNan2Wm1K+t7FZuCbOlnGusSa05vu3heMO6LrnBbKAWu6ZGj9/L6AyRNhWsL8pNGWGrFOfihJQcfXKtdNyPuDCr6OyvsDRz6qy7r9cdbGs+xubynuae9YfBwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcBb9BqTsuBSPrv9TAAAAAElFTkSuQmCC"
+    }
+  ]
+}

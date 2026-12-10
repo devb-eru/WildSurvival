@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s09-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Carved plinth",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d965a0b5-d1a4-50f0-abc1-41c018e3eb7c"
+    },
+    {
+      "name": "Resonator body",
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "602b8d1d-7199-5af3-92e5-db8b0a4e652f"
+    },
+    {
+      "name": "Tuned rim",
+      "from": [
+        2,
+        8,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            2,
+            46,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            2,
+            46,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4fa61cfe-2f2c-5f4a-83fb-f1b95a1bc0a3"
+    },
+    {
+      "name": "First prism",
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        6,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a6038433-ea32-5ab6-ad5c-751295506942"
+    },
+    {
+      "name": "Second prism",
+      "from": [
+        10,
+        9,
+        10
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2dff77b6-23a0-57f7-adb1-228c93be9853"
+    },
+    {
+      "name": "Central prism",
+      "from": [
+        6,
+        9,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f8c6a24a-5a81-569e-8fae-84f9bd4a8c9a"
+    },
+    {
+      "name": "Central prism tip",
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1048a97f-594f-51bb-a95c-ca8015c6be8e"
+    }
+  ],
+  "outliner": [
+    "d965a0b5-d1a4-50f0-abc1-41c018e3eb7c",
+    "602b8d1d-7199-5af3-92e5-db8b0a4e652f",
+    "4fa61cfe-2f2c-5f4a-83fb-f1b95a1bc0a3",
+    "a6038433-ea32-5ab6-ad5c-751295506942",
+    "2dff77b6-23a0-57f7-adb1-228c93be9853",
+    "f8c6a24a-5a81-569e-8fae-84f9bd4a8c9a",
+    "1048a97f-594f-51bb-a95c-ca8015c6be8e"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s09-kit-materials.png",
+      "id": "0",
+      "uuid": "685248b6-db22-5fe3-b0dd-3effe96a5b1d",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEAUlEQVR42u3ZP2gTURzA8V+xo3SwJR0KHVKbgIMgQdNSpYOD7ZLFIZNuLqWdBHETwcm6WbsIgnSqk7aFKghSqtiURKFgsWkboVAxof6huOug73z38t7d5YJDj+9nae7duyT093u/9ycdD+5M/5KYHj15KsMXz8d9XJaeLUp5+lLs5yenX8qNm0uxn79286qUXzyM/fzZy9elXF7skCOsU0Rkc6fm7HDqZNp77epX3apJJptuamvV7Ny67zo32B3puZXlkrV9Y7fiuz49kLP2u3F7+d9nnhkREZFiocu7lzszIpX3b3z3k6JTD7QtwHrb3n5dRETGRod97Y3GgWSyaXm9ut70fCrVI43Gge86k01bE2TiyjkRESmt7QZ+6fzQQFOy2II/NTkh92dmA4PvCur8wqGXBEkNvpcAapSrAIcxEyWV6nH21YOvrs02FfDK9tdIn58fGpDcYLdsfjkM7Ts1OSEiIvdnZr3XQVVDqbx/I8XCuNy9Ne5VApUQ8wuHyUoAFdCx0WFroKMkRnWrFpgINj++Bb+vPgXoyRFWIczSr5hJYFMsdPmmBHOquHtr3EuEe48TNAWErQWU/r5eb8pYe7fh7GeuCWwJExRw32j8G3zXfdtcHzcJzDnfdT9xawDbwk8lhAp6K8niWgSq8m+rFrYpIDfY3RR4s58+v6vAh430MKr0u6aHpCRBZ5Q5Xp8GbMkQVSabti4A80MDLb2PSgi1BnCN9lZ3DZE/P2kVQN/qiYg8X3nbFOx2Ax91+6ePdldimGsAVQGiJIKqDLYkcJX9pAbftwg0k8AVcL2fvgZQQdZHtyvwjcaBbwpwze1moKPuEv7n6E/0NjDKaA86DHK1mYnQ6m7BTBQzEUbH838qwEzFqwSjko/9T1FbQNe9RFYA23xvSwiVLGqaCCv31a2aVLdqsRZ/ZrtKAHMNsLJcair/ttW+6zBIP+hRr9WWL6j8v9p4maxFoGu/r7fv7delv69X+vt65XO9HnrIE1b+XSPblhSqTZ0Yzq1+irz1i3oSaNsCmlu/JFUB31Gwuf2TgN8HzD76yDerwOvVdTl/4VzT7wbVjx9i7wRsh0G27aAKvp4cU5MTkReBtn2/uk5MBdjbr/tGua3kb+7UvD62SqGvAcz1QCrV47WpKmFWgdLari8JbNfmPb0CqHWAdy1538hXf81+ZmD1JAg69CkWuhJxEtiROz3yq503+Prze1tfYCh1rK3nt3+caO8fcLyrreeP+s/BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcRb8BzHDkGLKtTG4AAAAASUVORK5CYII="
+    }
+  ]
+}

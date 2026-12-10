@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-portable-purifier",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Portable base clasp",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        2,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0005a8c4-e445-57ef-b557-868a9141a955"
+    },
+    {
+      "name": "Filter capsule",
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            6,
+            27,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            6,
+            27,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            6,
+            27,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            6,
+            27,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5d9b01ca-2cf0-5538-aa75-c1658be85001"
+    },
+    {
+      "name": "Ivory purifier rod",
+      "from": [
+        7,
+        6,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            4,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            4,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            4,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            4,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "965a5b0a-bfbf-5c29-9b2a-7ed5acbeea72"
+    },
+    {
+      "name": "Filter lock",
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        7.5,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e12a1b12-12f5-56f0-9d31-394b222273d8"
+    },
+    {
+      "name": "Active purifier cap",
+      "from": [
+        6,
+        13,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "99e4f3bd-2c68-585a-bef7-02104add18e4"
+    }
+  ],
+  "outliner": [
+    "0005a8c4-e445-57ef-b557-868a9141a955",
+    "5d9b01ca-2cf0-5538-aa75-c1658be85001",
+    "965a5b0a-bfbf-5c29-9b2a-7ed5acbeea72",
+    "e12a1b12-12f5-56f0-9d31-394b222273d8",
+    "99e4f3bd-2c68-585a-bef7-02104add18e4"
+  ],
+  "textures": [
+    {
+      "name": "wsi-portable-purifier-materials.png",
+      "id": "0",
+      "uuid": "014d4394-aaa8-54af-8f7c-c80269943cfb",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAENElEQVR42u3ZT0gUURzA8Z+wlwi6eFQwWFfY8c8hyd2je+iwZyPoIEgUQQR2jaCEqIsnCQTDw1KeIqvbYgVGUWj0h9JW0F3CTCiiQ1072EHf8ObNe7PjbBen7+ei89ZZXH6/9/v93mzbg0cPdyShK5evy6Wb55LeLpM35uTdneT3X7k6K9dOH098/8XJpzJ6fyLx/eNnbkn98bM2OcAyIiKLz17v66bS8FDgenHxo5RKA/7vLpuNbev6p9W1f/Jhpu8GP8dgrj3WffNL9dDaSLFbREQmpqoiItJfyPlraZLRg6onwnqtJiIiPZ5nvXFmuhJKAv+99pLBXO/KdgQS5cf3n4H3WKt9DVznvU7p7cv7SaJ+9917Gbi8MLqbmMtLjcgPXShmQ8kiIrKyvBFKAFeipCUZMvqOVkHX2dZUYnzZ2rLvci3Im41t6cp2+K9XZqtN/6m81+n/fv/ek6Z/rwL+duNnrA9dKGZlMNcutW+/A+sT42V/x09MVXevx8v+dX8hF1k1UtcCXLu/WYk3g2yWflUJJm/MWXe+ed1s3UVvAXpyuCrE/FJd+gu5QCVwVQg9GVLRAsyA631eL/c9nuesCl3ZjsCOL5UGpDJblbGz5UBFMFuD2vGhEt/E+9XZWD1fBd/1ul7O1U53JYGqFCIiz2+nLAECPV2rCnErgQquH2TLHKDPCG9efXQOg/puV7OAagcnT52wDo62FjCYaw8F3vy7+aV6KOAqyGmXier55y+MWZNCJYQ5A5gVIHR6KA1IpbEdeVKwzQG2k0JvX94fAgvFbKLWoGaAkWK3jBS7rYkQ99SQmgTQS/zMdMW5+0vDQ/J0YSGyAoRmg72fqjU06/F6EvT25QMtQk8IfaLXd7srMcwZQAU0TvDT0vsjW0Cckm8OjnrQVc9XA6GqDOaaeQw0d72eGCo5bOXf1dvNQMc9JfxPMq7yb0sC8wGQXgFU2d+0lHgVfFeL2M90H+dY2Kz0N0uEleUN5zlfX0/dEOg6Bah2sF6rSY/nhV7TA2w+CKo0tmXsbDmy7yc5BXxaXZP3q5uRw5+5rhLAnAFs5V89BzDLv2oXqXoQZKsArqOebV3f/bbnALbnArZBMekjYdvOtiWFWlNPDO+++BwIrmsGMB8CrSxvxJoXDtyjYNnHdwH6DOA/3k1wVIyi930zUcy2sd+TgD4fmMHUk8EWfPU3zz/U05MAcb8QWq/VQlUgzrHOrBYiEhoCXa3BVhnyXqffAlRA9SSwXZuvqQpgm+z7C7lQ8NN4CmjL54/ttPIGfw4faukfKB9t7dvUH19/tXT/myPtLd1/0L8OBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgIPoLx1YOGbX6RPoAAAAASUVORK5CYII="
+    }
+  ]
+}

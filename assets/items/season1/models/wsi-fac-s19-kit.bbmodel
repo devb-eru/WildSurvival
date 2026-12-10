@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s19-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Dispatch base",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        3,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1d048511-72f6-5d79-b463-c09e894e9ffa"
+    },
+    {
+      "name": "Dispatch upright",
+      "from": [
+        3,
+        3,
+        5
+      ],
+      "to": [
+        7,
+        12,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            5,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            5,
+            26,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d86342a1-9861-5b54-b30a-f7acd264b351"
+    },
+    {
+      "name": "Dispatch lectern",
+      "from": [
+        2,
+        8,
+        8
+      ],
+      "to": [
+        11,
+        10,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6552c07c-0cf4-5ad5-a4a6-fa110d1cea9e"
+    },
+    {
+      "name": "Message sheet",
+      "from": [
+        3,
+        10,
+        9
+      ],
+      "to": [
+        10,
+        10.5,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "40911772-816a-5229-bfa7-7489a7017710"
+    },
+    {
+      "name": "Cantilever",
+      "from": [
+        5,
+        12,
+        4
+      ],
+      "to": [
+        14,
+        14,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "85718674-ad10-595d-a9d6-0843515e96cc"
+    },
+    {
+      "name": "Relay bell",
+      "from": [
+        10,
+        8,
+        4
+      ],
+      "to": [
+        14,
+        12,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1606eabe-0425-5eda-9be6-5cf957024eb6"
+    },
+    {
+      "name": "Relay socket",
+      "from": [
+        9,
+        6,
+        3
+      ],
+      "to": [
+        15,
+        8,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            85,
+            5,
+            91,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            85,
+            5,
+            91,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0e7c9d71-afa5-5e17-ae73-43a464b6deba"
+    }
+  ],
+  "outliner": [
+    "1d048511-72f6-5d79-b463-c09e894e9ffa",
+    "d86342a1-9861-5b54-b30a-f7acd264b351",
+    "6552c07c-0cf4-5ad5-a4a6-fa110d1cea9e",
+    "40911772-816a-5229-bfa7-7489a7017710",
+    "85718674-ad10-595d-a9d6-0843515e96cc",
+    "1606eabe-0425-5eda-9be6-5cf957024eb6",
+    "0e7c9d71-afa5-5e17-ae73-43a464b6deba"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s19-kit-materials.png",
+      "id": "0",
+      "uuid": "011ab886-6452-597f-b844-f97c9f247087",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEiklEQVR42u3ZTWhcVRTA8RMI7opoFlkkpGBMcF5DpR3ppLiYZlFody5KV1pcKMKQrMRSEdzYXTdC40ClSLGbErroQmiDAQ1FTCpJoExeJG0qSZviCEIx4EawLsp53Hffve/dmUFmAv/fJjPvY5Jwzj3n3Dd9X1289Fza9M3cLfnyg/F2b5fzX9+T+blP2r7/s8+vytS7H7d//6dfyN2L1bbvn760IOcvfNf2/R9eOCcrvy72SRf1i4jEDx95L4hefy157btude1J8vrokeHMMZOeN603Njr6J3748V5L10+dOOY8Xr+e/pzy2EDQ5y3eXnYev7+1knp/eLQsvabfDLQrwOaxnd2miIicqh4PSgbf+cb2nvPcRpy+txQNy6GJUpIk+jox91MqqGYibMaxiIiMR5Hzd12pX8scq733IjGWl7Zy/4fK5GgmWVzBn5muyeXZes8GP0kAXeUa4CJ28M1V7aoGoclhBl7dnPs+eEVr0E2uY5oYO48fpwK+8uDPoL+vMjkq5bEBiX//q/DamemaiIhcnq0nr/OqRldbwKnqcWegixLj21vuEt7YDivt9sq33xcd97UA3+oPZbYAMzmKKoRd+pWdBD3VAopmATUyNJi0jKXV+6lz594pBf/i1bUn0vhjL7XiMyW+wFrjqjfgZp83y/14FHmrgq/na/B95129fr8kQX/e4KcJoUH3JcvEwQOpSqDvsxVhL/e8OQyaq11nAW0HZ86eLBwczaoQWglcLaA8NpAJvH2d2d818L220ltKAFcl0DbgSgbt9Vry7SHPF/DQOcC1Uzg0UUoNga6e/1HtfWdSaELoDFCZHG2rNegM4Fvtre4auj4EqjuLP2eC7Qq8PdwVBbrovGsXYAbcbBG+CmCW+Cv1a97VP3XimCzMz2e2f+Zq9yWGPQNoBQhJBK0MPTcE2kngC7h5nT0DuHYEZjUoSgB71ZuJockRUv5DSr7ZIny93Q506C5hv6x+bwXIW+2u9mAGOW/yD93/58nbFprl35UE9gMgrQCtln47EaqnKy8qwOxKUgmqUtk/M4AdVHvbZyaEJou2CXNlu57y/V+7gPXGhqw1toN2AdoONuNYxqMoc843/NnHNQHsGWDx9nKm/Lum/Z5+Epi33zeP7+w2ZWRoUEaGBuVps+mcBXwPgFrZBbTDrAC+rZ7ruGtlu5JCj+kTw+t3fwve+vX0k0Bd2fb2T3K+H8i7xtf7zcAfPTIsN355GjQUnjl7MpModtvwPd/3DYD2w6NWdwKuh0Gu7aAG30yOmelabw2BO7vN1Cp3lfz44aPkmpBHxhMHD3h7fuhjYW0NrspQioZTLSD0C6HNOHZWgeWlrVQSuN7b58wKoHNA8l4qqZWvP+3ruq2vfPjt5518wEv/PuvoD3jrjVc6un9h/e+O7n/z5X86uv/Bs1c7ur/bXwcDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAf/QdXAzE/l7LCFgAAAABJRU5ErkJggg=="
+    }
+  ]
+}

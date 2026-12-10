@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s08-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Recorder feet",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "28ae9939-13f9-53ee-a2a7-5895b7a0fa7d"
+    },
+    {
+      "name": "Archive case",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            2,
+            30,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            2,
+            30,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9375d38d-32f5-521b-855a-deda808ac0e4"
+    },
+    {
+      "name": "Meter frame",
+      "from": [
+        4,
+        4,
+        14
+      ],
+      "to": [
+        12,
+        8,
+        14.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            6,
+            44,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            6,
+            44,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "79010a31-374b-59f8-8de5-df376a2e5c5f"
+    },
+    {
+      "name": "Signal meter",
+      "from": [
+        5,
+        5,
+        14.5
+      ],
+      "to": [
+        11,
+        7,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "52a1fe5b-0dc5-56af-9143-10de53d41dae"
+    },
+    {
+      "name": "Turntable",
+      "from": [
+        3,
+        10,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            67,
+            7,
+            76,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            67,
+            7,
+            76,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            67,
+            3,
+            77,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            67,
+            3,
+            77,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e4c85772-b81a-520b-a446-3962e4b7dd5a"
+    },
+    {
+      "name": "Recording disc",
+      "from": [
+        5,
+        11,
+        4
+      ],
+      "to": [
+        11,
+        11.4,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            7,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "dbe88c65-8a85-5c51-b9b9-a2e7859ab579"
+    },
+    {
+      "name": "Needle arm",
+      "from": [
+        10,
+        11.4,
+        7
+      ],
+      "to": [
+        13,
+        12.6,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            86,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            86,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            86,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "da295197-10c3-5dd8-8051-788dacf2fc1a"
+    }
+  ],
+  "outliner": [
+    "28ae9939-13f9-53ee-a2a7-5895b7a0fa7d",
+    "9375d38d-32f5-521b-855a-deda808ac0e4",
+    "79010a31-374b-59f8-8de5-df376a2e5c5f",
+    "52a1fe5b-0dc5-56af-9143-10de53d41dae",
+    "e4c85772-b81a-520b-a446-3962e4b7dd5a",
+    "dbe88c65-8a85-5c51-b9b9-a2e7859ab579",
+    "da295197-10c3-5dd8-8051-788dacf2fc1a"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s08-kit-materials.png",
+      "id": "0",
+      "uuid": "3897c184-5e5f-5f1e-bf75-b765909f4d2b",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEyklEQVR42u3ZT2gcVRzA8V8gIBRzaliQFFaydINLCbSRbA5Ku8fcPHqx5FAVlg3owT/Foy095NiwUOlhMS30pqIQCoUoKZJEo7DGrVmZyFpX7JpKNVdLPDRvePPmvZnZWWGn8P1csjOzs7vZ3+/93u+9Ham9/d6hpPTFZ5/LylvltLfLux9tyTuXLqW+/4OLH8rNK5+kvv/198/LG1deTX3/0uUbsnFxNvX9taU7cmvjhxEZolERkfbunhSnJgMX2rt7iV/ku+9/8x+fOX0idE6nruvWvtzq60NXzgW/9K9WN63Pa3rbgePpwoz1eWtrTalUpv3HLh2vG/m56ivB/2Pm5HHJulERkV5vX4pTk3J3PRyIXG5cer39wHFxatKZIK7A69d3OgfWoOqJ0G61RESkWCpZX+davRH5Pk1vWxZrVbm6XI8Mvp4E/mc5SgbzfL4wEUiUPx88DLxG9bUnibm54UW+V3muEEqWoSZALjfufIIefHVsntNHta0axCWHGtEq6IFKZDmnEuPX+/dj/8HFWlVERK4u1/3HUVWj43VFtCB3vK7kCxP+9cb11dA9KuDbPz9M9KWX5woyc/K4tP74JxsJoEp+VCLYPPrrgYiIfPzpPev1nc69RK/jmgJcoz+OWfoVMwlcJd4Msln6VSVYunwj8nPoU4CeHHEVYigJEPryjZ4gNDItU8D5V17oq2/Y6R04A67P83q5L5ZKoapgm+vTJEG+MBEY8ZXKtDSur8rChflARXD1Cq45XwU/iz3BaD8B1qcEvVqcyo8FKoE6DleEg8jrrqoQVwn0+V0FPmqkx1UAP8iWPkDvEb79umkNtJkUZuCTThVDTQBXVbA1gGquVyXfbPKSBNw2579ZXbAmhUoI1QO4RruLa/43K0CoV6lMS8PrhhKiPFfo6/1VQmSqB4gLfJJlYFygkySCXuKv1RvO0V85Nyt3bt8OVIAkiaAqgy0JzAoQ6g2O/qqpwbb800e7KzEy2QOoIOuj2xX4Xm/f2TCaKwK9GiStBEmav373DhJ1/0fUnK8aQlUZzHNqGeia281AZ6n0W1cBrj7ATAQz+HqQozp/2/rfVf5tSWBuAKkKcHb+yW5kc3nbrwRnpb8dSlX2O5YSr4IfN0UkLf2Z7gFsO4Lt3T1r82eObNsu3/+xClDTQbvVkmKpZN0JNMu/rdt3bQbpATY3ghpeVxYuzEfuELqaP/O8SoDM9gC2TZ5+yr/qBVwbQHGrAL0CuDaAXOfjln5RO4H66LftA9j2BfQqYBvZtqRQ59SO4cr6L9nrAWxV4O76lrz08qyYvxu0f/ox0XavCrge+DOnT8itb353jniJ+S3A1gPYloMq+HpyLNaqgV7A395NsVRMuxLISiNo7QHMfiCXG/fPqSoRt2t4Kj8WOeeb28JJm7p2q2WtAqoP8I+lHBj56q/5vLgfgFzVQkQCvwVsbniBJLAdm9eyUAFGnp8sHQ7yAs8dG+zXzEePnxno/mOHYwPd//ez/w50/4ujg83jw/45GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAp9F/ZiJmZOoMhFkAAAAASUVORK5CYII="
+    }
+  ]
+}

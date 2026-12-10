@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s18-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Magnetic footing",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bb09ffb0-345c-5bc7-9cc5-141e84fe918a"
+    },
+    {
+      "name": "Anchor core",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6d8e406d-2049-5d32-b12d-b5d0a0f9e6cc"
+    },
+    {
+      "name": "Compass dial",
+      "from": [
+        3,
+        6,
+        3
+      ],
+      "to": [
+        13,
+        7,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            3,
+            45,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            3,
+            45,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f27caff3-d254-5d93-82e1-cd2552d2a639"
+    },
+    {
+      "name": "North marker",
+      "from": [
+        7,
+        7,
+        2
+      ],
+      "to": [
+        9,
+        10,
+        4
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c7e78d14-89be-58f1-aa1a-28c6fc323ecb"
+    },
+    {
+      "name": "Side gate",
+      "from": [
+        2,
+        7,
+        6
+      ],
+      "to": [
+        4,
+        13,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            71,
+            5,
+            73,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            5,
+            73,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7c0cb1f7-09b4-5661-8ce3-9f5455d18569"
+    },
+    {
+      "name": "Side gate",
+      "from": [
+        12,
+        7,
+        6
+      ],
+      "to": [
+        14,
+        13,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            71,
+            5,
+            73,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            5,
+            73,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e04ee4bd-ba8b-58e3-aa85-f8cd8f5c639c"
+    },
+    {
+      "name": "Waypoint bead",
+      "from": [
+        7,
+        8,
+        7
+      ],
+      "to": [
+        9,
+        10,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a8c53d63-983f-5c99-bd41-dbd293400a41"
+    }
+  ],
+  "outliner": [
+    "bb09ffb0-345c-5bc7-9cc5-141e84fe918a",
+    "6d8e406d-2049-5d32-b12d-b5d0a0f9e6cc",
+    "f27caff3-d254-5d93-82e1-cd2552d2a639",
+    "c7e78d14-89be-58f1-aa1a-28c6fc323ecb",
+    "7c0cb1f7-09b4-5661-8ce3-9f5455d18569",
+    "e04ee4bd-ba8b-58e3-aa85-f8cd8f5c639c",
+    "a8c53d63-983f-5c99-bd41-dbd293400a41"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s18-kit-materials.png",
+      "id": "0",
+      "uuid": "d1e1ca7b-c61e-5491-9251-3d9778aa39f5",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFS0lEQVR42u3Z0WtbVRzA8V+hCv4DllLaiZEW8tCXSWCtkOUhZXuwrWVvFVZlGPBlEIij9klmH0bAJ50UhwSpIGWU0pe51BEDazam86FCsHUZa0ssQVT2KETmQ3duzz33nJvbBLYMvp+XNufe26T8fud3fuek54tP80+kTV+vrMkHn7zb7uOSX1yW8vI7bT9/5r012fpmqu3n3z+/Im9/9HHbzy/MX5bLd260/fz81EX5vfxdjzxHvSIi1QcPnTfE33jd+911X6m0JanUqPe7y26tbh3/7F5vR//Eo9v3ndc2y/synhy0jnuf/8d7x3q/1OmE7/XqxoHUiusiIhKbmPRdqxXXA2PdpFcPtC3A+thevXE485KnAvfqgVfJYI6fiA34EuXPxl8iIlIpbYuIyPVLMV8yZBPNSMnx2lsnA8mgxjbL+9YkGE8Oyq2dmi+oeiLsVKsiIjIcj1vfc+lqwfdaD/JMuv+oyhW7Owl69VmuAtxKWMXYrdVFtCDv1upyIjbgXS9cC5bMsdTI00pwNFYpbUs2EZNsoinnrtS8e/TkKH7p/ozfLq7J7MK0zC5Me69tlUCf0SroOtuYSoy9/X3rNVURcvmM5PKZw0TILXVlEviWgDPJU9ZAR00MVeLNIJulX1WC/OKyL+B6Mly/FAskiLpvLDXiqwyPbt/3Svp4ctBX3s2yrxJCRES+qoUuAa7Z76Jmfj63ZL3ejZWgN+rMVoYG+rwl4+4vW4HA6jM+lRqVwrUbMnfhrK8imEtDNtGUbCIm567UrO+ploJsoimV0uFrEfFVADW7Vbl3JUFYJdADrq/zerkfjsedVUHN/NjEpNcTdHsS9IY1fiohVNBbJYsKrhdkSx+g9wg/V7a8JlBVgEpp2zf7bf2A2RfYgu2b6W3Qq0KrSqBm/urGgTemSn/Y/T993qUJYAuuWgZsyeCqAIG1NjUqhVrdulMYS4145V2keax/Qp/RrpkfZWdgrvmZD+esSaESQvUAqxsHMpPul5l0v+SLrT+vnihd1QQq35fvBIIdFnhXBQj0Bk9/qqXBVe5d1BIQFtjjJItrGVBJsHS14Jz9qdMJ+eHmTetWMIwq/1HufaZNoJkEroDr9+k9gB50tearhlBVBnNMbQPNMwEzCcySH3V72K4ozd9xzw5sifD3TrU7K0DYbHc1iqrs71pKvAp+qyXiaDcw4kuCo6XBnySubeBmed93NmCeGei7Blf5tyWBeQCkVwB9RteK6yLpjLwIrCeB5rZPTwiVLGqZMANsHgQVanWZu3A29ITQdiZgTwx/kpgHQXpQ1TmAWf7VQdHswrTcOr8SaRegloOdalWG4/HANZt8binQCObyma5a/wNNoGu/r4/v1RsyNNAnQwN98kejEZj9tnMA27mArQocdv/NwFJgJkWltO1LCBVUfStobv0kwvGxXgFcWz3XeGxi0nkOoCfDTLo/cr/wzI+Cze2fhHw/oN/jHe8e47DI9r2Aua7b+gE9IYq//Wo9CtbPAcL2/WHlvdW9th5AzW79HECdAOozfybdL5LOyPzUxe5IgL16wzfLbSW/+uChd49ZKaKWd71aiIivCdRntDnr9SRo1fypNX48OegFP8ruIGpTt1OtOquA2Q+YlcAbL3bPEtBzcnT8SSd/4PHLnX2AV17q7NvQN3v+7ej5u//819HzzVeHO3r+eX8dDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAi+h/Us2wGwwY11MAAAAASUVORK5CYII="
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-portable-signal_stake",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Stake tip",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        2,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c0b5a139-da88-5f38-8b77-1ffeeed28a50"
+    },
+    {
+      "name": "Wide stake shoe",
+      "from": [
+        5,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        4,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1d274da8-f5a1-539a-86ed-6da7f83272f0"
+    },
+    {
+      "name": "Copper measurement mast",
+      "from": [
+        7,
+        4,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            4,
+            41,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            4,
+            41,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            4,
+            41,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            4,
+            41,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bd5ae12a-0bba-5790-a0a3-0eb38db7b2f0"
+    },
+    {
+      "name": "Transmitter fin",
+      "from": [
+        3,
+        8,
+        7
+      ],
+      "to": [
+        7,
+        11,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            7,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            7,
+            26,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "94302d5c-708b-5737-bac5-e8ee6b995ef1"
+    },
+    {
+      "name": "Transmitter head",
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        14,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "455f8ea0-908e-54a4-b348-1aa891eeea5b"
+    },
+    {
+      "name": "Range contact",
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0838a896-e2d0-55b4-9a39-b584de4109de"
+    }
+  ],
+  "outliner": [
+    "c0b5a139-da88-5f38-8b77-1ffeeed28a50",
+    "1d274da8-f5a1-539a-86ed-6da7f83272f0",
+    "bd5ae12a-0bba-5790-a0a3-0eb38db7b2f0",
+    "94302d5c-708b-5737-bac5-e8ee6b995ef1",
+    "455f8ea0-908e-54a4-b348-1aa891eeea5b",
+    "0838a896-e2d0-55b4-9a39-b584de4109de"
+  ],
+  "textures": [
+    {
+      "name": "wsi-portable-signal_stake-materials.png",
+      "id": "0",
+      "uuid": "c2e8e09d-f2d5-58d0-ada8-8e94b0e2d01d",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAERElEQVR42u3ZPWhbVxTA8eOi0mbK4GDQYDAWlkFLB4FtsIvsQV4KjtFq2pQsghAIHUQxHttMgkzFILoETGnIYNI0FCInpMYy5AOPFfULdkM1uBVuKF07pEM46n333Ss9SVDQ6/83WffpPcmcc88992rs+mefv5EBPfjue7l16+agt8vW5hdy8GVh4PuvVx/JtzufDHz/1St35aMfHgx8/+blG/Jy/86YjLCUiEhwfCrZ2enQheD4NPZDnvz4vK8PXVmec45v74Sfk58Zj/W8V40j77XD/ZYsFiad42p370xO6vdFRCSzuhZ630n9fmQsSVIiIu32uWRnp6VxEA3kxMQlabfPQ6+zs9ORBFlZngslQtBsiohINpdzfnBt+3Zk7NrHbxPj2dOTrl96fiETSpappXwkGXTscL/lTILFwqQ8Dv79HDPIpWK683e1nuwkSGlQfczg62t7TGe0Bj1USRxjmhi/tlqhgB+9/CPWl55fyEh+Zlyav/3lfc83N+/Jxta6bGytd167KoGLVoRKtSyVavltIlRqiUyClFnyuyWCy5+vf++6BPhmf1zmEmAmh10hXjWOOiV9sTAZKu922deEEBGRr8PP0ZlfrdSc9yexEqR8F+yeIDKzHT2CGXBznTfLfTaX81YF35qvwe/WE+js1nLvS4JulUBnfmZ1rdMTJD0JUv0E2FwSelULsyrErQSuJSA/Mx4JvP0+V7BDM70Hnfm7e2edMS393d7/4qsEJ4CvKrgaQN+aX772qTMpNCG0B5hfyAy0NGgPYM5o38zvtjPY3TuTUjEtpWJaqvV4PULiK0A/y4G9DGgS1LZve2f/yvKcPHr4MLL9M2e7LzF8u4Q4we9V/nvR8h/nvSOVABpkc3b7At9un3ddAuKUfHOJ8K3tdqDj7hL+C5nVNXkdNJO1C/D1AXYi+IJvln9XEtgHQFoB+i39vRLhcL8VOhswTS3lQ7sGs7kL/V0sy/9Bqle5D45PJTg+jdX8+XYBuhwEzaZkc7nINV/zZ49rAtg9gHnoY58D2OVfD4o2ttbl8ZW73v+lWqlFGsFKtZyo9T+SAK5Dnn7Kv1kBfFs917hrZruSQsf0xHDn4JfQ6Z+5FbS3ftLj+DizuuY9BzCToVRMx+4XRrIHcFWBxsFzWfpwTuzfDYKff+p5vu9rAO3Do353AmZ/YB8Fm+cA/Z4AajJogPUE0Jz5pWJapFiWzcs3ktkD2P3AxMSlzphWCbsKxP1BKGg2nVXg2dOTUBK4XtvXtAK41vjFwmQn+HF2B65+wK4EnfF6cpaAsanp3JthHnDhvfeH+gIfXPx7qPsvvDPc5zfezQx1/6j/HAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwCj6BwjZ+XuCO8z+AAAAAElFTkSuQmCC"
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-c01-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Workbench legs",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        4,
+        9,
+        5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c92787a5-0ac0-5ced-8248-7b6d1fa88b2b"
+    },
+    {
+      "name": "Workbench legs",
+      "from": [
+        12,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        9,
+        5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3b627680-40cb-5b05-bef7-a60b16f038cd"
+    },
+    {
+      "name": "Rear frame",
+      "from": [
+        2,
+        0,
+        11
+      ],
+      "to": [
+        14,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5e16f802-443f-59b2-a705-6cd62d52ff27"
+    },
+    {
+      "name": "Lower shelf",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3e5e28f4-981b-5fb6-980f-459b521d927e"
+    },
+    {
+      "name": "Canvas tool roll",
+      "from": [
+        5,
+        5,
+        6
+      ],
+      "to": [
+        11,
+        8,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            6,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            6,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            6,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "aa16964d-75c7-58a7-bda5-b62cce117fe8"
+    },
+    {
+      "name": "Riveted worktop",
+      "from": [
+        1,
+        9,
+        2
+      ],
+      "to": [
+        15,
+        12,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "172c83a5-8bfd-5621-834c-0cc8839dce73"
+    },
+    {
+      "name": "Measuring mat",
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        12.5,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            5,
+            60,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            5,
+            60,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ef644ac1-d331-5982-9160-3e81d1b9491a"
+    },
+    {
+      "name": "Clamp",
+      "from": [
+        10,
+        11,
+        10
+      ],
+      "to": [
+        14,
+        14,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "21af75ae-fb46-5c17-b1bf-7ac3880419cd"
+    }
+  ],
+  "outliner": [
+    "c92787a5-0ac0-5ced-8248-7b6d1fa88b2b",
+    "3b627680-40cb-5b05-bef7-a60b16f038cd",
+    "5e16f802-443f-59b2-a705-6cd62d52ff27",
+    "3e5e28f4-981b-5fb6-980f-459b521d927e",
+    "aa16964d-75c7-58a7-bda5-b62cce117fe8",
+    "172c83a5-8bfd-5621-834c-0cc8839dce73",
+    "ef644ac1-d331-5982-9160-3e81d1b9491a",
+    "21af75ae-fb46-5c17-b1bf-7ac3880419cd"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-c01-kit-materials.png",
+      "id": "0",
+      "uuid": "2d4b4ee5-99f2-53cf-9ad4-0d88f07a992b",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEDklEQVR42u3ZTWgTQRTA8VcICIInjw30EFrIJhSqYuvNgB68eRAvolQoCEW8KYjgxfbUm4dCJYegHqQoeCtFoYIoqV+BGlOoBI1txA8KYs+iBzvr7OzM7ibxkuX/u7SZZfM1b957Mxl4evP8b+nSlVsv5PLMTLe3y7WrN2T1waXu779eluKZM13fPzd7V6pXD3d9/8W5x3Kv+nZA+lhGRORNbcsfODCWFXNMp67rVp686OhFS0eDX/q7+npPH2JlZU1KpVH/f5dWsx35PPN3gp/j4PB+SbuMOeCaeP16vbVjnVQ9EDYaDRERGfE86/MszFdCY+uN4GvnvawUink/SNT/vsVngSDw38tuMJjjQ7nBQKB8/7odeLrps38Dc7XajPwOxidyoWDp6wDQV7UtG8QFh1rRatJ1tjEVGJ82N63X8t6/172/+KijD9RqtkW0SW412zKUG/SvV8pLoXvUhL9+v53oNcYncnJweL80vvxMRwDcfmhPwfVWstTsKgGu1R+38s3HceNmijcn2Uz9KhPMzd6NfD69BOjBEZch+rYEnDuZT3zjm9qW1L/tOCdcr/N6uh/xvFBWUCs+lOJj1Orl0MTqK75UGpVKeUkmp04EMoKrV3DVfDX5aewJMiIixaF9omcC9TicEXYir7uyQtJMoDeD+mpXvYAqB6dOH7c2jmpy/Um29AF6j/Dq+Zp1os2gMCc+aanoux5ApXyzyUsy4baaf2F60hoUKiBcPYDZB9h2CoViPtAE2jJAqFcpjUql2Q4FxPhErqMvTQVEanoA1dzFTXSSQNBT/MJ8xbn6S0cPy+Pl5dhdgD7heolIkgFCvcHuX1UabNs/fbW7AiO1PYBtR6Bng6SZIEnKtzWO5qrXA0MFR1z6FxG/5quGUGUGc0xtA1213ZzoNKX+QADokxzV+dv2/670bwsC8wBIZYC47l7n2haqtN+ypHg1+XElImnqT10PoFa27ZTvf+wCVDnYaDRkxPNC17rZBbyrr0ut3gpNsHkQVGm2ZXLqROQJoav5M8dVAKSuBzAPelwHQHG7AD0DuA6AXOO9HAnrq992DmA7F9CzgG1l24JCjakTwztPP6SvB4iq/frEHxjLyr2Xn50rXmJ+C0jy+4Fe981A0cuGf7yb9KTQ0ih2uhNISyOYier4o2q+eSyc9AehjUYjMgvYSoMtM+S9rF8CotK7K1uISOC3gNVqMxAEtsfmtTRkgIEjxcLvXp7gx689Pb2BY4W9Pd2/9LGnty+HMr3V8X7/ORgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH70B7sgAXfdO5BkAAAAAElFTkSuQmCC"
+    }
+  ]
+}

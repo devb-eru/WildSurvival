@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s20-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Sensor plinth",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e1c99f70-3098-593d-9653-9c7c7828e6b8"
+    },
+    {
+      "name": "Sensor chamber",
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        8,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            3,
+            29,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            3,
+            29,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d0e0a2a1-f7cf-53fb-9430-7e8185469620"
+    },
+    {
+      "name": "Tuned horn",
+      "from": [
+        3,
+        8,
+        3
+      ],
+      "to": [
+        6,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "627c329b-d776-543e-9b16-4825d8f8acee"
+    },
+    {
+      "name": "Tuned horn",
+      "from": [
+        10,
+        8,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ab774449-d0cc-51af-840d-c956674ec1ef"
+    },
+    {
+      "name": "Tuned horn",
+      "from": [
+        3,
+        8,
+        10
+      ],
+      "to": [
+        6,
+        14,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7f4d0d83-4bcb-5d4e-98df-e752a2feab3e"
+    },
+    {
+      "name": "Tuned horn",
+      "from": [
+        10,
+        8,
+        10
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "270f1d01-29ab-5d0a-9987-11da630e5260"
+    },
+    {
+      "name": "Listen core",
+      "from": [
+        6,
+        8,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7a5041ad-6690-50fa-b155-2c27fdfe1a22"
+    }
+  ],
+  "outliner": [
+    "e1c99f70-3098-593d-9653-9c7c7828e6b8",
+    "d0e0a2a1-f7cf-53fb-9430-7e8185469620",
+    "627c329b-d776-543e-9b16-4825d8f8acee",
+    "ab774449-d0cc-51af-840d-c956674ec1ef",
+    "7f4d0d83-4bcb-5d4e-98df-e752a2feab3e",
+    "270f1d01-29ab-5d0a-9987-11da630e5260",
+    "7a5041ad-6690-50fa-b155-2c27fdfe1a22"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s20-kit-materials.png",
+      "id": "0",
+      "uuid": "da8b1354-6a19-5d31-8443-f8aa0ad3b9bc",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADeklEQVR42u3ZsUtbQRzA8Z9tZ7s8E1+nksATO9ShoEtLpgRcImTr0k0CEhGH0PontG9UBP+EWhBqC4VkKKJLrQ4ttNWArjExSJfOdij3uHe5S16SqeT7ATHv8l4I/H73u99dJirrL29lSB/ff5D55efDPi4nu3V58/nd0M9vLK3J2/XXQz+//OqFnJ4dTMgYuyci0ji/lGAmE3ujcX6Z+EM6jZZ1/Lp5Fb2e8qedz+/Vm3JR2xcRkWyhGHvvorbfNWY6+PTFOv794jR2/Tj7RGBJgHa7I8FMRo4Oj7tuSKU8abc7setgJpMoQXoF3aQHuZT3o9dhLVkS2IK/WlmRza1tgt8vAVIpz3mDHnx1bY71oqrAIMmgKkI1LEs1LP9LhOrOwEkgIrJaWRERkc2t7eh1r6oxlgmgSn6vRLD5fdPqG3RX4PXlwZz5YXXH+kzSSmCWfsVMAmgJYDJ7ApNrCVCBnc3NOXsDL0iLF6TlZLdunfnZQjHqCZIkgW2tJwlGTABXgFX5d1ULfcZ7QdraJJrXaubv1ZvRmCr9Nur+r1vdzZ0KPEEeMQFcVaFXA6gCroLsBWn5dfAtGpvNzVmTYK/elFLel1Lel7CWrEdIUvIH3TWQAEMuB+Zs94K0XDevYgkxm5uLksHWF+hbwSS7Bf1eVQGSJIKqDCSBkQAqyPrsdgW+3e7ElgA92Oas14M95U93vT+sbKEoN42fAz9H4OPu6Gu+WdptY7b135zReqlXDZ8q+Z1Gy1oB9BmdpBLocosLkltcGHpJoAL0KPcqCfo1f/qarnYCajmw7Qam/Gn502o7v1hY3elqBKthuWv9V7PaDLqt2+cwqE8CJDnkMcu/aydw3byK/swZbzsDyBaKznMAPRlKed/aL/Tb+hH8hD2ArQocHR7L02fzYv5u0Dj74dwF6EE2k0C9NiuAmt36OYA6AdRnfinvi+TLsrG05pzhKhlU8PXkWK2s0AvYTgJdZwCplBeNqSphqwKq5Pc6+k1yNKwH3zpes/cBsWtZiM189d+8b9xNPMw8uh3lA+7c90b6AncnH4z0/GSrOdLz4/5zMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/6O/wQSifbYHV24AAAAASUVORK5CYII="
+    }
+  ]
+}

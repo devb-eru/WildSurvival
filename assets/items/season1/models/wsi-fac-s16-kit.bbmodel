@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s16-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Pallet runners",
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        2,
+        5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "074136e2-ad9e-5bbe-9dbc-465f743aa9e4"
+    },
+    {
+      "name": "Pallet runners",
+      "from": [
+        1,
+        0,
+        11
+      ],
+      "to": [
+        15,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "66aa9c18-6d38-5a27-b60c-79b4159ca210"
+    },
+    {
+      "name": "Lockbox",
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        13,
+        8,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            5,
+            30,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            5,
+            29,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            5,
+            30,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            5,
+            29,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            2,
+            30,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            2,
+            30,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "18d89708-23f1-547e-a1b9-5b2113ca8c96"
+    },
+    {
+      "name": "Lockbox lid",
+      "from": [
+        1,
+        8,
+        2
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            34,
+            7,
+            46,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            2,
+            46,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            34,
+            2,
+            46,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4d9a163d-56f5-53c0-9bb6-77702e00cc31"
+    },
+    {
+      "name": "Logistics lock",
+      "from": [
+        6,
+        6,
+        13
+      ],
+      "to": [
+        9,
+        9,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3ba10cf0-f55a-5744-b5a4-18753594c09d"
+    },
+    {
+      "name": "Stacked parcel",
+      "from": [
+        2,
+        9.5,
+        3
+      ],
+      "to": [
+        7,
+        14,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            69,
+            5,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            69,
+            5,
+            75,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            69,
+            5,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            69,
+            5,
+            75,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            69,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            69,
+            5,
+            74,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "57f3f9d5-5550-5f95-a5ee-131132dfb351"
+    },
+    {
+      "name": "Stacked parcel",
+      "from": [
+        8,
+        9.5,
+        3
+      ],
+      "to": [
+        14,
+        12,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            11,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            5,
+            4,
+            11,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            5,
+            4,
+            11,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8f40e968-2d15-55fd-9be6-7b8545d27198"
+    },
+    {
+      "name": "Parcel strap",
+      "from": [
+        3,
+        13,
+        3
+      ],
+      "to": [
+        5,
+        14.5,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            85,
+            7,
+            91,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            87,
+            5,
+            89,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            87,
+            5,
+            89,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "98694155-d96f-500f-a577-942dbfb11ce4"
+    }
+  ],
+  "outliner": [
+    "074136e2-ad9e-5bbe-9dbc-465f743aa9e4",
+    "66aa9c18-6d38-5a27-b60c-79b4159ca210",
+    "18d89708-23f1-547e-a1b9-5b2113ca8c96",
+    "4d9a163d-56f5-53c0-9bb6-77702e00cc31",
+    "3ba10cf0-f55a-5744-b5a4-18753594c09d",
+    "57f3f9d5-5550-5f95-a5ee-131132dfb351",
+    "8f40e968-2d15-55fd-9be6-7b8545d27198",
+    "98694155-d96f-500f-a577-942dbfb11ce4"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s16-kit-materials.png",
+      "id": "0",
+      "uuid": "b12540b1-f4c8-50eb-95fd-99e3a35b07eb",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAErUlEQVR42u3ZQWhcRRjA8S8Q8KSXlD0FhCS7YTfJoQ1mV7DQUgrmJkQED0r1IhQhJwURNNDevFiLgZYeir2UYqGiUIoFJamQREyQbDZmUyOxQXSNUs1BBaU9lHl8b97Me7O7xbzC/3fKm5e3Td/3zTffzPbMf/DKPenQm+eX5I3Tpzt9XN5+65Qce/Z4x89/9smn8uHcqY6fn371rCy/f6Lzv/+dC/Lui091/Pzr792UywurPbKPekVElld2ooFDB/vFHtPMfe2LL5fa+kePHpmIXTc3tqQ0PJAYC3V14XZibKo2JCIiM2eui4jIWLUYjdnW6usP5WXOXoq/h/Fin+Rdrz3gC7y+X9/ecwZVJ0Kz0RARkVKl4vycc7MXo59brV0pDQ/IrflkIhUKB6TV2o1dl4YHnAmyuriZSABforjurzfi//dypV9GRstRkpifI1e+il2efOlBYi8ufJ/6Dqu1wUSy7GsC6FntqgZZyWFmtAl6bCY7xkxi/HjnThRUHx18c22PGTPTk9GMnzlz/cH19GR0PVYtplYNHXjj4yufZ75EE/BvNn8LeunV2qCMF/uk8fOf+UiAj665S2B9O6w0+pYA3+x3aW5spSaCy93ff0nM8LFqMVYJfBVCJ4M98+3rrHEfvQTo5MiqEPu2BLz8XDn4weWVHam39rwB1+u8LvelSsVbFWKfZfUEroRxlXMz031JYCqFiMjc+fiMT5T4DCv1C0Frvgl+HnuCXhGR0ScfF10JzHWyIuyl3vdVhXYqQVYTaMq/rhZXF24nAm6C3A7dDOrZbnoBsxw8/8JxZ+PoWgLGi32JwIcuFf97D2BKvt3khQTctea/dvKEMylMQpgeIFRpeMDZAE7VhmSqNuRMhNBdQ1of4NopjIyWoyawWhvsaGnITQ9gmrusQIckgi7x52Yvemf/0SMTcvPGjeDAhwQ0JPh67Q/ZBeiA6yVCJ4Tu6PVs9yVGbnsA145AV4PQShBS8u3G0QRZz25f4Fut3bYbxhD2rNeJYZLDVf59a7sd6DyV/lgC6CCndf6u/b+v/LuSwD4A0hXAteabMTsRsoK/urjpPfTR46YJbKe7D9kWZpX+3PUAZma7Tvkexi7ALAfNRkNKlUriXlq5b25sSXNjy9n8+bZ4+hzALv9mudCJ0MkuYK2+Liv17dTmzx43CZC7HsA+6PEdAGXtAnQF8G310raAaYc8WeU/betnHwKtLm46f7fTI2HXzHYlhRkzJ4aX5n/IXw+QtvbrwB862C+Xv/7JO+Ml47sAXw/gqgK35pfkmcMTie8Nmt+tOWe/TgZX8M3vzH2bvhvQ676dKPay0e5OIC+NYG9ax5+25tvHwqFfCDUbDfeRseoB7H6gUDgQjZkqoauAq7MfqxYTwc/aBfiaQldlKFf6oyXABFQngevavpeHCtDz9OjIvW4+4O5/j3X1B/z1z9/dZfBQoavnJ5/4t6vnf935o6vn9/vrYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHkX3AXB+Pd2OyJ83AAAAAElFTkSuQmCC"
+    }
+  ]
+}

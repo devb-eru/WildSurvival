@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s01-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Heavy base",
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e8cf0a8f-e233-5e78-b027-ec2101a930dc"
+    },
+    {
+      "name": "Tool drawers",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            5,
+            29,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            5,
+            29,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            3,
+            29,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            3,
+            29,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e8045576-c624-549d-931d-3cc40f4fb64f"
+    },
+    {
+      "name": "Drawer pulls",
+      "from": [
+        5,
+        5,
+        13
+      ],
+      "to": [
+        10,
+        7,
+        13.8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9ec8e2bb-f7a0-5858-8348-d6f9d9770419"
+    },
+    {
+      "name": "Machined bed",
+      "from": [
+        1,
+        9,
+        3
+      ],
+      "to": [
+        15,
+        11,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            7,
+            47,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            33,
+            7,
+            47,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33,
+            2,
+            47,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33,
+            2,
+            47,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b02e1df3-10df-5101-943c-e3f0521a2faf"
+    },
+    {
+      "name": "Gridded plate",
+      "from": [
+        3,
+        11,
+        6
+      ],
+      "to": [
+        12,
+        11.5,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            5,
+            60,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            5,
+            60,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "75cb3e0e-a95b-50f6-a744-8ad68bcb9b45"
+    },
+    {
+      "name": "Gauge upright",
+      "from": [
+        11,
+        11,
+        4
+      ],
+      "to": [
+        13,
+        15,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ab6b68bf-8cf7-56ef-87cb-518c0ced8cb0"
+    },
+    {
+      "name": "Depth gauge",
+      "from": [
+        9,
+        13,
+        4
+      ],
+      "to": [
+        13,
+        15,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "43d25f75-0de3-5257-a2ea-263f5edaa851"
+    }
+  ],
+  "outliner": [
+    "e8cf0a8f-e233-5e78-b027-ec2101a930dc",
+    "e8045576-c624-549d-931d-3cc40f4fb64f",
+    "9ec8e2bb-f7a0-5858-8348-d6f9d9770419",
+    "b02e1df3-10df-5101-943c-e3f0521a2faf",
+    "75cb3e0e-a95b-50f6-a744-8ad68bcb9b45",
+    "ab6b68bf-8cf7-56ef-87cb-518c0ced8cb0",
+    "43d25f75-0de3-5257-a2ea-263f5edaa851"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s01-kit-materials.png",
+      "id": "0",
+      "uuid": "26fbc85e-1bca-5603-9813-b80b468d7321",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAERElEQVR42u3ZQWhTWRSA4VMIjrPRRUs2pbQkNIUsOotAW2glfUt33RexDMJAceNKhi61q4LLgoxgQAfBlcMIIiha2oo6uhEm2Eg60wkFjXUYXKqgi/E87rvv3peXZNXn/200N31J4Zx7zrm3A2fPnf8sPbr92+9y6dJqr4/Lys8XZPNitefnz67dk+D8cs/Pr61el1c3Fnp+/sfTN+Xqoz8G5BDLiYg0dnalNFGIvNHY2U39IQ8ePu3qS4P5Kef6+rXo51TGB9N9/4MXEgST4f999pr7zvW/t557n9neaMlsdcS5ngU5EZF2+0BKEwXZ2owHMp8fknb7IPK6NFGIJUgwPxVJhEa9LiIipXLZ+cWX12uxteVT/yfGk8fNxF96eqYYSxYz8JoM9vpocTiSKG/fvBMRkbG5SiwZdG17o+VMgtnqiNxvNLORAPn8kPcHzODra3tNd7QGPVJJHGuaGP+0WpGAP3/1LtUvPT1TlMr4oNRfv3fvciPIe819GS0Oh+/XrtxJ9R2/rt6SxZUFWVxZCF+7KkEmEkBLflIiuPz375vEFuDb/WmZLcBMDl+F0BJvB9ku/VoJ1lavh7teS/psdcRb3rc3WmFCiIjIL83sJEAseNZMENvZjhnBDLjZ581yXyqXvVXB1/M1+J1mgtHicGTHB8Gk1K7ckaUzJyMVwTUr6O7Wcu9LgqxVglw3ATZbQqdqYVaFtJXA1QIq44OxwPtahQY3DLJjDjBnhGePXngHushOz7BcNz9cmig4B0Bfz/9pecmZFJoQOgNMzxR7ag32DGBXgNjpI5iUWnPfu/vTTve+k0FmE6BTO7DbgCbB5fWad/cH81Ny7+7d2PHP3O2+xOg0A9g9P5wNvv6rraGXo13WBsGcHWRzd/sC324fJLaANCXfbBG+3m4HOumUYAZde74OhFoZ7DU9Bn7Lckk9X9fsRPAF3yz/riSwL4C0AnRb+l2JoGV/z1HiNfidWoRZCcy7AdPYXCVyashcC3DdCDZ2dlMNf75TgLaDRr0upXI59p5v+LPXNQHsGcAMsH0RVGvuy9KZk4k3hOalj30PYJd/vShaXFmQ+6dvZisBXJc83ZR/swL4jnquddfOdiWFrumN4bXNv2K733UP4LoXMKuABtU8CtpHP+ni+vhQzwCuKrC1+VTmTkyJ/XeDxss/O97v+wZA+/Ko25OAOR+E17spnnMNivZVsHkPkNUbwMQZwJ4H8vmhcE2rhF0F0v5BqFGvO6vAk8fNSBK4XtvvaQVIKu++WUFEnEOg9vjZ6kgY/Kz0e5eBsUL5cz8f8P13R/v6BX44/rGv5599OtbX8yeOfOjr+cP+52AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6jL8RjH639IKq8AAAAAElFTkSuQmCC"
+    }
+  ]
+}

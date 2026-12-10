@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s14-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Stake shoe",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        2,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "21c20f63-6407-5f87-ba6e-33bb59b00319"
+    },
+    {
+      "name": "Relay pylon",
+      "from": [
+        7,
+        2,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            2,
+            25,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            2,
+            25,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            2,
+            25,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            2,
+            25,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5602a847-2ec7-5d6a-8e24-2d5678902a90"
+    },
+    {
+      "name": "Low induction collar",
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bfaafc65-d761-5628-9270-f3302d6ed034"
+    },
+    {
+      "name": "Upper induction collar",
+      "from": [
+        5,
+        9,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "81979131-c399-5ca1-9cda-2402a7bbae3e"
+    },
+    {
+      "name": "Antenna crosspiece",
+      "from": [
+        3,
+        12,
+        7
+      ],
+      "to": [
+        13,
+        13,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c611f968-ff0e-5325-be36-370192bea0ea"
+    },
+    {
+      "name": "Relay capsule",
+      "from": [
+        6,
+        13,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            6,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c7ad3619-9ff8-5ccc-a1d7-fc0232534469"
+    }
+  ],
+  "outliner": [
+    "21c20f63-6407-5f87-ba6e-33bb59b00319",
+    "5602a847-2ec7-5d6a-8e24-2d5678902a90",
+    "bfaafc65-d761-5628-9270-f3302d6ed034",
+    "81979131-c399-5ca1-9cda-2402a7bbae3e",
+    "c611f968-ff0e-5325-be36-370192bea0ea",
+    "c7ad3619-9ff8-5ccc-a1d7-fc0232534469"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s14-kit-materials.png",
+      "id": "0",
+      "uuid": "d0aef5fe-fe51-50ba-85e7-28e2fca8bf98",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAERElEQVR42u3ZP2hTWxzA8V+h4OjQoYRCh5emQ6S+odBE3tB2SNGlQtRReLgERMjyMhSX4nO7y5P3XiFvEEFcBIt0UdOC/wYTxQfPwh3aRKFSawYdHHyDQ99Qzn0n555zc5NMuX4/U3NybxL6+53f75xzR/687h1Kn27evS9Xr/3S7+1ydeVXeX59vu/7r3hbcv7hVt/3r5wty293LvR9f/nS79KsPRmRITYqIuI33zovyE79EPztuu7xk5c9feniwpx1fO125+fMZsZifd765oG0ahsiIpJeWu54r1XbCI2Z7tWbobFz+SkREVm98UBERGZymWAsSUb1QNsCrI/t7bdFROT0/KnQtYsLcx2JsOP7IiIync1av7i6dis0dvniUWI06q3IH53Lp0PJoge5WEgFf3u1eEkgIrLd2A0lgCtRkpIMo/osVwHuxhZ8Peg625hKjL337zsC/nr3U6zvz+XTMpsZE//jl8iKUPFKUvFKR4lQqXZNgtXymWDGr954cPS6fCZ4PZPLRFaNoW8Bp+dPWQPdLTFcLcA1++PSW4CeHK4KoWa+V6la3+9WCe7VmzKTy3RUAleF0JMhES2g21pAmZwYD1pG/e83zoDrfV4v99PZrLMquHq+Cn63NYGa+eml5WBNECcJ9HKuZrorCVSlEBF59lfCEsBc+KmEUEHvJVn0qhC3EthawGxmLBR48zo189c3D4IxVfqjKsWrP/6f+WbAVZCTbjROj9fbgC0ZXD2/dPlna1KohFBrgFw+3VdrUGuA9c0DKRZSUiykxKvF2zWYFeBcfsqaCHF3DYlYBCoPn74IBbtb4G0lvrp2yzn7FxfmZOvRo9D2T5/trsSwrQH0rWAUVf71a1VA4wQ/Kb0/tAg0k8AVcP06cw3QS8nXW4Srt5uBjrtLiCO9tCyfd3z53lkrQNRsj+r9evm3JYF5AKQqQK+l35YI+oxu1TZECqW+/ynbjV3nPl8fT8wi0Ayque3TE0Ili2oTcXYBqh3s+L5MZ7Oh91yLP3NcJYC5BrDxKtXQQrDilUL937bF088BzPKv2kWiDoJcgbeN7+23ZXJiXCYnxuVDu+2sAK6tnm3cNrNtSaHG1Inh7efvOkq66xxAT4ZiIWVdL0Rt/cxDoO3Gbqz1wtAdBZvbP4l4PuA6DZSYzwLMw6NedwKuhaBKBhVgdQKoz/xiISVSKMnK2bJ19uvJYAu+uubZP81kJMDefrtjlttKvt98G1xjqxRxHwjt+L61CjTqrY4ksL0239MrgG09YFaCYLzWfWU/k8uEgp/EXcDI7MmfDgf5gK/f/h3oB/x4/NtA978+dmKg+w+PfRzo/mF/HAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwDD6D0YL/imO/2tVAAAAAElFTkSuQmCC"
+    }
+  ]
+}

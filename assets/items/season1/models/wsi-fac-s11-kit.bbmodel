@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s11-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Cot foot frame",
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        2,
+        5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "05c74d50-a61f-56e2-a55c-d081c6cdbfc5"
+    },
+    {
+      "name": "Cot head frame",
+      "from": [
+        1,
+        0,
+        11
+      ],
+      "to": [
+        12,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            13,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "80687b5c-2b29-5439-8cd7-4738e3a2d8a3"
+    },
+    {
+      "name": "Cot",
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        12,
+        4,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            7,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            2,
+            29,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            2,
+            29,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ddac9a62-ff7c-5b0e-a564-9f2bd43b566a"
+    },
+    {
+      "name": "Pillow",
+      "from": [
+        2,
+        4,
+        10
+      ],
+      "to": [
+        11,
+        5.5,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            35,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            6,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            6,
+            44,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1b9801cc-8055-5d34-a461-d70578c2fa71"
+    },
+    {
+      "name": "Medical case",
+      "from": [
+        2,
+        4,
+        4
+      ],
+      "to": [
+        6,
+        7,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ad899519-b6e3-5af2-af02-f7e4f684f23c"
+    },
+    {
+      "name": "Supply table",
+      "from": [
+        12,
+        0,
+        8
+      ],
+      "to": [
+        15,
+        7,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            4,
+            11,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            11,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            6,
+            5,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6,
+            5,
+            9,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3ba9cb2e-4816-51ab-bfb6-22f75b833252"
+    },
+    {
+      "name": "Infusion stand",
+      "from": [
+        13,
+        7,
+        12
+      ],
+      "to": [
+        14,
+        14,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6e6fa403-5516-5574-ab79-bf3cabc83c97"
+    },
+    {
+      "name": "Infusion bag",
+      "from": [
+        12,
+        10,
+        9
+      ],
+      "to": [
+        15,
+        14,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bcf4541c-2c66-5ede-b668-591ba48a6189"
+    }
+  ],
+  "outliner": [
+    "05c74d50-a61f-56e2-a55c-d081c6cdbfc5",
+    "80687b5c-2b29-5439-8cd7-4738e3a2d8a3",
+    "ddac9a62-ff7c-5b0e-a564-9f2bd43b566a",
+    "1b9801cc-8055-5d34-a461-d70578c2fa71",
+    "ad899519-b6e3-5af2-af02-f7e4f684f23c",
+    "3ba9cb2e-4816-51ab-bfb6-22f75b833252",
+    "6e6fa403-5516-5574-ab79-bf3cabc83c97",
+    "bcf4541c-2c66-5ede-b668-591ba48a6189"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s11-kit-materials.png",
+      "id": "0",
+      "uuid": "fd7532bd-a80e-5e45-b50c-f788fee55844",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAD8klEQVR42u3ZT0gUURzA8Z+0Fwk6dC2EWJV2bC8dXA+CevDgpQ5aB0+VhyAID51CSCM6dLRAMKw8CdlfIohKSPsDtRQRu65gW+A/ukVQ0NEO9qY3M+/NzO502eH7Oc28nVHX93u/3+/NNN1/+GBb6jR2/pI8PNpT7+1y7vF7mZsfqfv+sQszcnXqSt33nzoyJkN3z9Z9/+ipa1J9ttgkDSwjIvJisVjTTX29nZ7zYmkr9PrO/D4REbm1VHXHOvY2u8fL5ZVEX2Lu4g33uPtYr/W613cWjdfce1sNXDvY1SoiIhOTT0REJF9oc8fSJKNPqh4Iq5WKiIi0O47xxump2dDJ1oNCHeuTbrJS2fSc55z90nEo5waJOnbNv3EnVE1umLDgEBEpvfscCABboKQlGDL6ilaTrjONqcBY39gIjJuygQqKONlCTbxyd/55rC/SfaxXWpxson/GxOiAu+InJp/snI8OuOf5Qlto1khdCbCtfr/l77/DP1+q1rTy/edR42E1XkTk5qPLnvH1yhfj9ffeViVfaPNkAluG0IMhFSXAP+F6ndfTfbvjBLKCSu36So+i9wNqxQdSfISP5RlPfR8ej58B9JKhp3O10m1BoDKFiMjL6ykLAJ2eFeJmAn961zNDx95mYzPouV5rBvXVrnoBVQ6GjvcHGseo+m4qGQsfvror3z/hapLTLhNW80+fOWEMChUQph7AlBlMzWBU2dD7ANNOoeNQzm0CTWnfNuYvByoDDHa1GgPBVipSGwB6ip+emrWu/r7eTll4+jR0J6Cv9pM9rYEgKP/8EbkL0CdcLxFJt46mCY0z+Wmp/aElIE7KNzWO/h6gWNpys0Ct3b8/MFRwmNK/qufD41nPCrc1gbAEgJ7+TUHgfwCkMoBK51HdftxdQBjTtrDW+t/iZK07AZUJbPt8fTx1TaBtF6DKwWqlIu2OE/isnl1AsbTlloB6dgHL5RX5WF6TpE8OTVs8/TmAP/2rcpGqB0GmDGB7AGQbj7MriDOp/5Mt9Q+P77x/WNCaw7Ctn/8hUOnd51j9QsM9CpYa3gWYeoBiaaumLBC3NAwd7w8EiqlshKV123sA0+rXg8E0+eqal5+q6QmAuC+EVisVYxbQ+wDPi56/42rrp3YDIiK3177FagpNmSHn7PeUgH+N4EggGKLeE5g6+3yhLTD5adwFNOVyh7eT/IDsrt2J/oADBxP9evm1mUl0/6s9yf6Bjf46GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACARvQHiqi5P0kRxkwAAAAASUVORK5CYII="
+    }
+  ]
+}

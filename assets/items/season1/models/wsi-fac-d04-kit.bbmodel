@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-d04-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Lure base",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        3,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5bfc37ed-ace5-5916-a4f1-6041555885d1"
+    },
+    {
+      "name": "Signal shaft",
+      "from": [
+        7,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        11,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ea93a0f8-17c7-550e-afca-3eab66861186"
+    },
+    {
+      "name": "Suspended emitter",
+      "from": [
+        5,
+        9,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d3a82145-808a-5245-b736-c3753325ecfd"
+    },
+    {
+      "name": "Left vane",
+      "from": [
+        2,
+        10,
+        5
+      ],
+      "to": [
+        5,
+        15,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ce57ef5c-b29a-5636-901c-5b641e569d88"
+    },
+    {
+      "name": "Right vane",
+      "from": [
+        11,
+        10,
+        8
+      ],
+      "to": [
+        14,
+        15,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            5,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "53e4ea82-addf-5f48-ac30-4d9e2e789395"
+    },
+    {
+      "name": "Signal cap",
+      "from": [
+        6,
+        13,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "60aaca92-6561-5485-b983-7c6c88d4fcce"
+    }
+  ],
+  "outliner": [
+    "5bfc37ed-ace5-5916-a4f1-6041555885d1",
+    "ea93a0f8-17c7-550e-afca-3eab66861186",
+    "d3a82145-808a-5245-b736-c3753325ecfd",
+    "ce57ef5c-b29a-5636-901c-5b641e569d88",
+    "53e4ea82-addf-5f48-ac30-4d9e2e789395",
+    "60aaca92-6561-5485-b983-7c6c88d4fcce"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-d04-kit-materials.png",
+      "id": "0",
+      "uuid": "38501781-cad7-5716-bfdf-78ab731b328d",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAETElEQVR42u3ZPWgcRxTA8aewYDuVweLAxYE44TtY0olIAilIqq5VWonYJo0t48aVMVIXqwq4lDAJxCDigKsYpzljE8uSgj9QmcU6o4vxFXIOJSRpLVAKZdYzczP7cVdp8/91uzd7WjFv3nszN3D12vVD6dFP9x/IrVvLvT4uize+kmj1k56f//xyS75d/rTn569+/Uh+WDvf8/NfXrgn3/3yckCOsUBEpLnTkmqtYnzQ3Gll/pKfn7zI9UdnpkeN69bdtndsIwqkHh6IiEhlrpw4fmXNfI+Rc2cyvc+bzW3vZ1vrbZmYKjvvF0EgItLp7Eu1VpHNje6JLJUGpdPZN66rtUpXgMxMjxqB0IwiERGphqHzD99euZP6cpW5ssjSXhwErbttaUSBem0ReW+Mv/LFUWA9f7ab+L1j48NGsAxNjnQFg7q3td52BsHEVFkeN3eLEQCl0qB3gD756tq+p1a0mnQjkzjuqcB4224bK3t1ac8YsyAiCzfPxp/Vw4M4G4iIPHwqxoRvv/4j0z89Nj4sI+fOSPTuH++Y75d/lPnFWZlfnI2vXZmgEAGgUn5SILj89efviSXAt/ptKqXXww9pP60cZKGXAD047AzxZnM7TukTU2Vvet9ab8cBISIi3+wWJwC6Js/qCbpWtqNH0Cdcr/N6uq+GoTcrqImvhweJQaCygjxtZar5avKTegK1ulW69wVB0TJBkGeC9ZKQli30rJA1EyzcPBuXgXiSU7KGa6LtoLAn3h7nmmxjpRdYkGdwtVZxNoC+mn/pykVnUKiAUD2AOalB7n9ibHw413gVEKoH0Fd0lu7etzMobACklQO7DKgguL1yx7v6Z6ZH5VGj4SwBaY6yRBDvAvSOXl/tvsDw7RKyTH7RGsHAnmR9dfsmvtPZTywBWVJ+3rMDxbUL8NV2e6Kz7hL+T4Kkmq/u2YHgm3w9/buCwD4AUhlAbQPlv/rfiAJZSHnxo2zxvqfUnxYIW+tt42xANzQ5YuwaClcCXCeCzZ1WpubPtwtQ5aAZRVINQ+9JYD38UAZWl/a6GkHf7sDX/Nn3VQDYPYB+6GOfA9jpXx0UzS/OyuML94oVAK5DnjzpX88Avq2e735SD6AOgfQSUJkry8PLLe/KdgWFuqdODNc2fjNO//StoL31kxzHx8e6B3Blgc2NFzL52ajYvxs0X/3qXfGS8luAqwfQ67ueCVyHP/Y2MO9OQO8P7KNg/RygqCeAiT2A3Q+USoPxPZUl7CyQtalrRlHqQZAKBvto2OgXrIOg5892jSBwXdufqQzgqvETU+V48otS710GhirhYT9fcOrEyb5eoHb4cV/Pnzz9d1/Pn/qov/c/7j8HAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwHP0LFdH1MBK3JSEAAAAASUVORK5CYII="
+    }
+  ]
+}

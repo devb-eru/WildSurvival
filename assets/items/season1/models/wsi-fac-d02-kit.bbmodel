@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-d02-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Plate rack",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a4d4fbaa-09fa-5972-b689-8f67a25f6b11"
+    },
+    {
+      "name": "Cushioned tread",
+      "from": [
+        3,
+        2,
+        4
+      ],
+      "to": [
+        13,
+        2.8,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5f6996b4-3e88-5ea6-a426-9a640feecfc2"
+    },
+    {
+      "name": "Left check arm",
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        4,
+        7,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2423b7ca-b8ec-53fe-83a2-791832fbda8e"
+    },
+    {
+      "name": "Left check tip",
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        7,
+        7,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "83df60b9-1694-5fd8-ac41-26841e704d75"
+    },
+    {
+      "name": "Right check arm",
+      "from": [
+        12,
+        3,
+        10
+      ],
+      "to": [
+        14,
+        7,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7e673850-1a9b-55be-8e51-c23c7a5c2fea"
+    },
+    {
+      "name": "Right check tip",
+      "from": [
+        9,
+        5,
+        10
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d76e62eb-f485-5d49-9e9c-d5dbe1de4dc6"
+    },
+    {
+      "name": "Warning edge",
+      "from": [
+        3,
+        2,
+        13
+      ],
+      "to": [
+        13,
+        2.8,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7b36d8d5-88b5-5e1c-b6ca-ab6c27671bab"
+    }
+  ],
+  "outliner": [
+    "a4d4fbaa-09fa-5972-b689-8f67a25f6b11",
+    "5f6996b4-3e88-5ea6-a426-9a640feecfc2",
+    "2423b7ca-b8ec-53fe-83a2-791832fbda8e",
+    "83df60b9-1694-5fd8-ac41-26841e704d75",
+    "7e673850-1a9b-55be-8e51-c23c7a5c2fea",
+    "d76e62eb-f485-5d49-9e9c-d5dbe1de4dc6",
+    "7b36d8d5-88b5-5e1c-b6ca-ab6c27671bab"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-d02-kit-materials.png",
+      "id": "0",
+      "uuid": "be7b0f7c-d7ed-5396-8d76-2d56ae93a93c",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEJUlEQVR42u3Zz0tUURTA8SMY7YJKZpGEOeoIA7pUowJnp5s2/gMSQhCFCIFILYRwYRYRgVC0mIVbF1kgUmD0yx+5sR9DTmpYKDhatCgiWtSi7uO+d+8d35tZzev72ei7770aPOeee+6dqvMDg7+lRA/u3Zeh6xdKfV3GRibk6uWLJb9/aeiKXHt4qeT3+8/ckpcXGkp+v2toWRbeLFVJBasWEcmvrEuqOem7kV9ZD/2PzM6+kkym1fvdZWNt0/7+48VIHzrT2ea7npxfNZ7p6WgUEZHhm9MiItLS3uSNBT2f2wr9f0/N/5Q4qRYRKRR2JdWclGdPzUAkEjVSKOz6rlPNSSNB9MCrZAiO1zXU+hJlZ/uzL6h6IuRzORERSaXT1g9+ezxrjL1eeG8kgCtRgvf1wI4O1Hu/D9744HtO3Xs+tyXLUzFJgESixvmAHnx1HRwzZrkW5I21TalrqPXuZ+9OO2e0CrqvElnGVGJ8/PTJNzbc3+3N+OGb03+v+7u965b2pqJVI2zw41QJqvWSXywRbL5+2baW+GCQg6VfVYKxkYmiS4Br9rtMzq9KS3uTrxK4KoSeDFGDP3jjg4wO1EvX0HJ8EsD44wd6AmNmWnqEuoZa34zPZFole3daevu6fRXB1SvoAdfXeb3cp9Jpoyro5VzNdFcSqEohIvLkTmnBj10PEDbA+pJgqxYquF6QLX2A3iMsvXA3jHpV2KsSTM6vGgFXQY4qbPDjkgjVUR5ONSetDaCrAhhrfaZVsmubRXcK+uw+e67XmhQqIVQP0NPRKD0djdZEcCVMOcH/LypAlOXAVQGM3uDfT7U0uNZ9lQS3x7PO2Z/pbJNHMzO+gIYJvm3tjxr80YH6eO0C9CDrs9sV+EJh11gC9KCrNV81hKoyBMf0bWDU5i/q2UEUYfuB2O0CXH1AMBFs678q+xuWEq+Cv9cSoZd/WxIED4BUBbB1+65DH31cbwL/x+BblwDbiWB+ZT1U86d3/95sX9uU3r7uouv+XrsAtRzkczlJpdPGPVv5V+cAwfKvlgtbgkTdBsrUTrwSYK9DHlf512e/7RzAdi5gqwJ6BXAdALnGi239godArxfeG89G3QZGOT6uqB7AVgWePV2Uk6faJPi9Qf7dW9+Mny2jUbTNainyXYDeAwSDqSeDLfjqmSfLf6vBieNHIjeDsTwJdPUDiUSNN6aqhF4FwpT3YLUQEV8TGLapy+dyRhWwdfYt7U1G8F3P6rP5dMf+0PfisAuoOpZM/y4rgw4dLOsD7Pv+o6z3fx09UNb7h7e+lfV+pX8dDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAJfoDRgcneIVVjxkAAAAASUVORK5CYII="
+    }
+  ]
+}
