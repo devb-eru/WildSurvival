@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s12-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Recovery altar",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fc6a0ac5-8f5c-5041-a05b-610988f2cf83"
+    },
+    {
+      "name": "Recovery casket",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            5,
+            29,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "38ed64b8-db2e-59d8-abe2-687d47584f8c"
+    },
+    {
+      "name": "Casket bands",
+      "from": [
+        4,
+        3,
+        12
+      ],
+      "to": [
+        6,
+        8,
+        12.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9167b28d-2921-5fa6-a7a7-714d5a6257a0"
+    },
+    {
+      "name": "Casket bands",
+      "from": [
+        8,
+        3,
+        12
+      ],
+      "to": [
+        10,
+        8,
+        12.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4caa1f10-e26a-513b-bcdf-825479317733"
+    },
+    {
+      "name": "Return seal",
+      "from": [
+        5,
+        8,
+        6
+      ],
+      "to": [
+        9,
+        8.5,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9873c9d6-f639-513b-bbac-6f4e1b4beb7e"
+    },
+    {
+      "name": "Soul flame bowl",
+      "from": [
+        11,
+        8,
+        4
+      ],
+      "to": [
+        15,
+        10,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            74,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "aa418bc1-1455-5e13-b027-6bf4651aee7c"
+    },
+    {
+      "name": "Soul flame",
+      "from": [
+        12,
+        10,
+        5
+      ],
+      "to": [
+        14,
+        14,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "94811caf-f022-57fa-91fe-50edaba2a479"
+    }
+  ],
+  "outliner": [
+    "fc6a0ac5-8f5c-5041-a05b-610988f2cf83",
+    "38ed64b8-db2e-59d8-abe2-687d47584f8c",
+    "9167b28d-2921-5fa6-a7a7-714d5a6257a0",
+    "4caa1f10-e26a-513b-bcdf-825479317733",
+    "9873c9d6-f639-513b-bbac-6f4e1b4beb7e",
+    "aa418bc1-1455-5e13-b027-6bf4651aee7c",
+    "94811caf-f022-57fa-91fe-50edaba2a479"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s12-kit-materials.png",
+      "id": "0",
+      "uuid": "c23a105b-7a88-5049-a23a-77cf90095af2",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEMklEQVR42u3Zz2sbRxTA8Wdq6B9gIyMMPki1DAr0YvAPmhCbIDcnB0Sgp0BvglAIPehgemwvZa+JQZcQyC0H0zo9JLKhDQ7EcZMcCt3U20gFB9eVcNIQck8OYcTs7MxqtTpp+X5O1nhWFn5v3rwZjd34wXsvKd2885MsXzib9nH55ee78sT7MvXz33i7cvneburnNy5dkx+//Sr1899tfC/Pnz8bkxE2LiLiv2g7J5Q/K/R+ds0LDttSmitExga1efsg9Hp+diLRc1s7J9JqbouISHFtPfS7VnM7Mmb69beDgT7n6sqCZMW4HmhbgPWxo+OOiIhcPL8cGu92T6U0V5CHe9F/ZC43Kd3uaeh1aa5gTZCrVz7+Yx/vt2I/9OJSMZIsepCrlXzvZ6+ZLAlWVxZCiRD4voiIlMpl6/zG5q3sJIBa5SrA/ZiJkstNOufqwVevzTEV8Kd/v0r09xeXijI/OyH+f29jK0Ldq0ndq31MhHrDmQRqRaughyqZZUwlxtHLl9lIABXQi+eXrYFOkhjBYTs2EWzevI5/X30L0JPDVSHUyvfqDevvXZXAtQW4Vn+WjMetbJuZ6anelrH/7A/nPLMnsCVMXMB1Kvj9egK18otr672eIGkSmAHX93m93JfKZWdVGPkEMBs/lRAq6IMki6sJVOXfVi1sW8D87EQk8OY8tfK3dk56Y6r0x1WK368nawyzXAnGk+zx+jZgS4akSnMFawO4uFQc6H1UQqgeYGvnRKqVvFQrefGayU4NzsTVVnft6tfWpFAJkZkeQD/qiYjce/AoEuxhA5/0+Kevdldi2HoA/SgYR5V/11y9xDc2bzlX/+rKguzev5+dJtBMAlfA9Xl6D6CCrK9uV+C73dPQFuDa281AJz0lJFFcW5fXgZ+6+Rv07mCkKkDcao+7DHKNmYkw6GnBTBRbIugrutXcFqnUBn5/vfzbksC8AMpUBbDt97aEUMmitol+5T44bEtw2E7V/JnjKgHMHsDGqzcijWDdq8Xu/65TgNoOAt+XUrmczZvAuPO+Pn503JGZ6SmZmZ6Sfzudvpc8/cq/a2XbkkKNqRvD23v/hEq66x5AT4ZqJe/sF/QK4DrqZekIGLkKNo9/EvP9gDlHX/lmFXi4dyBnzy1EvjcI/voz9UnA1QiqZFABVjeA+sqvVvIilZpsXLqW6n7fvDYe+QQ4Ou6EVrmt5Psv2r05tkqh9wBmP5DLTfbGVJUwq8Dj/VYoCWyvzd/pFcDWD5iVoDfeTN/UBb6fqSowNv/5F++HeYNX7/4f6gMs5T4Z6vmnn54ZbgV0g6GeH/WvgwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGEUfAHoR97O6ob4lAAAAAElFTkSuQmCC"
+    }
+  ]
+}

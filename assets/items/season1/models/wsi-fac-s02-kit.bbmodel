@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s02-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Forge base",
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        3,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            3,
+            15,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6bfe079a-10a1-537c-a4f7-71e81a1ef9d5"
+    },
+    {
+      "name": "Heated pedestal",
+      "from": [
+        3,
+        3,
+        4
+      ],
+      "to": [
+        13,
+        6,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            6,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            6,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            6,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            6,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            4,
+            29,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "661609a8-ce74-5dea-8162-6b2aabf148f9"
+    },
+    {
+      "name": "Heat vent",
+      "from": [
+        5,
+        3,
+        12
+      ],
+      "to": [
+        11,
+        5,
+        12.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            7,
+            43,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ed65cead-dd27-5cb1-9cd9-78e5fadd4d60"
+    },
+    {
+      "name": "Anvil waist",
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            6,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "006c2a36-233d-5759-89f5-ffa8ab32285e"
+    },
+    {
+      "name": "Anvil shoulder",
+      "from": [
+        3,
+        9,
+        5
+      ],
+      "to": [
+        12,
+        12,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            6,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            6,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            6,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            6,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            5,
+            28,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a0384cb9-66dd-5897-bf74-3eadaebe25c0"
+    },
+    {
+      "name": "Anvil horn",
+      "from": [
+        12,
+        9.5,
+        6.5
+      ],
+      "to": [
+        15,
+        11.5,
+        9.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            7,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ad06939a-c543-5447-b0bf-0fdbf362401c"
+    },
+    {
+      "name": "Forging insert",
+      "from": [
+        5,
+        12,
+        6
+      ],
+      "to": [
+        9,
+        12.7,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0f1e3a07-021e-53c6-a02f-7b26b4792540"
+    }
+  ],
+  "outliner": [
+    "6bfe079a-10a1-537c-a4f7-71e81a1ef9d5",
+    "661609a8-ce74-5dea-8162-6b2aabf148f9",
+    "ed65cead-dd27-5cb1-9cd9-78e5fadd4d60",
+    "006c2a36-233d-5759-89f5-ffa8ab32285e",
+    "a0384cb9-66dd-5897-bf74-3eadaebe25c0",
+    "ad06939a-c543-5447-b0bf-0fdbf362401c",
+    "0f1e3a07-021e-53c6-a02f-7b26b4792540"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s02-kit-materials.png",
+      "id": "0",
+      "uuid": "b0a53510-6087-5d15-b33c-6719bb3de88e",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADhUlEQVR42u3ZT0gUURzA8Z+wp86yIqaHIXZhiC7Bgliop7VjV0/dcjt3CT2Vt84pXsKTh05FHVoJKhUKDxFBQzvIEC4mu4h0KkjBDvrGN2/em9k/dAi/n5P7nHFHfr/3+733ZuDJ4uMT6dHTZ89l/uH9Xm+X+QePJFi+2vP9t+ciuXxrouf7X714Kd+jYEAusIKISLATOS/wr3jxz67r3r7b7upLp6cqic/RWtN5bT0oSNU/FhERb3bUen3YiKRU9lJj6DABVKBtAdbHdvdaIiIyMzmeunZ6qpJIhDAIRESk5PvWL15ZWs19OG92VGRhP06CaK0p9aCgPfaRiIi02wdSKnuytZlOxGJxUNrtg8TnUtkjQfQEULNcBTiPLfh60BMz0TKmEmO32UzM7OWF/cQ1NRGpLQ7Hv6v6x3E1EBFZ3zgPqosefPXZHKMFnAV0ZnLcGui8xHC1ANfsN6mSXvXPy35eO0glWiPKTASbn4ctEiBrZtuMjQzFLePjpy/OgOt9Xi/3Jd93VgUV+Kp/nJkEqirIhvt5zTWBLWFgJIC58FMJoYLeTbLoVaHTSlBbHI7bQBzknKrRbYBV+e+2WlyoBLAFV7UBWzK4ev7de3esSaESQq0BkkEt/LN/tlT2WABmLQKV1+8/pIKdF3hbiV9ZWnXO/umpiryp160tIM9plSjEu4BOAo+cRaCZBK6A69eZa4BuSn63ZweKbRegB1mf3a7At9sHtICsCpA127N6v17+bUlgHgCpCqC2gXLW/+tBQWo5D35aLY4ye74aMxOB4OecBJrbPj0hVLKoNtHJLkC1gzAIpOT7zpPAqn/eBpYX9lMLwazdgWvWh41IwkbE4q+TRaBrv6+P7+61ZGxkSMZGhuRHq+WsAK6tnms8aw2gDoH0FuDNjsr6XNT1IQ/lP+Mo2Nz+Scb7AddpoHT4LsC2BtD7u14JbIc/5jZQn/lmFdja3JYbNyup9wbht68kgJrV+iy3lfxgJ4qvsVWKThd1YRDkHgSpZDCPhhPrBeMgSF8DmOuBYnEwHlNVgipwauD6tYmTfv7Ar6PffT1A+eRSX/d//nPY1/0X/XUwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/o79x7pqunmXy4wAAAABJRU5ErkJggg=="
+    }
+  ]
+}

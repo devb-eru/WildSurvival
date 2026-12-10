@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-c04-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Ground cloth",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        0.5,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "612baf9e-0bdb-5e22-adc8-9b761fc7720c"
+    },
+    {
+      "name": "Piped mat",
+      "from": [
+        3,
+        0.5,
+        3
+      ],
+      "to": [
+        11,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            7,
+            28,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            3,
+            28,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            3,
+            28,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f3bb88ee-eaa9-533a-aeb6-b23ae72da20f"
+    },
+    {
+      "name": "Rolled blanket",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        11,
+        4,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "db37b5ad-7f55-5e66-8a60-4791b1b4c645"
+    },
+    {
+      "name": "Marker base",
+      "from": [
+        12,
+        0.5,
+        10
+      ],
+      "to": [
+        15,
+        2,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e2c87514-f60b-5cfb-a6c7-b625be510ebf"
+    },
+    {
+      "name": "Lantern",
+      "from": [
+        12.5,
+        2,
+        10.5
+      ],
+      "to": [
+        14.5,
+        5.5,
+        12.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            6,
+            57,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5400dd3a-bddc-5f06-878c-0a96d6b46627"
+    },
+    {
+      "name": "Lantern cap",
+      "from": [
+        12,
+        5.5,
+        10
+      ],
+      "to": [
+        15,
+        6.3,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d4d40682-6c42-56af-8943-fb235ee2b974"
+    }
+  ],
+  "outliner": [
+    "612baf9e-0bdb-5e22-adc8-9b761fc7720c",
+    "f3bb88ee-eaa9-533a-aeb6-b23ae72da20f",
+    "db37b5ad-7f55-5e66-8a60-4791b1b4c645",
+    "e2c87514-f60b-5cfb-a6c7-b625be510ebf",
+    "5400dd3a-bddc-5f06-878c-0a96d6b46627",
+    "d4d40682-6c42-56af-8943-fb235ee2b974"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-c04-kit-materials.png",
+      "id": "0",
+      "uuid": "8a836beb-61b9-5705-8339-85bf48d4c91a",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAD80lEQVR42u3ZQUtUURTA8SPMpqAWblNqIdKMtrDIzQRTC5eBC2kjlLUoiFoFRg20ib5CYAVJEJQEtWgjJSVoxJS6cJyJoUjTKQiyyEWrsNV9nHfn3jfPN23m8f+tZt7zOeo995x7jh2/K5PbklDxxj251HM06eNy5fl7uXq+J/Hz43dK8ubpWOLnz52ZkpPj1xM/X7x2U6rVxQ5pYxkRkZVytaVvUlquR94fPLRPRETuz34MrvV17gpeLy5tBK8PD3Q1XNPMfW11bsH72fOz65IvdDuvG69el3b0+544PihpkdFvqpXwHz2b65K+/qyYIDGvA1Pz3sXWQWFe60X38S28vl9e2wpdO3DsSEMwmGvzs+vOIMgXumWm9im0qDoQapWKiIj05nLOn2Pi9mT6AkAvvPFk6kXL2cAEhe++3tWubBA3OLSHt57JaHFYRovDwXtXJtA72iy65rpmAuPL+no6AsDe+fb7ZtdXNv9EfsiKSv0uD565S1B5LV5pWp1bCFJ6vtAdSu922jcBISIidz9FlgDf7k+TjN7xDSm+iaXyvVBq1zu9mfuOoDg9HP/zF5c2pPx9K5TSdc33BUFUJtALruu8Tve9uZw3K7R9CdCHQb3bzVnAlIORU0POg6Od3nVm6Ovc5TwMioj0798TygTmfWNG2HLedy12aKcnoLNCmjNBxndDnwNcnUJff9Z5CAx9jXXo04dBHRym1puUbx/yfAFh735fMMTtDOyaf+HimDMoTECk5gwQ1QXoBdclIqp11KXA7PazhZ6GIChv/Qod7potdLP7cRbft/CuFD9xe9K7+08cH5SX09PpCgB71+vAMMHhS/+uM0BpuR5kgWazAl9HoLNBswD4X+Kk/J3ODtqqC4jiagtNOm922vfRixx18rdLQ1Qm0LMBe2aguwZf+ncFgT0ASk0GSNIFrJSrslReS9wFlJbrQQkwO9s15YvTBeihjz0HsNO/GRSNFodl5sxUrC7AlINapSK9uVx6J4GtjoR3OiL2TQF9AyBfF2AWVbeCdusXZ3ysM4Cv1UtTCxjZBejSMHJqqGH3u8pGabm+oywQd9xrFlwv/OGBLnn07qtzFKznAFF9f9L5vj02Tm0AmNLgygzZXFdQAuxzgG7/zHXT+pluQETk8dq3yBN/VM33jYVNjc8XuoPFj9MdxF3QWqWSqizQcXnk2HYr3+Dzh9b+G/pDNlt6/uDe3S09//bn35aeb/d/BwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0I7+AV3k3Cl29LDmAAAAAElFTkSuQmCC"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-c06-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Field stove",
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5,
+            14,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            5,
+            12,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            14,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            5,
+            12,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "408a22e2-e91f-5783-8c8d-e1813c9f51aa"
+    },
+    {
+      "name": "Heat grille",
+      "from": [
+        5,
+        1,
+        12
+      ],
+      "to": [
+        11,
+        4,
+        12.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            6,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            6,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "675d3999-9c36-5c14-a554-28fc050e7f6a"
+    },
+    {
+      "name": "Working slab",
+      "from": [
+        1,
+        5,
+        3
+      ],
+      "to": [
+        15,
+        7,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            33,
+            7,
+            47,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            33,
+            7,
+            47,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            33,
+            3,
+            47,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            33,
+            3,
+            47,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "53c18cad-c3b0-5b72-b0ea-d1e5c919bfd5"
+    },
+    {
+      "name": "Bottle stand",
+      "from": [
+        5,
+        7,
+        5
+      ],
+      "to": [
+        7,
+        14,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            4,
+            9,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b16b177e-c0f7-5371-b37f-73438d55cec7"
+    },
+    {
+      "name": "Bottle clamp",
+      "from": [
+        4,
+        11,
+        6
+      ],
+      "to": [
+        12,
+        12,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            7,
+            60,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b807e635-4211-55c3-86f0-0cbfba378567"
+    },
+    {
+      "name": "Tall reagent",
+      "from": [
+        8,
+        7,
+        7
+      ],
+      "to": [
+        11,
+        12,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            5,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            70,
+            5,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            5,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            70,
+            5,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "900a0c7f-125f-537d-a9b8-f7cd77499524"
+    },
+    {
+      "name": "Field bottle",
+      "from": [
+        4,
+        7,
+        9
+      ],
+      "to": [
+        7,
+        10,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            86,
+            6,
+            89,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3d82075f-a395-5371-bcb7-73eb3807dc88"
+    }
+  ],
+  "outliner": [
+    "408a22e2-e91f-5783-8c8d-e1813c9f51aa",
+    "675d3999-9c36-5c14-a554-28fc050e7f6a",
+    "53c18cad-c3b0-5b72-b0ea-d1e5c919bfd5",
+    "b16b177e-c0f7-5371-b37f-73438d55cec7",
+    "b807e635-4211-55c3-86f0-0cbfba378567",
+    "900a0c7f-125f-537d-a9b8-f7cd77499524",
+    "3d82075f-a395-5371-bcb7-73eb3807dc88"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-c06-kit-materials.png",
+      "id": "0",
+      "uuid": "85cc8a02-3eb2-549c-92b7-62fd0b771299",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAE+klEQVR42u3ZT2gcVRzA8V9kTqJecip0aUmzkQzNoQl0A6mkvRiKl0huCbXSi00QchAESQ4R68lTERNaDxaLRYrRgIeypUUTG9ltTYskTCGbxNYtRgURjJ4aiIf4pm/evDc7u3vIFL+fU3b+bHb5/eb3e++3LV/OfbUjDZp45z0JZg43eru8enZD3hrLN3z/2xdvy9fvvtzw/W9+cENOfTHV8P3jZz6UykevNHz/mdNX5ZPv77TIHvJERL759nZdN504fjTyeuNK1XltMfBkwN8WEZG24Zz1+rv3HoV/dx/ZHzumU+dtpi9Hv0dPvjXV95ktrcWODfW2i4jI1PlrIiLSVciHx0wPbi0533txvip9/Tnr8Szw9KDqibAaBCIi0uH71hsvTF+q+eZtwzmRyc0wCTauVKUYeNq/fRy7xxV4/fzKwy3rubFTu4lZLq0nvkeh91AsWURElsuVWAK4EkU/f/BYTywZ1LHF+ao1Cfr6c3JzdT0bCaCeaBV0ne2YSoyfq9XIkz0zuRm5ZlRERs/tC88N+NthNRARub4Qf6pt1aBWcqiAL1X+SPWlC72HpCffKsGvf0WOT42fDJ/4qfPXdl+PnwxfdxXyiVVD99n7czIyMSgjE4Pha1slyEQCuFqA6+k3qZI+4D8p+7Xage7TufvW61ce3m/qy+ktQE8OV4WYLa1JVyEfqQSuCqEnw4NbS2FJ7+vPOcv74nw1TAgREfl4PTstwAy43uf1ct/h+86qoAI/4G8nJoGqCrKwETn32mBn6g9+994jWfl9K1XPV8F3ndfLuXrSXUmgKoWIyMLFaEnXe74rCbJWCTzXCb0qpK0Eo+f2hW0gDHKNqiEicvjA85FKoF7HK8JW4nlbC+jJt8YCb143W1qLBVwFOQ1bsCNPeoZ5ST3/jbHXrUmhEkKtAaJB9er+EKrXq5JvLvJcAdd7eiOtQa0BhnrbZai33ZoIaXYN+hOdZnXv2hlkIgH0En9h+pLz6T9x/KjcKBatLaCW3SrhhbsAtbirFWjXeX1Frz/trsQw1wAqoGmCr/f+RrZ2WVsIeo0u/uqdHSi2XYBrn29u+VwJ4OrtZqDT7hL+TzxX+bclgTkAUhVAbQPlv/5fDDwZrfGPd6vF41jJT1r5u/b/9Zb+WomwXK44hz76cX0RaFYCfTagO3isJ7JreCp2AaodrAaBdPi+cxI44D9pAzOTm7GFoGt3oJ7spClf0i7Atfgzj6sEMNcAtvKv5gBm+VftwjYI0oOq5gBm+VeDopGJQbl5+mp2K4Brq+c6nrQGUEMgvQW0Defk+tkN66DHNQBy7QJsT7YtKdQxNTG8/N1PkeC61gDmEGi5XIlcq4KqbwXNrZ/UMT7es1Gw1PFbgG0NoPd3vRLYhj9Jvx+4er8e+O4j++XzO780vBPQ1wdm4PVksAVfXbPw45p1FKzPAbI6AYwlQNpF3WoQ1BwEqWQwR8OR9YJlEGS2haSeb46Fy6X1SBLYXpvnVAWwrey7CvlY8GvtAvQe39efC4OflX5v09LZ2b3TzBu8uPNsUx/gN+/Ppu4/8NwzTd3/wwutTd3/0t//NHX/Xv8cDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA0+hfffdZyu3+NfEAAAAASUVORK5CYII="
+    }
+  ]
+}

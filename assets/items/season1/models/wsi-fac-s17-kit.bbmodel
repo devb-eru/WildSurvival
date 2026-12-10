@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s17-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Bus base",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7792aa38-f978-5e37-9f5b-a1ec0938e316"
+    },
+    {
+      "name": "Copper manifold",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        14,
+        8,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            5,
+            30,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            5,
+            30,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            5,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            4,
+            30,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4ff41d3c-aff4-5e60-ab2a-78f57dab4b2b"
+    },
+    {
+      "name": "Power fuse 1",
+      "from": [
+        3,
+        8,
+        5
+      ],
+      "to": [
+        5,
+        13,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            5,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            5,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e7ecb3ff-40a0-50f9-a7c5-413da41a4b94"
+    },
+    {
+      "name": "Power fuse 2",
+      "from": [
+        7,
+        8,
+        5
+      ],
+      "to": [
+        9,
+        14,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            5,
+            57,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            55,
+            5,
+            57,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            55,
+            5,
+            57,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            55,
+            5,
+            57,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "02e3e0e6-7226-5630-83a5-2f7cedb0adc1"
+    },
+    {
+      "name": "Power fuse 3",
+      "from": [
+        11,
+        8,
+        5
+      ],
+      "to": [
+        13,
+        13,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            5,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            39,
+            5,
+            41,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            5,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2118c4d5-0570-583e-bd97-c8416c9fba59"
+    },
+    {
+      "name": "Output contact",
+      "from": [
+        5,
+        4,
+        12
+      ],
+      "to": [
+        11,
+        7,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            69,
+            6,
+            75,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            69,
+            6,
+            75,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            6,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            69,
+            7,
+            75,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            69,
+            7,
+            75,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6e24f0a0-b340-571c-b70f-bc7f348dc4fd"
+    }
+  ],
+  "outliner": [
+    "7792aa38-f978-5e37-9f5b-a1ec0938e316",
+    "4ff41d3c-aff4-5e60-ab2a-78f57dab4b2b",
+    "e7ecb3ff-40a0-50f9-a7c5-413da41a4b94",
+    "02e3e0e6-7226-5630-83a5-2f7cedb0adc1",
+    "2118c4d5-0570-583e-bd97-c8416c9fba59",
+    "6e24f0a0-b340-571c-b70f-bc7f348dc4fd"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s17-kit-materials.png",
+      "id": "0",
+      "uuid": "a79efb68-d67d-5557-b3e8-b133ac3186eb",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEOklEQVR42u3Zz2sUSRTA8ReYmwfRSMDDgEzIBPuy7A4kgUQm7mWOxmvC4uJljfgPSHLbCIL3iHgRRBc8rIpeRhR/JIIKHrcxvaRXdg7RIS4iCEoCeojVVlVXzfT0nNL7/dymOjUz+l69V1Uz8Oetm18kp4Wzv8vKUj3vdDlz4b78cf7H3POPn4rl5p1jueefPHFD9oz/nHv+3dt35HUcDsguVhIRefjoRU+Tjk6POceXr5rvUxsZzPR+8fWW91kzLEkj2BYRkcps2fn3r1dfeuc/fdySyXrZOa5Ea7FURyvG82gtlv+Dkh5UPRGiMBQRkWoQOCdeWr6SGjv9y05iPH+23vFDxyeGU8niUpktiyxuJEkQX29JMyxpX3tLREQOTdVSyaDGnj5uOZNgsl6WB9HO92y3N6U6WpHVlfR3Gho6IO32pvG6OlopTIKU9BWtgm6sBMeYSox/Wy0j4C//fpfpQ8cnhqU2Mijhmw/Gyr64uGH83byIzC8dTJ41gu2kGoiI3Hvi/4xr527J3MKMzC3MJK9dlUAF1UcPvnptjxW2BfhWf1Z6C9CTw64QqqQ3gu9lv1s7sFuAKumT9bJR3u2yrxJCREQurxslv1MiuLz/721xWoAdcL3P6+W+GgTequDr+Sr43fYEKvCNYLtjEqiqIE9io6TrPd+XBJ0qgfF/Ye0JUpWxSC3ARa8KWSuBqwXURgZTgfe1ivmlg0kbSIKcYePoCrax0nPwBViV/16rxa5JAH11/3b6V2dSqIRQe4DxieFcrUHtAcyglnr+R+gr2rfys5wMslSFIm0AnQmgl/hLy1e8q//o9JjcbzZTxz99tfsSw3dK8JV9206VKCWngF6CnzfwhT8G9rr501uEr7fbgc56Sugk6ykgb5D11e0LfLu9WcwWoJd/VxLYF0CqAvRa+u1EUMdA+db/m2FJ5ru810612PKWeP1uQHdoqmacGjr1fDVmJ0JRgp/5FKDaQRSGUg2C1DPf5s8eVwlg7wH0Y6BqAxcXN1IbQd/pQL/0se8B7PKvLormFmbkwYkbXct9tBZLtBYXbvPXtQL4jnqucdfKdiWFGlM3hldX/sm0B1CXQHoLqMyW5d6p2Lj904+C9tHPdXfgKu3dLnmKVP5TV8HSw28B9uVRrycB10ZQ7+96JXBd/ujHQPsqWL8HyHPut6vA6soLmToylvrdIHr1V3ESIOsPQlEYOqvA82frRhK4XtvPOlWARrCduho29gvWRZDd4yfr5ST4WU4H+h7A3g8MDR1IxlSVKEoVGDh8+Kcv/bzBD3u3+voCn97v7Wv+vv2f+5r/8M3Hvubv9p+DAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYjb4CUF76MEM9AMAAAAAASUVORK5CYII="
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s13-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Purifier foot",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8d0b4c8b-0a9c-54b3-bd01-47cae5b2cbeb"
+    },
+    {
+      "name": "Filter housing",
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            20,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            20,
+            4,
+            28,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "63f7ec61-3166-57ff-9340-2771ff4ea9d7"
+    },
+    {
+      "name": "Left isolator",
+      "from": [
+        3,
+        7,
+        3
+      ],
+      "to": [
+        6,
+        13,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "800543de-8f22-566b-98db-745d844749f8"
+    },
+    {
+      "name": "Right isolator",
+      "from": [
+        10,
+        7,
+        10
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            41,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4a190e45-3425-5299-a1e4-cae36906247c"
+    },
+    {
+      "name": "Purification prism",
+      "from": [
+        6,
+        7,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            4,
+            58,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            4,
+            58,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            4,
+            58,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            4,
+            58,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "861af30b-fe03-5945-a1e2-7f1529478795"
+    },
+    {
+      "name": "Purification tip",
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e302176b-dea1-5d23-9dbe-3ac817491884"
+    },
+    {
+      "name": "Filter inlet",
+      "from": [
+        5,
+        4,
+        12
+      ],
+      "to": [
+        11,
+        6,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8a74e349-a39d-5f98-80ca-641525b5852d"
+    }
+  ],
+  "outliner": [
+    "8d0b4c8b-0a9c-54b3-bd01-47cae5b2cbeb",
+    "63f7ec61-3166-57ff-9340-2771ff4ea9d7",
+    "800543de-8f22-566b-98db-745d844749f8",
+    "4a190e45-3425-5299-a1e4-cae36906247c",
+    "861af30b-fe03-5945-a1e2-7f1529478795",
+    "e302176b-dea1-5d23-9dbe-3ac817491884",
+    "8a74e349-a39d-5f98-80ca-641525b5852d"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s13-kit-materials.png",
+      "id": "0",
+      "uuid": "fe47b6bb-3b98-537c-82a3-b19bd3b5847c",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEeElEQVR42u3ZT2jbZRjA8acQPXqtIdiBaXsItBdh7fCw5ZCyXjpIrx6KDANecjGHMg8VHYjxMtRBZEgOO+igQ3qpS4W5HbRTEdwghzYZtCOOIAoeRMTDPMzn5/t7//ySJl7y8/u5tHnz/kro87zP+7xvpj56p/5ERvTJjc/ltbdeGfVxqV++Lu+9+cbIz1/afFve37s08vPVVz+Qd298NvLzmxeqcnjn0ymZYBkRkXbnYXBCYfbF6PfQvNu370uxuBj9HnLU7fmf/+rbE33o4rnTsdfb+x1nzvryrIiIbF3ZFRGRhaW5aMx2c++xdFs7IiKSX1mLvddt7ThjaZIxA+0LsDl23OuLiMj5s2ecuWbgNRns8VP5XCxRfu7/EguqmQgH7baIiMwXCt4P3rjadMYe3Dt0EiCUKPb7ZpDLpey/VaqV7iTImKtcAzxIUsU46vZEjCAfdXtyKp+L3m9e2w2uaA26yTemiXH86FFsbKu6Gq34rSu7T19XV6PXC0tziVXDrgi1ekVq9crTRKg1UpkEsS3g/Nkz3kAPmxha4u0g26VfK0H98vXELSC0+kO29zuysDQXqwShCmEmg73y67WG9/k0VoLMsCtbzeSmoy1j/4f7TmDNFV8sLkrz2q5sXFyNVYRQr2AG3NznzXI/Xyg4VcEs57rSQ0mglUJE5O7H/pWfX1mLeoK0J0EmqfHThNCgD0oWDW4UZE8fYPYI338dbhjNqjCoEmzvd5yAa5CHoSv/5t7jaExLf9L87z5MaQL4gqvbgC8ZQhXA2euLi9Ls9hJPCubqrry+4U0KTQjtAdaXZ2V9edabCKGEsVd+uZSVcikr9dbgf5qZKKlqAtUXd75xgp0U+FAFcHqDf37q1hDa9zUJGlebwdVfPHdavrx1KxbQYYLv2/vto2ASLf/DzJ2oJtBOglDAzXlmD2AGXfd8bQi1Mthj5jHwpM3fSe8O/mv5lTX59aCdzgqQtNpDjaKW/SNPidfgD9oizPLvSwL7AkgrgK/bD136mONmE2iu6G5rR6RUkf8D702gfewzE0KTRbcJO8D2RVCz25ONi6uJ+/6gU4BuBwfttswXCs57vvKv9wB2+dftIpQg0QVQreE0grV6JVX7v9MEhs775vhxry8zuWmZyU3LT/2+s/p99wC+ewFfFTArQOgCKDSedPSzL4Ee3Dt05uZX1oL3AGYylEvZofuFibsKto9/kvD9gDknut49wWWR3Sj6VrUkfBdg9gB2MM1k8AVf59z9sePt7s17AL0BNFd+uZQVKVVk80I1HQlw3OvHVrmv5Lc7D6M5dqUYprzbvYKIxJrAYZu6g3bbqQK+zn5hac4JftIpwL7s8VWCaLyVni1g6qXFl5+M8wd+e3a8D/DM73+M9fxfLzw33j/gz+fHen7Svw4GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAS/Q1pRzUQLCqV+wAAAABJRU5ErkJggg=="
+    }
+  ]
+}

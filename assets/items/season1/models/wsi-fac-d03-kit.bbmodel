@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-d03-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Pressure pan",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "041b7f52-54d8-5bd6-ab95-67e0423944bb"
+    },
+    {
+      "name": "Recessed bed",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        4,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            19,
+            3,
+            29,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            19,
+            3,
+            29,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "295b27c9-e690-50cb-9213-16ef2223d229"
+    },
+    {
+      "name": "Impact riser",
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            37,
+            6,
+            43,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            37,
+            5,
+            43,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e2a65089-45ae-5bbb-b615-529b60c51f19"
+    },
+    {
+      "name": "Impact plate",
+      "from": [
+        3,
+        8,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            51,
+            7,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            51,
+            3,
+            61,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            51,
+            3,
+            61,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b7e7f07b-d9ba-5e96-a4b0-699f1048451d"
+    },
+    {
+      "name": "Top chevrons",
+      "from": [
+        5,
+        10,
+        5
+      ],
+      "to": [
+        11,
+        10.5,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            7,
+            27,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            21,
+            5,
+            27,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e92030ae-1f01-534b-8b04-02fcfcffc3d0"
+    }
+  ],
+  "outliner": [
+    "041b7f52-54d8-5bd6-ab95-67e0423944bb",
+    "295b27c9-e690-50cb-9213-16ef2223d229",
+    "e2a65089-45ae-5bbb-b615-529b60c51f19",
+    "b7e7f07b-d9ba-5e96-a4b0-699f1048451d",
+    "e92030ae-1f01-534b-8b04-02fcfcffc3d0"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-d03-kit-materials.png",
+      "id": "0",
+      "uuid": "e2ef7bf7-fe1a-57c3-b37c-3e6058c8496b",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADPUlEQVR42u3ZwUtUQRzA8Z8QBF46KBt0yhVXeJcOgq5UpDdP/gdBt0C87GlZPOZFOkiXBW+Cl65ZF0EoWMVViFiiR75QIUFq2yK8RZQdYmTevJm3897SIfb7Obnz9q2rv9/85jfzBhYr1QvJ6cWz5/LmyXTe22Wu1pLq8lLu+5dqj6SxfC/3/YuPt+Vp8+2A9LErIiLR4bGUxouxC9HhsfeH7O6deb93s/kjMfby1UGmLz07M2kdr2/EP2dibEjgkQDtdkdK40XZaSQDUSgMS7vdib0ujRcTCaIHdqUycvlzdfUk9j51bXfvTFqb8aDqiRCFoYiIlILA+sXX6uuJsYX7fxNjv3mU+kdPlUcTydLXCVAoDDvfoAdfvTbHbAFOC76ZMGpGq6DHKpFlTCXGx9PTWMBff/jq9UdPlUdlYmxIwk/nJIBe8tMSweb7t8+5gl9dPZGVyojM1VqpS4Br9vvSlwA9ObpViL5MgMQ/3+gJEjPTWAKyBN/5O7WA6+u8Xu5LQeCsCq41XwWfniBDAriaQFX+XdXCN/hpiWBWBd9KYFsCJsaGEoH3XSr6OgFcVcHWAPY6811r/sOFB9akUAmheoCp8miupYEewDMBui0HWYO/UhlJ7AJsJX6tvu6c/bMzk7K9tZXY/umz3ZUY9ACWBFBB1me3K/Dtdie1YfTtB3x6AZ8lwrW2m4Gm9HfZBbj6ADMR/lXw9fJvSwLzAEhVgKyln0RIWQJsJ4LR4XHX5i/PNlA2v3jtAtRyEIWhlIIgcc3V/JnjKgHoARwJ0O2QJ638Z90G2o6P9Qrg2urZxm0z25YUakydGG40TkgA28w3q8BO40Du3J0U87lB9P6diIjcnr6RuRk0nwm4zvddDaB5eJR1J0AjmNIDmP1AoTB8OaaqhF4F9Nk8X74qrgdF5jV9F+D7QCgKQ2sV2G8exZLA9tq8RgUQGbhZDC56+YDrg4M9fYHzX797uv/WtZ893d/vj4MBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgf/QHVBYTaIBWW9gAAAABJRU5ErkJggg=="
+    }
+  ]
+}

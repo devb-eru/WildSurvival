@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s04-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Scrap hopper",
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        4,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            12,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "80322cfa-2806-5585-9801-54c199cea21e"
+    },
+    {
+      "name": "Cutting deck",
+      "from": [
+        1,
+        4,
+        2
+      ],
+      "to": [
+        15,
+        7,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            6,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            6,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            6,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            6,
+            30,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            2,
+            31,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17,
+            2,
+            31,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "cb6d94ab-4b41-5e0c-9c11-551cbc7ea54f"
+    },
+    {
+      "name": "Carriage rail",
+      "from": [
+        2,
+        7,
+        3
+      ],
+      "to": [
+        5,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5f70c6ab-dde2-5093-911e-d70694513c14"
+    },
+    {
+      "name": "Carriage rail",
+      "from": [
+        11,
+        7,
+        3
+      ],
+      "to": [
+        14,
+        9,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            3,
+            41,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3114923f-fab9-5f46-b50c-0df2bbd39700"
+    },
+    {
+      "name": "Cutter teeth",
+      "from": [
+        7,
+        7,
+        4
+      ],
+      "to": [
+        9,
+        10.5,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            19,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            6,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            19,
+            6,
+            28,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            3,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            3,
+            25,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e0349f0b-3191-522e-b2e9-eedc8da81ac4"
+    },
+    {
+      "name": "Cutter crown",
+      "from": [
+        7,
+        10.5,
+        6
+      ],
+      "to": [
+        9,
+        13,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7daf47a2-44c8-5c03-85d3-b820011f74c0"
+    },
+    {
+      "name": "Hopper release",
+      "from": [
+        5,
+        2,
+        12
+      ],
+      "to": [
+        11,
+        4,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            55,
+            7,
+            57,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6df64582-7a7a-568e-ba9b-2e872f005871"
+    }
+  ],
+  "outliner": [
+    "80322cfa-2806-5585-9801-54c199cea21e",
+    "cb6d94ab-4b41-5e0c-9c11-551cbc7ea54f",
+    "5f70c6ab-dde2-5093-911e-d70694513c14",
+    "3114923f-fab9-5f46-b50c-0df2bbd39700",
+    "e0349f0b-3191-522e-b2e9-eedc8da81ac4",
+    "7daf47a2-44c8-5c03-85d3-b820011f74c0",
+    "6df64582-7a7a-568e-ba9b-2e872f005871"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s04-kit-materials.png",
+      "id": "0",
+      "uuid": "b18fbbbd-34bb-56fc-a36e-c6bee82a7be4",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADOElEQVR42u3Zv2uTQRjA8SdQqE4OLRmcTEpTeBeHQBJRsd06+R8IbkLpkimUjuoQhHaLdCv0L7C6FAoKaekPdCjoi32lDVgoGqOIuIhDHeTKvffevbk3wUH6/UzNe33fBJ7nnnvu3tx8vXEmA3rx7LksLT0e9HZZXHgo7Ud3Br5//smmPF2sDHz/7MKB7L19nZMLbEREJDo8ltJUMTYQHR57P+Tlq/1MXzozbQ9aay3+nPLkmNfztndOvb97ffeXwEiAbrcnpamibLWTgcznx6Xb7cU+l6aKiQSZma7EEiEKQxERKQWB9YtXWquJa3P3/ibG3u5R6o+u1iYSyaIHtlkvnP/dWO7E/k+Nbe+cysE6CTCiguqiB199Nq+pGa2CHqsklmsqMT6enMQC/ubDV68fXa1NSHlyTMJPPxJjPsGnEhgJoEp+WiLYfP/2OXUJcM1+X/oSoCeHq0L4Br+x3JFmvSCzCwckgGvA7AkSM9vSI+gB19d5vdyXgsBZFVxrvgp+Wk+QJfjwSABXE6jKf79qoVcF30pgWwLKk2OJwKctFb7BJxH6JICrKtgaQNea/2DuvjUpVEKoHqBamxhoaTB7AGb+P0qAfsuBuQyoJFhprTpn/8x0RTY3NhLbP322uxLD1gNkCX6zXmAXYCaACrI+u12B73Z7qUuAT8nXlwjX2m4G2neX4NsPwNgFuPoAMxFcwdfLvy0JzAMgVQGylv60RCD4Qy4BthPB6PDYq/lz7QLUchCFoZSCIDHmav7M6yoBXD1A1m2grH8hAfod8mQp/3oFcG31bNdtM9uWFOqaOjFca3cG3gZmOT6+UD2ArQpstffl1u2KmO8Novfv+p7vuxpA8/Ao605A7w9u3riauRnkJDClBzD7gXx+/PyaqhJmFfB9IRSFobUK7O0exZLA9tkcUxVAn813a6PielFkjrELEMldKwZnwzzg8uiloX7A9Su/h7q/83N0qPsv+utgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+R38AYp6D2gz9uqoAAAAASUVORK5CYII="
+    }
+  ]
+}

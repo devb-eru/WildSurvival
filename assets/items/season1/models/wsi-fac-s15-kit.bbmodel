@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s15-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Insulated box",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "89aa745b-9d35-5f6b-885d-a7777f933a7d"
+    },
+    {
+      "name": "Shielding lid",
+      "from": [
+        1,
+        9,
+        1
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            17,
+            7,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            17,
+            7,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            17,
+            7,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            17,
+            7,
+            31,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            17,
+            1,
+            31,
+            15
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            17,
+            1,
+            31,
+            15
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "856d9000-d34a-51dd-8fee-6728fc04d965"
+    },
+    {
+      "name": "Grille frame",
+      "from": [
+        3,
+        2,
+        14
+      ],
+      "to": [
+        13,
+        8,
+        15
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            35,
+            5,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            35,
+            5,
+            45,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            5,
+            41,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            35,
+            7,
+            45,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b8c01315-afaf-5920-8909-0274f172ae4b"
+    },
+    {
+      "name": "Left baffle",
+      "from": [
+        2,
+        4,
+        3
+      ],
+      "to": [
+        3,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c05a0254-aeea-5401-9008-4655500aa75a"
+    },
+    {
+      "name": "Right baffle",
+      "from": [
+        13,
+        4,
+        3
+      ],
+      "to": [
+        14,
+        12,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            23,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            23,
+            6,
+            25,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "07286e95-43db-59f6-9ec6-65fb8dfd5ed4"
+    },
+    {
+      "name": "Shield status",
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            7,
+            59,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            5,
+            59,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f48de704-5b5d-519a-8078-448d55f1c125"
+    }
+  ],
+  "outliner": [
+    "89aa745b-9d35-5f6b-885d-a7777f933a7d",
+    "856d9000-d34a-51dd-8fee-6728fc04d965",
+    "b8c01315-afaf-5920-8909-0274f172ae4b",
+    "c05a0254-aeea-5401-9008-4655500aa75a",
+    "07286e95-43db-59f6-9ec6-65fb8dfd5ed4",
+    "f48de704-5b5d-519a-8078-448d55f1c125"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s15-kit-materials.png",
+      "id": "0",
+      "uuid": "e6a03a82-5844-5875-a595-697de2e61bcc",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADjElEQVR42u3ZMUgbURjA8U+wQ+lWRweHGIdAXATvRm/MLJQuBSmWghRsO7V0kRa7OElBsDgEdBW6BYugWCgq7aDCDWooVgItrUO7drCDecd3795LzqRLyf+36L14l8j3ve9976Xv5/qTS+nQo4VNufPsZae3y4vnr+Tx6wcd378wvyaL7552fP/s/Tdy+n67T3pYv75YWt1PvThWHMj1kK3t/Wu9aTQxnr5/61CiaDT53ees3nCOr++eZsYmw2EREZlbrImISDkoJmPwJMDMvavA7O3WW94UhIVMskQT46lEOI5jEREZKZWcz1heqmaSIHlWMxns8aHCYCpRfny/SD3jaO8kkwC+RCEZVAKYgH8+uch1UxAWZKw4IPG336kZbYKuucZMYnw9P3fPchXks3pDhgqDyevVlZr3c83NVpIZP7dYu7qerSTX5aDYsmr0fAWw6SVAJ4ddIXxLgG/2tyvxdpDt0m8qwcL8WmaGl4NiqhL4KoROBhKgzZpvgt+uJ9AB1+u8LvcjpZK3KgwVBlMzPopGpbpSk6npSqoi2EuDLudmpvuSwFQKEZGdtyRAvyvQdlLYgc+zVOiqkLcSmOAmQXb0AbpH+PTxMJn5dsBNkJEjAYKwcK2bTEKYHsC35j+cmXImhUkIuwewK0Bm9xCNSrXeyCTEZDgsk+GwMxHy7hp6OgF0R69nuy8xWu0SdIlfXqp6Z380MS6bGxstK0CmN2j+NEuDHdA8wWftdySAb223A513l5Cn5NuNow66WfNNQ2gqgz1mbwPxj3cBvtLvSwRd/l1JYB8A6Qpgyv6Zo8Sb4LdbInS379vn63GawGYC+Jo/e9wkgK8H8O0CzHJwHMcyUiplXtMBtg+CqvWGTE1XWp4Qusq/OQewy79ZLjgIciwBOuCupDBj5sRw9cMXbwXwbfVc43r2u84BXOcCdhVotfWzD4GO9k5y9Qs9tQRcdydg9wf2rJY23wXoHiA53u1gq+ia/ToZXME3f7NzwG6gXwdUJ4Hr2n5NV4C8Xwgdx3GmCrQr765qISJJE+jq7MtBMRN8dgFZfXfD8mU3Dzj4daOrD/Dn1s3u/oPb3b1/r38dDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/+gviJW11DV4SHEAAAAASUVORK5CYII="
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s06-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Terminal pedestal",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        3,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            6,
+            12,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c82033ea-bfdd-5e08-89d4-a58887493736"
+    },
+    {
+      "name": "Cable spine",
+      "from": [
+        6,
+        3,
+        4
+      ],
+      "to": [
+        10,
+        12,
+        7
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            3,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            3,
+            26,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            3,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            6,
+            26,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8d88871e-5c82-5fb6-92f9-b92ba1ff789f"
+    },
+    {
+      "name": "Archive shelves",
+      "from": [
+        2,
+        3,
+        7
+      ],
+      "to": [
+        6,
+        8,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            5,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            5,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            5,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            5,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "906d30fa-60c0-5a57-9a35-b59937b04c78"
+    },
+    {
+      "name": "Open console",
+      "from": [
+        2,
+        8,
+        4
+      ],
+      "to": [
+        14,
+        11,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            6,
+            62,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            51,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50,
+            6,
+            62,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            51,
+            6,
+            60,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            3,
+            62,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            3,
+            62,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "02987e25-4831-508b-a0a3-a7697250fd19"
+    },
+    {
+      "name": "Terminal bezel",
+      "from": [
+        3,
+        11,
+        4
+      ],
+      "to": [
+        13,
+        15,
+        6
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            67,
+            6,
+            77,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            67,
+            6,
+            77,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            6,
+            73,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            67,
+            7,
+            77,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1169aabb-b3f7-51c5-be21-1440ce3a9afd"
+    },
+    {
+      "name": "Terminal screen",
+      "from": [
+        4,
+        12,
+        6
+      ],
+      "to": [
+        12,
+        14,
+        6.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            84,
+            7,
+            92,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            84,
+            7,
+            92,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            87,
+            7,
+            89,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            84,
+            7,
+            92,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            84,
+            7,
+            92,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "854909b4-d18f-50de-80b9-7a14a1ba8e57"
+    },
+    {
+      "name": "Pointer keys",
+      "from": [
+        8,
+        11,
+        10
+      ],
+      "to": [
+        12,
+        11.6,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            102,
+            7,
+            106,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            103,
+            7,
+            105,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            102,
+            7,
+            106,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            103,
+            7,
+            105,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            102,
+            7,
+            106,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            102,
+            7,
+            106,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e5ce7a32-1986-5517-ad3e-359b45a878a2"
+    }
+  ],
+  "outliner": [
+    "c82033ea-bfdd-5e08-89d4-a58887493736",
+    "8d88871e-5c82-5fb6-92f9-b92ba1ff789f",
+    "906d30fa-60c0-5a57-9a35-b59937b04c78",
+    "02987e25-4831-508b-a0a3-a7697250fd19",
+    "1169aabb-b3f7-51c5-be21-1440ce3a9afd",
+    "854909b4-d18f-50de-80b9-7a14a1ba8e57",
+    "e5ce7a32-1986-5517-ad3e-359b45a878a2"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s06-kit-materials.png",
+      "id": "0",
+      "uuid": "1095bfad-de23-5a5e-b7a2-c9008bd45904",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

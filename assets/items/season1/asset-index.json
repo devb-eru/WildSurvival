@@ -1,0 +1,4781 @@
+{
+  "version": 1,
+  "sheets": {
+    "inventory.png": {
+      "size": [
+        576,
+        512
+      ],
+      "tile": [
+        32,
+        32
+      ]
+    },
+    "weapon-states.png": {
+      "size": [
+        352,
+        288
+      ],
+      "tile": [
+        32,
+        32
+      ]
+    },
+    "armor-worn.png": {
+      "size": [
+        320,
+        288
+      ],
+      "tile": [
+        64,
+        32
+      ]
+    },
+    "shield-held.png": {
+      "size": [
+        256,
+        192
+      ],
+      "tile": [
+        64,
+        64
+      ]
+    }
+  },
+  "items": {
+    "WSR-WOOD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-STONE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-FIBER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-LEATHER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-RATION": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-COAL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-IRON": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-COPPER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-GOLD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-REDSTONE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-AMETHYST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-MAGIC_CRYSTAL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-TISSUE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-MUTATION_SHARD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-HERB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-ELASTIC_FIBER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-TOXIN_SAMPLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-THERMAL_SAMPLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          0,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-HEMATIC_SAMPLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-NEURAL_SAMPLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-VITAL_TISSUE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-PURIFY_CATALYST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-RIFT_POWDER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-REFINED_MUTATION": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-STABLE_CORE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-PURIFY_MEDIUM": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-HARD_AGGREGATE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-RESONANCE_COIL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-PATTERN_RESIDUE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-HIGH_DENSITY_ALLOY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-INTERRUPT_CORE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-POWER_MATRIX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-CALIBRATED_LENS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-PURIFY_MATRIX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-STABILIZED_FRAME": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-FINAL_SIGNAL_KEY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-HARDWOOD_PART": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-SINTERED_AGGREGATE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-METAL_PLATE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-COPPER_COIL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-REFINED_ALLOY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-PRECISION_PART": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-CRUDE_PURIFY_CATALYST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-SIGNAL_LENS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-REINFORCED_CLOTH": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-STERILE_GEL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-ELASTIC_WEAVE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-REINFORCED_ALLOY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-NEURAL_CIRCUIT": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-BIO_MEDIUM": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-STATUS_PLATE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-RESONANT_RESIDUE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-NEURAL_RESIDUE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSP-BOSS-D10-CORE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          64,
+          32,
+          32
+        ]
+      }
+    },
+    "WSP-REBUILD-PART-A": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSP-REBUILD-PART-B": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSP-REBUILD-PART-C": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSP-REBUILD-PART-D": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-BOSS_SIGNAL_CORE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSR-MEMORY_CRYSTAL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-RATION_PACK": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-BANDAGE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-REPAIR_KIT": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-AMMO-ARROW_BUNDLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-AMMO-PIERCING_BOLT_BUNDLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-PURIFY_AMPOULE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-AP_STIM": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-RESCUE_BRACE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-PORTABLE_PURIFIER_CHARGE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-ANTIDOTE_INJECTION": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-COOLING_SALVE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-TOURNIQUET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          96,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-NEURAL_STABILIZER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-REINFORCED_RESCUE_BRACE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-BIO_SHIELD_AMPOULE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-AMMO-PURIFY_ARROW_BUNDLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-AMMO-RESONANCE_BOLT_BUNDLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-AMMO-STABILIZER_DART_BUNDLE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CONS-REVIVAL_CORE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-CRAFT_KIT": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-SAMPLE_EXTRACTOR": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-ANALYZER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-PURIFIER": {
+      "model": "models/wsi-portable-purifier.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-SIGNAL_STAKE": {
+      "model": "models/wsi-portable-signal_stake.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-RESCUE_BEACON": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-PORTABLE-LEDGER": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C01-KIT": {
+      "model": "models/wsi-fac-c01-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C02-KIT": {
+      "model": "models/wsi-fac-c02-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C03-KIT": {
+      "model": "models/wsi-fac-c03-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C04-KIT": {
+      "model": "models/wsi-fac-c04-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          128,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C05-KIT": {
+      "model": "models/wsi-fac-c05-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C06-KIT": {
+      "model": "models/wsi-fac-c06-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C07-KIT": {
+      "model": "models/wsi-fac-c07-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-C08-KIT": {
+      "model": "models/wsi-fac-c08-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S01-KIT": {
+      "model": "models/wsi-fac-s01-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S02-KIT": {
+      "model": "models/wsi-fac-s02-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S03-KIT": {
+      "model": "models/wsi-fac-s03-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S04-KIT": {
+      "model": "models/wsi-fac-s04-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S05-KIT": {
+      "model": "models/wsi-fac-s05-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S06-KIT": {
+      "model": "models/wsi-fac-s06-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S07-KIT": {
+      "model": "models/wsi-fac-s07-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S08-KIT": {
+      "model": "models/wsi-fac-s08-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S09-KIT": {
+      "model": "models/wsi-fac-s09-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S10-KIT": {
+      "model": "models/wsi-fac-s10-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S11-KIT": {
+      "model": "models/wsi-fac-s11-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S12-KIT": {
+      "model": "models/wsi-fac-s12-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S13-KIT": {
+      "model": "models/wsi-fac-s13-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S14-KIT": {
+      "model": "models/wsi-fac-s14-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          160,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S15-KIT": {
+      "model": "models/wsi-fac-s15-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S16-KIT": {
+      "model": "models/wsi-fac-s16-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S17-KIT": {
+      "model": "models/wsi-fac-s17-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S18-KIT": {
+      "model": "models/wsi-fac-s18-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S19-KIT": {
+      "model": "models/wsi-fac-s19-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-S20-KIT": {
+      "model": "models/wsi-fac-s20-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-D01-KIT": {
+      "model": "models/wsi-fac-d01-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-D02-KIT": {
+      "model": "models/wsi-fac-d02-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-D03-KIT": {
+      "model": "models/wsi-fac-d03-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-FAC-D04-KIT": {
+      "model": "models/wsi-fac-d04-kit.bbmodel",
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CALL-D10": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CALL-D20": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CALL-D30": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "WSI-CALL-D40": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AX-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AX-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          192,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-BO-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          192,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-BO-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          192,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            0,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-CB-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            0,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            0,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            0,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            0,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-CB-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            32,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-D10-OH": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            0,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQL-DG-R01": {
+      "model": "../daggers/eql-dg-r01-venom-sting-dagger.bbmodel"
+    },
+    "EQL-DG-U01": {
+      "model": "../daggers/eql-dg-u01-bloodmark-dagger.bbmodel"
+    },
+    "EQL-OH-C01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            64,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQL-OH-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            128,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQL-OH-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            192,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQL-ST-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-ST-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-SW-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-SW-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-W01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-W02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-W03": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            32,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-W04": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            32,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            32,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-W05": {
+      "model": "../daggers/eql-w05-pioneer-dagger.bbmodel"
+    },
+    "EQL-W07": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-W-SW": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-W-AX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          224,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-W-BO": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          224,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            64,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-D10-W-CB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            64,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            64,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            64,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            64,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            64,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-D10-W-DG": {
+      "model": "../daggers/eql-d10-w-dg-resonance-tracker-dagger.bbmodel"
+    },
+    "EQL-D10-W-ST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-AX-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-BO-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            64,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-CB-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            96,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            96,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            96,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-DG-R01": {
+      "model": "../daggers/eqd20-dg-r01-suture-dagger.bbmodel"
+    },
+    "EQD20-EP-OH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            0,
+            64,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD20-LG-OH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            64,
+            64,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD20-OH-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            128,
+            64,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD20-ST-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-SW-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-W01-SW": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-W01-AX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-W01-BO": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            96,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-EP-W01-CB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            96,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            128,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            128,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            128,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            128,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-EP-W01-DG": {
+      "model": "../daggers/eqd20-ep-w01-dg-phase-switch-core-dagger.bbmodel"
+    },
+    "EQD20-EP-W01-ST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-W01-SW": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-W01-AX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          256,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-W01-BO": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          256,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            128,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            128,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            128,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-LG-W01-CB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            128,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            128,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            128,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            128,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            160,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-LG-W01-DG": {
+      "model": "../daggers/eqd20-lg-w01-dg-neural-graft-dagger.bbmodel"
+    },
+    "EQD20-LG-W01-ST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-AX-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-AX-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-AX-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-OH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            192,
+            64,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD50-B40-OH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            0,
+            128,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD50-BO-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            160,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-BO-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            160,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-BO-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            160,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-CB-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            160,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            192,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            192,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            192,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            192,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-CB-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            192,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            192,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            192,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            192,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            192,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-CB-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            192,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            192,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            224,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            224,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            224,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-DG-A41": {
+      "model": "../daggers/eqd50-dg-a41-mobile-counter-dagger.bbmodel"
+    },
+    "EQD50-DG-E21": {
+      "model": "../daggers/eqd50-dg-e21-refined-mark-dagger.bbmodel"
+    },
+    "EQD50-DG-L31": {
+      "model": "../daggers/eqd50-dg-l31-gap-counter-dagger.bbmodel"
+    },
+    "EQD50-OH-INTERRUPT": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            64,
+            128,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD50-OH-PURIFY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          288,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "shield": {
+          "sheet": "shield-held.png",
+          "rect": [
+            128,
+            128,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    "EQD50-ST-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-ST-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-ST-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          288,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-SW-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-SW-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-SW-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-W01-SW": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-W01-AX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-W01-BO": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            224,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            224,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            224,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B30-W01-CB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            224,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            224,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            256,
+            224,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            288,
+            224,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            320,
+            224,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B30-W01-DG": {
+      "model": "../daggers/eqd50-b30-w01-dg-feeding-reflux-dagger.bbmodel"
+    },
+    "EQD50-B30-W01-ST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B40-W01-SW": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B40-W01-AX": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B40-W01-BO": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            0,
+            256,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            32,
+            256,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            64,
+            256,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B40-W01-CB": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "pulling_0": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            96,
+            256,
+            32,
+            32
+          ]
+        },
+        "pulling_1": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            128,
+            256,
+            32,
+            32
+          ]
+        },
+        "pulling_2": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            160,
+            256,
+            32,
+            32
+          ]
+        },
+        "arrow": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            192,
+            256,
+            32,
+            32
+          ]
+        },
+        "firework": {
+          "sheet": "weapon-states.png",
+          "rect": [
+            224,
+            256,
+            32,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B40-W01-DG": {
+      "model": "../daggers/eqd50-b40-w01-dg-resonance-interrupt-dagger.bbmodel"
+    },
+    "EQD50-B40-W01-ST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          320,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AR-C01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            0,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-C02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            0,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-C03": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            0,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-C04": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            0,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-D10-AR": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          320,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            0,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-SCOUT-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            32,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-SCOUT-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            32,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-SCOUT-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            32,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-SCOUT-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            32,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-VANGUARD-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            32,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-VANGUARD-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            64,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-VANGUARD-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            64,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-U-VANGUARD-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            64,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-R-OBSERVER-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            64,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-R-OBSERVER-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            64,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-R-OBSERVER-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            96,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AR-R-OBSERVER-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            96,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-EP-AR01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            96,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-LG-AR01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            96,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-MED-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            96,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-MED-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            128,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-MED-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            128,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-MED-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          352,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            128,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-CTRL-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            128,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-CTRL-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            128,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-CTRL-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            160,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-CTRL-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            160,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-GUARD-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            160,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-GUARD-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            160,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-GUARD-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            160,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD20-AR-GUARD-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            192,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B30-AR01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            192,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-B40-AR01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            192,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-PURIFIER-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            192,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-PURIFIER-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            192,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-PURIFIER-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            224,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-PURIFIER-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            224,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-INTERRUPT-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            224,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-INTERRUPT-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            224,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-INTERRUPT-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            224,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-INTERRUPT-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          384,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            0,
+            256,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-REBUILD-HEAD": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          416,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            64,
+            256,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-REBUILD-CHEST": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          416,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            128,
+            256,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-REBUILD-LEGS": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          416,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid_leggings": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            192,
+            256,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQD50-AR-REBUILD-FEET": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          416,
+          32,
+          32
+        ]
+      },
+      "textures": {
+        "humanoid": {
+          "sheet": "armor-worn.png",
+          "rect": [
+            256,
+            256,
+            64,
+            32
+          ]
+        }
+      }
+    },
+    "EQL-AC-C01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AC-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AC-R02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AC-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-AC-U02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-CH-C01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-CH-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-CH-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-CH-U02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-AC": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-CH": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-D10-UA": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UA-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UA-U01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          416,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-AC-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-AC-R02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-CH-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-CH-R02": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-AC01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-CH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-EP-UA01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-AC01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-CH01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-LG-UA01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD20-UA-R01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-AC-CALIBRATE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-AC01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B30-UA01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B40-AC01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          448,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-B40-UA01": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          480,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-CH-RELAY": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          512,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-UA-A41": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          544,
+          448,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-UA-E21": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          0,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQD50-UA-L31": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          32,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RI-PICKAXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          64,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RI-AXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          96,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RI-SHOVEL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          128,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RI-HOE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          160,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RS-PICKAXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          192,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RS-AXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          224,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RS-SHOVEL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          256,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RS-HOE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          288,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-HD-PICKAXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          320,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-HD-AXE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          352,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-HD-SHOVEL": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          384,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-HD-HOE": {
+      "icon": {
+        "sheet": "inventory.png",
+        "rect": [
+          416,
+          480,
+          32,
+          32
+        ]
+      }
+    },
+    "EQL-UT-RC-PICKAXE": {
+      "model": "../reconstruction-tools/eql-ut-rc-pickaxe.bbmodel"
+    },
+    "EQL-UT-RC-AXE": {
+      "model": "../reconstruction-tools/eql-ut-rc-axe.bbmodel"
+    },
+    "EQL-UT-RC-SHOVEL": {
+      "model": "../reconstruction-tools/eql-ut-rc-shovel.bbmodel"
+    },
+    "EQL-UT-RC-HOE": {
+      "model": "../reconstruction-tools/eql-ut-rc-hoe.bbmodel"
+    }
+  }
+}

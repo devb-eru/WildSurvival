@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-s03-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Tuning platform",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1a932b81-8ea4-5563-8a03-84fac87826d7"
+    },
+    {
+      "name": "Wheel yoke",
+      "from": [
+        2,
+        3,
+        5
+      ],
+      "to": [
+        5,
+        11,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            4,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            4,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            5,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            5,
+            25,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7080c338-9394-5072-95be-a3fd4d5878c1"
+    },
+    {
+      "name": "Wheel yoke",
+      "from": [
+        11,
+        3,
+        5
+      ],
+      "to": [
+        14,
+        11,
+        11
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            4,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            4,
+            25,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            4,
+            27,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            5,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            5,
+            25,
+            11
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8b0197e3-8665-5034-bc95-121207474811"
+    },
+    {
+      "name": "Axle",
+      "from": [
+        4,
+        8,
+        7
+      ],
+      "to": [
+        12,
+        10,
+        9
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            39,
+            7,
+            41,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            7,
+            44,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "496cb7dd-686b-5408-97ee-1f3188cc0d53"
+    },
+    {
+      "name": "Wheel middle",
+      "from": [
+        6,
+        5,
+        4
+      ],
+      "to": [
+        10,
+        13,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            4,
+            58,
+            12
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            52,
+            4,
+            60,
+            12
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            4,
+            58,
+            12
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            52,
+            4,
+            60,
+            12
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            4,
+            58,
+            12
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            4,
+            58,
+            12
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "af0d0b5a-c693-55f4-82c1-ee40c7b58922"
+    },
+    {
+      "name": "Wheel shoulders",
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            3,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            54,
+            3,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            3,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            54,
+            3,
+            58,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            54,
+            6,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7cada40f-2a29-50b7-95b6-28c75e2d42b2"
+    },
+    {
+      "name": "Contact tool",
+      "from": [
+        11,
+        10,
+        10
+      ],
+      "to": [
+        15,
+        12,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            71,
+            7,
+            73,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            70,
+            7,
+            74,
+            9
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b9895f52-a058-53dc-acc1-e1cae353650e"
+    }
+  ],
+  "outliner": [
+    "1a932b81-8ea4-5563-8a03-84fac87826d7",
+    "7080c338-9394-5072-95be-a3fd4d5878c1",
+    "8b0197e3-8665-5034-bc95-121207474811",
+    "496cb7dd-686b-5408-97ee-1f3188cc0d53",
+    "af0d0b5a-c693-55f4-82c1-ee40c7b58922",
+    "7cada40f-2a29-50b7-95b6-28c75e2d42b2",
+    "b9895f52-a058-53dc-acc1-e1cae353650e"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-s03-kit-materials.png",
+      "id": "0",
+      "uuid": "59340da7-721e-5fb7-a3d0-f512320610a8",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEBElEQVR42u3ZMWhTQRjA8a/SXbBDh9Iirc3whjoEkkqE1E3BoXupFUGEUDeRSjatk6NaKIIWxKWToKBCRYNWGzUOHd5QjZaEiBkEcdChgw7lHvcudy8vyZTn/wfF5vJeWvt993139wZuL9/4K126u/5QilcvdXu7FK9ck1fL+a7vX7yxIZeXHnd9//mlM/Lh0emu7z+3sC733rwfkD42KCLif/7ivMA7Mh5877ruxct3Hf3QEzMZ6/jK/fDnpCeHYn1e6UnZOr5drYReT02krdftvq44P3uzVJdcftQ6ngQHbIHW+Z+/BF+1RlNqjab1WjOoO74vO77v/MGrK2stY4X5jBTmM5KeHIoMfnZ6QiqffkT+x7arFbm4WGgbfBGRw8fTwZc55gq2LSn6tgKogNYazVg3mZVABd8WcFcSpDxPavX9P2x5qyoi0jaoegKkJ4fE//6r7bUqCW7eWgklhKtqKA+uP5S54qzMFWeD10kJurMFnMwfswa6XWK4WkDK83r65fQqoCeHSpio2W9jJoHeAtQsz+VHneV9s1QPEkJERO5Uk5EA7Xq8bmxkOGgZWx+3nQHXW4Je7lOe56wKrrKvgu9639brO00CNbtVz3clQdIqwWDUwk8lhAp6J8miV4W4lcDWAmzrAfM6vb+rwNuCHLXQM4VmeoINxunxehuwJYOr518onLUmhUoItQbITk901RrUGsA12+PuGvQZHWd179oZ9P0iUHlaetsS7HaBt5X41ZU15+w/MZORjWfPWrZ/+mx3JYa5BlAVIE4iqMpgWwTGCX7SFoLBItBMAlfA9evMNUAnJV9vEa7ebgY67i6hmzOD/5W1AkTN9qjer5d/WxKYZwWqAnRa+s1EyJ/K7leAW5WgEuQl2/UfZbNUD50JmGcG+q4hUdtAs9/bEkIli2oTcXYBqh3s+L6kPK/lPdfizxxXCWCuAUpPyi3l37badx0G2Q581DmAWf7VqeFccVaeL6wnaxHo2u/r47VGU8ZGhmVsZFi+NZvOCuDa6tnGbTPblhRqrDC/n0D3X32NvfWLOglUQdW3gubWr5Pj475MAO/IeMv2TyKeD7hOAyXmswDz8KjTnYDtMMi2HVTB15Pj4mIhtBbQy/3u60roHCCpJ4ChBFBn/FElXz0LcFWKuA+EXM8IylvVUBLYXpvv6RVArQOC15INzXz1r3mdq8fn8qNB8JPS720G0lO5v718wO+9Pz39AkcP7vV0/6efh3q6f+rQ757u7/fHwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9KN/44znSLlz0RgAAAAASUVORK5CYII="
+    }
+  ]
+}

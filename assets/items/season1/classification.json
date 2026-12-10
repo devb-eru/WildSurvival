@@ -1,0 +1,1818 @@
+[
+  {
+    "id": "WSR-WOOD",
+    "name": "목재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-STONE",
+    "name": "석재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-FIBER",
+    "name": "섬유",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-LEATHER",
+    "name": "가죽",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-RATION",
+    "name": "식량 배급",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-COAL",
+    "name": "연료",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-IRON",
+    "name": "철",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-COPPER",
+    "name": "구리",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-GOLD",
+    "name": "금",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-REDSTONE",
+    "name": "회로 가루",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-AMETHYST",
+    "name": "자수정",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-MAGIC_CRYSTAL",
+    "name": "마력 결정",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-TISSUE",
+    "name": "오염 조직",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-MUTATION_SHARD",
+    "name": "변이 파편",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-HERB",
+    "name": "의약 재료",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-ELASTIC_FIBER",
+    "name": "탄성 섬유",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-TOXIN_SAMPLE",
+    "name": "독성 표본",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-THERMAL_SAMPLE",
+    "name": "열성 표본",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-HEMATIC_SAMPLE",
+    "name": "혈성 표본",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-NEURAL_SAMPLE",
+    "name": "신경 표본",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-VITAL_TISSUE",
+    "name": "생체 조직",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-PURIFY_CATALYST",
+    "name": "안정 정화 촉매",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-RIFT_POWDER",
+    "name": "균열 가루",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-REFINED_MUTATION",
+    "name": "정제 변이 파편",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-STABLE_CORE",
+    "name": "안정화 코어",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-PURIFY_MEDIUM",
+    "name": "정화 매질",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-HARD_AGGREGATE",
+    "name": "고강도 구조 골재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-RESONANCE_COIL",
+    "name": "공진 코일",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-PATTERN_RESIDUE",
+    "name": "패턴 잔재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-HIGH_DENSITY_ALLOY",
+    "name": "고밀도 합금",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-INTERRUPT_CORE",
+    "name": "중단 코어",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-POWER_MATRIX",
+    "name": "동력 행렬",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-CALIBRATED_LENS",
+    "name": "교정 렌즈",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-PURIFY_MATRIX",
+    "name": "정화 행렬",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-STABILIZED_FRAME",
+    "name": "안정 프레임",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-FINAL_SIGNAL_KEY",
+    "name": "최종 신호 키",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-HARDWOOD_PART",
+    "name": "경목 부품",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-SINTERED_AGGREGATE",
+    "name": "소결 골재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-METAL_PLATE",
+    "name": "금속 판재",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-COPPER_COIL",
+    "name": "구리 코일",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-REFINED_ALLOY",
+    "name": "정련 합금",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-PRECISION_PART",
+    "name": "정밀 부품",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-CRUDE_PURIFY_CATALYST",
+    "name": "조잡한 정화 촉매",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-SIGNAL_LENS",
+    "name": "신호 렌즈",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-REINFORCED_CLOTH",
+    "name": "보강 천",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-STERILE_GEL",
+    "name": "멸균 젤",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-ELASTIC_WEAVE",
+    "name": "탄성 직조",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-REINFORCED_ALLOY",
+    "name": "강화 합금",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-NEURAL_CIRCUIT",
+    "name": "신경 회로",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-BIO_MEDIUM",
+    "name": "생체 매질",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-STATUS_PLATE",
+    "name": "상태 분류판",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-RESONANT_RESIDUE",
+    "name": "공명 잔류 패턴",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-NEURAL_RESIDUE",
+    "name": "신경 보스 잔류물",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSP-BOSS-D10-CORE",
+    "name": "공명 추적체 핵 증명",
+    "category": "progress",
+    "work": "atlas"
+  },
+  {
+    "id": "WSP-REBUILD-PART-A",
+    "name": "재건 안정화 부품 A",
+    "category": "progress",
+    "work": "atlas"
+  },
+  {
+    "id": "WSP-REBUILD-PART-B",
+    "name": "재건 생체 부품 B",
+    "category": "progress",
+    "work": "atlas"
+  },
+  {
+    "id": "WSP-REBUILD-PART-C",
+    "name": "재건 정화 부품 C",
+    "category": "progress",
+    "work": "atlas"
+  },
+  {
+    "id": "WSP-REBUILD-PART-D",
+    "name": "재건 공명 부품 D",
+    "category": "progress",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-BOSS_SIGNAL_CORE",
+    "name": "보스 신호 코어",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSR-MEMORY_CRYSTAL",
+    "name": "기억의 결정",
+    "category": "material",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-RATION_PACK",
+    "name": "야전 배급팩",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-BANDAGE",
+    "name": "붕대",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-REPAIR_KIT",
+    "name": "야전 수리 키트",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-AMMO-ARROW_BUNDLE",
+    "name": "일반 화살 묶음",
+    "category": "ammunition",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-AMMO-PIERCING_BOLT_BUNDLE",
+    "name": "관통 볼트 묶음",
+    "category": "ammunition",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-PURIFY_AMPOULE",
+    "name": "정화 앰풀",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-AP_STIM",
+    "name": "응급 AP 자극제",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-RESCUE_BRACE",
+    "name": "구조 고정대",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-PORTABLE_PURIFIER_CHARGE",
+    "name": "휴대 정화기 충전",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-ANTIDOTE_INJECTION",
+    "name": "해독 주사",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-COOLING_SALVE",
+    "name": "냉각 연고",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-TOURNIQUET",
+    "name": "지혈 압박대",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-NEURAL_STABILIZER",
+    "name": "신경 안정제",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-REINFORCED_RESCUE_BRACE",
+    "name": "강화 구조 고정대",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-BIO_SHIELD_AMPOULE",
+    "name": "생체 보호막 앰풀",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-AMMO-PURIFY_ARROW_BUNDLE",
+    "name": "정화 화살 묶음",
+    "category": "ammunition",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-AMMO-RESONANCE_BOLT_BUNDLE",
+    "name": "공진 볼트 묶음",
+    "category": "ammunition",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-AMMO-STABILIZER_DART_BUNDLE",
+    "name": "안정화 다트 묶음",
+    "category": "ammunition",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CONS-REVIVAL_CORE",
+    "name": "재생 신호 코어 (FAC-S11)",
+    "category": "consumable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-PORTABLE-CRAFT_KIT",
+    "name": "휴대 제작 꾸러미 (FAC-P01)",
+    "category": "portable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-PORTABLE-SAMPLE_EXTRACTOR",
+    "name": "표본 채취기 (FAC-P03)",
+    "category": "portable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-PORTABLE-ANALYZER",
+    "name": "휴대 분석기 (FAC-P04)",
+    "category": "portable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-PORTABLE-PURIFIER",
+    "name": "휴대 정화기 (FAC-P05)",
+    "category": "portable",
+    "work": "both"
+  },
+  {
+    "id": "WSI-PORTABLE-SIGNAL_STAKE",
+    "name": "신호 말뚝 (FAC-P06)",
+    "category": "portable",
+    "work": "both"
+  },
+  {
+    "id": "WSI-PORTABLE-RESCUE_BEACON",
+    "name": "구조 신호기 (FAC-P07)",
+    "category": "portable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-PORTABLE-LEDGER",
+    "name": "휴대 보관 원장 (FAC-P08)",
+    "category": "portable",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-FAC-C01-KIT",
+    "name": "간이 작업대 키트 (FAC-C01)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C02-KIT",
+    "name": "야전 화로 키트 (FAC-C02)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C03-KIT",
+    "name": "임시 보관함 키트 (FAC-C03)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C04-KIT",
+    "name": "침낭 표식 키트 (FAC-C04)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C05-KIT",
+    "name": "간이 경보종 키트 (FAC-C05)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C06-KIT",
+    "name": "야전 약제대 키트 (FAC-C06)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C07-KIT",
+    "name": "소형 탄약대 키트 (FAC-C07)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-C08-KIT",
+    "name": "임시 바리케이드 키트 (FAC-C08)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S01-KIT",
+    "name": "정밀 제작대 키트 (FAC-S01)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S02-KIT",
+    "name": "강화 단조대 키트 (FAC-S02)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S03-KIT",
+    "name": "재련 조율기 키트 (FAC-S03)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S04-KIT",
+    "name": "분해·회수기 키트 (FAC-S04)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S05-KIT",
+    "name": "탄약 압축기 키트 (FAC-S05)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S06-KIT",
+    "name": "연구 단말 키트 (FAC-S06)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S07-KIT",
+    "name": "관측 배열 키트 (FAC-S07)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S08-KIT",
+    "name": "패턴 기록기 키트 (FAC-S08)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S09-KIT",
+    "name": "증강 공명기 키트 (FAC-S09)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S10-KIT",
+    "name": "훈련 단말 키트 (FAC-S10)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S11-KIT",
+    "name": "치료소 키트 (FAC-S11)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S12-KIT",
+    "name": "유품 회수대 키트 (FAC-S12)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S13-KIT",
+    "name": "정화기 키트 (FAC-S13)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S14-KIT",
+    "name": "정화 중계기 키트 (FAC-S14)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S15-KIT",
+    "name": "환경 차폐기 키트 (FAC-S15)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S16-KIT",
+    "name": "공용 물류고 키트 (FAC-S16)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S17-KIT",
+    "name": "동력 분배기 키트 (FAC-S17)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S18-KIT",
+    "name": "이동 앵커 키트 (FAC-S18)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S19-KIT",
+    "name": "세션 중계기 키트 (FAC-S19)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-S20-KIT",
+    "name": "공세 관측기 키트 (FAC-S20)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-D01-KIT",
+    "name": "보강벽 등록기 (FAC-D01)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-D02-KIT",
+    "name": "감속 함정 (FAC-D02)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-D03-KIT",
+    "name": "충격 함정 (FAC-D03)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-FAC-D04-KIT",
+    "name": "유도 신호기 (FAC-D04)",
+    "category": "facility",
+    "work": "both"
+  },
+  {
+    "id": "WSI-CALL-D10",
+    "name": "공명 추적체 호출 세트",
+    "category": "boss_call",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CALL-D20",
+    "name": "신경 접합체 호출 세트",
+    "category": "boss_call",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CALL-D30",
+    "name": "오염 섭식핵 호출 세트",
+    "category": "boss_call",
+    "work": "atlas"
+  },
+  {
+    "id": "WSI-CALL-D40",
+    "name": "공진 파괴자 호출 세트",
+    "category": "boss_call",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AX-R01",
+    "name": "처형 표식 도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AX-U01",
+    "name": "벌목 전투도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-BO-R01",
+    "name": "가시비 활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-BO-U01",
+    "name": "장거리 활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CB-R01",
+    "name": "장갑 파쇄 석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CB-U01",
+    "name": "야전 탄창 석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-OH",
+    "name": "맥동 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-DG-R01",
+    "name": "독침 단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eql-dg-r01-venom-sting-dagger.bbmodel"
+  },
+  {
+    "id": "EQL-DG-U01",
+    "name": "혈흔 단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eql-dg-u01-bloodmark-dagger.bbmodel"
+  },
+  {
+    "id": "EQL-OH-C01",
+    "name": "야전 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-OH-R01",
+    "name": "구조 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-OH-U01",
+    "name": "반응 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-ST-R01",
+    "name": "정화 파동 지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-ST-U01",
+    "name": "잔불 지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-SW-R01",
+    "name": "균열 추적 검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-SW-U01",
+    "name": "수비대 검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-W01",
+    "name": "개척 검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-W02",
+    "name": "개척 도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-W03",
+    "name": "개척 활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-W04",
+    "name": "개척 석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-W05",
+    "name": "개척 단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eql-w05-pioneer-dagger.bbmodel"
+  },
+  {
+    "id": "EQL-W07",
+    "name": "개척 지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-W-SW",
+    "name": "공명 추적 무기 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-W-AX",
+    "name": "공명 추적 무기 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-W-BO",
+    "name": "공명 추적 무기 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-W-CB",
+    "name": "공명 추적 무기 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-W-DG",
+    "name": "공명 추적 무기 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eql-d10-w-dg-resonance-tracker-dagger.bbmodel"
+  },
+  {
+    "id": "EQL-D10-W-ST",
+    "name": "공명 추적 무기 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AX-R01",
+    "name": "절제 도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-BO-R01",
+    "name": "냉각선 활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-CB-R01",
+    "name": "격리 볼트 석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-DG-R01",
+    "name": "봉합 단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd20-dg-r01-suture-dagger.bbmodel"
+  },
+  {
+    "id": "EQD20-EP-OH01",
+    "name": "구조 중계 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-OH01",
+    "name": "접합 차단막 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-OH-R01",
+    "name": "정화 투사 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-ST-R01",
+    "name": "분류 지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-SW-R01",
+    "name": "중재자 검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-W01-SW",
+    "name": "상태 전환 코어 (검) (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-W01-AX",
+    "name": "상태 전환 코어 (도끼) (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-W01-BO",
+    "name": "상태 전환 코어 (활) (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-W01-CB",
+    "name": "상태 전환 코어 (석궁) (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-W01-DG",
+    "name": "상태 전환 코어 (단검) (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd20-ep-w01-dg-phase-switch-core-dagger.bbmodel"
+  },
+  {
+    "id": "EQD20-EP-W01-ST",
+    "name": "상태 전환 코어 (지팡이) (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-W01-SW",
+    "name": "신경 절합 무기 (검) (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-W01-AX",
+    "name": "신경 절합 무기 (도끼) (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-W01-BO",
+    "name": "신경 절합 무기 (활) (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-W01-CB",
+    "name": "신경 절합 무기 (석궁) (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-W01-DG",
+    "name": "신경 절합 무기 (단검) (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd20-lg-w01-dg-neural-graft-dagger.bbmodel"
+  },
+  {
+    "id": "EQD20-LG-W01-ST",
+    "name": "신경 절합 무기 (지팡이) (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AX-A41",
+    "name": "잔향 절단도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AX-E21",
+    "name": "변이 절단도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AX-L31",
+    "name": "중단 집행도끼 (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-OH01",
+    "name": "변이 차단막 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-OH01",
+    "name": "잔류 차폐막 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-BO-A41",
+    "name": "중계선 관측활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-BO-E21",
+    "name": "경계 관측활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-BO-L31",
+    "name": "채널 관통활 (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-CB-A41",
+    "name": "분할 교대석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-CB-E21",
+    "name": "방해 절단석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-CB-L31",
+    "name": "교대 탄창석궁 (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-DG-A41",
+    "name": "이동 반격단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd50-dg-a41-mobile-counter-dagger.bbmodel"
+  },
+  {
+    "id": "EQD50-DG-E21",
+    "name": "정제 흔적단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd50-dg-e21-refined-mark-dagger.bbmodel"
+  },
+  {
+    "id": "EQD50-DG-L31",
+    "name": "틈새 반격단검 (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd50-dg-l31-gap-counter-dagger.bbmodel"
+  },
+  {
+    "id": "EQD50-OH-INTERRUPT",
+    "name": "공진 방패 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-OH-PURIFY",
+    "name": "정화 차단막 (방패)",
+    "category": "shield",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-ST-A41",
+    "name": "반응 유지지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-ST-E21",
+    "name": "이동 정화지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-ST-L31",
+    "name": "잔류 단절지팡이 (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-SW-A41",
+    "name": "귀환 중재검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-SW-E21",
+    "name": "정화 중재검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-SW-L31",
+    "name": "교대 패링검 (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-W01-SW",
+    "name": "섭식 역류 무기 (검) (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-W01-AX",
+    "name": "섭식 역류 무기 (도끼) (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-W01-BO",
+    "name": "섭식 역류 무기 (활) (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-W01-CB",
+    "name": "섭식 역류 무기 (석궁) (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-W01-DG",
+    "name": "섭식 역류 무기 (단검) (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd50-b30-w01-dg-feeding-reflux-dagger.bbmodel"
+  },
+  {
+    "id": "EQD50-B30-W01-ST",
+    "name": "섭식 역류 무기 (지팡이) (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-W01-SW",
+    "name": "공진 중단 무기 (검) (검)",
+    "category": "sword",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-W01-AX",
+    "name": "공진 중단 무기 (도끼) (도끼)",
+    "category": "axe",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-W01-BO",
+    "name": "공진 중단 무기 (활) (활)",
+    "category": "bow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-W01-CB",
+    "name": "공진 중단 무기 (석궁) (석궁)",
+    "category": "crossbow",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-W01-DG",
+    "name": "공진 중단 무기 (단검) (단검)",
+    "category": "dagger",
+    "work": "blockbench",
+    "existingModel": "assets/items/daggers/eqd50-b40-w01-dg-resonance-interrupt-dagger.bbmodel"
+  },
+  {
+    "id": "EQD50-B40-W01-ST",
+    "name": "공진 중단 무기 (지팡이) (지팡이)",
+    "category": "staff",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-C01",
+    "name": "개척자 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-C02",
+    "name": "개척자 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-C03",
+    "name": "개척자 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-C04",
+    "name": "개척자 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-AR",
+    "name": "신호직 가슴보호구 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-SCOUT-HEAD",
+    "name": "수색자 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-SCOUT-CHEST",
+    "name": "수색자 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-SCOUT-LEGS",
+    "name": "수색자 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-SCOUT-FEET",
+    "name": "수색자 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-VANGUARD-HEAD",
+    "name": "선봉대 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-VANGUARD-CHEST",
+    "name": "선봉대 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-VANGUARD-LEGS",
+    "name": "선봉대 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-U-VANGUARD-FEET",
+    "name": "선봉대 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-R-OBSERVER-HEAD",
+    "name": "오염 관측자 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-R-OBSERVER-CHEST",
+    "name": "오염 관측자 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-R-OBSERVER-LEGS",
+    "name": "오염 관측자 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AR-R-OBSERVER-FEET",
+    "name": "오염 관측자 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-AR01",
+    "name": "격리 가슴보호구 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-AR01",
+    "name": "재건 생체 외피 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-MED-HEAD",
+    "name": "멸균 구조복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-MED-CHEST",
+    "name": "멸균 구조복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-MED-LEGS",
+    "name": "멸균 구조복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-MED-FEET",
+    "name": "멸균 구조복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-CTRL-HEAD",
+    "name": "신경 차폐복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-CTRL-CHEST",
+    "name": "신경 차폐복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-CTRL-LEGS",
+    "name": "신경 차폐복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-CTRL-FEET",
+    "name": "신경 차폐복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-GUARD-HEAD",
+    "name": "격리 방호복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-GUARD-CHEST",
+    "name": "격리 방호복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-GUARD-LEGS",
+    "name": "격리 방호복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AR-GUARD-FEET",
+    "name": "격리 방호복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-AR01",
+    "name": "오염 공존 외피 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-AR01",
+    "name": "위상 작업 외피 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-PURIFIER-HEAD",
+    "name": "경계 정화복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-PURIFIER-CHEST",
+    "name": "경계 정화복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-PURIFIER-LEGS",
+    "name": "경계 정화복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-PURIFIER-FEET",
+    "name": "경계 정화복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-INTERRUPT-HEAD",
+    "name": "중단 작업복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-INTERRUPT-CHEST",
+    "name": "중단 작업복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-INTERRUPT-LEGS",
+    "name": "중단 작업복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-INTERRUPT-FEET",
+    "name": "중단 작업복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-REBUILD-HEAD",
+    "name": "첫불씨 방호복 투구 (머리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-REBUILD-CHEST",
+    "name": "첫불씨 방호복 흉갑 (몸통)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-REBUILD-LEGS",
+    "name": "첫불씨 방호복 각반 (다리)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AR-REBUILD-FEET",
+    "name": "첫불씨 방호복 장화 (발)",
+    "category": "armor",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AC-C01",
+    "name": "표본 주머니 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AC-R01",
+    "name": "균열 측정환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AC-R02",
+    "name": "탄약 분배대 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AC-U01",
+    "name": "공명 나침반 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-AC-U02",
+    "name": "응급 버클 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CH-C01",
+    "name": "생존자의 매듭 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CH-R01",
+    "name": "정화 인장 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CH-U01",
+    "name": "짧은 호흡 부적 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-CH-U02",
+    "name": "충격 추 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-AC",
+    "name": "동조 회로환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-CH",
+    "name": "파쇄 감응핵 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-D10-UA",
+    "name": "공명 격투 고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UA-R01",
+    "name": "역진동 손목끈 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UA-U01",
+    "name": "충격 완화 손목끈 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AC-R01",
+    "name": "표본 분류낭 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-AC-R02",
+    "name": "응급 중계기 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-CH-R01",
+    "name": "안정화 매듭 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-CH-R02",
+    "name": "경계 감응핵 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-AC01",
+    "name": "신경 분배환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-CH01",
+    "name": "연쇄 억제핵 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-EP-UA01",
+    "name": "구조 격투 고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-AC01",
+    "name": "다중 상태 해석환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-CH01",
+    "name": "구조 공명핵 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-LG-UA01",
+    "name": "무구의 생체 고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD20-UA-R01",
+    "name": "반격 붕대 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-AC-CALIBRATE",
+    "name": "교정환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-AC01",
+    "name": "다축 변이환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B30-UA01",
+    "name": "무구의 정화 고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-AC01",
+    "name": "수단 교대환 (장신구)",
+    "category": "accessory",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-B40-UA01",
+    "name": "네 번째 수단 고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-CH-RELAY",
+    "name": "귀환 공명핵 (부적)",
+    "category": "charm",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-UA-A41",
+    "name": "빈손 구조띠 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-UA-E21",
+    "name": "정화 반격고리 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQD50-UA-L31",
+    "name": "영점 반격띠 (권투 보조품)",
+    "category": "boxing",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RI-PICKAXE",
+    "name": "강화 철 곡괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RI-AXE",
+    "name": "강화 철 도끼 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RI-SHOVEL",
+    "name": "강화 철 삽 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RI-HOE",
+    "name": "강화 철 괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RS-PICKAXE",
+    "name": "공명 곡괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RS-AXE",
+    "name": "공명 도끼 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RS-SHOVEL",
+    "name": "공명 삽 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RS-HOE",
+    "name": "공명 괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-HD-PICKAXE",
+    "name": "경화 곡괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-HD-AXE",
+    "name": "경화 도끼 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-HD-SHOVEL",
+    "name": "경화 삽 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-HD-HOE",
+    "name": "경화 괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "atlas"
+  },
+  {
+    "id": "EQL-UT-RC-PICKAXE",
+    "name": "재건 곡괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "blockbench",
+    "existingModel": "assets/items/reconstruction-tools/eql-ut-rc-pickaxe.bbmodel"
+  },
+  {
+    "id": "EQL-UT-RC-AXE",
+    "name": "재건 도끼 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "blockbench",
+    "existingModel": "assets/items/reconstruction-tools/eql-ut-rc-axe.bbmodel"
+  },
+  {
+    "id": "EQL-UT-RC-SHOVEL",
+    "name": "재건 삽 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "blockbench",
+    "existingModel": "assets/items/reconstruction-tools/eql-ut-rc-shovel.bbmodel"
+  },
+  {
+    "id": "EQL-UT-RC-HOE",
+    "name": "재건 괭이 (채집 도구)",
+    "category": "gathering_tool",
+    "work": "blockbench",
+    "existingModel": "assets/items/reconstruction-tools/eql-ut-rc-hoe.bbmodel"
+  }
+]

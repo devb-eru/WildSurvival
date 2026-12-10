@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "wsi-fac-c02-kit",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "resolution": {
+    "width": 128,
+    "height": 128
+  },
+  "elements": [
+    {
+      "name": "Stone hearth",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e266f454-1c35-546a-84f9-73566aa628b9"
+    },
+    {
+      "name": "Rear firebox",
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            4,
+            10,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            10,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3,
+            5,
+            13,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3,
+            5,
+            13,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0bbe0e18-a8bb-5086-a0b4-f1bbf782429d"
+    },
+    {
+      "name": "Firebox cheek",
+      "from": [
+        3,
+        3,
+        8
+      ],
+      "to": [
+        6,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            4,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            4,
+            26,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            4,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            4,
+            26,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b30542c7-4eca-592c-994d-1643f35cef3b"
+    },
+    {
+      "name": "Firebox cheek",
+      "from": [
+        10,
+        3,
+        8
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            4,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            21,
+            4,
+            26,
+            11
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            4,
+            25,
+            11
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            21,
+            4,
+            26,
+            11
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            5,
+            25,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c8fc5954-4fd1-5425-8e31-e81d88d43463"
+    },
+    {
+      "name": "Ember bed",
+      "from": [
+        6,
+        3,
+        8
+      ],
+      "to": [
+        10,
+        5,
+        12
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            7,
+            42,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            38,
+            6,
+            42,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "45516e52-8563-50d1-a9bb-eddf3c691faf"
+    },
+    {
+      "name": "Hood",
+      "from": [
+        2.5,
+        10,
+        2.5
+      ],
+      "to": [
+        13.5,
+        12,
+        13.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            18,
+            7,
+            29,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            18,
+            2,
+            29,
+            13
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            2,
+            29,
+            13
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "969b5fb6-35a7-589c-84f5-610facac2282"
+    },
+    {
+      "name": "Flue",
+      "from": [
+        6,
+        12,
+        4
+      ],
+      "to": [
+        10,
+        16,
+        8
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            22,
+            6,
+            26,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8370ab6c-f9e1-5c73-b0d3-5ef10b8af4be"
+    },
+    {
+      "name": "Flue cap",
+      "from": [
+        5.5,
+        15,
+        3.5
+      ],
+      "to": [
+        10.5,
+        16,
+        8.5
+      ],
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "box_uv": false,
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            53,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            7,
+            58,
+            9
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            53,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            53,
+            5,
+            58,
+            10
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2b04b4c4-495d-5cba-bff6-b15cf287a382"
+    }
+  ],
+  "outliner": [
+    "e266f454-1c35-546a-84f9-73566aa628b9",
+    "0bbe0e18-a8bb-5086-a0b4-f1bbf782429d",
+    "b30542c7-4eca-592c-994d-1643f35cef3b",
+    "c8fc5954-4fd1-5425-8e31-e81d88d43463",
+    "45516e52-8563-50d1-a9bb-eddf3c691faf",
+    "969b5fb6-35a7-589c-84f5-610facac2282",
+    "8370ab6c-f9e1-5c73-b0d3-5ef10b8af4be",
+    "2b04b4c4-495d-5cba-bff6-b15cf287a382"
+  ],
+  "textures": [
+    {
+      "name": "wsi-fac-c02-kit-materials.png",
+      "id": "0",
+      "uuid": "c61cb23a-cb12-50b9-a05e-02c0c84d7f82",
+      "width": 128,
+      "height": 128,
+      "uv_width": 128,
+      "uv_height": 128,
+      "internal": true,
+      "visible": true,
+      "file_format": "png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADhElEQVR42u3ZP0hVURzA8Z/whmgKHEREh2caXKJF8g8N6vRcW4WgLZ80toROZZNzihAhCBJNjT0RKht6BjUU3MH0Bu9h9oaGGmpQsMHO9dzzzrnn3vemeN/PpNdz9crvd3+/3zmv6/HS8qm06OnzF7Lw4F6rt8vC/YcSrl5t+f6bc5E8eXS95fvvLm/Ls+rnLulgBRGRcD9yLgguF+OvXetevX6f649OT40mvo826861lbAgpeBERESKs/2p61c2ks8xMtQtyJAAKtC2AOvXaocNERGZmZxoWjs9NZpIhL0wFBGR4SCw/uG1lXXvwxVn+0UWj+IkiDbrUgkL2mMfJ9bP3zpLrN3qQervHRsfbEqWjk4A9ZarAPvYgq8HXWe7phKjVq8n3uzVxaPEmrKIlJd645+VgpO4GoiIbO1IIuAfvvzI9Pxj44MyMtQt4fdfJIAe0JnJCWugfYnhagGut9+kSnopOC/7vnaQhd4C9OTwVYiObAG+WUAZ6OuJW0b14ydnwPU+r5f74SBwVgUV+FJwkpoEqirITpSp56vgMxN4EsAc/FRCqKDnSRa9KmStBOWl3rgNxEH2VA1boM2kMAOftVV0bALYgqvagC0ZXD3/zvxta1KohFAzQDKohdz/xNj4YK71KiGYAYwhUHn55l1TsH2Bt5X4tZV159s/PTUq25WKtQX4nFWJQrwL0Cd6/W13JQYzgGUINJPAFXB9nTkD5Cn5ec8OFNsuwNXbzUBT+jNWgLS3Pa336+XflgTmAZCqAGobKP/6fyUsSNnz4GfV4ril0k8ieE4CzW2fnhAqWVSbyLILUO1gLwxlOAicJ4Gl4LwNrC4eNQ2Crt2Ba/gzr6sEYAZwDIGu/b5+vXbYkIG+Hhno65FvjYazAri2eq7raTOAOgTSW0Bxtl+25iLnm21LCnVNnRhuvP1KAuhvtrn9k5TPB1yngZLxswDbDKD3d70S2A5/zG1g3p0Ag6CWALXDRuItt5X8cD+K19gqRdahbi8MvQdBKhnMo+HEvGAcBO1WDxJJYPve/BkVQKRr5NqN03Z+we/jP209wJXTi23df+HSz7bu7/SPgwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+B/9BZXwjyejo/moAAAAAElFTkSuQmCC"
+    }
+  ]
+}
