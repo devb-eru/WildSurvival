@@ -877,6 +877,9 @@ public final class RunService {
                     + " survivors=" + activeSurvivorCount()
                     + (current.dedicatedWorld ? " world=" + (current.startSite == null ? "pending" : current.startSite.world)
                             + " preparedSessions=" + current.sessionMaps.keySet() : "")
+                    + (current.startSite != null && current.startSite.templateSpawn != null
+                            ? " templateSpawn=" + current.startSite.templateSpawn + "@" + current.startSite.x + ","
+                                    + current.startSite.y + "," + current.startSite.z : "")
                     + " revision=" + current.contentRevision + " version=" + current.version
                     + " outboxPending=" + undelivered + " resources=" + current.resources;
         }

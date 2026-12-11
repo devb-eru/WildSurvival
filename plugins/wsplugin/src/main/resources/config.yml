@@ -8,6 +8,9 @@ prototype:
   autosave-ticks: 100
 season:
   spawn-radius: 10
+  # Relative to the plugin data folder. Empty uses the original seeded terrain.
+  # The configured directory contains fantasy-world-layout.json and the standalone world/ folder.
+  world-template: ""
   autosave-ticks: 100
   activity-seconds: 240
   warning-seconds: 90

@@ -23,6 +23,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class SeasonSessionMaps {
     private static final long RETRY_DELAY_MS = 15_000L;
     private static final int OPENING_PROBE_RADIUS = 82;
+    private static final int TEMPLATE_PROBE_RADIUS = 128;
     private final JavaPlugin plugin;
     private final RunService runs;
     private final StartSiteService startSites;
@@ -43,26 +44,84 @@ public final class SeasonSessionMaps {
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!isCurrent(request)) return;
             try {
-                World world = run.startSite == null
-                        ? SeasonRunWorlds.openForPreparation(run.runId, run.seed)
-                        : SeasonRunWorlds.restore(run.runId, run.seed);
-                if (run.startSite != null) {
-                    checkWorld(world, run);
-                    survey(request, startSites.location(run.startSite), false, start);
-                    return;
+                String directory = plugin.getConfig().getString("season.world-template", "").trim();
+                if (run.startSite == null && !directory.isBlank()) {
+                    copyTemplate(request, run, directory, start);
+                } else {
+                    openOpening(request, run, start);
                 }
-                Set<ChunkPosition> chunks = openingChunks(SeasonRunWorlds.openingCoordinates(world));
-                chunks.addAll(SessionTerrainSurvey.riftChunks(SeasonRunWorlds.riftCoordinates(world)));
-                preload(request, world, chunks, release -> {
-                    RunSnapshot.StartSiteState site = startSites.select(SeasonRunWorlds.openingAnchor(world),
-                            run.registeredPlayers.size());
-                    // The first save briefly closes the dimension. Release the chunk tickets first.
-                    release.run();
-                    saveOpening(request, world, site, start);
-                });
             } catch (RuntimeException error) {
                 fail(request, error);
             }
+        });
+    }
+
+    private void copyTemplate(Preparation request, RunSnapshot run, String directory, Runnable start) {
+        var dimension = SeasonRunWorlds.storagePath(SeasonRunWorlds.key(run.runId));
+        var data = plugin.getDataFolder().toPath();
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Runnable finished;
+            try {
+                SeasonWorldTemplate.installIfNeeded(dimension, data, directory);
+                finished = () -> openOpening(request, run, start);
+            } catch (RuntimeException error) {
+                finished = () -> fail(request, error);
+            }
+            if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, finished);
+        });
+    }
+
+    private void openOpening(Preparation request, RunSnapshot run, Runnable start) {
+        if (!isCurrent(request)) return;
+        try {
+            if (run.startSite != null) {
+                World world = SeasonRunWorlds.restore(run.runId, run.seed, run.startSite);
+                checkWorld(world, run);
+                survey(request, startSites.location(run.startSite), false, start);
+                return;
+            }
+            var dimension = SeasonRunWorlds.storagePath(SeasonRunWorlds.key(run.runId));
+            SeasonWorldTemplate template = SeasonWorldTemplate.existing(dimension);
+            World world = SeasonRunWorlds.openForPreparation(run.runId, run.seed, template);
+            if (template != null) {
+                selectTemplateStart(request, run, world, template, template.spawnOrder(run.seed), start);
+                return;
+            }
+            Set<ChunkPosition> chunks = openingChunks(SeasonRunWorlds.openingCoordinates(world), OPENING_PROBE_RADIUS);
+            chunks.addAll(SessionTerrainSurvey.riftChunks(SeasonRunWorlds.riftCoordinates(world, null)));
+            preload(request, world, chunks, true, release -> {
+                RunSnapshot.StartSiteState site = startSites.select(SeasonRunWorlds.openingAnchor(world),
+                        run.registeredPlayers.size());
+                // The first save can briefly close the dimension. Release the chunk tickets first.
+                release.run();
+                saveOpening(request, world, site, start);
+            });
+        } catch (RuntimeException error) {
+            fail(request, error);
+        }
+    }
+
+    private void selectTemplateStart(Preparation request, RunSnapshot run, World world, SeasonWorldTemplate template,
+                                     List<SeasonWorldTemplate.Point> remaining, Runnable start) {
+        if (remaining.isEmpty()) throw new IllegalStateException("S1~S6 시작 지점에 안전한 시작 경로가 없습니다.");
+        SeasonWorldTemplate.Point point = remaining.getFirst();
+        Location anchor = SeasonRunWorlds.templateLocation(world, point);
+        Set<ChunkPosition> chunks = openingChunks(anchor, TEMPLATE_PROBE_RADIUS);
+        chunks.addAll(SessionTerrainSurvey.riftChunks(SeasonRunWorlds.riftCoordinates(world, template)));
+        preload(request, world, chunks, false, release -> {
+            RunSnapshot.StartSiteState site = startSites.inspectTemplateSpawn(anchor, point.index(), run.registeredPlayers.size());
+            Location basin = SeasonRunWorlds.riftBasin(world, template);
+            Manifest manifest = site == null ? null : SessionTerrainSurvey.survey(run, anchor, basin, request.day(), site);
+            release.run();
+            if (manifest == null || !manifest.ready()) {
+                plugin.getLogger().warning("Skipping Season 1 start " + point.id() + " for " + request.runId()
+                        + (manifest == null ? ": unsafe spawn or supply route" : ": " + manifest.missing()));
+                selectTemplateStart(request, run, world, template, remaining.subList(1, remaining.size()), start);
+                return;
+            }
+            site.templateSpawn = point.id();
+            SeasonRunWorlds.commitTemplateOpening(world, template, site);
+            persistMap(request, manifest, site, start);
         });
     }
 
@@ -96,7 +155,7 @@ public final class SeasonSessionMaps {
     }
 
     public void restore(RunSnapshot run) {
-        World world = SeasonRunWorlds.restore(run.runId, run.seed);
+        World world = SeasonRunWorlds.restore(run.runId, run.seed, run.startSite);
         checkWorld(world, run);
         if (!ready(run, run.day)) {
             throw new IllegalStateException("저장된 세션 맵이 없거나 완료되지 않았습니다. " + run.runId);
@@ -163,11 +222,12 @@ public final class SeasonSessionMaps {
             return;
         }
         World world = anchor.getWorld();
+        SeasonWorldTemplate template = SeasonWorldTemplate.existing(SeasonRunWorlds.storagePath(world.getKey()));
         Set<ChunkPosition> chunks = new LinkedHashSet<>(SessionTerrainSurvey.chunks(anchor));
-        chunks.addAll(SessionTerrainSurvey.riftChunks(SeasonRunWorlds.riftCoordinates(world)));
+        chunks.addAll(SessionTerrainSurvey.riftChunks(SeasonRunWorlds.riftCoordinates(world, template)));
         preload(request, world, chunks, () -> {
             RunSnapshot current = runs.current().orElseThrow();
-            Location basin = basinForSurvey(world, request.day());
+            Location basin = basinForSurvey(world, template, request.day());
             Manifest manifest = SessionTerrainSurvey.survey(current, anchor, basin, request.day());
             if (!manifest.ready()) {
                 Location start = startSites.location(current.startSite);
@@ -178,19 +238,25 @@ public final class SeasonSessionMaps {
                 throw new IllegalStateException("안전한 필드 후보 부족 " + manifest.missing());
             }
             world.save();
-            runs.commitOnceAtomically("session-map:" + request.day(), "SESSION_MAP_READY",
-                    "{\"day\":" + request.day() + ",\"sites\":" + manifest.candidates().size() + "}",
-                    candidate -> candidate.sessionMaps.put(request.day(), manifest));
-            if (!ready(runs.current().orElseThrow(), request.day())) {
-                throw new IllegalStateException("세션 맵 저장을 확인할 수 없습니다.");
-            }
-            complete(request, onReady);
+            persistMap(request, manifest, null, onReady);
         });
     }
 
-    private Location basinForSurvey(World world, int day) {
+    private void persistMap(Preparation request, Manifest manifest, RunSnapshot.StartSiteState site, Runnable onReady) {
+        runs.commitOnceAtomically("session-map:" + request.day(), "SESSION_MAP_READY",
+                "{\"day\":" + request.day() + ",\"sites\":" + manifest.candidates().size() + "}", candidate -> {
+                    if (site != null) candidate.startSite = site;
+                    candidate.sessionMaps.put(request.day(), manifest);
+                });
+        if (!ready(runs.current().orElseThrow(), request.day())) {
+            throw new IllegalStateException("세션 맵 저장을 확인할 수 없습니다.");
+        }
+        complete(request, onReady);
+    }
+
+    private Location basinForSurvey(World world, SeasonWorldTemplate template, int day) {
         try {
-            return SeasonRunWorlds.riftBasin(world);
+            return SeasonRunWorlds.riftBasin(world, template);
         } catch (IllegalStateException changedTerrain) {
             if (day == 1) throw changedTerrain;
             plugin.getLogger().fine("Using local anomaly candidates for Day " + day + ": " + changedTerrain.getMessage());
@@ -199,10 +265,11 @@ public final class SeasonSessionMaps {
     }
 
     private void preload(Preparation request, World world, Set<ChunkPosition> positions, Runnable onLoaded) {
-        preload(request, world, positions, ignored -> onLoaded.run());
+        preload(request, world, positions, true, ignored -> onLoaded.run());
     }
 
-    private void preload(Preparation request, World world, Set<ChunkPosition> positions, Consumer<Runnable> onLoaded) {
+    private void preload(Preparation request, World world, Set<ChunkPosition> positions, boolean generate,
+                         Consumer<Runnable> onLoaded) {
         List<CompletableFuture<Chunk>> loading = new ArrayList<>(positions.size());
         Set<ChunkPosition> held = new LinkedHashSet<>();
         Runnable release = () -> {
@@ -210,7 +277,8 @@ public final class SeasonSessionMaps {
             held.clear();
         };
         for (ChunkPosition position : positions) {
-            loading.add(world.getChunkAtAsync(position.x(), position.z(), true).thenApply(chunk -> {
+            loading.add(world.getChunkAtAsync(position.x(), position.z(), generate).thenApply(chunk -> {
+                if (chunk == null) throw new IllegalStateException("필드 청크가 없습니다. " + position);
                 if (world.addPluginChunkTicket(position.x(), position.z(), plugin)) held.add(position);
                 return chunk;
             }));
@@ -229,12 +297,12 @@ public final class SeasonSessionMaps {
         }));
     }
 
-    private static Set<ChunkPosition> openingChunks(Location anchor) {
+    private static Set<ChunkPosition> openingChunks(Location anchor, int radius) {
         Set<ChunkPosition> positions = new LinkedHashSet<>();
         int x = anchor.getBlockX();
         int z = anchor.getBlockZ();
-        for (int cx = (x - OPENING_PROBE_RADIUS) >> 4; cx <= (x + OPENING_PROBE_RADIUS) >> 4; cx++) {
-            for (int cz = (z - OPENING_PROBE_RADIUS) >> 4; cz <= (z + OPENING_PROBE_RADIUS) >> 4; cz++) {
+        for (int cx = (x - radius) >> 4; cx <= (x + radius) >> 4; cx++) {
+            for (int cz = (z - radius) >> 4; cz <= (z + radius) >> 4; cz++) {
                 positions.add(new ChunkPosition(cx, cz));
             }
         }

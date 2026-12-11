@@ -100,6 +100,11 @@ public final class SessionTerrainSurvey {
     }
 
     public static Manifest survey(RunSnapshot run, Location anchor, Location riftAnchor, int sessionStartDay) {
+        return survey(run, anchor, riftAnchor, sessionStartDay, run.startSite);
+    }
+
+    static Manifest survey(RunSnapshot run, Location anchor, Location riftAnchor, int sessionStartDay,
+                           RunSnapshot.StartSiteState plannedStart) {
         World world = Objects.requireNonNull(anchor.getWorld(), "Survey world");
         if (riftAnchor != null && !world.equals(riftAnchor.getWorld())) {
             throw new IllegalArgumentException("Survey anchors must be in the same world");
@@ -113,7 +118,7 @@ public final class SessionTerrainSurvey {
         List<Site> candidates = new ArrayList<>();
         Map<Kind, String> missing = new EnumMap<>(Kind.class);
         ArenaManifestPolicy.Spec arenaSpec = arenaSpec(sessionStartDay);
-        List<ProtectedPoint> protectedPoints = protectedPoints(run, world.getName());
+        List<ProtectedPoint> protectedPoints = protectedPoints(run, world.getName(), plannedStart);
         Reachability area = new Reachability(anchor, PRIMARY_RADIUS, chunks(anchor));
         List<Point> points = area.sites(run.seed + sessionStartDay, new int[]{18, 24, 32, 40, 48, 56});
         for (Kind kind : SELECTION_ORDER) {
@@ -204,8 +209,12 @@ public final class SessionTerrainSurvey {
             Mode mode = "OPEN_TERRAIN".equals(profile) ? Mode.GENERIC_FALLBACK : Mode.TERRAIN_MATCH;
             Site site = new Site(kind, area.world.getName(), point.x, point.y, point.z, point.biome, mode,
                     profile, protection);
-            List<Site> queue = mode == Mode.TERRAIN_MATCH ? matches : alternatives;
-            if (queue.size() < target && separatedFrom(queue, point, kind)) queue.add(site);
+            if (mode == Mode.GENERIC_FALLBACK) {
+                // A preferred site may displace an early fallback, so keep later options for the final spacing check.
+                alternatives.add(site);
+            } else if (separatedFrom(matches, point, kind)) {
+                matches.add(site);
+            }
             if (matches.size() >= target) break;
         }
         for (Site site : alternatives) {
@@ -263,9 +272,12 @@ public final class SessionTerrainSurvey {
     }
 
     private static List<ProtectedPoint> protectedPoints(RunSnapshot run, String world) {
+        return protectedPoints(run, world, run.startSite);
+    }
+
+    private static List<ProtectedPoint> protectedPoints(RunSnapshot run, String world, RunSnapshot.StartSiteState start) {
         List<ProtectedPoint> points = new ArrayList<>();
-        if (run.startSite != null && world.equals(run.startSite.world)) {
-            var start = run.startSite;
+        if (start != null && world.equals(start.world)) {
             points.add(new ProtectedPoint(start.x, start.z, 8));
             if (start.cacheLogs + start.cacheString + start.cacheCobblestone + start.cacheBread > 0) {
                 points.add(new ProtectedPoint(start.cacheX, start.cacheZ, 3));

@@ -1,7 +1,9 @@
 package com.lsc.corp.wsplugin.world;
 
+import com.lsc.corp.wsplugin.run.RunSnapshot.StartSiteState;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.UUID;
 import org.bukkit.Bukkit;
@@ -26,23 +28,43 @@ public final class SeasonRunWorlds {
         return new NamespacedKey(RIFT_BASIN.getNamespace(), "season/" + uuid);
     }
 
-    public static World openForPreparation(String runId, long seed) {
-        return load(runId, seed, false);
+    static World openForPreparation(String runId, long seed, SeasonWorldTemplate template) {
+        return load(key(runId), seed, template);
     }
 
-    public static World restore(String runId, long seed) {
-        return load(runId, seed, true);
-    }
-
-    private static World load(String runId, long seed, boolean existingOnly) {
-        requireServerThread();
+    static World restore(String runId, long seed, StartSiteState site) {
         NamespacedKey worldKey = key(runId);
-        Biome rift = requireRiftBiome();
         Path dimension = storagePath(worldKey);
-        if (existingOnly && !savedTerrain(dimension, SeasonTerrainGenerator.basin(seed))) throw missingTerrain(dimension);
+        SeasonWorldTemplate template = SeasonWorldTemplate.existing(dimension);
+        if (template == null) {
+            if (site == null || site.templateSpawn != null
+                    || !savedTerrain(dimension, SeasonTerrainGenerator.basin(seed))) throw missingTerrain(dimension);
+        } else {
+            if (!matchesSpawn(template, site) || !savedTemplate(dimension, template)) throw missingTerrain(dimension);
+        }
+        World world = load(worldKey, seed, template);
+        if (template != null) setSpawn(world, site);
+        return world;
+    }
+
+    private static World load(NamespacedKey worldKey, long seed, SeasonWorldTemplate template) {
+        requireServerThread();
+        Biome rift = requireRiftBiome();
+        if (template != null) {
+            try {
+                template.requireTerrain(storagePath(worldKey));
+            } catch (IOException failure) {
+                throw new IllegalStateException("Cannot open the copied Season 1 template for " + worldKey, failure);
+            }
+        }
         World world = Bukkit.getWorld(worldKey);
-        if (world == null) world = createWorld(worldKey, seed, rift);
-        validateIdentity(world, worldKey, seed);
+        if (world == null) world = createWorld(worldKey, seed, rift, template);
+        validateIdentity(world, worldKey, seed, template);
+        if (template != null) {
+            var border = world.getWorldBorder();
+            if (border.getCenter().getX() != 0.0 || border.getCenter().getZ() != 0.0) border.setCenter(0, 0);
+            if (border.getSize() != SeasonWorldTemplate.SIZE) border.setSize(SeasonWorldTemplate.SIZE);
+        }
         return world;
     }
 
@@ -52,7 +74,7 @@ public final class SeasonRunWorlds {
         NamespacedKey worldKey = world.getKey();
         long seed = world.getSeed();
         if (Bukkit.getWorld(worldKey) != world) throw new IllegalStateException("World is no longer loaded: " + worldKey);
-        validateIdentity(world, worldKey, seed);
+        validateIdentity(world, worldKey, seed, null);
         Biome rift = requireRiftBiome();
         Path dimension = storagePath(worldKey);
         SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(seed);
@@ -62,7 +84,7 @@ public final class SeasonRunWorlds {
         if (usableLoadedSurface(world, opening.getBlockX(), opening.getBlockZ(), opening.getBlockY() - 1, Biome.PLAINS) == null) {
             throw new IllegalStateException("No usable opening ground in " + worldKey);
         }
-        Location field = riftCoordinates(world);
+        Location field = riftCoordinates(world, null);
         if (usableLoadedSurface(world, field.getBlockX(), field.getBlockZ(), field.getBlockY() - 1, rift) == null) {
             throw new IllegalStateException("No usable " + RIFT_BASIN + " terrain in " + worldKey);
         }
@@ -70,9 +92,41 @@ public final class SeasonRunWorlds {
         // Close the newly prepared dimension before the lobby can expose it to players.
         if (!Bukkit.unloadWorld(world, true)) throw new IllegalStateException("Cannot save and close " + worldKey);
         if (!savedTerrain(dimension, basin)) throw missingTerrain(dimension);
-        world = createWorld(worldKey, seed, rift);
-        validateIdentity(world, worldKey, seed);
+        world = createWorld(worldKey, seed, rift, null);
+        validateIdentity(world, worldKey, seed, null);
         return world;
+    }
+
+    static World commitTemplateOpening(World world, SeasonWorldTemplate template, StartSiteState site) {
+        requireServerThread();
+        NamespacedKey key = world.getKey();
+        long seed = world.getSeed();
+        if (Bukkit.getWorld(key) != world || !matchesSpawn(template, site) || !world.getName().equals(site.world)) {
+            throw new IllegalStateException("Cannot save the selected Season 1 template spawn in " + key);
+        }
+        validateIdentity(world, key, seed, template);
+        setSpawn(world, site);
+        world.save();
+        Path dimension = storagePath(key);
+        if (savedTemplate(dimension, template)) return world;
+        if (!Bukkit.unloadWorld(world, true)) throw new IllegalStateException("Cannot save and close " + key);
+        if (!savedTemplate(dimension, template)) throw missingTerrain(dimension);
+        World reopened = load(key, seed, template);
+        setSpawn(reopened, site);
+        return reopened;
+    }
+
+    private static boolean matchesSpawn(SeasonWorldTemplate template, StartSiteState site) {
+        return site != null && template.spawns().stream().anyMatch(point -> point.id().equals(site.templateSpawn)
+                && point.x() == site.x && point.y() == site.y && point.z() == site.z);
+    }
+
+    private static void setSpawn(World world, StartSiteState site) {
+        Location current = world.getSpawnLocation();
+        if (current.getBlockX() == site.x && current.getBlockY() == site.y && current.getBlockZ() == site.z) return;
+        if (!world.setSpawnLocation(site.x, site.y, site.z)) {
+            throw new IllegalStateException("Cannot set the Season 1 template spawn in " + world.getKey());
+        }
     }
 
     /** Returns the expected spawn point for async preloading without accessing terrain. */
@@ -82,9 +136,14 @@ public final class SeasonRunWorlds {
     }
 
     /** Returns the expected basin center for async preloading without accessing terrain. */
-    public static Location riftCoordinates(World world) {
+    static Location riftCoordinates(World world, SeasonWorldTemplate template) {
+        if (template != null) return templateLocation(world, template.riftBasin());
         SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(world.getSeed());
         return new Location(world, basin.x() + 0.5, basin.groundY(basin.x(), basin.z()) + 1, basin.z() + 0.5);
+    }
+
+    static Location templateLocation(World world, SeasonWorldTemplate.Point point) {
+        return new Location(world, point.x() + 0.5, point.y(), point.z() + 0.5);
     }
 
     private static void requireServerThread() {
@@ -100,20 +159,21 @@ public final class SeasonRunWorlds {
         return biome;
     }
 
-    private static Path storagePath(NamespacedKey key) {
+    static Path storagePath(NamespacedKey key) {
         return Bukkit.getServer().getLevelDirectory().resolve("dimensions")
                 .resolve(key.getNamespace()).resolve(key.getKey());
     }
 
-    private static World createWorld(NamespacedKey key, long seed, Biome rift) {
-        return WorldCreator.ofKey(key).environment(World.Environment.NORMAL).type(WorldType.NORMAL)
-                .seed(seed).generator(new SeasonTerrainGenerator(rift)).createWorld();
+    private static World createWorld(NamespacedKey key, long seed, Biome rift, SeasonWorldTemplate template) {
+        WorldCreator creator = WorldCreator.ofKey(key).environment(World.Environment.NORMAL).type(WorldType.NORMAL).seed(seed);
+        if (template == null) creator.generator(new SeasonTerrainGenerator(rift));
+        return creator.createWorld();
     }
 
-    private static void validateIdentity(World world, NamespacedKey key, long seed) {
+    private static void validateIdentity(World world, NamespacedKey key, long seed, SeasonWorldTemplate template) {
         if (world == null || !key.equals(world.getKey()) || world.getSeed() != seed
                 || world.getEnvironment() != World.Environment.NORMAL
-                || !(world.getGenerator() instanceof SeasonTerrainGenerator)) {
+                || (world.getGenerator() instanceof SeasonTerrainGenerator) != (template == null)) {
             throw new IllegalStateException("Could not load the expected Season 1 world with key " + key);
         }
     }
@@ -121,6 +181,16 @@ public final class SeasonRunWorlds {
     private static boolean savedTerrain(Path dimension, SeasonTerrainGenerator.Basin basin) {
         return SeasonWorldStorage.complete(dimension, SeasonTerrainGenerator.OPENING_X, SeasonTerrainGenerator.OPENING_Z,
                 basin.x(), basin.z());
+    }
+
+    private static boolean savedTemplate(Path dimension, SeasonWorldTemplate template) {
+        try {
+            if (!SeasonWorldStorage.hasIdentity(dimension)) return false;
+            template.requireTerrain(dimension);
+            return true;
+        } catch (IOException failure) {
+            throw new IllegalStateException("Cannot read the copied Season 1 world at " + dimension, failure);
+        }
     }
 
     private static IllegalStateException missingTerrain(Path dimension) {
@@ -140,12 +210,15 @@ public final class SeasonRunWorlds {
     }
 
     /** Supplies a native biome point with space to stand, leaving player terrain intact. */
-    public static Location riftBasin(World world) {
-        SeasonTerrainGenerator.Basin basin = SeasonTerrainGenerator.basin(world.getSeed());
+    static Location riftBasin(World world, SeasonWorldTemplate template) {
+        Location expected = riftCoordinates(world, template);
+        int x = expected.getBlockX();
+        int z = expected.getBlockZ();
+        int floor = expected.getBlockY() - 1;
         Biome biome = requireRiftBiome();
-        Location surface = usableSurface(world, basin.x(), basin.z(), basin.groundY(basin.x(), basin.z()), biome);
+        Location surface = usableSurface(world, x, z, floor, biome);
         for (int offset = 4; surface == null && offset <= 16; offset += 4) {
-            surface = firstSurface(world, basin.x(), basin.z(), offset, basin.groundY(basin.x(), basin.z()), biome);
+            surface = firstSurface(world, x, z, offset, floor, biome);
         }
         if (surface == null) throw new IllegalStateException("No usable " + RIFT_BASIN + " terrain in " + world.getKey());
         return surface;

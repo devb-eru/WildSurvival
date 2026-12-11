@@ -12,11 +12,8 @@ final class SeasonWorldStorage {
     private SeasonWorldStorage() { }
 
     static boolean complete(Path dimension, int spawnX, int spawnZ, int fieldX, int fieldZ) {
-        Path settings = dimension.resolve("data/minecraft/world_gen_settings.dat");
-        Path paperIdentity = dimension.resolve("data/paper/metadata.dat");
         try {
-            return Files.isRegularFile(settings) && Files.size(settings) > 0
-                    && Files.isRegularFile(paperIdentity) && Files.size(paperIdentity) > 0
+            return hasIdentity(dimension)
                     && savedChunk(dimension, spawnX >> 4, spawnZ >> 4)
                     && savedChunk(dimension, fieldX >> 4, fieldZ >> 4);
         } catch (IOException failure) {
@@ -24,7 +21,14 @@ final class SeasonWorldStorage {
         }
     }
 
-    private static boolean savedChunk(Path dimension, int chunkX, int chunkZ) throws IOException {
+    static boolean hasIdentity(Path dimension) throws IOException {
+        Path settings = dimension.resolve("data/minecraft/world_gen_settings.dat");
+        Path paperIdentity = dimension.resolve("data/paper/metadata.dat");
+        return Files.isRegularFile(settings) && Files.size(settings) > 0
+                && Files.isRegularFile(paperIdentity) && Files.size(paperIdentity) > 0;
+    }
+
+    static boolean savedChunk(Path dimension, int chunkX, int chunkZ) throws IOException {
         Path region = dimension.resolve("region/r." + (chunkX >> 5) + "." + (chunkZ >> 5) + ".mca");
         if (!Files.isRegularFile(region) || Files.size(region) < 2L * SECTOR_BYTES) return false;
         try (RandomAccessFile input = new RandomAccessFile(region.toFile(), "r")) {

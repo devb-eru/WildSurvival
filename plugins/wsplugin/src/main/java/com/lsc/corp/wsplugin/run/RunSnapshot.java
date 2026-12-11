@@ -99,6 +99,7 @@ public final class RunSnapshot {
         public int y;
         public int z;
         public int candidateIndex;
+        public String templateSpawn;
         public int visibleLogs;
         public int visibleStone;
         public int availableFiber;

@@ -81,6 +81,22 @@ public final class StartSiteService implements Listener {
             if (selected == null || probe.score(requirements) > selected.score(requirements)) selected = probe;
         }
         if (selected == null) throw new IllegalStateException("No safe Overworld spawn candidate among 12");
+        RunSnapshot.StartSiteState site = planStart(world, selected, requirements);
+        if (site == null) throw new IllegalStateException("No safe empty fallback-cache site at 24..48 blocks");
+        return site;
+    }
+
+    RunSnapshot.StartSiteState inspectTemplateSpawn(Location spawn, int candidateIndex, int partySize) {
+        World world = spawn.getWorld();
+        int x = spawn.getBlockX();
+        int y = spawn.getBlockY();
+        int z = spawn.getBlockZ();
+        if (safeY(world, x, z) != y) return null;
+        StartSitePolicy.Requirements requirements = StartSitePolicy.forPartySize(partySize);
+        return planStart(world, probe(world, x, y, z, candidateIndex, requirements), requirements);
+    }
+
+    private RunSnapshot.StartSiteState planStart(World world, Probe selected, StartSitePolicy.Requirements requirements) {
         RunSnapshot.StartSiteState site = new RunSnapshot.StartSiteState();
         site.world = world.getName();
         site.x = selected.x(); site.y = selected.y(); site.z = selected.z();
@@ -107,7 +123,7 @@ public final class StartSiteService implements Listener {
             site.cacheX = x; site.cacheY = y; site.cacheZ = z;
             return site;
         }
-        throw new IllegalStateException("No safe empty fallback-cache site at 24..48 blocks");
+        return null;
     }
 
     public Location location(RunSnapshot.StartSiteState site) {
