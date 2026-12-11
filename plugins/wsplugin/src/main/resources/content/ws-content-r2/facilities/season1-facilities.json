@@ -1388,7 +1388,7 @@
       "name": "관측 배열",
       "facilityTier": "SETTLEMENT",
       "representation": "피뢰침+망원경 아이콘",
-      "coreMaterial": "SPYGLASS",
+      "coreMaterial": "LIGHTNING_ROD",
       "networkPolicy": "CONNECTED_24",
       "itemId": "WSI-FAC-S07-KIT",
       "recipeId": "WSRCP-FAC-S07",

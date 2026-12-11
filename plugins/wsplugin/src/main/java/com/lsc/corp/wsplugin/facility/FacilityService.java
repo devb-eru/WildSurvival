@@ -51,6 +51,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -706,7 +707,7 @@ public final class FacilityService implements Listener {
         }
         List<Location> targets = "FAC-R05".equals(facilityType) && reconstructionTrials != null
                 ? reconstructionTrials.stakePlacementTargets(player) : virtualBuildTargets(player, count);
-        if (targets.size() != count) {
+        if (targets.size() != count || targets.stream().anyMatch(target -> FacilityPlacement.rejection(run, target.getBlock()) != null)) {
             player.sendMessage(ChatColor.RED + "주변에 재건 시설을 배치할 안전한 빈 공간이 부족합니다.");
             return false;
         }
@@ -803,7 +804,8 @@ public final class FacilityService implements Listener {
             case "SALVAGE" -> codexOpener.accept(player);
             case "TRAINING" -> statsOpener.accept(player);
             case "SHARED_LEDGER" -> ledgerOpener.accept(player);
-            case "REST", "MEDICAL_BASIC", "MEDICAL", "PURIFY" -> treat(player, profile.effectOpcode());
+            case "REST", "MEDICAL_BASIC", "PURIFY" -> treat(player, profile.effectOpcode());
+            case "MEDICAL" -> clinicTreatment(player, instance);
             case "FORECAST", "ALERT", "ASSAULT_OBSERVE" -> showAnalysis(player);
             case "TRAVEL" -> travel(player, instance);
             case "SESSION_RELAY" -> player.sendMessage(ChatColor.AQUA + "안전 중단·체크포인트는 /ws 명령에서 파티 투표로 요청합니다.");
@@ -853,8 +855,9 @@ public final class FacilityService implements Listener {
         if (!safeForFacilityAction(player)) { player.sendMessage(ChatColor.RED + "최근 피격·보스 전투 중에는 시설을 설치할 수 없습니다."); return; }
         if (clicked == null || face == null) { player.sendMessage(ChatColor.RED + "설치할 블록 면을 우클릭하세요."); return; }
         Block target = clicked.getRelative(face);
-        if (!target.getType().isAir() || !target.getRelative(org.bukkit.block.BlockFace.DOWN).getType().isSolid()) {
-            player.sendMessage(ChatColor.RED + "바닥 위 빈 공간에만 설치할 수 있습니다."); return;
+        String rejection = FacilityPlacement.rejection(run, target);
+        if (rejection != null) {
+            player.sendMessage(ChatColor.RED + rejection); return;
         }
         long sameType = FacilityStateAccess.instances(run).values().stream().filter(value -> profile.id().equals(value.facilityType)).count();
         if (sameType >= TYPE_LIMITS.getOrDefault(profile.id(), Integer.MAX_VALUE)) {
@@ -935,8 +938,9 @@ public final class FacilityService implements Listener {
         }
         if (clicked == null || face == null) { player.sendMessage(ChatColor.RED + "말뚝을 설치할 블록 면을 우클릭하세요."); return; }
         Block target = clicked.getRelative(face);
-        if (!target.getType().isAir() || !target.getRelative(org.bukkit.block.BlockFace.DOWN).getType().isSolid()) {
-            player.sendMessage(ChatColor.RED + "바닥 위 빈 공간에만 신호 말뚝을 설치할 수 있습니다."); return;
+        String rejection = FacilityPlacement.rejection(run, target);
+        if (rejection != null) {
+            player.sendMessage(ChatColor.RED + rejection); return;
         }
         if (codex.countItem(player, profile.itemId()) < 1) return;
         String portableInstanceId = UUID.randomUUID().toString();
@@ -1226,6 +1230,7 @@ public final class FacilityService implements Listener {
     }
 
     private List<Location> virtualBuildTargets(Player player, int count) {
+        RunSnapshot run = runs.current().orElseThrow();
         List<Location> result = new ArrayList<>();
         Block looked = player.getTargetBlockExact(8);
         Location origin = looked != null ? looked.getLocation().add(0, 1, 0) : player.getLocation().getBlock().getLocation();
@@ -1236,8 +1241,7 @@ public final class FacilityService implements Listener {
             while (candidate.getY() > candidate.getWorld().getMinHeight() + 1 && candidate.getRelative(org.bukkit.block.BlockFace.DOWN).getType().isAir()) {
                 candidate = candidate.getRelative(org.bukkit.block.BlockFace.DOWN);
             }
-            if (!candidate.getType().isAir() || !candidate.getRelative(org.bukkit.block.BlockFace.DOWN).getType().isSolid()
-                    || instanceAt(candidate) != null) continue;
+            if (instanceAt(candidate) != null || FacilityPlacement.rejection(run, candidate) != null) continue;
             result.add(candidate.getLocation());
         }
         return result;
@@ -1350,6 +1354,74 @@ public final class FacilityService implements Listener {
         player.sendMessage(ChatColor.GREEN + "치료·정화 처리가 완료되었습니다.");
     }
 
+    private void clinicTreatment(Player player, RunSnapshot.FacilityInstanceState clinic) {
+        if (!atFacility(player, clinic) || !safeForFacilityAction(player)) {
+            player.sendMessage(ChatColor.RED + "안전할 때 가까운 치료소에서 치료받으세요.");
+            return;
+        }
+        String owner = player.getUniqueId().toString();
+        RunSnapshot.PlayerState member = runs.playerState(player.getUniqueId()).orElseThrow();
+        if (member.injuryStacks > 0 && !FacilityPayments.spend(runs, codex, player, clinic.instanceId,
+                "CLINIC_INJURY_TREATED", Map.of("WSR-RATION", 1), run -> run.players.get(owner).injuryStacks--)) {
+            player.sendMessage(ChatColor.YELLOW + "부상 한 단계 치료에는 등록 식량 배급 1개가 필요합니다.");
+            return;
+        }
+        if (member.injuryStacks > 0) player.sendMessage(ChatColor.GREEN + "부상이 한 단계 회복되었습니다.");
+        treat(player, "MEDICAL");
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onRejoinAtCamp(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        Bukkit.getScheduler().runTask(plugin, () -> recoverUnsafeArrival(player));
+    }
+
+    private void recoverUnsafeArrival(Player player) {
+        if (!player.isOnline() || !runs.isRunningMember(player) || !safeForFacilityAction(player)) return;
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.PlayerState member = runs.playerState(player.getUniqueId()).orElseThrow();
+        if (!"SEASON_1".equals(run.runType) || !"ACTIVE".equals(member.lifeState) || safeArrival(player.getLocation())) return;
+        Location current = player.getLocation();
+        FacilityStateAccess.instances(run).values().stream()
+                .filter(camp -> "FAC-C04".equals(camp.facilityType) && "ACTIVE".equals(camp.state)
+                        && camp.hp > 0.0 && current.getWorld().getName().equals(camp.world))
+                .sorted(Comparator.comparingLong((RunSnapshot.FacilityInstanceState camp) -> camp.lastUsedAtEpochMs)
+                        .reversed().thenComparing(camp -> camp.instanceId))
+                .map(FacilityService::arrivalNear).filter(Objects::nonNull).findFirst().ifPresent(destination -> {
+                    if (player.teleport(destination)) player.sendMessage(ChatColor.GREEN + "안전한 침낭 표식으로 복귀했습니다.");
+                });
+    }
+
+    static Location arrivalNear(RunSnapshot.FacilityInstanceState station) {
+        org.bukkit.World world = Bukkit.getWorld(station.world);
+        if (world == null) return null;
+        int[][] candidates = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+        for (int[] offset : candidates) {
+            Location arrival = new Location(world, station.x + 0.5 + offset[0], station.y, station.z + 0.5 + offset[1]);
+            if (safeArrival(arrival)) return arrival;
+        }
+        return null;
+    }
+
+    private static boolean safeArrival(Location location) {
+        org.bukkit.World world = location.getWorld();
+        int y = location.getBlockY();
+        if (world == null || y <= world.getMinHeight() || y >= world.getMaxHeight() - 1
+                || !world.getWorldBorder().isInside(location) || !world.isChunkLoaded(location.getBlockX() >> 4, location.getBlockZ() >> 4)) {
+            return false;
+        }
+        Block feet = location.getBlock();
+        Block head = feet.getRelative(org.bukkit.block.BlockFace.UP);
+        return feet.isPassable() && !feet.isLiquid() && head.isPassable() && !head.isLiquid()
+                && FacilityPlacement.safeSupport(feet.getRelative(org.bukkit.block.BlockFace.DOWN).getType());
+    }
+
+    private static boolean atFacility(Player player, RunSnapshot.FacilityInstanceState station) {
+        Location point = player.getLocation();
+        if (!point.getWorld().getName().equals(station.world)) return false;
+        return point.distanceSquared(new Location(point.getWorld(), station.x + 0.5, station.y + 0.5, station.z + 0.5)) <= 36.0;
+    }
+
     private void removeNegativeEffects(Player player) {
         for (PotionEffect effect : new ArrayList<>(player.getActivePotionEffects())) {
             PotionEffectType type = effect.getType();
@@ -1440,7 +1512,7 @@ public final class FacilityService implements Listener {
 
     private Material material(ProductionContentCatalog.FacilityEntry profile) {
         Material material = Material.matchMaterial(profile.coreMaterial());
-        return material == null || material.isAir() ? Material.LODESTONE : material;
+        return material == null || !material.isBlock() || material.isAir() ? Material.LODESTONE : material;
     }
 
     private void markRepresentation(Block block, Material material, String instanceId) {

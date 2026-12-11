@@ -78,7 +78,10 @@ public final class ReconstructionState {
         public String state = "AVAILABLE";
         public String markerUuid;
         public long damageAtStart;
+        public java.util.List<FieldBlock> fieldBlocks = new java.util.ArrayList<>();
     }
 
     public record NodePoint(int x, int y, int z) { }
+
+    public record FieldBlock(int pointIndex, int x, int y, int z, String material, String original) { }
 }

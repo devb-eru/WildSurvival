@@ -1,7 +1,7 @@
 schema-version: 2
 content-revision: "ws-content-r2.1"
 manifest: "manifest.json"
-manifest-sha256: "051a630ff5b8220beb133f5af1690f95ed076c3972f52e33012ff606179f31ee"
+manifest-sha256: "2ca11f27d5586e1cb5fd7242f0662e499e874e19d988ad4e7f5dcc185f44a1a7"
 activation-policy: "NEW_RUN_ONLY"
 story-revision: "ws-story-s1-r1"
 budget-policy-revision: "budget-live-r2"

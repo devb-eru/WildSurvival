@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin.world;
 
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.facility.ReconstructionPolicy;
+import com.lsc.corp.wsplugin.facility.ReconstructionState.FieldBlock;
 import com.lsc.corp.wsplugin.facility.ReconstructionState.NodePoint;
 import com.lsc.corp.wsplugin.facility.ReconstructionState.NodeTrial;
 import com.lsc.corp.wsplugin.facility.ReconstructionTrials;
@@ -19,15 +20,27 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockFromToEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /** The Day 41–50 field trials, entered by interacting with their physical markers. */
-final class LateReconstructionNodes {
+final class LateReconstructionNodes implements Listener {
     private static final int SPECIALIST_BUDGET = 4;
     private static final String POWER = "NODE-D50-POWER-RIFT";
     private static final String LENS = "NODE-D50-CALIBRATION";
@@ -47,6 +60,7 @@ final class LateReconstructionNodes {
         this.runs = runs;
         this.codex = codex;
         this.key = interactionKey;
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
     void beginDay() {
@@ -106,31 +120,32 @@ final class LateReconstructionNodes {
                 .anyMatch(node -> node.day == run.day && policy.nodes().containsKey(node.definitionId))) return;
         Location origin = FRAME.equals(definitionId) ? frameRecoveryOrigin(run) : anchor.getLocation();
         if (origin == null) return;
-        List<NodePoint> points = placement(run, origin, definitionId, count);
-        if (points.size() != count) return;
+        Placement field = placement(run, origin, definitionId, count);
+        if (field == null) return;
         runs.commitOnceAtomically("reconstruction-node-plan:" + instance, "RECONSTRUCTION_NODE_PLANNED",
                 "{\"eventId\":\"" + definitionId + "\",\"day\":" + run.day + "}", candidate -> {
                     NodeTrial state = new NodeTrial();
                     state.definitionId = definitionId;
                     state.day = candidate.day;
                     state.world = origin.getWorld().getName();
-                    state.points.addAll(points);
+                    state.points.addAll(field.points());
+                    state.fieldBlocks.addAll(field.blocks());
                     candidate.reconstruction.nodeTrials.put(instance, state);
                 });
         materialize(instance);
         announce(runs.current().orElseThrow().reconstruction.nodeTrials.get(instance));
     }
 
-    private static List<NodePoint> placement(RunSnapshot run, Location origin, String id, int count) {
+    private static Placement placement(RunSnapshot run, Location origin, String id, int count) {
         long seed = run.seed + run.day;
-        List<NodePoint> points = positions(origin, id, count, seed);
-        if (points.size() == count || !run.dedicatedWorld || FRAME.equals(id)) return points;
+        Placement field = positions(run, origin, id, count, seed);
+        if (field != null || !run.dedicatedWorld || FRAME.equals(id)) return field;
         for (Location candidate : SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.RECONSTRUCTION,
                 origin, 64, id.hashCode())) {
-            points = positions(candidate, id, count, seed);
-            if (points.size() == count) return points;
+            field = positions(run, candidate, id, count, seed);
+            if (field != null) return field;
         }
-        return List.of();
+        return null;
     }
 
     private static Location frameRecoveryOrigin(RunSnapshot run) {
@@ -140,7 +155,7 @@ final class LateReconstructionNodes {
         return world == null ? null : new Location(world, ruins.x, ruins.y, ruins.z);
     }
 
-    private static List<NodePoint> positions(Location anchor, String id, int count, long seed) {
+    private static Placement positions(RunSnapshot run, Location anchor, String id, int count, long seed) {
         int gap = RELAY.equals(id) ? 24 : 12;
         World world = anchor.getWorld();
         for (int turn = 0; turn < 8; turn++) {
@@ -158,10 +173,19 @@ final class LateReconstructionNodes {
                         || !world.getBlockAt(x, y - 1, z).getType().isSolid()) break;
                 points.add(new NodePoint(x, y, z));
             }
-            if (points.size() == count) return points;
+            if (points.size() != count) continue;
+            List<FieldBlock> blocks = temporary(id)
+                    ? ReconstructionFieldProps.plan(run, world, points, RELAY.equals(id), null) : List.of();
+            if (!temporary(id) || !blocks.isEmpty()) return new Placement(points, blocks);
         }
-        return List.of();
+        return null;
     }
+
+    private static boolean temporary(String definitionId) {
+        return TEMPORARY_FRAME.equals(definitionId) || RELAY.equals(definitionId);
+    }
+
+    private record Placement(List<NodePoint> points, List<FieldBlock> blocks) { }
 
     boolean owns(String id) {
         return id.startsWith("reconstruction-node:");
@@ -196,7 +220,13 @@ final class LateReconstructionNodes {
 
     void tick() {
         RunSnapshot run = runs.current().orElse(null);
-        if (run == null || !"RUNNING".equals(run.state) || run.day < 41) return;
+        if (run == null || run.day < 41) return;
+        for (Map.Entry<String, NodeTrial> entry : List.copyOf(run.reconstruction.nodeTrials.entrySet())) {
+            NodeTrial trial = entry.getValue();
+            if (!trial.fieldBlocks.isEmpty() && (!"RUNNING".equals(run.state) || trial.day != run.day
+                    || "EXPIRED".equals(trial.state) || "COMPLETE".equals(trial.state))) clearField(entry.getKey(), trial);
+        }
+        if (!"RUNNING".equals(run.state)) return;
         int tick = Bukkit.getCurrentTick();
         if (tick - lastPlanTick >= 100 || lastPlanTick == 0) {
             lastPlanTick = tick;
@@ -307,6 +337,11 @@ final class LateReconstructionNodes {
     }
 
     private static String requirement(RunSnapshot run, NodeTrial node, Player player) {
+        if (temporary(node.definitionId)
+                && !ReconstructionFieldProps.operating(player.getWorld(), node, RELAY.equals(node.definitionId))) {
+            return RELAY.equals(node.definitionId) ? "중계점 전원과 앞서 연결한 통로를 복구하세요."
+                    : "시험 프레임의 블록이 온전히 남아 있어야 합니다.";
+        }
         if ((POWER.equals(node.definitionId) || FRAME.equals(node.definitionId))
                 && run.encounters.values().stream().noneMatch(encounter -> encounter.day == run.day
                 && "ACTIVE".equals(encounter.state) && (node.world.equals(encounter.pursuitWorld)
@@ -380,12 +415,25 @@ final class LateReconstructionNodes {
     }
 
     private void materialize(String instance) {
-        NodeTrial node = runs.current().orElseThrow().reconstruction.nodeTrials.get(instance);
+        RunSnapshot run = runs.current().orElseThrow();
+        NodeTrial node = run.reconstruction.nodeTrials.get(instance);
         World world = Bukkit.getWorld(node.world);
         NodePoint point = node.points.get(node.step);
-        if (world == null || !world.isChunkLoaded(point.x() >> 4, point.z() >> 4)
+        if (world == null) return;
+        if (temporary(node.definitionId)) {
+            if (node.fieldBlocks.isEmpty()) {
+                List<FieldBlock> blocks = ReconstructionFieldProps.plan(run, world, node.points, RELAY.equals(node.definitionId), instance);
+                if (blocks.isEmpty()) return;
+                runs.mutateAtomically(snapshot -> snapshot.reconstruction.nodeTrials.get(instance).fieldBlocks.addAll(blocks));
+                node = runs.current().orElseThrow().reconstruction.nodeTrials.get(instance);
+                removeMarker(node);
+            }
+            ReconstructionFieldProps.materialize(world, node);
+        }
+        if (!world.isChunkLoaded(point.x() >> 4, point.z() >> 4)
                 || node.markerUuid != null && world.getEntity(UUID.fromString(node.markerUuid)) != null) return;
-        List<ArmorStand> existing = world.getNearbyEntities(new Location(world, point.x() + 0.5, point.y(), point.z() + 0.5),
+        Location markerPoint = new Location(world, point.x() + 0.5, point.y() + (temporary(node.definitionId) ? 2 : 0), point.z() + 0.5);
+        List<ArmorStand> existing = world.getNearbyEntities(markerPoint,
                         2, 2, 2).stream().filter(ArmorStand.class::isInstance).map(ArmorStand.class::cast)
                 .filter(stand -> instance.equals(stand.getPersistentDataContainer().get(key, PersistentDataType.STRING))).toList();
         ArmorStand marker;
@@ -393,14 +441,15 @@ final class LateReconstructionNodes {
             marker = existing.getFirst();
             existing.stream().skip(1).forEach(Entity::remove);
         } else {
-            marker = world.spawn(new Location(world, point.x() + 0.5, point.y(), point.z() + 0.5), ArmorStand.class, stand -> {
+            NodeTrial trial = node;
+            marker = world.spawn(markerPoint, ArmorStand.class, stand -> {
                 stand.setGravity(false);
                 stand.setInvulnerable(true);
                 stand.setSmall(true);
                 stand.setCustomNameVisible(true);
-                stand.setCustomName(ChatColor.AQUA + name(node.definitionId) + " " + (node.step + 1) + "/" + node.points.size());
-                stand.getEquipment().setHelmet(new ItemStack(RELAY.equals(node.definitionId) ? Material.COPPER_BLOCK
-                        : Material.AMETHYST_BLOCK));
+                stand.setCustomName(ChatColor.AQUA + name(trial.definitionId) + " " + (trial.step + 1) + "/" + trial.points.size());
+                if (temporary(trial.definitionId)) stand.setVisible(false);
+                else stand.getEquipment().setHelmet(new ItemStack(Material.AMETHYST_BLOCK));
                 stand.getPersistentDataContainer().set(key, PersistentDataType.STRING, instance);
             });
         }
@@ -413,6 +462,63 @@ final class LateReconstructionNodes {
         if (state.markerUuid == null || world == null) return;
         Entity entity = world.getEntity(UUID.fromString(state.markerUuid));
         if (entity != null) entity.remove();
+    }
+
+    private void clearField(String instance, NodeTrial trial) {
+        World world = Bukkit.getWorld(trial.world);
+        if (world == null) return;
+        removeMarker(trial);
+        List<FieldBlock> cleared = ReconstructionFieldProps.removeLoaded(world, trial.fieldBlocks);
+        if (!cleared.isEmpty()) runs.mutateAtomically(snapshot ->
+                snapshot.reconstruction.nodeTrials.get(instance).fieldBlocks.removeAll(cleared));
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onFieldInteract(PlayerInteractEvent event) {
+        Block block = event.getClickedBlock();
+        if (block == null || event.getHand() != EquipmentSlot.HAND || !event.getAction().isRightClick()) return;
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || !"RUNNING".equals(run.state) || !eligible(run, event.getPlayer())) return;
+        for (Map.Entry<String, NodeTrial> entry : run.reconstruction.nodeTrials.entrySet()) {
+            NodeTrial trial = entry.getValue();
+            if (trial.day != run.day || "COMPLETE".equals(trial.state) || "EXPIRED".equals(trial.state)
+                    || !ReconstructionFieldProps.owns(block, trial)) continue;
+            event.setCancelled(true);
+            interact(event.getPlayer(), entry.getKey());
+            return;
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldBreak(BlockBreakEvent event) {
+        if (protectedBlock(event.getBlock())) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldLiquid(BlockFromToEvent event) {
+        if (protectedBlock(event.getToBlock())) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldEntityExplosion(EntityExplodeEvent event) { event.blockList().removeIf(this::protectedBlock); }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldBlockExplosion(BlockExplodeEvent event) { event.blockList().removeIf(this::protectedBlock); }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldPistonExtend(BlockPistonExtendEvent event) {
+        if (event.getBlocks().stream().anyMatch(this::protectedBlock)) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFieldPistonRetract(BlockPistonRetractEvent event) {
+        if (event.getBlocks().stream().anyMatch(this::protectedBlock)) event.setCancelled(true);
+    }
+
+    private boolean protectedBlock(Block block) {
+        RunSnapshot run = runs.current().orElse(null);
+        return run != null && run.reconstruction.nodeTrials.values().stream()
+                .anyMatch(trial -> ReconstructionFieldProps.owns(block, trial, true));
     }
 
     private void announce(NodeTrial state) {

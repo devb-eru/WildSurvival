@@ -270,7 +270,7 @@
       "path": "facilities/season1-facilities.json",
       "domain": "facilities",
       "schema": "facility.schema.json",
-      "sha256": "aa24fe26773a5cc5e5c95731a37d630f9922fca119d3115cb5ce8383c490566a"
+      "sha256": "d6fc68ceca1f44fdcf211d203440aa032e2695b1d0389eb14071aa6b172b2057"
     },
     {
       "path": "statuses/season1-statuses.json",
