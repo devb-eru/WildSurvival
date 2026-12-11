@@ -918,8 +918,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         cleanupBossBar();
         bossBar = Bukkit.createBossBar(HudTheme.bossTitle("세계 붕괴 핵", HudTheme.AMBER, ""),
                 BarColor.PURPLE, BarStyle.SEGMENTED_10);
-        runs.onlineMembers().forEach(bossBar::addPlayer);
         updateBossBar(runs.current().orElseThrow().finalObjective);
+        runs.onlineMembers().forEach(bossBar::addPlayer);
         if (entityPresentations != null) entityPresentations.attach(boss, FINAL_BOSS_PRESENTATION_ID);
     }
 

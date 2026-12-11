@@ -149,7 +149,7 @@ public final class StartSiteService implements Listener {
             active.add(player.getUniqueId());
             BossBar bar = guidanceBars.computeIfAbsent(player.getUniqueId(), ignored -> {
                 BossBar created = Bukkit.createBossBar(HudTheme.bossTitle("Day 1 준비", HudTheme.AMBER, ""),
-                        BarColor.YELLOW, BarStyle.SEGMENTED_10);
+                        BarColor.WHITE, BarStyle.SEGMENTED_10);
                 created.addPlayer(player);
                 return created;
             });
@@ -162,10 +162,10 @@ public final class StartSiteService implements Listener {
                         site.cacheX, site.cacheZ) + " "
                         + StartGuidancePolicy.distanceBlocks(player.getX(), player.getZ(), site.cacheX, site.cacheZ)
                         + "블록 · 원자재 회수";
-                bar.setColor(BarColor.YELLOW);
+                bar.setColor(BarColor.WHITE);
             } else if (!snapshot.craftUnlocked) {
                 title = "원목 4개 → Shift+F / 제작 해금";
-                bar.setColor(BarColor.YELLOW);
+                bar.setColor(BarColor.WHITE);
             } else {
                 title = "원자재 등록 → 곡괭이·전투 도끼 제작";
                 bar.setColor(BarColor.GREEN);

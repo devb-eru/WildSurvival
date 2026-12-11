@@ -10,16 +10,19 @@ import java.util.UUID;
 import java.util.function.Function;
 import kr.toxicity.hud.api.BetterHud;
 import kr.toxicity.hud.api.manager.PlaceholderManager;
+import kr.toxicity.hud.api.manager.PlayerManager;
 import kr.toxicity.hud.api.placeholder.HudPlaceholder;
 import kr.toxicity.hud.api.placeholder.PlaceholderContainer;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 public final class BetterHudCombatBridge {
     private static final int UPDATE_INTERVAL_TICKS = 2;
+    private static final String COMBAT_HUD_NAME = "wildsurvival_combat";
     private static final String[] WEAPON_SLOTS = {"w1", "w2", "w3"};
     private static final String[] COMMON_SLOTS = {"c1", "c2", "c3", "c4"};
 
@@ -27,6 +30,8 @@ public final class BetterHudCombatBridge {
     private final EquipmentService equipment;
     private final SkillLoadoutService skills;
     private final RunService runs;
+    private final Plugin hudPlugin;
+    private final PlayerManager hudPlayers;
     private final BukkitTask updateTask;
     private volatile Map<UUID, HudState> snapshots = Map.of();
 
@@ -36,7 +41,10 @@ public final class BetterHudCombatBridge {
         this.equipment = equipment;
         this.skills = skills;
         this.runs = runs;
-        registerPlaceholders(BetterHud.getInstance().getPlaceholderManager());
+        hudPlugin = plugin.getServer().getPluginManager().getPlugin("BetterHud");
+        var api = BetterHud.getInstance();
+        hudPlayers = api.getPlayerManager();
+        registerPlaceholders(api.getPlaceholderManager());
         updateTask = plugin.getServer().getScheduler()
                 .runTaskTimer(plugin, this::update, 1L, UPDATE_INTERVAL_TICKS);
     }
@@ -49,6 +57,14 @@ public final class BetterHudCombatBridge {
     public void close() {
         updateTask.cancel();
         snapshots = Map.of();
+    }
+
+    public boolean isDisplaying(Player player) {
+        UUID id = player.getUniqueId();
+        if (hudPlugin == null || !hudPlugin.isEnabled() || !snapshots.containsKey(id)) return false;
+        var viewer = hudPlayers.getHudPlayer(id);
+        return viewer != null && viewer.isHudEnabled()
+                && viewer.getHuds().stream().anyMatch(hud -> COMBAT_HUD_NAME.equals(hud.getName()));
     }
 
     private void registerPlaceholders(PlaceholderManager manager) {

@@ -144,6 +144,7 @@ public final class CombatService implements Listener {
     private final Map<UUID, ComboState> combos = new HashMap<>();
     private final Map<UUID, Long> attackReadyAtNanos = new HashMap<>();
     private final Map<String, Long> skillReadyAtNanos = new HashMap<>();
+    private Predicate<Player> detailedHudVisible = viewer -> false;
     private final Map<UUID, Long> lastLeftInputTick = new HashMap<>();
     private final Map<UUID, CombatInputPolicy.LeftDisposition> lastLeftDisposition = new HashMap<>();
     private final Map<UUID, Long> invulnerableUntilEpochMs = new HashMap<>();
@@ -283,6 +284,10 @@ public final class CombatService implements Listener {
 
     public void setEntityPresentations(EntityPresentationService presentations) {
         this.entityPresentations = Objects.requireNonNull(presentations);
+    }
+
+    public void setDetailedHudVisible(Predicate<Player> detailedHudVisible) {
+        this.detailedHudVisible = Objects.requireNonNull(detailedHudVisible);
     }
 
     public void setSwordSlashVfx(SwordSlashVfx swordSlashVfx) {
@@ -3243,13 +3248,16 @@ public final class CombatService implements Listener {
             String status = statuses.summary(player);
             String weaponId = equipment.resolveWeaponId(player);
             String ammoText = usesArrowAmmo(weaponId)
-                    ? " | 화살원장 " + AmmoLedgerPolicy.balance(state.ammoLedger, AmmoLedgerPolicy.GENERAL_ARROW)
+                    ? "  ·  화살 " + AmmoLedgerPolicy.balance(state.ammoLedger, AmmoLedgerPolicy.GENERAL_ARROW)
                     + ("CROSSBOW".equals(weaponId) ? " (탄창 " + state.crossbowLoadedAmmo + ")" : "") : "";
-            ActionBarService.renderHud(player, Component.text("Day " + snapshot.day + "  ·  ", HudTheme.PEWTER)
-                    .append(Component.text("AP " + Math.round(state.ap) + "/" + state.maxAp,
-                            state.ap <= 20.0 ? HudTheme.DANGER : HudTheme.AMBER))
-                    .append(Component.text("  ·  Lv." + state.level + "  ·  " + weaponId + ammoText
-                            + (status.isBlank() ? "" : "  ·  " + status), HudTheme.PARCHMENT)));
+            String details = ammoText + (status.isBlank() ? "" : "  ·  " + status);
+            Component readout = Component.text("Day " + snapshot.day, HudTheme.PEWTER);
+            if (!detailedHudVisible.test(player)) {
+                readout = readout.append(Component.text("  ·  AP " + Math.round(state.ap) + "/" + state.maxAp,
+                                state.ap <= 20.0 ? HudTheme.DANGER : HudTheme.AMBER))
+                        .append(Component.text("  ·  Lv." + state.level + "  ·  " + weaponId, HudTheme.PARCHMENT));
+            }
+            ActionBarService.renderHud(player, readout.append(Component.text(details, HudTheme.PARCHMENT)));
         }
     }
 

@@ -148,10 +148,11 @@ public final class TutorialService implements Listener {
     private String json(Quest quest) {
         String parent = quest.parent == null ? "" : "\"parent\":\"" + key(quest.parent) + "\",";
         String background = quest.parent == null
-                ? "\"background\":\"minecraft:textures/block/spruce_planks.png\"," : "";
+                ? "\"background\":\"minecraft:block/spruce_planks\"," : "";
+        var titleColor = quest.parent == null ? HudTheme.WALNUT : HudTheme.AMBER;
         return "{" + parent + "\"display\":{" +
                 "\"icon\":{\"id\":\"minecraft:" + quest.icon.name().toLowerCase(java.util.Locale.ROOT) + "\"}," +
-                "\"title\":{\"text\":\"" + escape(quest.title) + "\",\"color\":\"" + HudTheme.AMBER.asHexString() + "\"}," +
+                "\"title\":{\"text\":\"" + escape(quest.title) + "\",\"color\":\"" + titleColor.asHexString() + "\"}," +
                 "\"description\":{\"text\":\"" + escape(quest.description) + "\",\"color\":\"" + HudTheme.PARCHMENT.asHexString() + "\"}," +
                 background + "\"frame\":\"" + quest.frame + "\",\"show_toast\":true,\"announce_to_chat\":false,\"hidden\":false}," +
                 "\"criteria\":{\"done\":{\"trigger\":\"minecraft:impossible\"}}}";

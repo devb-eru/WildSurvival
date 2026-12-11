@@ -230,7 +230,9 @@ public final class Main extends JavaPlugin {
             runService.startHeartbeat();
             if (getServer().getPluginManager().isPluginEnabled("BetterHud")) {
                 try {
-                    combatHud = BetterHudCombatBridge.enable(this, runService, equipment, skills, combat);
+                    var bridge = BetterHudCombatBridge.enable(this, runService, equipment, skills, combat);
+                    combatHud = bridge;
+                    combat.setDetailedHudVisible(player -> guiPack.isLoaded(player) && bridge.isDisplaying(player));
                 } catch (RuntimeException | LinkageError error) {
                     getLogger().log(Level.WARNING, "BetterHud integration could not be enabled; the action bar remains available.", error);
                 }
