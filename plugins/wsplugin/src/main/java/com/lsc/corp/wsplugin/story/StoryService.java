@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.GuiPresentation;
+import com.lsc.corp.wsplugin.world.SurvivalProgressionRules;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -52,8 +53,27 @@ public final class StoryService implements Listener {
                     "BOSS-D20", "DEFEATED", "boss-damage", "fracture"),
             "ST3-D30-HEART-BEFORE", new BossScenePresentation(
                     "BOSS-D30", "ACTIVE", "corruption-rebuild", "reconstruct"),
+            "ST3-D30-HEART-AFTER", new BossScenePresentation(
+                    "BOSS-D30", "DEFEATED", "boss-damage", "fracture"),
             "ST4-D40-DEMOLISHER-AFTER", new BossScenePresentation(
                     "BOSS-D40", "DEFEATED", "boss-damage", "fracture"));
+    private static final Map<String, WorldScene> WORLD_SCENES = Map.of(
+            "ST2-D11-REMAINING-RESPONSE", new WorldScene("PRES-ST2-D11", "overlap_signal_reveal", "EV20-11-TRIAGE",
+                    List.of(Material.SCULK, Material.POLISHED_TUFF, Material.WHITE_WOOL)),
+            "ST2-D12-STITCHED-TERMINATION", new WorldScene("PRES-ST2-D12", "stitched_reaction", "EV20-12-TOXIC-FIRE",
+                    List.of(Material.POLISHED_BLACKSTONE, Material.LIME_TERRACOTTA, Material.ORANGE_TERRACOTTA)),
+            "ST2-D14-RESCUER-MARK", new WorldScene("PRES-ST2-D14", "rescue_feint_and_lunge", "EV20-14-RESCUE-BIND",
+                    List.of(Material.DEEPSLATE_TILES, Material.DARK_OAK_FENCE, Material.WHITE_WOOL)),
+            "ST2-D16-BREATHING-CLOUD", new WorldScene("PRES-ST2-D16", "membrane_breath", "EV20-16-BREATHING-FOG",
+                    List.of(Material.SCULK, Material.GRAY_STAINED_GLASS, Material.LIGHT_GRAY_STAINED_GLASS)),
+            "ST2-D20-AMALGAM-BEFORE", new WorldScene("PRES-ST2-D20", "summon_spread", null, List.of()),
+            "ST2-D20-AMALGAM-AFTER", new WorldScene("PRES-ST2-D20", "suture_rejoin", null, List.of()),
+            "ST3-D22-SAME-BODY-DIFFERENT-ANSWER", new WorldScene("PRES-ST3-D22", "overwrite_face", null,
+                    List.of(Material.DEEPSLATE, Material.EXPOSED_COPPER, Material.OXIDIZED_COPPER)),
+            "ST3-D30-HEART-BEFORE", new WorldScene("PRES-ST3-D30", "feeding_line_draw", null, List.of()),
+            "ST3-D30-HEART-AFTER", new WorldScene("PRES-ST3-D30", "lens_detach", null, List.of()));
+    private static final String MIMIC_MUTATION = "ED50-MIMIC-MUTATION";
+    private static final String MIMIC_OBSERVED = SurvivalProgressionRules.standard().patternKey(MIMIC_MUTATION);
     private static final int SCENE_PRESENTATION_TICKS = 60;
     private static final double SCENE_PRESENTATION_RANGE_SQUARED = 32.0 * 32.0;
 
@@ -162,12 +182,19 @@ public final class StoryService implements Listener {
         trigger("REGISTERED_MEMBERS_SPAWNED", "");
         for (RunSnapshot.DiscoveryNodeState state : run.discoveryNodes.values()) {
             if ("C30".equals(state.discoveryId)) continue;
-            if ("CLUE".equals(state.state)) trigger("DISCOVERY", state.discoveryId + ":CLUE_FOUND");
+            if (state.firstClueAtEpochMs > 0 || "CLUE".equals(state.state)) {
+                trigger("DISCOVERY", state.discoveryId + ":CLUE_FOUND");
+            }
             if ("DISCOVERED".equals(state.state) || "MASTERED".equals(state.state)) {
                 trigger("DISCOVERY", state.discoveryId + ":DISCOVERED");
                 trigger("DISCOVERY", state.discoveryId + ":COMPLETE");
             }
         }
+        var response = run.discoveryNodes.get("C08");
+        if (run.day >= 12 && response != null && response.evidence.stream().anyMatch(value -> value.startsWith("SURVIVED:"))) {
+            trigger("STATUS_REACTION_FIRST_RECORDED", "");
+        }
+        if (run.committedKeys.contains(MIMIC_OBSERVED)) trigger("SKILL", MIMIC_MUTATION + ":OBSERVED");
         if (run.boss != null && "ACTIVE".equals(run.boss.state)) {
             String storyId = BOSS_STORY_IDS.get(run.boss.bossId);
             if (storyId != null) trigger("BOSS_STATE", storyId + ":ACTIVE");
@@ -244,7 +271,50 @@ public final class StoryService implements Listener {
                     + (scene.payloadText().isBlank() ? ChatColor.DARK_GRAY + " (" + scene.payloadKey() + ")" : ""));
         }
         runs.mutateAtomically(snapshot -> snapshot.story.activeSceneId = null);
-        presentBossScene(run.boss, scene.id(), players);
+        if (BOSS_SCENE_PRESENTATIONS.containsKey(scene.id())) presentBossScene(run.boss, scene.id(), players);
+        else presentFieldScene(run, scene.id(), players);
+    }
+
+    private void presentFieldScene(RunSnapshot run, String sceneId, List<Player> players) {
+        WorldScene scene = WORLD_SCENES.get(sceneId);
+        if (entityPresentations == null || scene == null) return;
+        Location site = scene.activity() == null ? null : run.activities.values().stream()
+                .filter(activity -> activity.day == run.day && scene.activity().equals(activity.activityId))
+                .filter(activity -> activity.world != null)
+                .map(activity -> new Location(Bukkit.getWorld(activity.world), activity.x, activity.y, activity.z, 180, 0))
+                .filter(Location::isWorldLoaded).findFirst().orElse(null);
+        for (Player player : players) {
+            Location anchor = nearby(player, site) ? site : localSceneAnchor(player);
+            if (anchor == null) continue;
+            try {
+                entityPresentations.worldStory(player, anchor, scene.model(), scene.clip(),
+                        SCENE_PRESENTATION_TICKS + 20, scene.reduced());
+            } catch (RuntimeException exception) {
+                Bukkit.getLogger().log(Level.WARNING, "Story field presentation failed for " + sceneId, exception);
+            }
+        }
+    }
+
+    private static Location localSceneAnchor(Player player) {
+        Location origin = player.getLocation();
+        var direction = origin.getDirection().setY(0);
+        if (direction.lengthSquared() < 1e-6) return null;
+        direction.normalize();
+        for (int distance : new int[]{3, 2, 1}) {
+            Location point = origin.clone().add(direction.clone().multiply(distance));
+            point.setPitch(0);
+            point.setYaw(origin.getYaw() + 180);
+            if (!point.getWorld().isChunkLoaded(point.getBlockX() >> 4, point.getBlockZ() >> 4)) continue;
+            if (point.getBlock().isPassable() && point.clone().add(0, 1, 0).getBlock().isPassable()
+                    && point.clone().add(0, -1, 0).getBlock().getType().isSolid()) return point;
+        }
+        return null;
+    }
+
+    private static boolean nearby(Player player, Location anchor) {
+        return anchor != null && player.getWorld().equals(anchor.getWorld())
+                && player.getLocation().distanceSquared(anchor) <= SCENE_PRESENTATION_RANGE_SQUARED
+                && anchor.getWorld().isChunkLoaded(anchor.getBlockX() >> 4, anchor.getBlockZ() >> 4);
     }
 
     private void presentBossScene(RunSnapshot.BossState boss, String sceneId, List<Player> players) {
@@ -255,16 +325,23 @@ public final class StoryService implements Listener {
         if (world == null) return;
         Location anchor = bossSceneAnchor(boss, world);
         if (anchor == null || !world.isChunkLoaded(anchor.getBlockX() >> 4, anchor.getBlockZ() >> 4)) return;
+        WorldScene scene = WORLD_SCENES.get(sceneId);
         for (Player player : players) {
-            if (!world.equals(player.getWorld())
-                    || player.getLocation().distanceSquared(anchor) > SCENE_PRESENTATION_RANGE_SQUARED) continue;
+            if (!nearby(player, anchor)) continue;
             try {
-                entityPresentations.story(player, anchor.clone(), cue.model(), cue.animation(), SCENE_PRESENTATION_TICKS);
+                if (scene != null && "FULL".equals(entityPresentations.storyMode(player))) {
+                    entityPresentations.worldStory(player, anchor, scene.model(), scene.clip(),
+                            SCENE_PRESENTATION_TICKS, scene.reduced());
+                } else {
+                    entityPresentations.story(player, anchor, cue.model(), cue.animation(), SCENE_PRESENTATION_TICKS);
+                }
             } catch (RuntimeException exception) {
                 Bukkit.getLogger().log(Level.WARNING, "Story entity presentation failed for " + sceneId, exception);
             }
         }
     }
+
+    private record WorldScene(String model, String clip, String activity, List<Material> reduced) {}
 
     private static Location bossSceneAnchor(RunSnapshot.BossState boss, World world) {
         if (!"ACTIVE".equals(boss.state)) return new Location(world, boss.x, boss.y, boss.z);

@@ -11,6 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -20,6 +21,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
@@ -56,7 +58,9 @@ public final class EntityPresentationService implements Listener {
     private final Set<UUID> loaded = new HashSet<>();
     private final Map<String, ItemStack> items = new HashMap<>();
     private final Map<OwnerRig, RigView> attachments = new HashMap<>();
+    private final Map<String, WorldView> worldViews = new HashMap<>();
     private final List<RigView> transientRigs = new ArrayList<>();
+    private final List<SceneProp> sceneProps = new ArrayList<>();
     private final Map<OwnerGlyph, GlyphView> glyphViews = new HashMap<>();
     private final Map<UUID, DownedPose> ownedPoses = new HashMap<>();
     private int displayCount;
@@ -105,6 +109,41 @@ public final class EntityPresentationService implements Listener {
         spawnTemporary(anchor, id, clip, ticks, Set.of());
     }
 
+    public void syncWorldRigs(Map<String, WorldRig> placements) {
+        worldViews.entrySet().removeIf(entry -> {
+            if (placements.containsKey(entry.getKey())) return false;
+            entry.getValue().clear();
+            return true;
+        });
+        for (var entry : placements.entrySet()) {
+            WorldRig pose = entry.getValue();
+            WorldView previous = worldViews.get(entry.getKey());
+            if (previous != null && previous.pose().samePlacement(pose)) continue;
+            if (previous != null) previous.clear();
+            var rig = rigFor(pose.model());
+            if (rig == null) {
+                worldViews.remove(entry.getKey());
+                continue;
+            }
+            var view = new RigView(null, pose.anchor().clone(), rig, Set.of(), 0, 0, false);
+            view.play(pose.clip(), false);
+            view.started -= Math.max(0, pose.elapsedTicks());
+            worldViews.put(entry.getKey(), new WorldView(pose, view));
+        }
+    }
+
+    public record WorldRig(String model, Location anchor, String clip, long elapsedTicks) {
+        private boolean samePlacement(WorldRig other) {
+            return model.equals(other.model) && anchor.equals(other.anchor)
+                    && Objects.equals(clip, other.clip);
+        }
+    }
+
+    private record WorldView(WorldRig pose, RigView view) implements Visual {
+        public boolean advance() { return view.advance(); }
+        public void clear() { view.clear(); }
+    }
+
     private boolean spawnTemporary(Location anchor, String id, String clip, int ticks, Set<UUID> viewers) {
         var rig = rigFor(id);
         if (rig == null || ticks <= 0 || anchor.getWorld() == null || transientRigs.size() >= 80) return false;
@@ -131,6 +170,31 @@ public final class EntityPresentationService implements Listener {
         if (!viewer.isOnline() || viewer.getWorld() != anchor.getWorld()) return;
         spawnTemporary(anchor, "story-" + cue + "-" + storyMode(viewer).toLowerCase(Locale.ROOT), clip, ticks,
                 Set.of(viewer.getUniqueId()));
+    }
+
+    public void worldStory(Player viewer, Location anchor, String model, String clip, int ticks,
+                           List<Material> reduced) {
+        if (!viewer.isOnline() || !viewer.getWorld().equals(anchor.getWorld()) || !loadedChunk(anchor)) return;
+        if ("FULL".equals(storyMode(viewer)) && hasPack(viewer)
+                && spawnTemporary(anchor, model, clip, ticks, Set.of(viewer.getUniqueId()))) return;
+        for (int i = 0; i < reduced.size() && displayCount < MAX_DISPLAYS; i++) {
+            Material material = reduced.get(i);
+            float width = i == 0 ? 0.9f : 0.42f;
+            float height = i == 0 ? 0.23f : 0.69f;
+            float x = i == 0 ? -0.45f : i == 1 ? -0.44f : 0.03f;
+            float y = i == 0 ? 0 : 0.23f;
+            var transform = new Matrix4f().translation(x, y, -width * 0.5f).scale(width, height, width);
+            BlockDisplay display = anchor.getWorld().spawn(displayLocation(anchor), BlockDisplay.class, entity -> {
+                entity.setVisibleByDefault(false);
+                entity.setPersistent(false);
+                entity.setGravity(false);
+                entity.setBlock(material.createBlockData());
+                entity.setTransformationMatrix(transform);
+            });
+            viewer.showEntity(plugin, display);
+            sceneProps.add(new SceneProp(viewer, display, tick + ticks));
+            displayCount++;
+        }
     }
 
     public String storyMode(Player player) {
@@ -170,7 +234,10 @@ public final class EntityPresentationService implements Listener {
         anchor.add(forward.normalize().multiply(3.5));
         anchor.setPitch(0);
         anchor.setYaw(anchor.getYaw() + 180);
-        return spawnTemporary(anchor, id, clip, PREVIEW_TICKS, Set.of(viewer.getUniqueId()));
+        var rig = rigFor(id);
+        var animation = rig == null || clip == null ? null : rig.clips().get(clip);
+        int duration = animation == null ? PREVIEW_TICKS : Math.max(PREVIEW_TICKS, animation.ticks() + 20);
+        return spawnTemporary(anchor, id, clip, duration, Set.of(viewer.getUniqueId()));
     }
 
     private static void previewGlyph(Player viewer, String text) {
@@ -298,6 +365,8 @@ public final class EntityPresentationService implements Listener {
         tick++;
         advance(attachments.values().iterator());
         advance(transientRigs.iterator());
+        advance(worldViews.values().iterator());
+        advance(sceneProps.iterator());
         advance(glyphViews.values().iterator());
     }
 
@@ -322,9 +391,13 @@ public final class EntityPresentationService implements Listener {
     public void close() {
         attachments.values().forEach(RigView::clear);
         transientRigs.forEach(RigView::clear);
+        worldViews.values().forEach(WorldView::clear);
+        sceneProps.forEach(SceneProp::clear);
         glyphViews.values().forEach(GlyphView::clear);
         attachments.clear();
         transientRigs.clear();
+        worldViews.clear();
+        sceneProps.clear();
         glyphViews.clear();
         plugin.getServer().getOnlinePlayers().forEach(this::restorePose);
         ownedPoses.clear();
@@ -400,6 +473,27 @@ public final class EntityPresentationService implements Listener {
     private interface Visual {
         boolean advance();
         void clear();
+    }
+
+    private final class SceneProp implements Visual {
+        private final Player viewer;
+        private final BlockDisplay display;
+        private final long expires;
+
+        private SceneProp(Player viewer, BlockDisplay display, long expires) {
+            this.viewer = viewer;
+            this.display = display;
+            this.expires = expires;
+        }
+
+        public boolean advance() {
+            return tick < expires && display.isValid() && viewer.isOnline() && viewer.getWorld().equals(display.getWorld());
+        }
+
+        public void clear() {
+            display.remove();
+            displayCount--;
+        }
     }
 
     private final class GlyphView implements Visual {
