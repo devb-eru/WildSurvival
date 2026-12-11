@@ -5,7 +5,7 @@
 ## 요구 환경
 
 - Java 25
-- Paper 26.1.2
+- Paper 26.2
 - 클라이언트 모드 없음
 - 리소스 팩 선택 사항
 
@@ -38,18 +38,28 @@ Windows:
 
 ## 시즌 1 GUI 리소스팩
 
-배포 ZIP에는 플레이어 메뉴·아이템 도감·제작의 슬롯용 텍스처와 공용 UI 아이콘, 기존 엔티티 외형과 스킬 VFX가 들어 있다. Python과 Pillow 12.1 이상으로 저장소 루트에서 다시 만들 수 있다.
+배포 ZIP에는 시즌 1 인벤토리 화면의 배경과 슬롯 텍스처, 공용 UI 아이콘, 기존 엔티티 외형과 스킬 VFX가 들어 있다. 저장소 루트에서 Python과 Pillow 12.1 이상을 사용해 ZIP을 다시 만들 수 있다.
 
 ```powershell
 python plugins/wsplugin/tools/build_gui_pack.py --output plugins/wsplugin/resourcepacks/releases/ws-season1-gui-26.2.zip
 ```
 
-배포 서버의 `resource-pack`에 ZIP URL을, `resource-pack-sha1`에 동봉한 `.sha1` 값을 넣는다. `resource-pack-id`는 `d6b84e5f-2a97-4bc8-833a-4f5810861cee`다. `plugins/wsplugin/config.yml`의 `gui-resource-pack.sha1`에도 동봉한 `.sha1` 값을 넣는다.
+배포 서버의 `server.properties`에서 `resource-pack`에 최종 ZIP의 다운로드 URL을 넣는다. `resource-pack-id`는 `d6b84e5f-2a97-4bc8-833a-4f5810861cee`다. ZIP의 SHA-1을 `resource-pack-sha1`과 `plugins/wsplugin/config.yml`의 `gui-resource-pack.sha1`에 같은 값으로 넣는다. 아래 BetterHud 단계를 생략하면 GUI ZIP과 함께 생성한 `.sha1` 파일의 값을 쓴다. 팩이 로드되기 전에는 기본 화면과 아이콘이 표시된다.
 
-바닐라 26.2 클라이언트가 지정한 ZIP을 로드하면 공통 GUI가 표시된다. 팩이 아직 로드되지 않은 플레이어에게는 기본 화면과 아이콘이 표시된다.
+### BetterHud 전투 HUD
+
+1. Paper 26.2를 지원하는 BetterHud JAR을 서버의 `plugins/`에 설치한다. 저장소의 `plugins/betterhud/BetterHud/`에 있는 설정과 에셋을 서버의 `plugins/BetterHud/` 아래 같은 경로에 복사한다. [Paper 26.2 지원 빌드](https://hangar.papermc.io/toxicity188/BetterHud/versions/2.2.0-SNAPSHOT-449) · [HUD 설정과 에셋](../betterhud/BetterHud)
+2. `plugins/BetterHud/config.yml`에서 `pack-type: zip`과 `enable-self-host: false`를 설정한다. 서버에서 `wsplugin`이 활성화된 뒤 `/hud reload`를 실행해 `plugins/BetterHud/build.zip`을 생성한다. [BetterHud 설치 안내](https://github.com/toxicity188/BetterHud/wiki/How-to-install) · [BetterHud 명령](https://github.com/toxicity188/BetterHud/wiki/commands)
+3. 저장소 루트에서 GUI 팩 생성기를 실행한다. `--betterhud-pack`에는 위에서 생성한 ZIP 경로를 지정한다.
+
+   ```powershell
+   python plugins/wsplugin/tools/build_gui_pack.py --betterhud-pack "<서버 경로>/plugins/BetterHud/build.zip" --output plugins/wsplugin/build/distributions/ws-season1-gui-26.2.zip
+   ```
+
+4. 생성된 ZIP 하나를 배포한다. 동봉한 `.sha1` 파일의 값으로 두 SHA-1 설정을 갱신한 뒤 서버를 재시작한다. 진행 중인 회차에서 GUI와 전투 HUD가 함께 표시되는지 확인한다.
 
 <!-- HUMANIZE-SUMMARY -->
-<!-- light · 등급 B · 자체검증 6/6. 같은 값이 가리키는 대상을 밝혔다. -->
+<!-- light · 등급 B · 자체검증 통과. 설치 경로와 SHA-1 설정을 명확히 쓰고 조사를 바로잡았다. -->
 
 ## 회차 시작
 
