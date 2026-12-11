@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.status.StatusService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -41,6 +42,7 @@ public final class EarlyActivityService implements Listener {
     private final GrowthService growth;
     private final DiscoveryService discoveries;
     private final NamespacedKey activityKey;
+    private final SeasonFieldObjectives fieldObjectives;
 
     public EarlyActivityService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                                 ItemCodexService codex, GrowthService growth, DiscoveryService discoveries) {
@@ -50,6 +52,11 @@ public final class EarlyActivityService implements Listener {
         this.growth = growth;
         this.discoveries = discoveries;
         this.activityKey = new NamespacedKey(plugin, "early_activity_id");
+        this.fieldObjectives = new SeasonFieldObjectives(runs, codex, discoveries, activityKey);
+    }
+
+    public void setFieldStatuses(StatusService statuses) {
+        fieldObjectives.setStatuses(statuses);
     }
 
     public void beginDay(ProductionContentCatalog.DayEntry day) {
@@ -101,6 +108,7 @@ public final class EarlyActivityService implements Listener {
     }
 
     public void tick() {
+        fieldObjectives.tick();
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || !"RUNNING".equals(run.state) || run.seasonDay == null || run.day > 10) return;
         long logicalNow = DayClockPolicy.effectiveNow(run.seasonDay, runs.clockNowMillis());
@@ -123,7 +131,8 @@ public final class EarlyActivityService implements Listener {
         String activityId = stand.getPersistentDataContainer().get(activityKey, PersistentDataType.STRING);
         if (activityId == null || !runs.isRunningMember(event.getPlayer())) return;
         event.setCancelled(true);
-        interact(event.getPlayer(), activityId);
+        if (SeasonFieldObjectives.owns(activityId)) fieldObjectives.interact(event.getPlayer(), activityId);
+        else interact(event.getPlayer(), activityId);
     }
 
     private void interact(Player player, String activityId) {

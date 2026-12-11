@@ -79,11 +79,17 @@ public final class EarlyPurificationPolicy {
     }
 
     static String qualifyingField(RunSnapshot run, String world, double x, double y, double z, long now, String preferred) {
+        return qualifyingField(run, world, x, y, z, now, preferred, ignored -> true);
+    }
+
+    static String qualifyingField(RunSnapshot run, String world, double x, double y, double z, long now, String preferred,
+                                  java.util.function.Predicate<String> eligible) {
         String candidate = null;
         double radius = RULES.portableRadiusBlocks();
         for (RunSnapshot.FacilityInstanceState field : FacilityStateAccess.instances(run).values()) {
             if (!RULES.portableFacilityId().equals(field.facilityType) || !"ACTIVE".equals(field.state)
-                    || field.hp <= 0.0 || !world.equals(field.world) || FacilityStateAccess.expired(field, now)) continue;
+                    || field.hp <= 0.0 || !world.equals(field.world) || FacilityStateAccess.expired(field, now)
+                    || !eligible.test(field.instanceId)) continue;
             double dx = field.x + .5 - x;
             double dy = field.y + .5 - y;
             double dz = field.z + .5 - z;

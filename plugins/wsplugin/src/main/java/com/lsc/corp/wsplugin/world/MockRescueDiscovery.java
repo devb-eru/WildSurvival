@@ -1,5 +1,6 @@
 package com.lsc.corp.wsplugin.world;
 
+import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.ArrayDeque;
@@ -23,15 +24,23 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class MockRescueDiscovery implements Listener {
     private static final int STEP_TICKS = 5;
     private static final MockRescueRules RULES = MockRescueRules.S1;
+    private static final String REGULAR_EVENT = "EV20-14-RESCUE-BIND";
+    private static final String RESCUE_BRACE = "WSI-CONS-RESCUE_BRACE";
     private final JavaPlugin plugin;
     private final RunService runs;
     private final DiscoveryService discoveries;
+    private ItemCodexService codex;
     private Exercise exercise;
+    private int lastRegularPlanTick = -20;
 
     public MockRescueDiscovery(JavaPlugin plugin, RunService runs, DiscoveryService discoveries) {
         this.plugin = plugin;
         this.runs = runs;
         this.discoveries = discoveries;
+    }
+
+    public void setRegisteredRewards(ItemCodexService value) {
+        this.codex = value;
     }
 
     static boolean available(RunSnapshot run) {
@@ -46,7 +55,7 @@ public final class MockRescueDiscovery implements Listener {
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || !available(run) || !active(run, player)) return;
         if (exercise != null) {
-            if (cancel) reset(ChatColor.YELLOW + "모의 구조를 중단했습니다. 같은 날 다시 요청할 수 있습니다.");
+            if (cancel && !exercise.regular) reset(ChatColor.YELLOW + "모의 구조를 중단했습니다. 같은 날 다시 요청할 수 있습니다.");
             else describe(player);
             return;
         }
@@ -56,18 +65,77 @@ public final class MockRescueDiscovery implements Listener {
             player.sendMessage(ChatColor.YELLOW + "운반 통로가 필요합니다. 안전한 열린 지형에서 다시 요청하세요.");
             return;
         }
-        long eligible = runs.onlineMembers().stream().filter(member -> active(run, member)).count();
-        exercise = new Exercise(run.runId, run.day, eligible > 1, route,
-                marker(route.start(), Material.IRON_BARS, "결박 장치 · 클릭해서 중단"),
-                marker(route.destination(), Material.EMERALD_BLOCK, "가상 구조 도착점"));
+        materialize(run, route, false);
         player.closeInventory();
         describe(player);
+    }
+
+    private void materialize(RunSnapshot run, Route route, boolean regular) {
+        long eligible = runs.onlineMembers().stream().filter(member -> active(run, member)).count();
+        exercise = new Exercise(run.runId, run.day, eligible > 1, regular, route,
+                marker(route.start(), Material.IRON_BARS, "결박 장치 · 클릭해서 중단"),
+                marker(route.destination(), Material.EMERALD_BLOCK, "가상 구조 도착점"));
+    }
+
+    private static boolean regularDay(RunSnapshot run) {
+        return run != null && "SEASON_1".equals(run.runType) && "RUNNING".equals(run.state)
+                && run.day == 14 && run.seasonDay != null && run.seasonDay.eventQueue.contains(REGULAR_EVENT);
+    }
+
+    private void startRegular(RunSnapshot run) {
+        RunSnapshot.ActivityState state = run.activities.get(REGULAR_EVENT);
+        if (state != null) {
+            if ("COMPLETED".equals(state.state)) {
+                if (!run.discoveryIds.contains("C10")) discoveries.recordEvidence("C10",
+                        REGULAR_EVENT + "_FIELD_RESCUE_COMPLETED", null, true);
+                return;
+            }
+            World world = Bukkit.getWorld(state.world);
+            if (world == null || state.measurementPoints.size() != 1) return;
+            String[] coords = state.measurementPoints.getFirst().split(",");
+            Location start = new Location(world, state.x, state.y, state.z);
+            Location end = new Location(world, Double.parseDouble(coords[0]), Double.parseDouble(coords[1]),
+                    Double.parseDouble(coords[2]));
+            if (standable(start) && standable(end)) materialize(run, new Route(start, end), true);
+            else if (world.isChunkLoaded(start.getBlockX() >> 4, start.getBlockZ() >> 4)
+                    && world.isChunkLoaded(end.getBlockX() >> 4, end.getBlockZ() >> 4)) {
+                createRegular(run);
+            }
+            return;
+        }
+        createRegular(run);
+    }
+
+    private void createRegular(RunSnapshot run) {
+        Player anchor = runs.onlineMembers().stream().filter(player -> active(run, player)).findFirst().orElse(null);
+        if (anchor == null) return;
+        Route route = SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.ANOMALY,
+                        anchor.getLocation(), 48, run.day).stream()
+                .map(MockRescueDiscovery::chooseRoute).filter(java.util.Objects::nonNull).findFirst()
+                .orElseGet(() -> chooseRoute(anchor.getLocation()));
+        if (route == null) return;
+        runs.mutateAtomically(candidate -> {
+            RunSnapshot.ActivityState state = candidate.activities.computeIfAbsent(REGULAR_EVENT,
+                    ignored -> new RunSnapshot.ActivityState());
+            state.activityId = REGULAR_EVENT;
+            state.day = 14;
+            state.state = "ACTIVE";
+            state.world = route.start().getWorld().getName();
+            state.x = route.start().getX();
+            state.y = route.start().getY();
+            state.z = route.start().getZ();
+            state.measurementPoints = new java.util.ArrayList<>(java.util.List.of(
+                    route.destination().getX() + "," + route.destination().getY() + "," + route.destination().getZ()));
+        });
+        materialize(run, route, true);
+        runs.broadcast(ChatColor.AQUA + "[결박 구조] 구조 신호 " + coords(route.start())
+                + " · 도착점 " + coords(route.destination()));
     }
 
     private void describe(Player player) {
         Location start = exercise.route.start();
         Location destination = exercise.route.destination();
-        player.sendMessage(ChatColor.AQUA + "[모의 구조] 결박 중단 " + coords(start)
+        player.sendMessage(ChatColor.AQUA + (exercise.regular ? "[결박 구조] 결박 중단 " : "[모의 구조] 결박 중단 ") + coords(start)
                 + " · 대상 도착점 " + coords(destination));
     }
 
@@ -78,7 +146,7 @@ public final class MockRescueDiscovery implements Listener {
         event.setCancelled(true);
         Player player = event.getPlayer();
         RunSnapshot run = runs.current().orElse(null);
-        if (run == null || !available(run) || !active(run, player)
+        if (run == null || !(exercise.regular ? regularDay(run) : available(run)) || !active(run, player)
                 || !within(player.getLocation(), exercise.route.start(), RULES.interactionRadius())) return;
         if (exercise.breaker == null) {
             exercise.breaker = player.getUniqueId();
@@ -99,9 +167,17 @@ public final class MockRescueDiscovery implements Listener {
     }
 
     public void tick() {
-        if (exercise == null) return;
         RunSnapshot run = runs.current().orElse(null);
-        if (run == null || !exercise.runId.equals(run.runId) || exercise.day != run.day || !available(run)
+        if (exercise == null) {
+            int tick = Bukkit.getCurrentTick();
+            if (regularDay(run) && tick - lastRegularPlanTick >= 20) {
+                lastRegularPlanTick = tick;
+                startRegular(run);
+            }
+            return;
+        }
+        if (run == null || !exercise.runId.equals(run.runId) || exercise.day != run.day
+                || !(exercise.regular ? regularDay(run) : available(run))
                 || !exercise.target.isValid() || !exercise.destination.isValid()) {
             cleanup();
             return;
@@ -127,8 +203,30 @@ public final class MockRescueDiscovery implements Listener {
         exercise.target.teleport(current.clone().add(0, 0.1, 0));
         exercise.carriedTicks += STEP_TICKS;
         if (exercise.carriedTicks < RULES.carryTicks() || !within(current, exercise.route.destination(), RULES.extractionRadius())) return;
-        discoveries.recordEvidence(RULES.discovery(), RULES.eventId() + "_VIRTUAL_RESCUE_COMPLETED", player, true);
+        if (exercise.regular) {
+            finishRegular(run, player);
+        } else {
+            discoveries.recordEvidence(RULES.discovery(), RULES.eventId() + "_VIRTUAL_RESCUE_COMPLETED", player, true);
+        }
         cleanup();
+    }
+
+    private void finishRegular(RunSnapshot run, Player player) {
+        String playerId = player.getUniqueId().toString();
+        var member = run.players.get(playerId);
+        int expected = codex == null ? 0 : Math.max(codex.countItem(player, RESCUE_BRACE),
+                member.pendingPhysicalItemCounts.getOrDefault(ItemCodexService.registeredCheckpoint(RESCUE_BRACE), 0)) + 1;
+        if (!runs.commitOnceAtomically("field-rescue:" + REGULAR_EVENT, "SEASON_FIELD_OBJECTIVE_SETTLED",
+                "{\"eventId\":\"" + REGULAR_EVENT + "\"}", candidate -> {
+                    var state = candidate.activities.get(REGULAR_EVENT);
+                    state.state = "COMPLETED";
+                    state.rewardOwnerUuid = playerId;
+                    state.rewardCommitted = true;
+                    if (expected > 0) ItemCodexService.queueRegisteredDelivery(candidate.players.get(playerId),
+                            RESCUE_BRACE, 1, expected);
+                })) return;
+        if (codex != null) codex.flushPending(player);
+        discoveries.recordEvidence("C10", REGULAR_EVENT + "_FIELD_RESCUE_COMPLETED", player, true);
     }
 
     public void cleanup() {
@@ -232,6 +330,7 @@ public final class MockRescueDiscovery implements Listener {
         final String runId;
         final int day;
         final boolean cooperative;
+        final boolean regular;
         final Route route;
         final ArmorStand target;
         final ArmorStand destination;
@@ -241,10 +340,11 @@ public final class MockRescueDiscovery implements Listener {
         Location previous;
         int carriedTicks;
 
-        Exercise(String runId, int day, boolean cooperative, Route route, ArmorStand target, ArmorStand destination) {
+        Exercise(String runId, int day, boolean cooperative, boolean regular, Route route, ArmorStand target, ArmorStand destination) {
             this.runId = runId;
             this.day = day;
             this.cooperative = cooperative;
+            this.regular = regular;
             this.route = route;
             this.target = target;
             this.destination = destination;

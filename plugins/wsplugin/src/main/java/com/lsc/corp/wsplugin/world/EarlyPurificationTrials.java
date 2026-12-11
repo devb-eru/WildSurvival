@@ -12,6 +12,7 @@ import com.lsc.corp.wsplugin.world.EarlyPurificationPolicy.Exposure;
 import com.lsc.corp.wsplugin.world.EarlyPurificationPolicy.Sample;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog.EnemyEntry;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
+import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import java.util.HashMap;
@@ -38,6 +39,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 /** Registers verified sample, synthesis, and sustained purifier evidence for the Day 21 route. */
 public final class EarlyPurificationTrials implements Listener {
     private static final String PORTABLE_KEY = "purification-portable-sustained";
+    private static final String NETWORK_FIELD_KEY = "purification-network-field:";
     private static final int FIRST_SAMPLE_SLOT = 11;
 
     private final RunService runs;
@@ -128,9 +130,14 @@ public final class EarlyPurificationTrials implements Listener {
             reconcile(run, "C15", EarlyPurificationPolicy::verifiedCatalystSynthesis, "WATER_AMETHYST_METAL_REACTION_COMPLETED");
             run = runs.current().orElseThrow();
         }
-        if (!run.committedKeys.contains(PORTABLE_KEY) && !run.discoveryIds.contains("C16")) observePortable(run);
-        reconcile(runs.current().orElseThrow(), "C16",
+        boolean needsPortableProof = !run.committedKeys.contains(PORTABLE_KEY) && !run.discoveryIds.contains("C16");
+        boolean needsNetworkProof = run.day >= 24 && run.discoveryIds.contains("C16")
+                && !run.discoveryIds.contains("C17");
+        if (needsPortableProof || needsNetworkProof) observePortable(run, needsPortableProof);
+        run = runs.current().orElseThrow();
+        reconcile(run, "C16",
                 current -> current.committedKeys.contains(PORTABLE_KEY), "PORTABLE_FIELD_SUSTAINED");
+        if (needsNetworkProof) observeNetwork(runs.current().orElseThrow());
     }
 
     private void reconcile(RunSnapshot run, String discovery, Predicate<RunSnapshot> verified, String evidence) {
@@ -139,7 +146,7 @@ public final class EarlyPurificationTrials implements Listener {
         }
     }
 
-    private void observePortable(RunSnapshot run) {
+    private void observePortable(RunSnapshot run, boolean primary) {
         long now = runs.clockNowMillis();
         long outputTime = runs.clockTick() * 50L;
         Set<UUID> present = new HashSet<>();
@@ -150,19 +157,47 @@ public final class EarlyPurificationTrials implements Listener {
             Exposure previous = exposure.get(id);
             String preferred = previous != null && run.runId.equals(previous.runId()) ? previous.facilityId() : null;
             String purifier = qualifyingField(run, location.getWorld().getName(), location.getX(), location.getY(),
-                    location.getZ(), now, preferred);
+                    location.getZ(), now, preferred, facility -> primary
+                            || !run.committedKeys.contains(NETWORK_FIELD_KEY + facility));
             if (purifier == null) continue;
             present.add(id);
             Exposure current = continueExposure(previous, run.runId, purifier, outputTime);
             exposure.put(id, current);
             if (sustained(current, outputTime)) {
-                runs.commitOnceAtomically(PORTABLE_KEY, "PORTABLE_PURIFICATION_SUSTAINED",
+                String key = primary ? PORTABLE_KEY : NETWORK_FIELD_KEY + purifier;
+                runs.commitOnceAtomically(key, "PORTABLE_PURIFICATION_SUSTAINED",
                         "{\"facilityId\":\"" + purifier + "\",\"player\":\"" + id + "\"}", candidate -> { });
                 exposure.clear();
                 return;
             }
         }
         exposure.keySet().retainAll(present);
+    }
+
+    private void observeNetwork(RunSnapshot run) {
+        long now = runs.clockNowMillis();
+        var facilities = FacilityStateAccess.instances(run).values().stream()
+                .filter(value -> "ACTIVE".equals(value.state) && value.hp > 0.0
+                        && !FacilityStateAccess.expired(value, now))
+                .toList();
+        boolean portableReady = run.committedKeys.stream().filter(key -> key.startsWith(NETWORK_FIELD_KEY)).count() >= 3L;
+        for (Player player : runs.onlineMembers()) {
+            if (!canAct(run, player)) continue;
+            Location location = player.getLocation();
+            String world = location.getWorld().getName();
+            for (RunSnapshot.FacilityInstanceState base : facilities) {
+                if (!world.equals(base.world) || location.distanceSquared(
+                        new Location(location.getWorld(), base.x + 0.5, base.y, base.z + 0.5)) > 25) continue;
+                boolean linked = "FAC-S13".equals(base.facilityType) && base.networkId != null
+                        && facilities.stream().anyMatch(neighbor -> neighbor != base
+                                && world.equals(neighbor.world) && base.networkId.equals(neighbor.networkId));
+                boolean analyzed = portableReady && Set.of("FAC-S06", "FAC-S07", "FAC-S20").contains(base.facilityType);
+                if (!linked && !analyzed) continue;
+                discoveries.recordEvidence("C17", linked ? "LIVE_PURIFIER_NETWORK:" + base.instanceId
+                        : "THREE_PORTABLE_OUTPUTS_ANALYZED:" + base.instanceId, player, true);
+                return;
+            }
+        }
     }
 
     private boolean canAnalyze(RunSnapshot run, Player player) {
