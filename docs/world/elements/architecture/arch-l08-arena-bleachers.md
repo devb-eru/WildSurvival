@@ -1,5 +1,7 @@
 # 백환 원형장 상부 관람석
 
+![백환 원형장 상부 관람석 콘셉트](../../../../assets/world/season1/elements/arch-l08-arena-bleachers.webp)
+
 상부 통로 Y106, 관람석 바닥 Y109~117, 타원 반경 64~92%.
 
 ## 시공
@@ -23,3 +25,16 @@
 여덟 방위 사암 관람석. 방사 계단 폭 3, 다섯 번째 단마다 폭 3 횡단로와 난간 숫자표.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-원형장, FantasyStructures.java#arena
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 원형장 상부 관람석. Three-quarter architectural cutaway of a curved wedge of pale sandstone arena seating, nine stepped rows, low dark guards, broad radial steps and a continuous cross-aisle, glimpsing the empty sand floor.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

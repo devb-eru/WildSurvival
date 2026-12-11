@@ -1,5 +1,7 @@
 # M01 솔뿌리 갱도 북향 주 굴
 
+![M01 솔뿌리 갱도 북향 주 굴 콘셉트](../../../../assets/world/season1/elements/earth-m01-main.webp)
+
 [-3190,141,-2210] → [-3190,119,-2270] → [-3190,108,-2292]
 
 ## 시공
@@ -23,3 +25,16 @@
 82블록. 호안 Y118 아래 굴이 직접 물을 끌어들이지 않도록 패킹.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M01 솔뿌리 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M01 솔뿌리 갱도 북향 주 굴. 연속된 가문비 지주 아래 북쪽으로 이어지는 화강암 네모 굴, 서쪽 채굴 분기와 깨끗한 바닥 배수 턱
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

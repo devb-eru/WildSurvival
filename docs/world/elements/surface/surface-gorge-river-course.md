@@ -1,5 +1,7 @@
 # 청류 협곡 주수로
 
+![청류 협곡 주수로 콘셉트](../../../../assets/world/season1/elements/surface-gorge-river-course.webp)
+
 [-2220,-1710] → [-2390,-1340] → [-2330,-1020] → [-2400,-720] → [-2110,-480] → [-1780,-510]
 
 ## 시공
@@ -23,3 +25,16 @@
 수위 Y113→107→102→98→77→76. 낙수 3단과 정확히 연결하며 L02와 물가 동선 구분.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길·지역별 경관; assets/world/season1/references/fantasy-world-layout.json rivers[0]; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § mainWater
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 협곡 주수로. Tall charcoal voxel gorge and turquoise river in several descending pools, pale wet-rock lines below three differently sized drops, bridge and cliff terrace for scale.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

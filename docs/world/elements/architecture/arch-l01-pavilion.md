@@ -1,5 +1,7 @@
 # 서리솔 전망대 정자 쉘
 
+![서리솔 전망대 정자 쉘 콘셉트](../../../../assets/world/season1/elements/arch-l01-pavilion.webp)
+
 L01 [-2370,141,-2570], 바닥 Y141. 북쪽 v=-7 난간, 남쪽 폭 5 및 동쪽 개구.
 
 ## 시공
@@ -22,3 +24,16 @@ B에서 갈라진 호수 동쪽 샛길로 들어와 남·동쪽 개구로 각각
 15×15 열린 정자, 네 가문비 기둥 u,v=±5, 가문비 판재·지붕, 조약돌 난간. 바닥과 보 사이 4, 지붕 Y+6~+8, 매단 등불 Y+4. B 동쪽 샛길로 돌아간다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#전망대대교정화샘
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 서리솔 전망대 정자 쉘. One open spruce lakeside pavilion, four timber pillars, raised plank roof, low cobbled north parapet, cool pine lake beyond, three-quarter exterior.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

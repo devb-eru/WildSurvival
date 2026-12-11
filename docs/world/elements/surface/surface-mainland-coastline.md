@@ -1,5 +1,7 @@
 # 본토 해안선과 낮은 구릉 연결
 
+![본토 해안선과 낮은 구릉 연결 콘셉트](../../../../assets/world/season1/elements/surface-mainland-coastline.webp)
+
 원장 `coastline[0]`의 53점 다각형; 월드 X·Z -5000~4999
 
 ## 시공
@@ -23,3 +25,16 @@
 본토 윤곽에 해수면 Y63과 물가 경사를 맞춘다. 지역 사이 낮은 구릉·둔치를 유지하며 동쪽 항구·하구와 외해가 통하도록 한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world.md § 월드 배치; assets/world/season1/references/fantasy-world-layout.json coastline[0]; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § ungraded
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 본토 해안선과 낮은 구릉 연결. Elevated aerial miniature of a single irregular mainland edge, continuous pale gravel beach bands and low green transitions, one eastern harbor and river mouth clearly connected to open sea.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

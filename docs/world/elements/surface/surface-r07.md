@@ -1,5 +1,7 @@
 # R07 채운항 지형·바이옴 배치
 
+![R07 채운항 지형·바이옴 배치 콘셉트](../../../../assets/world/season1/elements/surface-r07.webp)
+
 중심 X/Z 2750, 790; X 2150~3640, Z 390~1570
 
 ## 시공
@@ -23,3 +25,16 @@
 Y63~67 해안, Y65~71 하역, Y78 시가지의 세 단. 파스텔 지붕, 넓은 광장, 열린 하역 폭 5, 성벽 밖 밭과 배후 습지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구; assets/world/season1/references/fantasy-world-layout.json regions/R07; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § zone
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: R07 채운항 지형·바이옴 배치. Bright coastal trading town in three clearly stepped terraces, sandstone sea defenses, pastel roofs, grassy fields behind walls and a muddy wetland far to one side.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

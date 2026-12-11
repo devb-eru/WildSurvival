@@ -1,5 +1,7 @@
 # 청류 대교 폭포 관측 표지
 
+![청류 대교 폭포 관측 표지 콘셉트](../../../../assets/world/season1/elements/arch-l02-bridge-observation-sign.webp)
+
 L02 [-2400,107,-720] 기준 [4,0] 상판 가장자리, 바닥 Y107.
 
 ## 시공
@@ -22,3 +24,16 @@ L02 [-2400,107,-720] 기준 [4,0] 상판 가장자리, 바닥 Y107.
 폭포 관측과 A 동쪽 길을 알리는 표지. 폭 11 상판 중앙의 순폭 7을 보전하고 교각 사이 물길은 그대로 통과한다. 중단 시 C 남안 돌다리가 대체로다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#전망대대교정화샘
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 대교 폭포 관측 표지. One small mounted waterfall observation guide on a gray stone bridge parapet, dark timber square on an andesite plinth, teal falls visible but not primarily framed.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

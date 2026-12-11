@@ -1,5 +1,7 @@
 # 채운항 시청
 
+![채운항 시청 콘셉트](../../../../assets/world/season1/elements/arch-l07-civic-shell.webp)
+
 기준 [2770,780]. u=-24~24,v=-70~-29, 49×42. Y78·86·94. 남문 [0,-29].
 
 ## 시공
@@ -23,3 +25,16 @@
 흰 테라코타, 청록 유리, 산화 구리색 지붕, 석영 문틀과 등불의 시청 단독 동.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 시청. Single coastal town hall, white terracotta block walls, teal stained-glass bands, a weathered verdigris roof and white quartz portal, seen in three-quarter view across a small clear stone forecourt, three distinct floors in soft sea light.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

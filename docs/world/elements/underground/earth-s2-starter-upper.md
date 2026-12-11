@@ -1,5 +1,7 @@
 # S2 청류 서안 상부 채굴실
 
+![S2 청류 서안 상부 채굴실 콘셉트](../../../../assets/world/season1/elements/earth-s2-starter-upper.webp)
+
 S2 청류 서안 [-3163, 64, -151], 착지 발 위치에서 편도 설계 186블록
 
 ## 시공
@@ -23,3 +25,16 @@ S2 청류 서안 [-3163, 64, -151], 착지 발 위치에서 편도 설계 186블
 방 중심에서 접근 가능한 채굴면 10 이내; 석탄·철·구리 세 갈래를 나눔. 첫 세션 총 공급 목표 철 24주괴, 구리 28주괴, 연료 32+4N개는 채석장·다른 유효 경로와 합산. 표시 목재·석재/주괴 등록 구분, 귀환 연결을 광체로 가리지 않는다. 지역 광산 8곳 합계와 따로 셈.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 첫 세션 광산·초반 재화량과 대체 획득
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S2 청류 서안 상부 채굴실. 청류 서안의 회백색 돌과 응회암 접촉부 안쪽 상부 채굴실, 석탄·철·구리 세 갈래와 낮은 독립 횡단
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 흰기둥 마루 사면 관람석
 
+![흰기둥 마루 사면 관람석 콘셉트](../../../../assets/world/season1/elements/arch-l04-overlook-seating.webp)
+
 정자 북서측 4×3. 표지 [1814,203,-2374].
 
 ## 시공
@@ -22,3 +24,16 @@
 자작나무 계단 좌석에서 백주 석주와 남쪽 안부를 읽는다. E와 동쪽 데크의 양방향 유효 폭을 확보한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#전망대대교정화샘
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 흰기둥 마루 사면 관람석. One bright limestone-overlook seating bay, low birch step-seat in a quartz pavilion, pale sandstone accent, compact unreadable plan detail and wide open mesa view.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

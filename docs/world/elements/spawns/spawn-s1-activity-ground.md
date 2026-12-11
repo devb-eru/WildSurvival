@@ -1,5 +1,7 @@
 # S1 솔안 둔덕 지상 활동터 바닥
 
+![S1 솔안 둔덕 지상 활동터 바닥 콘셉트](../../../../assets/world/season1/elements/spawn-s1-activity-ground.webp)
+
 S1 솔안 둔덕 [-3260, 127, -2020], 착지 발 위치에서 편도 설계 245블록
 
 ## 시공
@@ -23,3 +25,16 @@ S1 솔안 둔덕 [-3260, 127, -2020], 착지 발 위치에서 편도 설계 245�
 호수 출수구 쪽 침엽수 둔치와 B. 18×14 이상의 마른 지면과 폭 4 양방향 통로, 표식 96블록과 최종 15블록의 도보 접근. 운영 사건·표식·보상 형상은 별도 항목. 회수처 24블록 이내의 대체 후보를 막지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 활동터와 전장 후보
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S1 솔안 둔덕 지상 활동터 바닥. 고요한 솔숲 속 네 모서리 돌로만 구획된 작은 마른 사건 공터, 넓은 두 흙길, 설치 장치가 없는 평시
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

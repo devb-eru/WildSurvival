@@ -1,5 +1,7 @@
 # R02 청류 협곡 지형·바이옴 배치
 
+![R02 청류 협곡 지형·바이옴 배치 콘셉트](../../../../assets/world/season1/elements/surface-r02.webp)
+
 중심 X/Z -2570, -790; X -4200~-1400, Z -1510~500
 
 ## 시공
@@ -23,3 +25,16 @@ X -4200~-1400, Z -1510~500의 서쪽 협곡을 [-2570,-790] 중심으로 잡는�
 바람이 센 숲 바이옴의 높은 성채 절벽, 청류 낙수 3단, 지류 2개를 잇는다. 서안 단구를 확보하고 A/C의 통행 방향과 수원 접근을 분리한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R02 청류 협곡; assets/world/season1/references/fantasy-world-layout.json regions/R02; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § zone
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: R02 청류 협곡 지형·바이옴 배치. Wide stepped teal waterfall canyon in wind-swept woodland, rocky west terraces, fortress riding high and pale bridge lower down.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

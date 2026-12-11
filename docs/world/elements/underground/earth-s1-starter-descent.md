@@ -1,5 +1,7 @@
 # S1 솔안 둔덕 첫 광산 주 입구와 하강 계단
 
+![S1 솔안 둔덕 첫 광산 주 입구와 하강 계단 콘셉트](../../../../assets/world/season1/elements/earth-s1-starter-descent.webp)
+
 입구 [-3150, 129, -1870] (107), 상부 [-3198, 101, -1870] (183), 심부 [-3327, -8, -1870] (421)
 
 ## 시공
@@ -23,3 +25,16 @@
 서쪽으로 내려가는 마른 주선. 입구→상부 수평 48·낙차 28, 상부→심부 수평 길이는 수직 낙차+20; 폭·높이 3, 12단 이하마다 2블록 평탄참. 끝 채굴면까지 435블록, 우회 포함 467블록. 표의 동선·출입구·채취면 포함하여 500 이하 재검증.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 첫 세션 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S1 솔안 둔덕 첫 광산 주 입구와 하강 계단. 솔안 둔덕 첫 광산을 서쪽으로 내려가는 시공 컷어웨이, 호안 뿌리 위 돌받침과 가문비 장선, 두 층과 마른 참의 연결
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
