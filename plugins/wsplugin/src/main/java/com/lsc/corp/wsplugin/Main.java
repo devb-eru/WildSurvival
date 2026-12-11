@@ -2,6 +2,7 @@ package com.lsc.corp.wsplugin;
 
 import com.lsc.corp.wsplugin.boss.PrototypeBossService;
 import com.lsc.corp.wsplugin.boss.BossCallService;
+import com.lsc.corp.wsplugin.boss.ArenaDeploymentService;
 import com.lsc.corp.wsplugin.combat.AmmoService;
 import com.lsc.corp.wsplugin.combat.BetterHudCombatBridge;
 import com.lsc.corp.wsplugin.combat.CombatService;
@@ -39,6 +40,7 @@ import com.lsc.corp.wsplugin.world.MidseasonDiscoveryService;
 import com.lsc.corp.wsplugin.world.MockRescueDiscovery;
 import com.lsc.corp.wsplugin.world.StatusDiscoveryService;
 import com.lsc.corp.wsplugin.world.ResourceNodeService;
+import com.lsc.corp.wsplugin.world.WorldPresentationService;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.finale.FinalService;
 import com.lsc.corp.wsplugin.ui.GuiPresentation;
@@ -116,6 +118,7 @@ public final class Main extends JavaPlugin {
             economy.setVirtualFacilityHandler(facility::canAssembleVirtual, facility::assembleVirtual);
             DiscoveryService discoveries = new DiscoveryService(runService, content.productionCatalog(), codex, gui);
             mockRescue = new MockRescueDiscovery(this, runService, discoveries);
+            mockRescue.setRegisteredRewards(codex);
             discoveries.setMockRescue(mockRescue);
             var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries, gui);
             var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries);
@@ -127,8 +130,10 @@ public final class Main extends JavaPlugin {
             facility.setPortableDiscoveryOpeners(player -> statusDiscoveries.open(player, null), purificationDiscoveries::open);
             EarlyActivityService activities = new EarlyActivityService(this, runService,
                     content.productionCatalog(), codex, growth, discoveries);
+            activities.setFieldStatuses(statuses);
             ResourceNodeService resourceNodes = new ResourceNodeService(this, runService,
                     content.productionCatalog(), codex);
+            resourceNodes.setFieldStatuses(statuses);
             StoryService story = new StoryService(runService, content.productionCatalog(), gui);
             story.setEntityPresentations(entityPresentations);
             damageNumbers = new DamageNumberService(this, runService);
@@ -140,11 +145,16 @@ public final class Main extends JavaPlugin {
             facility.setCombatService(combat);
             PrototypeBossService boss = new PrototypeBossService(this, runService, content.productionCatalog(),
                     combat, growth, loot, telemetry);
+            ArenaDeploymentService arenaDeployment = new ArenaDeploymentService(runService);
+            boss.setArenaDeployment(arenaDeployment);
             boss.setEntityPresentations(entityPresentations);
             BossCallService bossCalls = new BossCallService(runService, content.productionCatalog(), codex,
                     combat, boss, telemetry, discoveries);
             finale = new FinalService(this, runService, content.productionCatalog(), codex, combat, story, gui);
+            finale.setArenaDeployment(arenaDeployment);
             finale.setEntityPresentations(entityPresentations);
+            WorldPresentationService worldPresentations = new WorldPresentationService(
+                    runService, entityPresentations, finale::componentChannelActive);
             PlayerMenuService menu = new PlayerMenuService(runService, economy, codex, stats, equipment, skills,
                     growth, tutorial, discoveries, story, finale, research, ammo, gui);
             combat.setMenuOpener(menu::open);
@@ -182,7 +192,8 @@ public final class Main extends JavaPlugin {
             runService.attach(loop, equipment, growth);
             registerListeners(guiPack, equipment, skills, statuses, combat, swordSlashVfx, graves, economy, facility, reconstructionTrials, ammo, codex, loot, stats, menu, discoveries, activities, resourceNodes, story, finale,
                     research, tutorial, damageNumbers, growth, boss, bossCalls, loop, startSite, testLab, virtualParty, testLabGui,
-                    revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries, entityPresentations);
+                    revival, mockRescue, statusDiscoveries, purificationDiscoveries, midseasonDiscoveries,
+                    entityPresentations, arenaDeployment);
 
             PrototypeCommand command = new PrototypeCommand(content, runService, equipment, economy, growth, boss,
                     telemetry, testLabCommand, menu, entityPresentations);
@@ -200,6 +211,8 @@ public final class Main extends JavaPlugin {
             graves.restore();
             research.restore();
             finale.restore();
+            arenaDeployment.reconcile();
+            getServer().getScheduler().runTaskTimer(this, arenaDeployment::reconcile, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, facility::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, reconstructionTrials::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, reconstructionTrials::surveyEnvironment, 1L, 1L);
@@ -211,12 +224,14 @@ public final class Main extends JavaPlugin {
             getServer().getScheduler().runTaskTimer(this, midseasonDiscoveries::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, activities::tick, 20L, 20L);
             getServer().getScheduler().runTaskTimer(this, resourceNodes::tick, 20L, 20L);
+            getServer().getScheduler().runTaskTimer(this, resourceNodes::tickFieldChannels, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, story::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, research::tick, 30L, 20L);
             getServer().getScheduler().runTaskTimer(this, finale::tick, 40L, 1L);
             getServer().getScheduler().runTaskTimer(this, revival::tick, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, survivalTrials::tick, 1L, 1L);
             getServer().getScheduler().runTaskTimer(this, statuses::tick, 1L, 1L);
+            getServer().getScheduler().runTaskTimer(this, worldPresentations::tick, 5L, 5L);
             getServer().getScheduler().runTaskTimer(this, entityPresentations::tick, 1L, 1L);
             tutorial.start();
             for (org.bukkit.entity.Player player : runService.onlineMembers()) {
