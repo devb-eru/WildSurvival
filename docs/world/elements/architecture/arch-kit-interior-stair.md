@@ -1,5 +1,7 @@
 # 공용 실내 층계·계단참
 
+![공용 실내 층계·계단참 콘셉트](../../../../assets/world/season1/elements/arch-kit-interior-stair.webp)
+
 건물 외곽 서쪽에서 두 블록 안쪽, u최솟값+2~+3. 남쪽 벽 두 블록 앞에서 북쪽 상승.
 
 ## 시공
@@ -22,3 +24,16 @@
 층마다 발 높이 1씩 상승, 둘이 교행하는 계단참 4×4. 망루·성벽·공중교는 장소별 전용 배치.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 공용 실내 층계·계단참. One modular two-block-wide interior staircase, a pale nose stripe and a square turning landing, dark timber steps with a concise neutral brick cutaway. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

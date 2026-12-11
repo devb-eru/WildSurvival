@@ -1,5 +1,7 @@
 # 공용 열람·필사 책상
 
+![공용 열람·필사 책상 콘셉트](../../../../assets/world/season1/elements/arch-kit-reading-desk.webp)
+
 시청 수로판, 기록관, 성채 지도실, 뜬종탑 동쪽 열람실, 부두 분류 안내.
 
 ## 시공
@@ -22,3 +24,16 @@
 낮은 목재판과 방향성 있는 의자. 열람 텍스트와 도면은 구역별 안내를 따르며 장식을 재화 획득으로 처리하지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 공용 열람·필사 책상. One reusable dark-oak reading desk, low rectangular timber table with a pale wood-framed unlabeled chart, small birch chair offset from the front, neutral prop view. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

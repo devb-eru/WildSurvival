@@ -1,5 +1,7 @@
 # M03 백주 방해석 광산 방해석 주 입구
 
+![M03 백주 방해석 광산 방해석 주 입구 콘셉트](../../../../assets/world/season1/elements/earth-m03-portal.webp)
+
 [1670,96,-1480]; 기존 굴 서향 101
 
 ## 시공
@@ -23,3 +25,16 @@ E 백주 샘터에서 [1550,112,-1750]·[1510,107,-1630]·[1730,100,-1520] 쪽 �
 흰 암벽과 어둔 개구, 건조 남사면 관측과 대비되는 응결 벽. 외부 접속: E 백주 샘터에서 [1550,112,-1750]·[1510,107,-1630]·[1730,100,-1520] 지선. 지역 고정 광석: 석탄/철/구리/금/회로/청금석/다이아몬드/만개 군집 48/56/60/12/16/16/0/28. 같은 수량이 하위 요소마다 생기지 않도록 같은 광산의 채취실·갈래에 나눈다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M03 백주 방해석 광산; docs/world/season1-fantasy-world-geology.md 배포본 동굴 입구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java CAVES
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M03 백주 방해석 광산 방해석 주 입구. Daylit ground-eye close view of one modest square four-block mine opening at the foot of a white stepped calcite cliff with warm-green cap. One visible small dry 6 by 8 cobbled terrace, one humble birch lintel, a dark spell of shadow beyond the doorway. Frame portal large and near, fill everything with visible solid intact rock and a grass hillside path. No cross section, no underground rooms, no excavations drawn, no cathedral or towers or monumental wall. No bifurcating corridors, no waterfalls.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

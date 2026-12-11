@@ -1,5 +1,7 @@
 # 짙은 목재 추락 방지 난간
 
+![짙은 목재 추락 방지 난간 콘셉트](../../../../assets/world/season1/elements/arch-kit-wood-rail.webp)
+
 공중교, 해안 성벽, 섬의 잔교·정박선 바깥, 원형장 관중 회랑의 협착 구간.
 
 ## 시공
@@ -22,3 +24,16 @@
 통과 가능 면과 추락 방향을 가른다. 문과 접속 데크의 폭은 각 고유 요소에서 기록.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 짙은 목재 추락 방지 난간. One dark-oak voxel safety rail module, chunky vertical posts with low linked rails on the edge of a neutral stone deck, small corner sample, airy background. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # M05 칼바위 검은 광산 철·응회암 경화 골재 채취실
 
+![M05 칼바위 검은 광산 철·응회암 경화 골재 채취실 콘셉트](../../../../assets/world/season1/elements/earth-m05-iron-room.webp)
+
 [-2100,81,2406] 채취 벽, Y80 주 굴 접속
 
 ## 시공
@@ -23,3 +25,16 @@
 건조 철층과 응회암 사이 채집면, 돌아가는 두 방향. NODE-D50-HARD-VEIN 후보의 공간이며 실제 노드 모델은 별도.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M05 칼바위 검은 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M05 칼바위 검은 광산 철·응회암 경화 골재 채취실. 검은 응회암 굴 안의 철 노두 채취실, 두 열린 마른 통로와 낮은 응회암 표지
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

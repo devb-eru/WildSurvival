@@ -1,5 +1,7 @@
 # M03 백주 방해석 광산 백주 심부 순환 접속
 
+![M03 백주 방해석 광산 백주 심부 순환 접속 콘셉트](../../../../assets/world/season1/elements/earth-m03-loop.webp)
+
 Y25 → [1560,45,-1554] → [1560,55,-1496] → [1560,54,-1448] → Y54 정동
 
 ## 시공
@@ -23,3 +25,16 @@ Y25 → [1560,45,-1554] → [1560,55,-1496] → [1560,54,-1448] → Y54 정동
 194블록. 깊은 층에서 정동으로 다시 들어가는 육상 루프.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M03 백주 방해석 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M03 백주 방해석 광산 백주 심부 순환 접속. 넓은 방해석벽을 돌아가는 마른 심부 순환 계단을 사선 컷어웨이로 표현
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

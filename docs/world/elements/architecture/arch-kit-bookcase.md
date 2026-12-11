@@ -1,5 +1,7 @@
 # 공용 책꽂이·낮은 서가
 
+![공용 책꽂이·낮은 서가 콘셉트](../../../../assets/world/season1/elements/arch-kit-bookcase.webp)
+
 기록관과 시청·수문 기록실, 뜬종탑 바람 서가, 주거·객실 벽.
 
 ## 시공
@@ -22,3 +24,16 @@
 낮거나 3블록 높이인 읽는 선반의 변형. 서고 행 간격과 읽는 방향은 장소 파일에 둔다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 공용 책꽂이·낮은 서가. One reusable oak voxel bookcase, three high and seven blocks long with restrained dark trim, simple books, plain base and soft warm light. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

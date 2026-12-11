@@ -1,5 +1,7 @@
 # M04 나루 하상굴 하상 금·회로 채굴층
 
+![M04 나루 하상굴 하상 금·회로 채굴층 콘셉트](../../../../assets/world/season1/elements/earth-m04-lower.webp)
+
 Y43 방 → [-35,19,296] → [-35,-16,374]
 
 ## 시공
@@ -23,3 +25,16 @@ Y43 방 → [-35,19,296] → [-35,-16,374]
 150블록. Y19 금·구리, Y−15 레드스톤이 다른 층으로 읽힘. 마른 굴 접근.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M04 나루 하상굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M04 나루 하상굴 하상 금·회로 채굴층. One confined three-block-wide dry lower mine tunnel inside dark stone below a riverbed. Eye-height view wholly indoors, below the water table behind solid rock. Short steps descend from one small warm gold-and-copper side work face to one lower redstone wall recess. Show dry full support everywhere, sober rock-cut architecture; no built houses, no grand cutaway across terrain, no waterfall, no shafts, no outdoor scenery, no water, no purple crystal.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # M04 나루 하상굴 나루 얕은 하상 물 관측실
 
+![M04 나루 하상굴 나루 얕은 하상 물 관측실 콘셉트](../../../../assets/world/season1/elements/earth-m04-water-room.webp)
+
 주 굴의 강 연결 측면, Y65~72 범람원 아래
 
 ## 시공
@@ -23,3 +25,16 @@
 물을 보는 별도 낮은 방. 강과 연결하되 주 굴과 불투수 암반 4블록 및 지표 6블록 피복. 자원 채취는 물 가로지르지 않도록 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M04 나루 하상굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M04 나루 하상굴 나루 얕은 하상 물 관측실. 나루 아래 얕은 물이 보이는 점토 관측실, 돌 띠와 넓은 마른 발판, 강 쪽만 트인 창
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

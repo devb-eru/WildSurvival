@@ -1,5 +1,7 @@
 # M02 청류 서벽 갱도 서안 귀환 굴
 
+![M02 청류 서벽 갱도 서안 귀환 굴 콘셉트](../../../../assets/world/season1/elements/earth-m02-return.webp)
+
 Y80 방 → [-2742,96,-1467] → [-2742,116,-1410] → [-2790,131,-1410]
 
 ## 시공
@@ -23,3 +25,16 @@ Y80 방 → [-2742,96,-1467] → [-2742,116,-1410] → [-2790,131,-1410]
 213블록. 바깥 포장 비탈에서 A의 성채 샛길로 빠지는 표지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M02 청류 서벽 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M02 청류 서벽 갱도 서안 귀환 굴. 회색 조약돌의 긴 마른 서안 귀환 굴, 높은 계단 꼭대기의 협곡빛 출구
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 칼바위 검은 암봉 X-2590 Z2230
 
+![칼바위 검은 암봉 X-2590 Z2230 콘셉트](../../../../assets/world/season1/elements/surface-r05-spire-01.webp)
+
 기반 X/Z [-2590,2230]; X/Z 반경 파라미터 75/55, 생성식 봉우리 목표 Y136
 
 ## 시공
@@ -23,3 +25,16 @@ L06과 북동 쉼터에서 Y136 생성식 봉우리를 표식 삼아 큰굽이�
 L06 받침 Y131 접속. 동서로 긴 독립 봉우리. Y130 이상 어두운 노암과 가늘어지는 정상. 꼭대기 교목 0~2본, 낮은 단구·물가 회갈색 자갈과 구분. 정상 목표 Y는 생성식 값으로, 현장 표면 및 보행 발 높이와 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § DARK_SPIRES[0]·decoratePeaks; docs/world/season1-fantasy-world-landscape.md § R05 칼바위 곡류지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 칼바위 검은 암봉 X-2590 Z2230. Lower black karst spur bearing a modest lookout rim, strong wide horizontal base, sheer dark river-facing shoulder and small pale walking trim. Only one low simple dark lookout platform allowed (no roof, no walls or tower). Vertical natural rock silhouette is the feature.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

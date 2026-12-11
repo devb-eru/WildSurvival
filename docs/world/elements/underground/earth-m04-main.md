@@ -1,5 +1,7 @@
 # M04 나루 하상굴 나루 마른 하상 주 굴
 
+![M04 나루 하상굴 나루 마른 하상 주 굴 콘셉트](../../../../assets/world/season1/elements/earth-m04-main.webp)
+
 [-120,73,224] → [-68,54,224] → [-35,43,224]
 
 ## 시공
@@ -23,3 +25,16 @@
 85블록. 석탄·철, 점토층 비교는 [-68,55,229]. 주굴과 물 관측실 사이 불투수 암반 4블록.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M04 나루 하상굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M04 나루 하상굴 나루 마른 하상 주 굴. 나루 아래 마른 하상 주 굴, 측면 점토와 자갈 절개층, 높은 석재 계단 Show the modest four-block-wide supported dry gallery as a single continuous path with small height changes and a small work bay only. Avoid cavern cities, giant halls, suspended catwalks and natural abyss.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

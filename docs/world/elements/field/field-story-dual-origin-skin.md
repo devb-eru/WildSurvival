@@ -1,5 +1,7 @@
 # 독·열 원점의 장면 덮개
 
+![독·열 원점의 장면 덮개 콘셉트](../../../../assets/world/season1/elements/field-story-dual-origin-skin.webp)
+
 PRES-ST2-D12의 실물 독성 및 열성 원점을 기준으로 한다.
 
 ## 시공
@@ -22,3 +24,16 @@ PRES-ST2-D12의 실물 독성 및 열성 원점을 기준으로 한다.
 갈라진 외피와 연결선 두 묶음. 원점과 봉합 순서를 공유하고 통과 공간을 비운다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#현장-표식과-재시작; docs/design/art-resource-classification/world.md#ID-없는-공통-표현
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 독·열 원점의 장면 덮개. 청록 외피 원점과 따뜻한 갈라진 외피 원점의 소형 설치 장치 두 점, 가운데 열린 마른 길. 단일 Minecraft 블록 환경 콘셉트, 요소의 접근과 실루엣이 보이게 배치.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

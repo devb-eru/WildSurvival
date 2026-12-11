@@ -1,5 +1,7 @@
 # 세 잔류 장판 해제점
 
+![세 잔류 장판 해제점 콘셉트](../../../../assets/world/season1/elements/field-ev50-d36-residual-field.webp)
+
 Day 36, PARTIAL 아이콘.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 36, PARTIAL 아이콘.
 전조·공간 PARTIAL 아이콘. 목표 채널 중단→남은 장판 3개 안전 해제. 대체 중단 성공이 장판 삭제로 오인되지 않게 표시
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day21-50.json#EV50-D36-RESIDUAL-FIELD; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 세 잔류 장판 해제점. 세 낮은 잔류 장판이 서로 떨어져 있고 하나가 흐리게 꺼진 마른 공터. 마인크래프트 월드 안의 독립된 설치 콘셉트 한 장.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

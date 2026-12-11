@@ -1,5 +1,7 @@
 # 공용 빈 무기 걸이·정비당
 
+![공용 빈 무기 걸이·정비당 콘셉트](../../../../assets/world/season1/elements/arch-kit-armory-rack.webp)
+
 폭포·백환 무기고와 망루 교대실, 백환 원형장 지하 장비실.
 
 ## 시공
@@ -22,3 +24,16 @@
 빈 무기 거치 표현과 숫돌, 일부 모루 모형. 보상 무기와 안전 통로는 현장 판정을 유지한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 공용 빈 무기 걸이·정비당. One static empty voxel weapon rack against a stone wall, dark wooden horizontal hooks and optional humble grindstone plinth, neutral block scale. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 구조 결박 대상의 장면 거치대
 
+![구조 결박 대상의 장면 거치대 콘셉트](../../../../assets/world/season1/elements/field-story-rescue-silhouette.webp)
+
 PRES-ST2-D14. 이동 구조선 또는 모의 구조대에만 놓인다.
 
 ## 시공
@@ -22,3 +24,16 @@ PRES-ST2-D14. 이동 구조선 또는 모의 구조대에만 놓인다.
 거치대와 결박선을 구조 대상 높이에 둔다. 장비 슬롯과 이탈로에 간섭하지 않게 한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#현장-표식과-재시작; docs/design/art-resource-classification/world.md#ID-없는-공통-표현
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 구조 결박 대상의 장면 거치대. 낮은 구조용 비충돌 목재 프레임과 철창 결박선, 옆의 에메랄드 계열 이탈 방향, 등장인물 없음. 단일 Minecraft 블록 환경 콘셉트, 요소의 접근과 실루엣이 보이게 배치.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

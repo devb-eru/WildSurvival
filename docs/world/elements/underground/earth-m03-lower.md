@@ -1,5 +1,7 @@
 # M03 백주 방해석 광산 백주 낮은 금·회로 채굴층
 
+![M03 백주 방해석 광산 백주 낮은 금·회로 채굴층 콘셉트](../../../../assets/world/season1/elements/earth-m03-lower.webp)
+
 Y65 방 → [1588,39,-1554] → [1620,25,-1554]
 
 ## 시공
@@ -23,3 +25,16 @@ Y65 방 → [1588,39,-1554] → [1620,25,-1554]
 106블록. [1620,26,-1548] 금·회로 벽. 좁아지는 바닥 옆 회수·샛길을 듬성듬성 만들고 주 단면 확보.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M03 백주 방해석 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M03 백주 방해석 광산 백주 낮은 금·회로 채굴층. 백주 방해석 광산의 더 어두운 금·회로 하층, 어긋난 흰 돌과 검은 암석 띠
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

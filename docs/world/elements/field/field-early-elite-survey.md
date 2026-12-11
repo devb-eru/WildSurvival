@@ -1,5 +1,7 @@
 # 초반 정예 흔적 조사 표식
 
+![초반 정예 흔적 조사 표식 콘셉트](../../../../assets/world/season1/elements/field-early-elite-survey.webp)
+
 Day 8·9, 스폰 활동터와 그 근처의 건조 표식 자리.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 8·9, 스폰 활동터와 그 근처의 건조 표식 자리.
 작업 잔해 계열 통 표식의 취약점 관측 2곳 및 전장 후보 근접 조사. 표식이 적 개체의 필수 처치를 오해시키지 않게 한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#현장-표식과-재시작; docs/design/art-resource-classification/world.md#ID-없는-공통-표현
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 초반 정예 흔적 조사 표식. 마른 잔해 앞의 가문비 통과 두 개의 낮은 구리 관측석, 적은 없음. 단일 Minecraft 블록 환경 콘셉트, 요소의 접근과 실루엣이 보이게 배치.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

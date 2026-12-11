@@ -1,5 +1,7 @@
 # M04 나루 하상굴 범람원 동쪽 독립 귀환 굴
 
+![M04 나루 하상굴 범람원 동쪽 독립 귀환 굴 콘셉트](../../../../assets/world/season1/elements/earth-m04-return.webp)
+
 Y43 → [-35,55,255] → [-35,65,306] → [-6,72,306]
 
 ## 시공
@@ -23,3 +25,16 @@ Y43 → [-35,55,255] → [-35,65,306] → [-6,72,306]
 111블록. Y65~72 범람원 바로 아래 피복 최소 6블록, 출구 앞 마른 대기.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M04 나루 하상굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M04 나루 하상굴 범람원 동쪽 독립 귀환 굴. 점토와 자갈 범람원 암반 아래의 건조 귀환 굴과 위쪽 높은 둑 출구 컷어웨이
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

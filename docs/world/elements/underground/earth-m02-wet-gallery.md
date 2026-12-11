@@ -1,5 +1,7 @@
 # M02 청류 서벽 갱도 폭포 습윤 회랑과 짧은 관측 홈
 
+![M02 청류 서벽 갱도 폭포 습윤 회랑과 짧은 관측 홈 콘셉트](../../../../assets/world/season1/elements/earth-m02-wet-gallery.webp)
+
 M02 주 굴에서 폭포 방향으로 갈리는 낮은 습윤 회랑
 
 ## 시공
@@ -23,3 +25,16 @@ M02 주 굴에서 폭포 방향으로 갈리는 낮은 습윤 회랑
 전망 홈, 흐름 방향과 평행한 배수 홈, 2블록 물막이 벽과 마른 점검면. 실제 하천이나 물레방 통과 없이 돌아옴. 낮은 독·열 사건은 별도.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M02 청류 서벽 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M02 청류 서벽 갱도 폭포 습윤 회랑과 짧은 관측 홈. 물안개 비쳐 들어오는 낮은 전망 홈과 두꺼운 돌 물막이, 옆의 마른 안산암 점검 발판
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

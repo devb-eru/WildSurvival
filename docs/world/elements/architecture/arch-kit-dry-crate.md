@@ -1,5 +1,7 @@
 # 공용 빈 화물 상자·통
 
+![공용 빈 화물 상자·통 콘셉트](../../../../assets/world/season1/elements/arch-kit-dry-crate.webp)
+
 채운항·백환 부두 대기실, 하역 구역 벽면, 원형장 준비실.
 
 ## 시공
@@ -22,3 +24,16 @@
 가문비 받침, 통이나 내용 없는 상자 외관. 잔교와 출입구 폭을 비우고 자원 회수함과 외형을 구별한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#좌표와-실내-제작-기준, FantasyStructures.java#furnish
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 공용 빈 화물 상자·통. One compact static crate cluster kit, two low spruce cargo crates and one small sealed barrel, dark bands, isolated on clean pale paving, three-quarter prop view. The individual construction kit is the only subject. Show it on a tiny plain block base, no castle, landscape, building, diorama, or other surrounding furnishings.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

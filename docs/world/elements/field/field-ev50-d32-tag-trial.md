@@ -1,5 +1,7 @@
 # 중단 유형 시험장
 
+![중단 유형 시험장 콘셉트](../../../../assets/world/season1/elements/field-ev50-d32-tag-trial.webp)
+
 Day 32, 문자+아이콘+소리.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 32, 문자+아이콘+소리.
 전조·공간 문자+아이콘+소리. 목표 INTERRUPTIBLE/PARTIAL/UNBREAKABLE 각각 1회 대응. 대체 실패 기록도 연구 비교에 인정, 보상은 성공분만
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day21-50.json#EV50-D32-TAG-TRIAL; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 세 바닥 표식으로 구분한 중단 훈련. One gentle ordinary dry open practice area on level gravel. In three neighboring small training cells at ground level, show 1) pale stone round dot, 2) several pale stone fragments arranged in a broken straight strip, 3) one continuous closed dark rectangular slab. The dots, strip and slab have visibly different silhouettes even without color. Similar small scale in one flat field. Two visible safe exits. No portals, tall arch, large halls, glowing spells, text, water, cliff or castle.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

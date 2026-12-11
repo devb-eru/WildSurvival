@@ -1,5 +1,7 @@
 # M03 백주 방해석 광산 철·석탄 표본 주 굴
 
+![M03 백주 방해석 광산 철·석탄 표본 주 굴 콘셉트](../../../../assets/world/season1/elements/earth-m03-main.webp)
+
 [1670,96,-1480] → [1622,78,-1480] → [1588,65,-1480]
 
 ## 시공
@@ -23,3 +25,16 @@
 82블록. 철·석탄 채취 벽 [1622,79,-1485]을 코너 시야에서 읽되 이동단에 돌출을 안 둔다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M03 백주 방해석 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M03 백주 방해석 광산 철·석탄 표본 주 굴. Ground-level underground interior inside one modest, straight main mine gallery four blocks wide and four blocks high. Pale calcite and gray tuff walls, low birch braces, dry stone treads step gradually downhill to one simple fork. Show one tiny side alcove with a little coal and iron at the nearer left, warm torches at long intervals. No open-air landscape, no cross section, no cave city, no tall cathedral architecture, no grand hall, no caverns or bridges, no water, no translucent forms.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

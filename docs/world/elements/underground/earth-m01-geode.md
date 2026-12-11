@@ -1,5 +1,7 @@
 # M01 솔뿌리 갱도 호수 화강암 관찰실과 끝 정동
 
+![M01 솔뿌리 갱도 호수 화강암 관찰실과 끝 정동 콘셉트](../../../../assets/world/season1/elements/earth-m01-geode.webp)
+
 [-3190,108,-2292]의 관찰실, 정동 기준 [-3195,109,-2292]
 
 ## 시공
@@ -23,3 +25,16 @@
 호안 암벽과 낮은 갱목의 뿌리 분위기. 관측 동선에 군집을 노출하되 물과 필수 진행 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M01 솔뿌리 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M01 솔뿌리 갱도 호수 화강암 관찰실과 끝 정동. Small dry 9 by 7 by 5 block chamber for looking at rock at ground level inside reddish-gray granite, one common horizontal cobbled walk surface. A modest three-block purple amethyst pocket on one side and an unobstructed narrow dry return doorway on the other side. A thin spruce beam and two small torches. This is a dry room without water, pools, ponds, shafts, bridges or monumental architecture. Do not show surface, lake, grotto or open air. All path and floor occupies continuous solid rock.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

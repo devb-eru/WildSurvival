@@ -1,5 +1,7 @@
 # 백주 흰 석주 X1790 Z-3330
 
+![백주 흰 석주 X1790 Z-3330 콘셉트](../../../../assets/world/season1/elements/surface-r03-mesa-17.webp)
+
 기반 X/Z [1790,-3330]; X/Z 반경 파라미터 85/63, 생성식 봉우리 목표 Y201
 
 ## 시공
@@ -23,3 +25,16 @@
 동서로 긴 독립 봉우리. Y148 이상 방해석·섬록암 직벽과 4블록 안쪽 풀·이끼 정상. 같은 정상 구획 32×32에 가문비 2~4본. 정상 목표 Y는 생성식 값으로, 현장 표면 및 보행 발 높이와 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § WHITE_MESAS[16]·decoratePeaks; docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 흰 석주 X1790 Z-3330. Lower far-north limestone table backing up to taller white peaks, simple pale bands on the cool north face and a compact shadowy spruce cap. One foreground landform only with distinct footprint: east-west to north-south 85:63. Put any other peaks well apart in background. No buildings, railings, stairs, arches or labels; this is a natural voxel geology concept.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

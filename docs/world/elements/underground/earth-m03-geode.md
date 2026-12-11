@@ -1,5 +1,7 @@
 # M03 백주 방해석 광산 백주 구리·자수정 정동실
 
+![M03 백주 방해석 광산 백주 구리·자수정 정동실 콘셉트](../../../../assets/world/season1/elements/earth-m03-geode.webp)
+
 Y65 방 → [1588,54,-1448]; 채취면 [1583,55,-1448]
 
 ## 시공
@@ -23,3 +25,16 @@ Y65 방 → [1588,54,-1448]; 채취면 [1583,55,-1448]
 32블록 정동 지선, 13×11×7 방, 3×4 발판 두 곳. 구리와 만개 자수정 채취를 다른 면으로 나눔. NODE-D50-RESONANCE-LOOP 후보이나 장식 광석은 보상이 아님.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M03 백주 방해석 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M03 백주 방해석 광산 백주 구리·자수정 정동실. 하얀 석회암 내부의 넓은 보랏빛 정동, 구리 벽과 자수정 벽 사이 건조 계단, 컷어웨이
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

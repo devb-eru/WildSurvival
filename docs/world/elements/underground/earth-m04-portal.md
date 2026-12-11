@@ -1,5 +1,7 @@
 # M04 나루 하상굴 나루 치수 관찰 입구
 
+![M04 나루 하상굴 나루 치수 관찰 입구 콘셉트](../../../../assets/world/season1/elements/earth-m04-portal.webp)
+
 [-120,73,224]; 기존 굴 동향 75
 
 ## 시공
@@ -23,3 +25,16 @@ A 세물 나루와 [-110,77,-36]·[-120,75,170]의 단구를 따라 진입한다
 점토층과 자갈층에 다른 표식. 마른 둑길 진입, 강바닥을 열지 않는다. 외부 접속: 세물 나루 A에서 하안단구 [-110,77,-36]·[-120,75,170] 마른 둑길. 지역 고정 광석: 석탄/철/구리/금/회로/청금석/다이아몬드/만개 군집 32/40/20/8/24/8/0/4. 같은 수량이 하위 요소마다 생기지 않도록 같은 광산의 채취실·갈래에 나눈다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M04 나루 하상굴; docs/world/season1-fantasy-world-geology.md 배포본 동굴 입구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java CAVES
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M04 나루 하상굴 나루 치수 관찰 입구. 세물 나루의 자갈과 점토 절개층을 드러낸 낮은 마른 갱구, 위쪽 둑길과 작은 참나무 보강목 Entirely exterior above-ground standing-person three-quarter view, with the small mine opening and its unobstructed dry forecourt as the central subject. No cross section, no underground chambers, no interior cutaway, no imposing castle or church portals.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
