@@ -175,7 +175,8 @@ public final class StatusDiscoveryService implements Listener {
 
     private void show(RunSnapshot run, Player player, String stationId) {
         var screen = new AnalysisScreen(run.runId, player.getUniqueId(), stationId);
-        screen.inventory = Bukkit.createInventory(screen, 54, ChatColor.DARK_AQUA + "상태 관측");
+        screen.inventory = gui.createInventory(player, screen, GuiPresentation.Screen.STATUS_OBSERVATION,
+                ChatColor.DARK_AQUA + "상태 관측");
         var inventory = screen.inventory;
         inventory.setItem(20, button(player, run, "C08", Material.WRITABLE_BOOK, "신체 반응 기록",
                 "world:research_specimen",

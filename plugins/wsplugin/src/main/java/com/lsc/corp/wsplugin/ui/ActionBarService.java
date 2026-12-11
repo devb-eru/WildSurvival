@@ -32,7 +32,7 @@ public final class ActionBarService {
             return;
         }
         NOTICES.put(player.getUniqueId(), new Notice(now + Math.max(1, durationTicks) * 50_000_000L, priority));
-        player.sendActionBar(message);
+        player.sendActionBar(HudTheme.feedback(message));
     }
 
     public static void renderHud(Player player, Component hud) {

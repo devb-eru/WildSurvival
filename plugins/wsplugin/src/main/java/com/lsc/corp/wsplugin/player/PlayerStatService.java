@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.player;
 import com.lsc.corp.wsplugin.growth.GrowthService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,12 +31,14 @@ public final class PlayerStatService implements Listener {
     private final RunService runs;
     private final GrowthService growth;
     private final EquipmentService equipment;
+    private final GuiPresentation gui;
 
-    public PlayerStatService(JavaPlugin plugin, RunService runs, GrowthService growth, EquipmentService equipment) {
+    public PlayerStatService(JavaPlugin plugin, RunService runs, GrowthService growth, EquipmentService equipment, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.growth = growth;
         this.equipment = equipment;
+        this.gui = gui;
     }
 
     public void open(Player player) {
@@ -43,8 +46,9 @@ public final class PlayerStatService implements Listener {
         if (state == null) { player.sendMessage(ChatColor.RED + "현재 회차 멤버가 아닙니다."); return; }
         Map<String, Integer> baseline = PlayerStatPolicy.validate(state.level, state.investedStats);
         StatHolder holder = new StatHolder(player.getUniqueId(), baseline, new LinkedHashMap<>(baseline));
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_PURPLE + "스탯 배분");
-        render(inventory, holder, state.level);
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.STAT_ALLOCATION,
+                ChatColor.DARK_PURPLE + "스탯 배분");
+        render(player, inventory, holder, state.level);
         player.openInventory(inventory);
     }
 
@@ -89,7 +93,7 @@ public final class PlayerStatService implements Listener {
             else if (PlayerStatPolicy.availablePoints(state.level, holder.draft) > 0) holder.draft.put(id, value + 1);
             try { PlayerStatPolicy.validate(state.level, holder.draft); }
             catch (IllegalArgumentException exception) { holder.draft.put(id, value); player.sendMessage(ChatColor.RED + exception.getMessage()); }
-            render(event.getInventory(), holder, state.level);
+            render(player, event.getInventory(), holder, state.level);
             return;
         }
     }
@@ -104,7 +108,7 @@ public final class PlayerStatService implements Listener {
         if (runs.isMember(event.getPlayer())) Bukkit.getScheduler().runTask(plugin, () -> apply(event.getPlayer()));
     }
 
-    private void render(Inventory inventory, StatHolder holder, int level) {
+    private void render(Player player, Inventory inventory, StatHolder holder, int level) {
         int available = PlayerStatPolicy.availablePoints(level, holder.draft);
         inventory.setItem(4, named(Material.NETHER_STAR, ChatColor.GOLD + "사용 가능 포인트: " + available,
                 List.of(ChatColor.GRAY + "좌클릭 +1 / 우클릭은 이번 창에서만 -1",
@@ -116,7 +120,8 @@ public final class PlayerStatService implements Listener {
             inventory.setItem(SLOTS[i], named(materials[i], ChatColor.AQUA + id + " " + holder.draft.getOrDefault(id, 0),
                     List.of(description(id))));
         }
-        inventory.setItem(49, named(Material.LIME_DYE, ChatColor.GREEN + "배분 확정", List.of(ChatColor.RED + "확정 후 무료 초기화 불가")));
+        gui.setIcon(player, inventory, 49, named(Material.LIME_DYE, ChatColor.GREEN + "배분 확정",
+                List.of(ChatColor.RED + "확정 후 무료 초기화 불가")), "stat_commit");
     }
 
     private String description(String id) {

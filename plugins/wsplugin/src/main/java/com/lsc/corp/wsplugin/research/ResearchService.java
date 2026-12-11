@@ -101,9 +101,9 @@ public final class ResearchService implements Listener {
         if (!runs.isMember(player)) return;
         restore();
         RunSnapshot snapshot = runs.current().orElseThrow();
-        Inventory inventory = Bukkit.createInventory(new ResearchHolder(player.getUniqueId()), 54,
+        Inventory inventory = gui.createInventory(player, new ResearchHolder(player.getUniqueId()), GuiPresentation.Screen.RESEARCH,
                 ChatColor.DARK_GREEN + "파티 연구 원장");
-        ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
+        ItemStack border = gui.icon(player, named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < 9; slot++) inventory.setItem(slot, border);
         inventory.setItem(4, named(Material.LECTERN, ChatColor.GREEN + "Season 1 연구",
                 List.of(ChatColor.WHITE + "공용 연구 " + ordered.size() + "개",

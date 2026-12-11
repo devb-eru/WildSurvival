@@ -95,6 +95,7 @@ wildsurvival_weapon:
       y: -82
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     w1_timer:
       name: ws_hud_font
       pattern: "[ws_w1_cooldown]"
@@ -103,6 +104,7 @@ wildsurvival_weapon:
       y: -92
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -117,6 +119,7 @@ wildsurvival_weapon:
       y: -82
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     w2_timer:
       name: ws_hud_font
       pattern: "[ws_w2_cooldown]"
@@ -125,6 +128,7 @@ wildsurvival_weapon:
       y: -92
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -139,6 +143,7 @@ wildsurvival_weapon:
       y: -82
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     w3_timer:
       name: ws_hud_font
       pattern: "[ws_w3_cooldown]"
@@ -147,6 +152,7 @@ wildsurvival_weapon:
       y: -92
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -270,6 +276,7 @@ wildsurvival_common:
       y: -99
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     c1_timer:
       name: ws_hud_font
       pattern: "[ws_c1_cooldown]"
@@ -278,6 +285,7 @@ wildsurvival_common:
       y: -109
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -292,6 +300,7 @@ wildsurvival_common:
       y: -75
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     c2_timer:
       name: ws_hud_font
       pattern: "[ws_c2_cooldown]"
@@ -300,6 +309,7 @@ wildsurvival_common:
       y: -85
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -314,6 +324,7 @@ wildsurvival_common:
       y: -75
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     c3_timer:
       name: ws_hud_font
       pattern: "[ws_c3_cooldown]"
@@ -322,6 +333,7 @@ wildsurvival_common:
       y: -85
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:
@@ -336,6 +348,7 @@ wildsurvival_common:
       y: -51
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     c4_timer:
       name: ws_hud_font
       pattern: "[ws_c4_cooldown]"
@@ -344,6 +357,7 @@ wildsurvival_common:
       y: -61
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:

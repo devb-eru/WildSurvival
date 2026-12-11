@@ -17,6 +17,7 @@ import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.status.StatusService;
 import com.lsc.corp.wsplugin.status.StatusRuntimePolicy;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -3229,29 +3230,34 @@ public final class CombatService implements Listener {
         for (Player player : runs.onlineMembers()) {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
             if (isDowned(state.lifeState)) {
+                String rescue = switch (state.lifeState) {
+                    case "DOWNED_GRACE" -> "보호";
+                    case "BEING_REVIVED" -> "구조 " + Math.round(state.reviveProgress * 100.0) + "%";
+                    default -> "웅크리기+우클릭 구조";
+                };
                 ActionBarService.renderHud(player, Component.text("빈사 체력 " + Math.round(state.downedHp) + "/"
-                        + Math.round(state.downedMaxHp) + " | 부상 " + state.injuryStacks + "/3"
-                        + ("DOWNED_GRACE".equals(state.lifeState) ? " | 보호"
-                        : "BEING_REVIVED".equals(state.lifeState) ? " | 구조 " + Math.round(state.reviveProgress * 100.0) + "%"
-                        : " | 웅크리기+우클릭 구조"),
-                        NamedTextColor.RED));
+                        + Math.round(state.downedMaxHp), HudTheme.DANGER)
+                        .append(Component.text("  ·  부상 " + state.injuryStacks + "/3  ·  " + rescue, HudTheme.PARCHMENT)));
                 continue;
             }
-            NamedTextColor color = state.ap <= 20.0 ? NamedTextColor.RED : NamedTextColor.AQUA;
             String status = statuses.summary(player);
             String weaponId = equipment.resolveWeaponId(player);
             String ammoText = usesArrowAmmo(weaponId)
                     ? " | 화살원장 " + AmmoLedgerPolicy.balance(state.ammoLedger, AmmoLedgerPolicy.GENERAL_ARROW)
                     + ("CROSSBOW".equals(weaponId) ? " (탄창 " + state.crossbowLoadedAmmo + ")" : "") : "";
-            ActionBarService.renderHud(player, Component.text("Day " + snapshot.day + " | AP " + Math.round(state.ap) + "/" + state.maxAp
-                    + " | Lv." + state.level + " | " + weaponId + ammoText
-                    + (status.isBlank() ? "" : " | " + status), color));
+            ActionBarService.renderHud(player, Component.text("Day " + snapshot.day + "  ·  ", HudTheme.PEWTER)
+                    .append(Component.text("AP " + Math.round(state.ap) + "/" + state.maxAp,
+                            state.ap <= 20.0 ? HudTheme.DANGER : HudTheme.AMBER))
+                    .append(Component.text("  ·  Lv." + state.level + "  ·  " + weaponId + ammoText
+                            + (status.isBlank() ? "" : "  ·  " + status), HudTheme.PARCHMENT)));
         }
     }
 
     private void updateBreakBar(LivingEntity target, double current, double maximum) {
         BossBar bar = breakBars.computeIfAbsent(target.getUniqueId(), ignored -> {
-            BossBar created = Bukkit.createBossBar("BREAK — " + (target.getCustomName() == null ? enemyId(target) : target.getCustomName()),
+            String targetName = target.getCustomName();
+            BossBar created = Bukkit.createBossBar(HudTheme.bossTitle("BREAK", HudTheme.AMBER,
+                            targetName == null ? enemyId(target) : ChatColor.stripColor(targetName)),
                     BarColor.WHITE, BarStyle.SEGMENTED_10);
             runs.onlineMembers().forEach(created::addPlayer);
             return created;

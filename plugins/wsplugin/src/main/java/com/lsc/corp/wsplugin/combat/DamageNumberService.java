@@ -1,6 +1,7 @@
 package com.lsc.corp.wsplugin.combat;
 
 import com.lsc.corp.wsplugin.run.RunService;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.text.DecimalFormat;
 import java.util.HashSet;
 import java.util.HashMap;
@@ -8,7 +9,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Display;
@@ -72,7 +72,7 @@ public final class DamageNumberService implements Listener {
                 Math.max(1.0, aggregate.victimHeight * 0.75), (Math.random() - 0.5) * 0.5);
         String suffix = aggregate.hits > 1 ? " ×" + aggregate.hits : "";
         TextDisplay display = location.getWorld().spawn(location, TextDisplay.class, entity -> {
-            entity.text(Component.text("-" + FORMAT.format(aggregate.damage) + suffix, NamedTextColor.RED));
+            entity.text(Component.text("-" + FORMAT.format(aggregate.damage) + suffix, HudTheme.DANGER));
             entity.setBillboard(Display.Billboard.CENTER);
             entity.setSeeThrough(true);
             entity.setShadowed(true);

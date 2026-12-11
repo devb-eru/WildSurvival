@@ -5,6 +5,7 @@ import com.lsc.corp.wsplugin.economy.ResourceLedger;
 import com.lsc.corp.wsplugin.facility.FacilityStateAccess;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import com.lsc.corp.wsplugin.status.StatusService;
 import com.lsc.corp.wsplugin.world.SurvivalProgressionRules;
 import java.util.List;
@@ -44,14 +45,16 @@ public final class RevivalRitualService implements Listener {
     private final ItemCodexService codex;
     private final BooleanSupplier combatActive;
     private final StatusService statuses;
+    private final GuiPresentation gui;
     private final SurvivalProgressionRules rules = SurvivalProgressionRules.standard();
 
     public RevivalRitualService(RunService runs, ItemCodexService codex, BooleanSupplier combatActive,
-                               StatusService statuses) {
+                               StatusService statuses, GuiPresentation gui) {
         this.runs = runs;
         this.codex = codex;
         this.combatActive = combatActive;
         this.statuses = statuses;
+        this.gui = gui;
     }
 
     public void open(Player caster, String facilityId) {
@@ -62,7 +65,8 @@ public final class RevivalRitualService implements Listener {
         }
         List<String> targets = run.registeredPlayers.stream().filter(id -> availableTarget(run, id)).toList();
         RitualHolder holder = new RitualHolder(caster.getUniqueId(), facilityId, targets);
-        holder.inventory = Bukkit.createInventory(holder, 27, ChatColor.DARK_AQUA + "재생 신호 의식");
+        holder.inventory = gui.createInventory(caster, holder, GuiPresentation.Screen.REVIVAL_RITUAL,
+                ChatColor.DARK_AQUA + "재생 신호 의식");
         for (int index = 0; index < targets.size(); index++) {
             RunSnapshot.PlayerState player = run.players.get(targets.get(index));
             ItemStack icon = new ItemStack(Material.PLAYER_HEAD);

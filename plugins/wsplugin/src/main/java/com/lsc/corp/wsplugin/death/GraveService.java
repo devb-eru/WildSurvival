@@ -9,6 +9,7 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -58,6 +59,7 @@ public final class GraveService implements Listener {
     private final ItemCodexService codex;
     private final EquipmentService equipment;
     private final TelemetryService telemetry;
+    private final GuiPresentation gui;
     private final NamespacedKey remainsIdKey;
     private final NamespacedKey remainsRunKey;
     private final NamespacedKey deliveryIdKey;
@@ -65,7 +67,7 @@ public final class GraveService implements Listener {
 
     public GraveService(JavaPlugin plugin, RunService runs, PrototypeContent prototype,
                         ProductionContentCatalog production, ItemCodexService codex,
-                        EquipmentService equipment, TelemetryService telemetry) {
+                        EquipmentService equipment, TelemetryService telemetry, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.prototype = prototype;
@@ -73,6 +75,7 @@ public final class GraveService implements Listener {
         this.codex = codex;
         this.equipment = equipment;
         this.telemetry = telemetry;
+        this.gui = gui;
         this.remainsIdKey = new NamespacedKey(plugin, "remains_id");
         this.remainsRunKey = new NamespacedKey(plugin, "remains_run_id");
         this.deliveryIdKey = new NamespacedKey(plugin, "remains_delivery_id");
@@ -352,7 +355,7 @@ public final class GraveService implements Listener {
         int pages = Math.max(1, (available.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         int page = Math.max(0, Math.min(pages - 1, requestedPage));
         GraveHolder holder = new GraveHolder(player.getUniqueId(), remainsId, page);
-        Inventory inventory = Bukkit.createInventory(holder, 54,
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.GRAVE,
                 ChatColor.DARK_RED + remains.ownerName + "의 유품");
         int from = page * PAGE_SIZE;
         int to = Math.min(available.size(), from + PAGE_SIZE);

@@ -4,6 +4,7 @@ import com.lsc.corp.wsplugin.content.PrototypeContent;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -33,14 +34,16 @@ public final class SkillLoadoutService implements Listener {
     private final PrototypeContent content;
     private final ProductionContentCatalog production;
     private final EquipmentService equipment;
+    private final GuiPresentation gui;
     private final Map<String, PrototypeContent.SkillDefinition> runtimeSkills;
 
     public SkillLoadoutService(RunService runs, PrototypeContent content, ProductionContentCatalog production,
-                               EquipmentService equipment) {
+                               EquipmentService equipment, GuiPresentation gui) {
         this.runs = runs;
         this.content = content;
         this.production = production;
         this.equipment = equipment;
+        this.gui = gui;
         this.runtimeSkills = production.skills().stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
                 ProductionContentCatalog.SkillEntry::id, SkillLoadoutService::runtimeSkill));
     }
@@ -103,8 +106,9 @@ public final class SkillLoadoutService implements Listener {
         String weaponId = equipment.resolveWeaponId(player);
         ensureDefaults(player, weaponId);
         SkillHolder holder = new SkillHolder(player.getUniqueId(), weaponId);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_PURPLE + "스킬 · 무기/공용");
-        render(inventory, holder);
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.SKILL_LOADOUT,
+                ChatColor.DARK_PURPLE + "스킬 · 무기/공용");
+        render(player, inventory, holder);
         player.openInventory(inventory);
     }
 
@@ -131,7 +135,7 @@ public final class SkillLoadoutService implements Listener {
                 }
             });
             holder.selectedWeaponSkillId = null;
-            render(event.getInventory(), holder);
+            render(player, event.getInventory(), holder);
             return;
         }
         for (int i = 0; i < COMMON_EQUIPPED.length; i++) if (event.getRawSlot() == COMMON_EQUIPPED[i]) {
@@ -148,19 +152,19 @@ public final class SkillLoadoutService implements Listener {
                 }
             });
             holder.selectedCommonSkillId = null;
-            render(event.getInventory(), holder);
+            render(player, event.getInventory(), holder);
             return;
         }
         for (int i = 0; i < WEAPON_CATALOGUE.length; i++) if (event.getRawSlot() == WEAPON_CATALOGUE[i]) {
             List<PrototypeContent.SkillDefinition> candidates = compatible(player, holder.weaponId);
             if (i < candidates.size()) holder.selectedWeaponSkillId = candidates.get(i).id();
-            render(event.getInventory(), holder);
+            render(player, event.getInventory(), holder);
             return;
         }
         for (int i = 0; i < COMMON_CATALOGUE.length; i++) if (event.getRawSlot() == COMMON_CATALOGUE[i]) {
             List<PrototypeContent.SkillDefinition> candidates = commonSkills(player);
             if (i < candidates.size()) holder.selectedCommonSkillId = candidates.get(i).id();
-            render(event.getInventory(), holder);
+            render(player, event.getInventory(), holder);
             return;
         }
     }
@@ -191,8 +195,8 @@ public final class SkillLoadoutService implements Listener {
         });
     }
 
-    private void render(Inventory inventory, SkillHolder holder) {
-        ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
+    private void render(Player player, Inventory inventory, SkillHolder holder) {
+        ItemStack border = gui.icon(player, named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, border);
         RunSnapshot.PlayerState state = runs.playerState(holder.owner).orElseThrow();
         ensureCommonDefaults(Bukkit.getPlayer(holder.owner));

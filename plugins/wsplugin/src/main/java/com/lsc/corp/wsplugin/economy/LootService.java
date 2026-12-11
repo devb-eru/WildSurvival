@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.player.EquipmentService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -40,9 +41,10 @@ public final class LootService implements Listener {
     private final EquipmentService equipment;
     private final GrowthService growth;
     private final TelemetryService telemetry;
+    private final GuiPresentation gui;
 
     public LootService(JavaPlugin plugin, RunService runs, ProductionContentCatalog content, ItemCodexService codex,
-                       EquipmentService equipment, GrowthService growth, TelemetryService telemetry) {
+                       EquipmentService equipment, GrowthService growth, TelemetryService telemetry, GuiPresentation gui) {
         this.plugin = plugin;
         this.runs = runs;
         this.content = content;
@@ -50,6 +52,7 @@ public final class LootService implements Listener {
         this.equipment = equipment;
         this.growth = growth;
         this.telemetry = telemetry;
+        this.gui = gui;
     }
 
     public boolean rewardEnemy(String transactionId, ProductionContentCatalog.EnemyEntry enemy,
@@ -280,8 +283,7 @@ public final class LootService implements Listener {
 
     private void openBossChoice(Player player, RunSnapshot.LootTransactionState transaction) {
         if (transaction.equipmentVotes.containsKey(player.getUniqueId().toString())) return;
-        Inventory inventory = Bukkit.createInventory(
-                new BossEquipmentChoiceHolder(player.getUniqueId(), transaction.transactionId), 27,
+        Inventory inventory = gui.createInventory(player, new BossEquipmentChoiceHolder(player.getUniqueId(), transaction.transactionId), GuiPresentation.Screen.BOSS_LOOT_VOTE,
                 ChatColor.DARK_RED + "보스 장비 3개 중 파티 투표");
         int[] slots = {11, 13, 15};
         for (int index = 0; index < transaction.equipmentChoiceIds.size(); index++) {

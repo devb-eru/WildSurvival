@@ -18,6 +18,7 @@ SCREEN_WIDTH, SCREEN_HEIGHT = 176, 222
 TOP_Y, PLAYER_Y, HOTBAR_Y = 18, 139, 197
 SLOT_X, PITCH, ITEM_SIZE = 8, 18, 16
 FONTS = {"menu": "\ue000", "codex": "\ue001", "craft": "\ue002"}
+INVENTORY_LAYOUTS = "assets/ui/season1/inventory-layouts.json"
 
 INK = "#1b170f"
 WALNUT = "#352820"
@@ -32,6 +33,20 @@ AMBER = "#e3a649"
 WELL = "#29221b"
 WELL_EDGE = "#534236"
 WELL_SHADE = "#1c1815"
+
+# Functional surfaces share the same frame and reserve amber for decisive actions.
+COMPARTMENTS = {
+    "walnut": (WALNUT_MID, WALNUT_EDGE, WELL, WELL_EDGE),
+    "paper": (PAPER, PAPER_SHADE, "#403025", PAPER_SHADE),
+    "metal": ("#3a3931", PEWTER, "#2d2b24", "#605f52"),
+    "tray": ("#31251c", "#6a4d35", WELL, "#624a36"),
+    "action": (WALNUT_MID, WALNUT_EDGE, WELL, AMBER),
+    "guarded": ("#422c23", "#865f4a", WELL, "#865f4a"),
+    "silver": ("#383731", "#807f75", WELL, "#807f75"),
+    "gold": ("#4c3827", "#a88758", WELL, "#a88758"),
+    "prism": ("#3b303a", "#897486", WELL, "#897486"),
+    "party": ("#394034", "#78836a", WELL, "#78836a"),
+}
 
 MENU_PRIMARY = (19, 21, 23, 25)
 MENU_SECONDARY = (27, 29, 31, 33, 35, 37, 39, 41, 43, 45)
@@ -78,18 +93,18 @@ def slot_well(draw, x, y, *, fill=WELL, edge=WELL_EDGE):
         draw.line((x, y - 1, x + ITEM_SIZE, y - 1), fill=AMBER)
 
 
-def frame(draw):
-    draw.rectangle((0, 0, 175, 221), fill=INK)
-    draw.rectangle((1, 1, 174, 220), fill=WALNUT_MID, outline=WALNUT_EDGE)
-    draw.rectangle((4, 3, 171, 218), fill=WALNUT, outline=INK)
+def frame(draw, height=SCREEN_HEIGHT):
+    draw.rectangle((0, 0, 175, height - 1), fill=INK)
+    draw.rectangle((1, 1, 174, height - 2), fill=WALNUT_MID, outline=WALNUT_EDGE)
+    draw.rectangle((4, 3, 171, height - 4), fill=WALNUT, outline=INK)
     # Discrete grain on the rails keeps the dark framing readable at small GUI scales.
     for x in range(8, 168, 17):
         draw.line((x, 2, x + 8, 2), fill="#664935")
-        draw.line((x + 3, 219, x + 10, 219), fill="#664935")
-    for y in range(9, 208, 17):
+        draw.line((x + 3, height - 3, x + 10, height - 3), fill="#664935")
+    for y in range(9, height - 14, 17):
         draw.line((2, y, 2, y + 7), fill="#664935")
         draw.line((173, y + 3, 173, y + 11), fill="#664935")
-    for x, y in ((1, 1), (168, 1), (1, 214), (168, 214)):
+    for x, y in ((1, 1), (168, 1), (1, height - 8), (168, height - 8)):
         draw.rectangle((x, y, x + 6, y + 6), fill=PEWTER, outline=INK)
         draw.line((x + 1, y + 1, x + 5, y + 1), fill=METAL_LIGHT)
         draw.rectangle((x + 3, y + 3, x + 4, y + 4), fill=WALNUT)
@@ -112,6 +127,95 @@ def center_label(draw, word, center, top):
                 if value == "1":
                     draw.point((left + column, top + row), fill=PAPER)
         left += 9
+
+
+def layout_slots(value):
+    slots = []
+    for selection in value.split(","):
+        first, separator, last = selection.partition("-")
+        start, end = int(first), int(last) if separator else int(first)
+        if start > end:
+            raise ValueError(f"Reversed slot range {selection!r}")
+        slots.extend(range(start, end + 1))
+    return slots
+
+
+def expanded_layouts(repo):
+    seen_glyphs = set(FONTS.values()) | {"\ue010", "\ue011", "\ue100", "\ue101"}
+    seen_ids, seen_keys = set(), set(FONTS)
+    for layout in read_json(repo / INVENTORY_LAYOUTS):
+        screen_id, key, rows = (layout[field] for field in ("id", "key", "rows"))
+        glyph = chr(int(layout["codepoint"], 16))
+        if (screen_id in seen_ids or key in seen_keys or glyph in seen_glyphs
+                or re.fullmatch(r"[a-z0-9_]+", key) is None
+                or not 0xE020 <= ord(glyph) <= 0xE0FF or not 1 <= rows <= 6):
+            raise ValueError(f"Invalid or duplicate inventory layout {screen_id}")
+        seen_ids.add(screen_id)
+        seen_keys.add(key)
+        seen_glyphs.add(glyph)
+        groups = []
+        used = set()
+        for section in layout["groups"]:
+            material = section["material"]
+            slots = layout_slots(section["slots"])
+            if (material not in COMPARTMENTS or len(slots) != len(set(slots))
+                    or used.intersection(slots) or min(slots) < 0 or max(slots) >= rows * 9):
+                raise ValueError(f"Invalid slots for {screen_id}.{section['role']}: {slots}")
+            groups.append((material, slots))
+            used.update(slots)
+        yield key, glyph, rows, groups
+
+
+def compartment(draw, material, positions):
+    surface, rim, _, _ = COMPARTMENTS[material]
+    left = min(x for x, _ in positions) - 2
+    right = max(x for x, _ in positions) + ITEM_SIZE + 1
+    top = min(y for _, y in positions) - 2
+    bottom = max(y for _, y in positions) + ITEM_SIZE + 1
+    if material == "paper":
+        parchment(draw, (left, top, right, bottom))
+    else:
+        draw.rectangle((left, top, right, bottom), fill=surface)
+        draw.line((left + 1, top, right - 1, top), fill=rim)
+        draw.line((left, top + 1, left, bottom - 1), fill=rim)
+        draw.line((left + 1, bottom, right, bottom), fill=INK)
+        if material == "metal":
+            draw.point((left + 2, top + 1), fill=METAL_LIGHT)
+            draw.point((right - 2, top + 1), fill=METAL_LIGHT)
+
+
+def expanded_skin(rows, groups, *, cutouts):
+    height = 114 + 18 * rows
+    image = Image.new("RGBA", (SCREEN_WIDTH, height))
+    draw = ImageDraw.Draw(image)
+    frame(draw, height)
+    parchment(draw, (6, 3, 167, 15))
+
+    positioned = [(material, [slot_origin(slot) for slot in slots]) for material, slots in groups]
+    for material, positions in positioned:
+        if len(positions) > 1:
+            compartment(draw, material, positions)
+    for material, positions in positioned:
+        _, _, fill, edge = COMPARTMENTS[material]
+        for x, y in positions:
+            slot_well(draw, x, y, fill=fill, edge=edge)
+
+    player_y = 31 + 18 * rows
+    hotbar_y = player_y + 58
+    draw.rectangle((5, player_y - 14, 170, player_y - 3), fill=WALNUT_MID)
+    parchment(draw, (6, player_y - 13, 90, player_y - 3))
+    draw.line((5, hotbar_y - 3, 170, hotbar_y - 3), fill=WALNUT_EDGE)
+    player_positions = [(SLOT_X + column * PITCH, y)
+                        for y in (player_y, player_y + PITCH, player_y + 2 * PITCH, hotbar_y)
+                        for column in range(9)]
+    for x, y in player_positions:
+        slot_well(draw, x, y)
+    if cutouts:
+        top_positions = [position for _, positions in positioned for position in positions]
+        for x, y in top_positions + player_positions:
+            draw.rectangle((x, y, x + ITEM_SIZE - 1, y + ITEM_SIZE - 1), fill=(0, 0, 0, 0))
+    assert image.getbbox() == (0, 0, SCREEN_WIDTH, height)
+    return image
 
 
 def chest_skin(kind, *, cutouts=False):
@@ -295,7 +399,30 @@ def utility_icons():
     draw.rectangle((4, 4, 11, 11), outline=WELL_EDGE)
     draw.line((5, 10, 10, 5), fill=PEWTER, width=1)
     return {"close": close, "previous": previous, "next": next_icon,
-            "craft_arrow": next_icon, "codex_undiscovered": unknown, "craft_empty": empty}
+            "craft_arrow": next_icon, "codex_undiscovered": unknown, "craft_empty": empty,
+            "toggle_on": toggle_icon(True), "toggle_off": toggle_icon(False),
+            "stat_commit": commit_icon()}
+
+
+def toggle_icon(enabled):
+    icon = Image.new("RGBA", (16, 16))
+    draw = ImageDraw.Draw(icon)
+    draw.rectangle((1, 4, 14, 11), fill=INK, outline=WALNUT_EDGE)
+    draw.rectangle((2, 5, 13, 10), fill="#4d5333" if enabled else "#3b332c")
+    x = 8 if enabled else 3
+    draw.rectangle((x, 5, x + 4, 10), fill="#90995f" if enabled else PEWTER)
+    draw.line((x + 1, 5, x + 4, 5), fill="#bec783" if enabled else METAL_LIGHT)
+    draw.line((x, 10, x + 4, 10), fill=WALNUT_EDGE)
+    return icon
+
+
+def commit_icon():
+    icon = Image.new("RGBA", (16, 16))
+    draw = ImageDraw.Draw(icon)
+    points = ((3, 8), (6, 11), (12, 4))
+    draw.line(points, fill=INK, width=4)
+    draw.line(points, fill=AMBER, width=2)
+    return icon
 
 
 def add_skins(entries, repo, *, cutouts):
@@ -305,6 +432,12 @@ def add_skins(entries, repo, *, cutouts):
         providers.append({"type": "bitmap", "file": f"wildsurvival:{resource}", "ascent": 13,
                           "height": SCREEN_HEIGHT, "chars": [code]})
         entries[f"{NAMESPACE}/textures/{resource}"] = png_bytes(chest_skin(screen, cutouts=cutouts))
+    for screen, code, rows, groups in expanded_layouts(repo):
+        image = expanded_skin(rows, groups, cutouts=cutouts)
+        resource = f"gui/skins/{screen}.png"
+        providers.append({"type": "bitmap", "file": f"wildsurvival:{resource}", "ascent": 13,
+                          "height": image.height, "chars": [code]})
+        entries[f"{NAMESPACE}/textures/{resource}"] = png_bytes(image)
     for code, glyph in (("\ue100", "story_scene"), ("\ue101", "state_complete")):
         resource = f"item/gui/world/{glyph}.png"
         if f"{NAMESPACE}/textures/{resource}" not in entries:
@@ -322,7 +455,7 @@ def add_skins(entries, repo, *, cutouts):
     add_item(entries, "blank", None)
 
 
-def read_base_pack(path):
+def read_pack(path):
     entries = {}
     seen = set()
     with ZipFile(path) as archive:
@@ -331,9 +464,9 @@ def read_base_pack(path):
             canonical = name.removesuffix("/")
             if (name != member.filename or PACK_PATH.fullmatch(canonical) is None
                     or any(part in {".", ".."} for part in canonical.split("/"))):
-                raise ValueError(f"Invalid base resource path {name!r}")
+                raise ValueError(f"Invalid resource path in {path}: {name!r}")
             if canonical in seen:
-                raise ValueError(f"Duplicate base resource path {name!r}")
+                raise ValueError(f"Duplicate resource path in {path}: {name!r}")
             seen.add(canonical)
             entries[name] = archive.read(member)
     if "pack.mcmeta" not in entries:
@@ -341,14 +474,37 @@ def read_base_pack(path):
     return entries
 
 
-def build_pack(repo, output, *, cutouts):
+def pack_version(value):
+    return (value, 0) if isinstance(value, int) else tuple(value)
+
+
+def add_betterhud(entries, pack, target_format):
+    generated = read_pack(pack)
+    metadata = json.loads(generated["pack.mcmeta"])
+    hud_assets = {name: data for name, data in generated.items()
+                  if name.startswith("assets/") and not name.endswith("/")}
+    for overlay in metadata.get("overlays", {}).get("entries", []):
+        if not (pack_version(overlay["min_format"]) <= target_format <= pack_version(overlay["max_format"])):
+            continue
+        # The declared variant replaces the plugin's generic shaders on the target version.
+        prefix = overlay["directory"] + "/"
+        hud_assets.update((name.removeprefix(prefix), data) for name, data in generated.items()
+                          if name.startswith(prefix + "assets/") and not name.endswith("/"))
+    conflicts = sorted(name for name, data in hud_assets.items()
+                       if (name in entries and entries[name] != data) or name + "/" in entries)
+    if conflicts:
+        raise ValueError(f"BetterHud resource paths overlap the combined pack: {', '.join(conflicts)}")
+    entries.update(hud_assets)
+
+
+def build_pack(repo, output, *, cutouts, betterhud_pack=None):
     base_pack = repo / BASE_RELEASE
     if output.resolve() == base_pack.resolve():
         raise ValueError("The merged pack must use a different path from its entity base")
-    entries = read_base_pack(base_pack)
+    if betterhud_pack is not None and output.resolve() == betterhud_pack.resolve():
+        raise ValueError("The merged pack must use a different path from its BetterHud source")
+    entries = read_pack(base_pack)
     metadata = json.loads(entries["pack.mcmeta"])
-    metadata["pack"]["description"] = "WildSurvival S1 GUI, entity visuals, and skill VFX for Minecraft 26.2"
-    entries["pack.mcmeta"] = json_bytes(metadata)
 
     gui_entries = {}
     add_atlas(gui_entries, repo)
@@ -357,6 +513,14 @@ def build_pack(repo, output, *, cutouts):
     if conflicts:
         raise ValueError(f"GUI resource paths overlap the entity pack: {', '.join(conflicts)}")
     entries.update(gui_entries)
+
+    contents = "GUI, entity visuals, and skill VFX"
+    if betterhud_pack is not None:
+        target_format = pack_version(metadata["pack"]["min_format"])
+        add_betterhud(entries, betterhud_pack, target_format)
+        contents = "GUI, BetterHud, entity visuals, and skill VFX"
+    metadata["pack"]["description"] = f"WildSurvival S1 {contents} for Minecraft 26.2"
+    entries["pack.mcmeta"] = json_bytes(metadata)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w") as archive:
@@ -374,11 +538,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--betterhud-pack", type=Path,
+                        help="Merge the generated BetterHud build.zip for the server's GUI and HUD pack")
     parser.add_argument("--cutouts", action="store_true",
                         help="Use transparent item footprints for compatibility checks")
     args = parser.parse_args()
     output = args.output or args.repo / "plugins/wsplugin/build/distributions/ws-season1-gui-26.2.zip"
-    build_pack(args.repo, output, cutouts=args.cutouts)
+    build_pack(args.repo, output, cutouts=args.cutouts, betterhud_pack=args.betterhud_pack)
 
 
 if __name__ == "__main__":

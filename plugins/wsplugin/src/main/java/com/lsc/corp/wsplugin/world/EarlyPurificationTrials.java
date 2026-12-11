@@ -14,6 +14,7 @@ import com.lsc.corp.wsplugin.content.ProductionContentCatalog.EnemyEntry;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -21,7 +22,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -43,13 +43,15 @@ public final class EarlyPurificationTrials implements Listener {
     private final RunService runs;
     private final ItemCodexService codex;
     private final DiscoveryService discoveries;
+    private final GuiPresentation gui;
     private final Map<UUID, Exposure> exposure = new HashMap<>();
     private int reconciliationTick;
 
-    public EarlyPurificationTrials(RunService runs, ItemCodexService codex, DiscoveryService discoveries) {
+    public EarlyPurificationTrials(RunService runs, ItemCodexService codex, DiscoveryService discoveries, GuiPresentation gui) {
         this.runs = runs;
         this.codex = codex;
         this.discoveries = discoveries;
+        this.gui = gui;
     }
 
     public boolean rewardPressureSample(Player actor, String runId, String encounterId, Integer slot, UUID entityId,
@@ -76,7 +78,8 @@ public final class EarlyPurificationTrials implements Listener {
             return;
         }
         var holder = new SampleHolder(player.getUniqueId());
-        holder.inventory = Bukkit.createInventory(holder, 27, ChatColor.DARK_AQUA + "변이 표본 분석");
+        holder.inventory = gui.createInventory(player, holder, GuiPresentation.Screen.MUTATION_SAMPLES,
+                ChatColor.DARK_AQUA + "변이 표본 분석");
         for (int index = 0; index < RULES.samples().size(); index++) {
             Sample sample = RULES.samples().get(index);
             ItemStack icon = new ItemStack(Material.valueOf(sample.display()));

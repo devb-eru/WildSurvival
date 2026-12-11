@@ -2,10 +2,14 @@ package com.lsc.corp.wsplugin.tutorial;
 
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.HudTheme;
+import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -20,6 +24,8 @@ import org.bukkit.scheduler.BukkitTask;
 
 @SuppressWarnings("deprecation")
 public final class TutorialService implements Listener {
+    private static final Title.Times GUIDE_TIMES = Title.Times.times(
+            Duration.ofMillis(250), Duration.ofMillis(2500), Duration.ofMillis(500));
     private final JavaPlugin plugin;
     private final RunService runs;
     private final List<Quest> quests = List.of(
@@ -64,7 +70,8 @@ public final class TutorialService implements Listener {
     public void showGuide(Player player) {
         if (!runs.isMember(player)) { player.sendMessage(ChatColor.RED + "현재 회차 멤버가 아닙니다."); return; }
         syncCompleted(player);
-        player.sendTitle(ChatColor.GOLD + "초반 생존 길잡이", ChatColor.YELLOW + "L키 → WildSurvival 탭", 5, 50, 10);
+        player.showTitle(Title.title(Component.text("초반 생존 길잡이", HudTheme.AMBER),
+                Component.text("L키 → WildSurvival 탭", HudTheme.PARCHMENT), GUIDE_TIMES));
         player.sendMessage(ChatColor.AQUA + "[길잡이] L키를 눌러 현재 목표와 다음 제작 단계를 확인하세요.");
     }
 
@@ -141,11 +148,11 @@ public final class TutorialService implements Listener {
     private String json(Quest quest) {
         String parent = quest.parent == null ? "" : "\"parent\":\"" + key(quest.parent) + "\",";
         String background = quest.parent == null
-                ? "\"background\":\"minecraft:textures/gui/advancements/backgrounds/stone.png\"," : "";
+                ? "\"background\":\"minecraft:textures/block/spruce_planks.png\"," : "";
         return "{" + parent + "\"display\":{" +
                 "\"icon\":{\"id\":\"minecraft:" + quest.icon.name().toLowerCase(java.util.Locale.ROOT) + "\"}," +
-                "\"title\":{\"text\":\"" + escape(quest.title) + "\",\"color\":\"gold\"}," +
-                "\"description\":{\"text\":\"" + escape(quest.description) + "\",\"color\":\"white\"}," +
+                "\"title\":{\"text\":\"" + escape(quest.title) + "\",\"color\":\"" + HudTheme.AMBER.asHexString() + "\"}," +
+                "\"description\":{\"text\":\"" + escape(quest.description) + "\",\"color\":\"" + HudTheme.PARCHMENT.asHexString() + "\"}," +
                 background + "\"frame\":\"" + quest.frame + "\",\"show_toast\":true,\"announce_to_chat\":false,\"hidden\":false}," +
                 "\"criteria\":{\"done\":{\"trigger\":\"minecraft:impossible\"}}}";
     }

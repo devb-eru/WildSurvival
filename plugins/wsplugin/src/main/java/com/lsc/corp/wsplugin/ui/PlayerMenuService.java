@@ -68,7 +68,7 @@ public final class PlayerMenuService implements Listener {
         this.story = story;
         this.finale = finale;
         this.research = research;
-        this.partyAmmo = new PartyAmmoMenu(runs, ammo, this::open);
+        this.partyAmmo = new PartyAmmoMenu(runs, ammo, this::open, gui);
         this.gui = gui;
     }
 
@@ -127,7 +127,8 @@ public final class PlayerMenuService implements Listener {
         int pages = Math.max(1, (online.size() + SEASON_PAGE_SIZE - 1) / SEASON_PAGE_SIZE);
         int page = Math.max(0, Math.min(requestedPage, pages - 1));
         SeasonSetupHolder holder = new SeasonSetupHolder(player.getUniqueId(), new LinkedHashSet<>(selected), page);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "Season 1 회차 생성");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.SEASON_SETUP,
+                ChatColor.DARK_AQUA + "Season 1 회차 생성");
         inventory.setItem(4, named(Material.BOOK, ChatColor.GOLD + "참가자 " + selected.size()
                 + "/" + runs.maximumSeasonPlayers(), List.of(ChatColor.GRAY + "혼자 또는 한 팀으로 시작합니다.",
                 ChatColor.GRAY + "생성할 때 참가 명단을 확정합니다.")));
@@ -149,7 +150,7 @@ public final class PlayerMenuService implements Listener {
     }
 
     private void openSeasonLobby(Player player, RunSnapshot run) {
-        Inventory inventory = Bukkit.createInventory(new SeasonLobbyHolder(player.getUniqueId(), run.runId), 27,
+        Inventory inventory = gui.createInventory(player, new SeasonLobbyHolder(player.getUniqueId(), run.runId), GuiPresentation.Screen.SEASON_LOBBY,
                 ChatColor.DARK_AQUA + "Season 1 시작 대기");
         List<String> roster = run.registeredPlayers.stream().map(run.players::get)
                 .map(member -> member.lastKnownName).toList();
@@ -162,9 +163,13 @@ public final class PlayerMenuService implements Listener {
 
     public void openSettings(Player player) {
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-        Inventory inventory = Bukkit.createInventory(new SettingsHolder(player.getUniqueId()), 27, ChatColor.DARK_GRAY + "WildSurvival 설정");
-        inventory.setItem(11, toggle(Material.ARMOR_STAND, "피해량 표시", state.damageNumbersEnabled));
-        inventory.setItem(15, toggle(Material.WRITABLE_BOOK, "상세 설명(도감·증강·스킬)", state.detailedTooltips));
+        Inventory inventory = gui.createInventory(player, new SettingsHolder(player.getUniqueId()), GuiPresentation.Screen.SETTINGS,
+                ChatColor.DARK_GRAY + "WildSurvival 설정");
+        gui.setIcon(player, inventory, 11, toggle(Material.ARMOR_STAND, "피해량 표시", state.damageNumbersEnabled),
+                state.damageNumbersEnabled ? "toggle_on" : "toggle_off");
+        gui.setIcon(player, inventory, 15,
+                toggle(Material.WRITABLE_BOOK, "상세 설명(도감·증강·스킬)", state.detailedTooltips),
+                state.detailedTooltips ? "toggle_on" : "toggle_off");
         inventory.setItem(22, named(Material.OAK_DOOR, ChatColor.RED + "뒤로", List.of()));
         player.openInventory(inventory);
     }

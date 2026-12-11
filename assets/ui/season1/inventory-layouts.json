@@ -1,0 +1,264 @@
+[
+  {"id": "SEASON_SETUP", "key": "season_setup", "codepoint": "E020", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "9-44", "material": "walnut"},
+    {"role": "confirm", "slots": "47", "material": "action"},
+    {"role": "navigation", "slots": "45,49,53", "material": "walnut"}
+  ]},
+  {"id": "SEASON_LOBBY", "key": "season_lobby", "codepoint": "E021", "rows": 3, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "confirm", "slots": "13", "material": "action"},
+    {"role": "close", "slots": "22", "material": "walnut"}
+  ]},
+  {"id": "SETTINGS", "key": "settings", "codepoint": "E022", "rows": 3, "groups": [
+    {"role": "actions", "slots": "11,15", "material": "walnut"},
+    {"role": "close", "slots": "22", "material": "walnut"}
+  ]},
+  {"id": "PARTY_AMMO", "key": "party_ammo", "codepoint": "E023", "rows": 6, "groups": [
+    {"role": "players", "slots": "2-6", "material": "paper"},
+    {"role": "ammo", "slots": "18-26", "material": "tray"},
+    {"role": "quantity_controls", "slots": "29-33", "material": "metal"},
+    {"role": "confirm", "slots": "49", "material": "action"},
+    {"role": "navigation", "slots": "45", "material": "walnut"}
+  ]},
+  {"id": "STAT_ALLOCATION", "key": "stat_allocation", "codepoint": "E024", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "allocation", "slots": "10-16", "material": "walnut"},
+    {"role": "weighting", "slots": "22", "material": "metal"},
+    {"role": "confirm", "slots": "49", "material": "action"}
+  ]},
+  {"id": "EQUIPMENT", "key": "equipment", "codepoint": "E025", "rows": 6, "groups": [
+    {"role": "equipped", "slots": "0-7", "material": "metal"},
+    {"role": "entries", "slots": "9-44", "material": "tray"},
+    {"role": "quick", "slots": "45-48", "material": "tray"},
+    {"role": "summary", "slots": "51,53", "material": "paper"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "SKILL_LOADOUT", "key": "skill_loadout", "codepoint": "E026", "rows": 6, "groups": [
+    {"role": "weapon_role", "slots": "2", "material": "metal"},
+    {"role": "weapon", "slots": "4", "material": "walnut"},
+    {"role": "shared_role", "slots": "6", "material": "paper"},
+    {"role": "weapon_bound", "slots": "11,13,15", "material": "metal"},
+    {"role": "shared_bound", "slots": "19,21,23,25", "material": "metal"},
+    {"role": "weapon_library", "slots": "28,30,32,34", "material": "walnut"},
+    {"role": "shared_library", "slots": "36-44", "material": "paper"},
+    {"role": "shared_library_extra", "slots": "45", "material": "paper"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "AUGMENT_SILVER", "key": "augment_silver", "codepoint": "E027", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11,13,15", "material": "silver"}
+  ]},
+  {"id": "AUGMENT_GOLD", "key": "augment_gold", "codepoint": "E028", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11,13,15", "material": "gold"}
+  ]},
+  {"id": "AUGMENT_PRISM", "key": "augment_prism", "codepoint": "E029", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11,13,15", "material": "prism"}
+  ]},
+  {"id": "AUGMENT_PARTY", "key": "augment_party", "codepoint": "E02A", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11,13,15", "material": "party"}
+  ]},
+  {"id": "AUGMENT_OWNED", "key": "augment_owned", "codepoint": "E02B", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "personal_primary", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "personal_secondary", "slots": "28,30,32,34", "material": "metal"},
+    {"role": "personal_tail", "slots": "36,38", "material": "metal"},
+    {"role": "party", "slots": "20,22,24,26", "material": "party"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "CRAFT_UNLOCK", "key": "craft_unlock", "codepoint": "E02C", "rows": 3, "groups": [
+    {"role": "confirm", "slots": "13", "material": "action"}
+  ]},
+  {"id": "RAW_NORMALIZATION", "key": "raw_normalization", "codepoint": "E02D", "rows": 4, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "materials", "slots": "10-16", "material": "tray"},
+    {"role": "remaining_materials", "slots": "19-22", "material": "tray"},
+    {"role": "navigation", "slots": "31,35", "material": "walnut"}
+  ]},
+  {"id": "SHARED_LEDGER", "key": "shared_ledger", "codepoint": "E02E", "rows": 6, "groups": [
+    {"role": "entries", "slots": "0-44", "material": "paper"},
+    {"role": "navigation", "slots": "45,49,53", "material": "walnut"}
+  ]},
+  {"id": "BOSS_LOOT_VOTE", "key": "boss_loot_vote", "codepoint": "E02F", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11,13,15", "material": "tray"}
+  ]},
+  {"id": "GRAVE", "key": "grave", "codepoint": "E030", "rows": 6, "groups": [
+    {"role": "entries", "slots": "0-44", "material": "tray"},
+    {"role": "navigation", "slots": "45,49,53", "material": "walnut"}
+  ]},
+  {"id": "REVIVAL_RITUAL", "key": "revival_ritual", "codepoint": "E031", "rows": 3, "groups": [
+    {"role": "choices", "slots": "11-13", "material": "paper"}
+  ]},
+  {"id": "FACILITY", "key": "facility", "codepoint": "E032", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_CLINIC", "key": "facility_clinic", "codepoint": "E033", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "revival", "slots": "23", "material": "paper"},
+    {"role": "craft", "slots": "28", "material": "tray"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_OBSERVATORY", "key": "facility_observatory", "codepoint": "E034", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "observations", "slots": "27,29", "material": "paper"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_SURVIVAL_BENCH", "key": "facility_survival_bench", "codepoint": "E035", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "trials", "slots": "26-27", "material": "metal"},
+    {"role": "craft", "slots": "28", "material": "tray"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_TRAINING", "key": "facility_training", "codepoint": "E036", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "training", "slots": "27", "material": "metal"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_REBUILD_OBSERVATION", "key": "facility_rebuild_observation", "codepoint": "E037", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "observation", "slots": "29", "material": "paper"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_CRAFTING", "key": "facility_crafting", "codepoint": "E038", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "status", "slots": "10,12,14,16", "material": "metal"},
+    {"role": "function", "slots": "20", "material": "action"},
+    {"role": "maintenance", "slots": "22", "material": "metal"},
+    {"role": "network", "slots": "24", "material": "metal"},
+    {"role": "craft", "slots": "28", "material": "tray"},
+    {"role": "danger", "slots": "31", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FACILITY_STORAGE", "key": "facility_storage", "codepoint": "E039", "rows": 1, "groups": [
+    {"role": "storage", "slots": "0-8", "material": "tray"}
+  ]},
+  {"id": "PORTABLE_ANALYZER", "key": "portable_analyzer", "codepoint": "E03A", "rows": 3, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "actions", "slots": "10,12,14,16", "material": "metal"}
+  ]},
+  {"id": "REBUILD_LOCKED", "key": "rebuild_locked", "codepoint": "E03B", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "locked", "slots": "13", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_OBSERVATION", "key": "rebuild_observation", "codepoint": "E03C", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "structural_samples", "slots": "10-12", "material": "metal"},
+    {"role": "readings", "slots": "19-23", "material": "paper"},
+    {"role": "sample_scan", "slots": "40", "material": "party"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_SAMPLE", "key": "rebuild_sample", "codepoint": "E03D", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "actions", "slots": "40", "material": "party"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_FRAME", "key": "rebuild_frame", "codepoint": "E03E", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "actions", "slots": "22", "material": "tray"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_POWER", "key": "rebuild_power", "codepoint": "E03F", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "actions", "slots": "22", "material": "metal"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_LENS", "key": "rebuild_lens", "codepoint": "E040", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "direction", "slots": "10-13", "material": "metal"},
+    {"role": "input", "slots": "20,22,24", "material": "metal"},
+    {"role": "confirm", "slots": "31", "material": "action"},
+    {"role": "sites", "slots": "37-40", "material": "paper"},
+    {"role": "navigation", "slots": "47-49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_PURIFIER", "key": "rebuild_purifier", "codepoint": "E041", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "10-16,19-25,28-34,37-43", "material": "party"},
+    {"role": "navigation", "slots": "45,49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_STAKE", "key": "rebuild_stake", "codepoint": "E042", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "direction", "slots": "13", "material": "metal"},
+    {"role": "input", "slots": "20,22,24", "material": "metal"},
+    {"role": "confirm", "slots": "31", "material": "action"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "FINAL", "key": "final", "codepoint": "E043", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "prerequisites", "slots": "20", "material": "paper"},
+    {"role": "progress", "slots": "22", "material": "metal"},
+    {"role": "key_recovery", "slots": "24", "material": "guarded"},
+    {"role": "confirm", "slots": "31", "material": "action"},
+    {"role": "danger", "slots": "33", "material": "guarded"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "DISCOVERY", "key": "discovery", "codepoint": "E044", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "10-16,19-25,28-34,37-43", "material": "paper"},
+    {"role": "action", "slots": "48", "material": "action"},
+    {"role": "navigation", "slots": "45,49,53", "material": "walnut"}
+  ]},
+  {"id": "MUTATION_SAMPLES", "key": "mutation_samples", "codepoint": "E045", "rows": 3, "groups": [
+    {"role": "samples", "slots": "11-13", "material": "metal"}
+  ]},
+  {"id": "STORY_LOG", "key": "story_log", "codepoint": "E046", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "10-16,19-25,28-34,37-43", "material": "walnut"},
+    {"role": "choices", "slots": "46", "material": "paper"},
+    {"role": "ending", "slots": "48", "material": "gold"},
+    {"role": "navigation", "slots": "45,49,53", "material": "walnut"}
+  ]},
+  {"id": "RESEARCH", "key": "research", "codepoint": "E047", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "9-44", "material": "paper"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "TEST_LAB", "key": "test_lab", "codepoint": "E048", "rows": 6, "groups": [
+    {"role": "header", "slots": "0,2,4,6,8", "material": "metal"},
+    {"role": "player", "slots": "10-16", "material": "metal"},
+    {"role": "items", "slots": "19-23", "material": "tray"},
+    {"role": "enemy", "slots": "28-34", "material": "guarded"},
+    {"role": "time", "slots": "37-44", "material": "paper"},
+    {"role": "reset", "slots": "49", "material": "guarded"},
+    {"role": "leave", "slots": "53", "material": "walnut"}
+  ]},
+  {"id": "STATUS_OBSERVATION", "key": "status_observation", "codepoint": "E049", "rows": 6, "groups": [
+    {"role": "actions", "slots": "20,22,24", "material": "metal"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]},
+  {"id": "REBUILD_SCAN", "key": "rebuild_scan", "codepoint": "E04A", "rows": 6, "groups": [
+    {"role": "header", "slots": "4", "material": "metal"},
+    {"role": "entries", "slots": "10-13", "material": "metal"},
+    {"role": "close", "slots": "49", "material": "walnut"}
+  ]}
+]

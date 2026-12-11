@@ -17,18 +17,22 @@ wildsurvival_status:
     health:
       name: ws_hud_font
       pattern: "[ws_hp_text]"
-      x: 21
+      align: right
+      x: 97
       y: 6
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
       outline: true
     ap:
       name: ws_hud_font
-      pattern: "AP [ws_ap_text]"
-      x: 21
+      pattern: "[ws_ap_text]"
+      align: right
+      x: 97
       y: 14
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
       outline: true
     level:
       name: ws_hud_font
@@ -38,4 +42,5 @@ wildsurvival_status:
       y: 10
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
       outline: true

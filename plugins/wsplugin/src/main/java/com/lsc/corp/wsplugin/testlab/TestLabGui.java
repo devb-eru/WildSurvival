@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.testlab;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.GuiPresentation;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,14 +29,16 @@ public final class TestLabGui implements Listener {
     private final TestScenarioService scenarios;
     private final VirtualPartyService virtualParty;
     private final RunService runs;
+    private final GuiPresentation gui;
 
     public TestLabGui(JavaPlugin plugin, TestLabService lab, TestScenarioService scenarios,
-                      VirtualPartyService virtualParty, RunService runs) {
+                      VirtualPartyService virtualParty, RunService runs, GuiPresentation gui) {
         this.plugin = plugin;
         this.lab = lab;
         this.scenarios = scenarios;
         this.virtualParty = virtualParty;
         this.runs = runs;
+        this.gui = gui;
     }
 
     public void open(Player player) {
@@ -44,9 +47,9 @@ public final class TestLabGui implements Listener {
         }
         RunSnapshot run = runs.current().orElseThrow();
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-        Inventory inventory = Bukkit.createInventory(new Holder(player.getUniqueId()), 54,
+        Inventory inventory = gui.createInventory(player, new Holder(player.getUniqueId()), GuiPresentation.Screen.TEST_LAB,
                 ChatColor.DARK_AQUA + "WildSurvival Test Lab");
-        fill(inventory, Material.GRAY_STAINED_GLASS_PANE);
+        fill(player, inventory);
         inventory.setItem(0, item(Material.RECOVERY_COMPASS, ChatColor.AQUA + "세션 상태", List.of(
                 ChatColor.WHITE + "Day " + run.day + " / Lv." + state.level,
                 ChatColor.GRAY + "가상 파티 " + run.test.virtualPartySize + "인",
@@ -222,8 +225,8 @@ public final class TestLabGui implements Listener {
                 + " 무적 " + view.invulnerable() + " 상태 " + view.statuses());
     }
 
-    private static void fill(Inventory inventory, Material material) {
-        ItemStack filler = item(material, " ", List.of());
+    private void fill(Player player, Inventory inventory) {
+        ItemStack filler = gui.icon(player, item(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < inventory.getSize(); slot++) {
             inventory.setItem(slot, filler);
         }

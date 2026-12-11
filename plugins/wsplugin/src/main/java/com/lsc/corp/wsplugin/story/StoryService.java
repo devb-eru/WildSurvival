@@ -7,6 +7,7 @@ import com.lsc.corp.wsplugin.finale.FinalProgressionRules;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.GuiPresentation;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -15,7 +16,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -127,7 +128,7 @@ public final class StoryService implements Listener {
                         || run.story.queuedSceneIds.contains(scene.id())).toList();
         int pageCount = Math.max(1, (visible.size() + ENTRY_SLOTS.length - 1) / ENTRY_SLOTS.length);
         int page = Math.max(0, Math.min(pageCount - 1, requestedPage));
-        Inventory inventory = Bukkit.createInventory(new StoryHolder(player.getUniqueId(), page), 54,
+        Inventory inventory = gui.createInventory(player, new StoryHolder(player.getUniqueId(), page), GuiPresentation.Screen.STORY_LOG,
                 ChatColor.DARK_BLUE + "Story 기록");
         int start = page * ENTRY_SLOTS.length;
         for (int local = 0; local < ENTRY_SLOTS.length && start + local < visible.size(); local++) {
@@ -234,10 +235,10 @@ public final class StoryService implements Listener {
                     snapshot.story.sequence++;
                 })) return;
         String body = scene.payloadText().isBlank() ? "기록 신호가 수신되었습니다." : scene.payloadText();
-        GuiPresentation.Notice notice = FINAL_COMPLETION_SCENE.equals(scene.id())
-                ? GuiPresentation.Notice.FINAL_COMPLETE : GuiPresentation.Notice.STORY_SCENE;
-        Component title = Component.text("WildSurvival", NamedTextColor.GOLD);
-        Component subtitle = Component.text(body, NamedTextColor.WHITE);
+        boolean finale = FINAL_COMPLETION_SCENE.equals(scene.id());
+        GuiPresentation.Notice notice = finale ? GuiPresentation.Notice.FINAL_COMPLETE : GuiPresentation.Notice.STORY_SCENE;
+        Component title = Component.text(finale ? "첫 재건 신호" : "현장 기록", HudTheme.AMBER);
+        Component subtitle = Component.text(body, HudTheme.PARCHMENT);
         for (Player player : players) {
             player.showTitle(Title.title(gui.notice(player, notice, title), subtitle, SCENE_TITLE_TIMES));
             player.sendMessage(ChatColor.DARK_AQUA + "[Story] " + ChatColor.WHITE + body
@@ -327,15 +328,24 @@ public final class StoryService implements Listener {
         BookMeta meta = (BookMeta) book.getItemMeta();
         meta.setAuthor("ARK-0");
         meta.setTitle(FinalProgressionRules.S1.completionTitle());
-        meta.addPage("첫 재건 신호 송신 완료\nDay " + result.completedDay
-                        + "\n등록 인원 " + result.memberLifeStates.size()
-                        + "\n생존 상태 " + result.memberLifeStates.values(),
-                "중간 보스\n" + String.join("\n", result.defeatedBossIds)
-                        + "\n재건 부품 " + String.join(", ", result.reconstructionPartIds),
-                "파티 증강\n" + String.join("\n", result.partyAugmentIds),
-                "수신 헤더\n" + String.join("\n", result.responseHeaders));
+        meta.addPages(
+                bookPage("첫 재건 신호 송신 완료", Component.text("Day " + result.completedDay, HudTheme.BROWN_INK)
+                        .append(Component.newline()).append(Component.text("등록 인원 " + result.memberLifeStates.size()))
+                        .append(Component.newline()).append(Component.text("생존 상태 " + result.memberLifeStates.values()))),
+                bookPage("중간 보스", Component.text(String.join("\n", result.defeatedBossIds))
+                        .append(Component.newline()).append(Component.newline())
+                        .append(Component.text("재건 부품", HudTheme.BROWN_INK).decorate(TextDecoration.BOLD))
+                        .append(Component.newline()).append(Component.text(String.join(", ", result.reconstructionPartIds)))),
+                bookPage("파티 증강", Component.text(String.join("\n", result.partyAugmentIds))),
+                bookPage("수신 헤더", Component.text(String.join("\n", result.responseHeaders))));
         book.setItemMeta(meta);
         return book;
+    }
+
+    private static Component bookPage(String heading, Component body) {
+        return Component.text().color(HudTheme.WALNUT)
+                .append(Component.text(heading, HudTheme.WALNUT).decorate(TextDecoration.BOLD))
+                .append(Component.newline()).append(Component.newline()).append(body).build();
     }
 
     private static final class StoryHolder implements InventoryHolder {

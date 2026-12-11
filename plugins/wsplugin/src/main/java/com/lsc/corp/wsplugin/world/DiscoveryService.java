@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -194,7 +193,8 @@ public final class DiscoveryService implements Listener {
         int pageCount = Math.max(1, (visible.size() + ENTRY_SLOTS.length - 1) / ENTRY_SLOTS.length);
         int page = Math.max(0, Math.min(pageCount - 1, requestedPage));
         DiscoveryHolder holder = new DiscoveryHolder(player.getUniqueId(), page);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_PURPLE + "발견 기록");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.DISCOVERY,
+                ChatColor.DARK_PURPLE + "발견 기록");
         int start = page * ENTRY_SLOTS.length;
         for (int local = 0; local < ENTRY_SLOTS.length && start + local < visible.size(); local++) {
             ProductionContentCatalog.DiscoveryEntry definition = visible.get(start + local);

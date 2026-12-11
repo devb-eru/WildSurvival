@@ -284,7 +284,8 @@ public final class GrowthService implements Listener {
             int milestone = run.activePartyAugmentMilestone == null ? 10 : run.activePartyAugmentMilestone;
             List<PrototypeContent.AugmentDefinition> choices = partyChoices(run.seed, milestone, partyAugmentIds(run));
             player.openInventory(createAugmentInventory(player,
-                    new AugmentHolder(player.getUniqueId(), milestone, true, choices), "Day " + milestone + " 파티 증강 투표"));
+                    new AugmentHolder(player.getUniqueId(), milestone, true, choices),
+                        GuiPresentation.Screen.AUGMENT_PARTY, "Day " + milestone + " 파티 증강 투표"));
             return;
         }
         openOwnedAugments(player);
@@ -309,7 +310,8 @@ public final class GrowthService implements Listener {
             RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
             if (!"DEAD".equals(state.lifeState)) {
                 player.openInventory(createAugmentInventory(player,
-                        new AugmentHolder(player.getUniqueId(), milestone, true, choices), "Day " + milestone + " 파티 증강 투표"));
+                        new AugmentHolder(player.getUniqueId(), milestone, true, choices),
+                        GuiPresentation.Screen.AUGMENT_PARTY, "Day " + milestone + " 파티 증강 투표"));
             }
         }
     }
@@ -503,8 +505,13 @@ public final class GrowthService implements Listener {
                 });
         List<PrototypeContent.AugmentDefinition> choices = personalChoices(player, milestone, tier);
         openMilestones.put(player.getUniqueId(), milestone);
+        GuiPresentation.Screen skin = switch (tier) {
+            case "SILVER" -> GuiPresentation.Screen.AUGMENT_SILVER;
+            case "GOLD" -> GuiPresentation.Screen.AUGMENT_GOLD;
+            default -> GuiPresentation.Screen.AUGMENT_PRISM;
+        };
         player.openInventory(createAugmentInventory(player,
-                new AugmentHolder(player.getUniqueId(), milestone, false, choices), tier + " 개인 증강"));
+                new AugmentHolder(player.getUniqueId(), milestone, false, choices), skin, tier + " 개인 증강"));
     }
 
     private void choosePersonal(Player player, int milestone, PrototypeContent.AugmentDefinition augment) {
@@ -587,8 +594,10 @@ public final class GrowthService implements Listener {
         return List.copyOf(choices.subList(0, Math.min(3, choices.size())));
     }
 
-    private Inventory createAugmentInventory(Player player, AugmentHolder holder, String title) {
-        Inventory inventory = Bukkit.createInventory(holder, 27, ChatColor.DARK_PURPLE + title);
+    private Inventory createAugmentInventory(Player player, AugmentHolder holder,
+                                             GuiPresentation.Screen skin, String title) {
+        Inventory inventory = gui.createInventory(player, holder, skin,
+                ChatColor.DARK_PURPLE + title);
         int[] slots = {11, 13, 15};
         boolean detailed = runs.playerState(holder.playerId).map(state -> state.detailedTooltips).orElse(false);
         String action = ChatColor.YELLOW + "클릭하여 " + (holder.party ? "투표" : "선택");
@@ -602,9 +611,9 @@ public final class GrowthService implements Listener {
         RunSnapshot run = runs.current().orElseThrow();
         List<String> partyIds = partyAugmentIds(run);
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
-        Inventory inventory = Bukkit.createInventory(new AugmentOverviewHolder(player.getUniqueId()), 54,
+        Inventory inventory = gui.createInventory(player, new AugmentOverviewHolder(player.getUniqueId()), GuiPresentation.Screen.AUGMENT_OWNED,
                 ChatColor.DARK_PURPLE + "보유 증강");
-        ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
+        ItemStack border = gui.icon(player, named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, border);
         inventory.setItem(4, named(Material.AMETHYST_SHARD, ChatColor.LIGHT_PURPLE + "증강 현황",
                 List.of(ChatColor.WHITE + "개인 " + state.personalAugments.size() + "개",

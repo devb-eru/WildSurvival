@@ -9,6 +9,8 @@ import com.lsc.corp.wsplugin.ops.TelemetryService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.HudTheme;
+import java.time.Duration;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,6 +19,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -43,6 +46,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 
 public final class PrototypeBossService implements Listener, CombatService.BossDamageHandler {
+    private static final Title.Times PHASE_TITLE_TIMES = Title.Times.times(
+            Duration.ofMillis(250), Duration.ofSeconds(2), Duration.ofMillis(250));
     private final JavaPlugin plugin;
     private final RunService runs;
     private final ProductionContentCatalog production;
@@ -388,8 +393,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         playPhasePresentation(entity, definition.id());
         runs.broadcast(ChatColor.LIGHT_PURPLE + "[보스 P2] 갑피 적응 — 2.5초 동안 위치를 재정비하세요.");
         for (Player player : runs.onlineMembers()) {
-            player.sendTitle(ChatColor.LIGHT_PURPLE + "갑피 적응",
-                    ChatColor.WHITE + "2.5초 전환 · 공격 불가", 5, 40, 5);
+            player.showTitle(Title.title(Component.text("갑피 적응", HudTheme.AMBER),
+                    Component.text("2.5초 전환 · 공격 불가", HudTheme.PARCHMENT), PHASE_TITLE_TIMES));
             player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 1.0f, 0.65f);
         }
         nextPatternAtTick = runs.clockTick() + 50L;
@@ -991,7 +996,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
 
     private void createHealthBar(LivingEntity entity, ProductionContentCatalog.BossEntry definition) {
         cleanup();
-        healthBar = Bukkit.createBossBar("Day " + definition.firstDay() + " — " + definition.name(),
+        healthBar = Bukkit.createBossBar(HudTheme.bossTitle(definition.name(), HudTheme.DANGER,
+                        "Day " + definition.firstDay()),
                 BarColor.RED, BarStyle.SEGMENTED_10);
         runs.onlineMembers().forEach(healthBar::addPlayer);
         healthBar.setVisible(true);
@@ -1027,8 +1033,9 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     private void updateHealthBar(RunSnapshot.BossState state, ProductionContentCatalog.BossEntry definition) {
         if (healthBar == null) return;
         healthBar.setProgress(Math.max(0.0, Math.min(1.0, state.hp / state.maxHp)));
-        healthBar.setTitle("Day " + definition.firstDay() + " — " + definition.name() + " P" + state.phase
-                + "  " + Math.round(state.hp) + "/" + Math.round(state.maxHp));
+        healthBar.setTitle(HudTheme.bossTitle(definition.name(), HudTheme.DANGER,
+                "Day " + definition.firstDay() + "  ·  P" + state.phase + "  ·  "
+                        + Math.round(state.hp) + "/" + Math.round(state.maxHp)));
     }
 
     private LivingEntity spawnEntity(ProductionContentCatalog.BossEntry definition, Location location) {

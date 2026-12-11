@@ -12,6 +12,7 @@ import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.story.StoryService;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
 import com.lsc.corp.wsplugin.ui.GuiPresentation;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -159,7 +160,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         refreshAvailability(run);
         run = runs.current().orElseThrow();
         List<String> missing = missingRequirements(run);
-        Inventory inventory = Bukkit.createInventory(new FinalHolder(player.getUniqueId()), 54,
+        Inventory inventory = gui.createInventory(player, new FinalHolder(player.getUniqueId()), GuiPresentation.Screen.FINAL,
                 ChatColor.DARK_PURPLE + "첫 재건 신호");
         String statusIcon = stateIcon(run.finalObjective.state);
         String readinessIcon = missing.isEmpty() ? "world:state_start" : "world:state_locked";
@@ -915,7 +916,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     private void createBossBar(LivingEntity boss) {
         cleanupBossBar();
-        bossBar = Bukkit.createBossBar("세계 붕괴 핵", BarColor.PURPLE, BarStyle.SEGMENTED_10);
+        bossBar = Bukkit.createBossBar(HudTheme.bossTitle("세계 붕괴 핵", HudTheme.AMBER, ""),
+                BarColor.PURPLE, BarStyle.SEGMENTED_10);
         runs.onlineMembers().forEach(bossBar::addPlayer);
         updateBossBar(runs.current().orElseThrow().finalObjective);
         if (entityPresentations != null) entityPresentations.attach(boss, FINAL_BOSS_PRESENTATION_ID);
@@ -924,7 +926,9 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private void updateBossBar(RunSnapshot.FinalState state) {
         if (bossBar == null) return;
         bossBar.setProgress(Math.max(0.0, Math.min(1.0, state.finalBossHp / Math.max(1.0, state.finalBossMaxHp))));
-        bossBar.setTitle("세계 붕괴 핵 · P" + state.finalBossPhase + " · " + Math.round(state.finalBossHp));
+        bossBar.setTitle(HudTheme.bossTitle("세계 붕괴 핵", HudTheme.AMBER,
+                "P" + state.finalBossPhase + "  ·  " + Math.round(state.finalBossHp)
+                        + "/" + Math.round(state.finalBossMaxHp)));
     }
 
     private void cleanupBossBar() {

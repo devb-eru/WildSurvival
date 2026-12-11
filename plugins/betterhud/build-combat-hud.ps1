@@ -130,6 +130,7 @@ function New-SlotLayout {
       y: $($y + 20)
       scale: 0.625
       layer: 2
+      color: "#E4D4AF"
     ${slot}_timer:
       name: ws_hud_font
       pattern: "[ws_${slot}_cooldown]"
@@ -138,6 +139,7 @@ function New-SlotLayout {
       y: $($y + 10)
       scale: 0.875
       layer: 4
+      color: "#F5E6C4"
       outline: true
       conditions:
         cooling:

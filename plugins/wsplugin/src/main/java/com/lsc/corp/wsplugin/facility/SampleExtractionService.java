@@ -7,6 +7,8 @@ import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
+import com.lsc.corp.wsplugin.ui.ActionBarService;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -15,7 +17,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -266,7 +267,12 @@ final class SampleExtractionService {
     }
 
     private static void showProgress(Player player, int elapsed, int total) {
-        player.sendActionBar(Component.text("표본 채취 " + (elapsed * 100 / total) + "%", NamedTextColor.AQUA));
+        int filled = elapsed * 8 / total;
+        Component progress = Component.text("표본 채취  ", HudTheme.PARCHMENT)
+                .append(Component.text("━".repeat(filled), HudTheme.AMBER))
+                .append(Component.text("━".repeat(8 - filled), HudTheme.PEWTER))
+                .append(Component.text("  " + elapsed * 100 / total + "%", HudTheme.PARCHMENT));
+        ActionBarService.notice(player, progress, 11);
     }
 
     private record Source(String key, String resourceId, int ticks, Entity entity, Function<RunSnapshot, Location> locate) { }

@@ -128,8 +128,8 @@ public final class EconomyService implements Listener {
         }
         codex.reconcilePersonalResources(player);
         if (!runs.current().orElseThrow().craftUnlocked) {
-            Inventory inventory = Bukkit.createInventory(new UnlockHolder(player.getUniqueId()), 27,
-                    ChatColor.DARK_AQUA + "Craft 잠금 해제");
+            Inventory inventory = gui.createInventory(player, new UnlockHolder(player.getUniqueId()), GuiPresentation.Screen.CRAFT_UNLOCK,
+                ChatColor.DARK_AQUA + "Craft 잠금 해제");
             inventory.setItem(13, named(Material.CRAFTING_TABLE, ChatColor.GOLD + "Craft 해금",
                     List.of(ChatColor.WHITE + "아무 나무 원목 4개 필요", ChatColor.GRAY + "클릭하면 파티 전체에 해금됩니다.")));
             player.openInventory(inventory);
@@ -159,7 +159,8 @@ public final class EconomyService implements Listener {
             return;
         }
         RawHolder holder = new RawHolder(player.getUniqueId());
-        Inventory inventory = Bukkit.createInventory(holder, 36, ChatColor.DARK_AQUA + "원자재 등록");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.RAW_NORMALIZATION,
+                ChatColor.DARK_AQUA + "원자재 등록");
         inventory.setItem(4, named(Material.CHEST, ChatColor.AQUA + "보유 원자재 → 개인 자원",
                 List.of(ChatColor.GRAY + "slot 1~35의 바닐라 원자재만 차감합니다.",
                         ChatColor.GRAY + "전투 슬롯 0 · 보조 슬롯은 사용하지 않습니다.")));
@@ -247,7 +248,7 @@ public final class EconomyService implements Listener {
         int pageCount = Math.max(1, (visible.size() + LEDGER_SLOTS.length - 1) / LEDGER_SLOTS.length);
         int page = Math.max(0, Math.min(requestedPage, pageCount - 1));
         LedgerHolder holder = new LedgerHolder(player.getUniqueId(), page);
-        Inventory inventory = Bukkit.createInventory(holder, 54,
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.SHARED_LEDGER,
                 ChatColor.DARK_GREEN + "공용 자원 원장 " + (page + 1) + "/" + pageCount);
         int offset = page * LEDGER_SLOTS.length;
         for (int i = 0; i < LEDGER_SLOTS.length && offset + i < visible.size(); i++) {

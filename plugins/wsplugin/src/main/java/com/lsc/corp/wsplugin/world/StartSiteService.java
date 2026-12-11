@@ -3,6 +3,7 @@ package com.lsc.corp.wsplugin.world;
 import com.lsc.corp.wsplugin.run.RunService;
 import com.lsc.corp.wsplugin.run.RunSnapshot;
 import com.lsc.corp.wsplugin.run.DayClockPolicy;
+import com.lsc.corp.wsplugin.ui.HudTheme;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -147,28 +148,30 @@ public final class StartSiteService implements Listener {
             if (state == null || !"ACTIVE".equals(state.lifeState)) continue;
             active.add(player.getUniqueId());
             BossBar bar = guidanceBars.computeIfAbsent(player.getUniqueId(), ignored -> {
-                BossBar created = Bukkit.createBossBar("Day 1 준비", BarColor.YELLOW, BarStyle.SEGMENTED_10);
+                BossBar created = Bukkit.createBossBar(HudTheme.bossTitle("Day 1 준비", HudTheme.AMBER, ""),
+                        BarColor.YELLOW, BarStyle.SEGMENTED_10);
                 created.addPlayer(player);
                 return created;
             });
             String title;
             if (cacheMissing) {
-                title = "Day 1 회수함 이상 · 운영자 확인 필요";
+                title = "회수함 이상 · 운영자 확인 필요";
                 bar.setColor(BarColor.RED);
             } else if (cacheHasItems) {
-                title = "Day 1 회수함 " + StartGuidancePolicy.direction(player.getX(), player.getZ(),
+                title = "회수함 " + StartGuidancePolicy.direction(player.getX(), player.getZ(),
                         site.cacheX, site.cacheZ) + " "
                         + StartGuidancePolicy.distanceBlocks(player.getX(), player.getZ(), site.cacheX, site.cacheZ)
                         + "블록 · 원자재 회수";
                 bar.setColor(BarColor.YELLOW);
             } else if (!snapshot.craftUnlocked) {
-                title = "Day 1 원목 4개 → Shift+F / Craft 해금";
+                title = "원목 4개 → Shift+F / 제작 해금";
                 bar.setColor(BarColor.YELLOW);
             } else {
-                title = "Day 1 원자재 등록 → 곡괭이·전투 도끼 제작";
+                title = "원자재 등록 → 곡괭이·전투 도끼 제작";
                 bar.setColor(BarColor.GREEN);
             }
-            bar.setTitle(title + " · " + (activityPhase ? "활동" : "경고") + " " + remaining + "초");
+            bar.setTitle(HudTheme.bossTitle((activityPhase ? "Day 1 활동 " : "Day 1 경고 ") + remaining + "초",
+                    cacheMissing || !activityPhase ? HudTheme.DANGER : HudTheme.AMBER, title));
             bar.setProgress(progress);
         }
         for (UUID playerId : new HashSet<>(guidanceBars.keySet())) {

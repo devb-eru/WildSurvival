@@ -84,7 +84,7 @@ public final class Main extends JavaPlugin {
             GrowthService growth = new GrowthService(this, runService, content.content(), content.productionCatalog(), telemetry, gui);
             EquipmentService equipment = new EquipmentService(this, runService, content.content(),
                     content.productionCatalog(), telemetry, codex, gui);
-            SkillLoadoutService skills = new SkillLoadoutService(runService, content.content(), content.productionCatalog(), equipment);
+            SkillLoadoutService skills = new SkillLoadoutService(runService, content.content(), content.productionCatalog(), equipment, gui);
             statuses = new StatusService(this, runService, content.productionCatalog(), equipment, telemetry);
             combat = new CombatService(this, runService, content.content(), content.productionCatalog(),
                     equipment, growth, skills, telemetry, statuses);
@@ -94,13 +94,13 @@ public final class Main extends JavaPlugin {
             combat.setEntityPresentations(entityPresentations);
             equipment.setSkillVfx(combat.skillVfx());
             GraveService graves = new GraveService(this, runService, content.content(),
-                    content.productionCatalog(), codex, equipment, telemetry);
+                    content.productionCatalog(), codex, equipment, telemetry, gui);
             graves.setEntityPresentations(entityPresentations);
             combat.setDeathHandlers(graves::prepareDeath, graves::prepareOfflineDeath, graves::captureDownedInventory);
             EconomyService economy = new EconomyService(this, runService, content.content(),
                     content.productionCatalog(), equipment, growth, codex, gui);
-            LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry);
-            PlayerStatService stats = new PlayerStatService(this, runService, growth, equipment);
+            LootService loot = new LootService(this, runService, content.productionCatalog(), codex, equipment, growth, telemetry, gui);
+            PlayerStatService stats = new PlayerStatService(this, runService, growth, equipment, gui);
             equipment.setStatRefresher(stats::apply);
             FacilityService facility = new FacilityService(this, runService, content.productionCatalog(), codex, equipment, telemetry, gui);
             AmmoService ammo = new AmmoService(this, runService, content.productionCatalog(), codex, telemetry);
@@ -118,7 +118,7 @@ public final class Main extends JavaPlugin {
             mockRescue = new MockRescueDiscovery(this, runService, discoveries);
             discoveries.setMockRescue(mockRescue);
             var statusDiscoveries = new StatusDiscoveryService(this, runService, content.productionCatalog(), codex, discoveries, gui);
-            var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries);
+            var purificationDiscoveries = new EarlyPurificationTrials(runService, codex, discoveries, gui);
             combat.setEarlyPurificationTrials(purificationDiscoveries);
             var midseasonDiscoveries = new MidseasonDiscoveryService(this, runService, content.productionCatalog(), discoveries);
             statuses.setDiscoveryObservations(statusDiscoveries);
@@ -161,7 +161,7 @@ public final class Main extends JavaPlugin {
             loop.setFinalRecoveryTick(finale::tickRecovery);
             statusDiscoveries.setCombatActive(loop::isCombatActive);
             var revival = new com.lsc.corp.wsplugin.death.RevivalRitualService(
-                    runService, codex, loop::isCombatActive, statuses);
+                    runService, codex, loop::isCombatActive, statuses, gui);
             facility.setRevivalOpener(revival::open);
             facility.setSurvivalObservationHandlers(discoveries::registerSurvivalPatternObservations,
                     discoveries::registerSurvivalCallSignal);
@@ -175,7 +175,7 @@ public final class Main extends JavaPlugin {
                     content.productionCatalog(), facility, equipment, growth, combat, boss, loop, telemetry);
             VirtualPartyService virtualParty = new VirtualPartyService(this, runService);
             TestScenarioService scenarios = new TestScenarioService(testLab, runService, growth, combat, boss, virtualParty, economy);
-            TestLabGui testLabGui = new TestLabGui(this, testLab, scenarios, virtualParty, runService);
+            TestLabGui testLabGui = new TestLabGui(this, testLab, scenarios, virtualParty, runService, gui);
             TestLabCommand testLabCommand = new TestLabCommand(testLab, testLabGui, scenarios, virtualParty, combat,
                     runService, entityPresentations);
 

@@ -82,19 +82,19 @@ public final class ReconstructionTrials implements Listener {
             player.sendMessage(ChatColor.RED + "가동 중인 재건 시험 시설에 가까이 가세요.");
             return;
         }
+        GuiPresentation.Screen skin = reconstructionSkin(run, station);
+        if (skin == null) return;
         Screen screen = new Screen(player.getUniqueId(), stationId);
-        Inventory view = Bukkit.createInventory(screen, 54, ChatColor.DARK_AQUA + "재건 관측·시험");
-        if (station == null || OBSERVATION_STATIONS.contains(station.facilityType)) {
-            showObservation(run, player, station, view, screen);
-        } else {
-            switch (station.facilityType) {
-                case FRAME -> showFrame(run, station, view, screen);
-                case POWER -> showOutput(station, view, screen);
-                case LENS -> showLens(player, run, station, view, screen);
-                case PURIFIER -> showPurifier(run, player, station, view, screen);
-                case STAKE -> showStake(player, run, station, view, screen);
-                default -> { return; }
-            }
+        Inventory view = gui.createInventory(player, screen, skin, ChatColor.DARK_AQUA + "재건 관측·시험");
+        switch (skin) {
+            case REBUILD_LOCKED, REBUILD_SAMPLE, REBUILD_SCAN, REBUILD_OBSERVATION ->
+                    showObservation(run, player, station, view, screen);
+            case REBUILD_FRAME -> showFrame(run, station, view, screen);
+            case REBUILD_POWER -> showOutput(station, view, screen);
+            case REBUILD_LENS -> showLens(player, run, station, view, screen);
+            case REBUILD_PURIFIER -> showPurifier(run, player, station, view, screen);
+            case REBUILD_STAKE -> showStake(player, run, station, view, screen);
+            default -> throw new IllegalStateException("Invalid reconstruction skin: " + skin);
         }
         ReconstructionState.Experiment work = run.reconstruction.experiments.get(experimentKey(player, stationId));
         if (work != null) {
@@ -110,6 +110,23 @@ public final class ReconstructionTrials implements Listener {
         }
         item(view, 49, Material.OAK_DOOR, "닫기", List.of());
         player.openInventory(view);
+    }
+
+    private static GuiPresentation.Screen reconstructionSkin(RunSnapshot run, RunSnapshot.FacilityInstanceState station) {
+        if (station == null || OBSERVATION_STATIONS.contains(station.facilityType)) {
+            if (run.day < 41 || !run.reconstructionPartIds.containsAll(PARTS)) return GuiPresentation.Screen.REBUILD_LOCKED;
+            if (station != null && "FAC-S13".equals(station.facilityType)) return GuiPresentation.Screen.REBUILD_SAMPLE;
+            return run.discoveryIds.contains("C27") ? GuiPresentation.Screen.REBUILD_OBSERVATION
+                    : GuiPresentation.Screen.REBUILD_SCAN;
+        }
+        return switch (station.facilityType) {
+            case FRAME -> GuiPresentation.Screen.REBUILD_FRAME;
+            case POWER -> GuiPresentation.Screen.REBUILD_POWER;
+            case LENS -> GuiPresentation.Screen.REBUILD_LENS;
+            case PURIFIER -> GuiPresentation.Screen.REBUILD_PURIFIER;
+            case STAKE -> GuiPresentation.Screen.REBUILD_STAKE;
+            default -> null;
+        };
     }
 
     private void showObservation(RunSnapshot run, Player player, RunSnapshot.FacilityInstanceState station,

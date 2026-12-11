@@ -99,8 +99,9 @@ public final class EquipmentService implements Listener {
         syncAuthoritativeEquipment(player);
         RunSnapshot.PlayerState state = runs.playerState(player.getUniqueId()).orElseThrow();
         EquipmentHolder holder = new EquipmentHolder(player.getUniqueId());
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_GREEN + "WildSurvival 장비");
-        ItemStack border = named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of());
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.EQUIPMENT,
+                ChatColor.DARK_GREEN + "WildSurvival 장비");
+        ItemStack border = gui.icon(player, named(Material.GRAY_STAINED_GLASS_PANE, " ", List.of()), "blank");
         for (int slot = 0; slot < inventory.getSize(); slot++) inventory.setItem(slot, border);
         inventory.setItem(GUI_MAIN_WEAPON, state.mainWeaponId == null
                 ? named(Material.PLAYER_HEAD, ChatColor.YELLOW + "주무기: 권투(빈 슬롯)",

@@ -24,11 +24,13 @@ final class PartyAmmoMenu {
     private final RunService runs;
     private final AmmoService ammo;
     private final Consumer<Player> openPlayerMenu;
+    private final GuiPresentation gui;
 
-    PartyAmmoMenu(RunService runs, AmmoService ammo, Consumer<Player> openPlayerMenu) {
+    PartyAmmoMenu(RunService runs, AmmoService ammo, Consumer<Player> openPlayerMenu, GuiPresentation gui) {
         this.runs = runs;
         this.ammo = ammo;
         this.openPlayerMenu = openPlayerMenu;
+        this.gui = gui;
     }
 
     void open(Player player) {
@@ -52,7 +54,8 @@ final class PartyAmmoMenu {
                 .findFirst().orElseGet(() -> balances.isEmpty() ? null : balances.getFirst());
         int selectedAmount = selectedAmmo == null ? 0 : Math.clamp(amount, 1, selectedAmmo.amount());
         Holder holder = new Holder(player.getUniqueId(), run.runId, selectedRecipient, selectedAmmo, selectedAmount);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_AQUA + "파티 · 탄약 전달");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.PARTY_AMMO,
+                ChatColor.DARK_AQUA + "파티 · 탄약 전달");
 
         if (recipients.isEmpty()) {
             inventory.setItem(4, item(Material.GRAY_DYE, ChatColor.GRAY + "접속 중인 파티원이 없습니다"));

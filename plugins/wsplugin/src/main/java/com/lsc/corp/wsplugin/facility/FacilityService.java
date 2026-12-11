@@ -533,8 +533,19 @@ public final class FacilityService implements Listener {
         RunSnapshot.FacilityInstanceState instance = FacilityStateAccess.instances(run).get(instanceId);
         if (instance == null) { player.sendMessage(ChatColor.RED + "시설 인스턴스를 찾을 수 없습니다."); return; }
         ProductionContentCatalog.FacilityEntry profile = profile(instance);
+        boolean canCraft = canCraftAt(instance);
+        boolean canObserve = reconstructionTrials != null && reconstructionTrials.hasObservationScreen(instance.facilityType);
+        GuiPresentation.Screen skin = switch (instance.facilityType) {
+            case "FAC-S06" -> GuiPresentation.Screen.FACILITY_OBSERVATORY;
+            case "FAC-S08" -> GuiPresentation.Screen.FACILITY_SURVIVAL_BENCH;
+            case "FAC-S10" -> GuiPresentation.Screen.FACILITY_TRAINING;
+            case "FAC-S11" -> GuiPresentation.Screen.FACILITY_CLINIC;
+            default -> canObserve ? GuiPresentation.Screen.FACILITY_REBUILD_OBSERVATION
+                    : canCraft ? GuiPresentation.Screen.FACILITY_CRAFTING : GuiPresentation.Screen.FACILITY;
+        };
         FacilityHolder holder = new FacilityHolder(player.getUniqueId(), instanceId);
-        Inventory inventory = Bukkit.createInventory(holder, 54, ChatColor.DARK_GREEN + profile.name());
+        Inventory inventory = gui.createInventory(player, holder, skin,
+                ChatColor.DARK_GREEN + profile.name());
         double hpRatio = instance.maxHp <= 0 ? 0.0 : instance.hp / instance.maxHp;
         inventory.setItem(4, named(material(profile), ChatColor.GOLD + profile.name(), List.of(
                 ChatColor.WHITE + "Lv " + instance.level + "/" + profile.maxLevel() + " · " + instance.state,
@@ -590,11 +601,11 @@ public final class FacilityService implements Listener {
             gui.setIcon(player, inventory, 24, named(Material.COMPASS, ChatColor.YELLOW + "네트워크 재검사", networkLore),
                     peers > 0 ? "facility_network" : "facility_disconnected");
         }
-        if (reconstructionTrials != null && reconstructionTrials.hasObservationScreen(instance.facilityType)) {
+        if (canObserve) {
             gui.setIcon(player, inventory, 29, named(Material.SPYGLASS, ChatColor.AQUA + "재건 관측",
                     List.of()), "world:research_reconstruction");
         }
-        if (canCraftAt(instance)) {
+        if (canCraft) {
             gui.setIcon(player, inventory, 28, named(Material.CRAFTING_TABLE, ChatColor.GREEN + "등록 레시피 가공",
                     List.of()), "world:facility_workbench");
         }
@@ -1310,7 +1321,8 @@ public final class FacilityService implements Listener {
             storageSessions.remove(instance.instanceId);
         }
         StorageHolder holder = new StorageHolder(player.getUniqueId(), instance.instanceId);
-        Inventory inventory = Bukkit.createInventory(holder, 9, ChatColor.DARK_GREEN + "임시 보관함");
+        Inventory inventory = gui.createInventory(player, holder, GuiPresentation.Screen.FACILITY_STORAGE,
+                ChatColor.DARK_GREEN + "임시 보관함");
         holder.inventory = inventory;
         if (instance.storageSlots != null) for (Map.Entry<String, String> entry : instance.storageSlots.entrySet()) {
             try {
@@ -1385,7 +1397,7 @@ public final class FacilityService implements Listener {
             else showAnalysis(player);
             return;
         }
-        Inventory inventory = Bukkit.createInventory(new PortableAnalysisHolder(player.getUniqueId()), 27,
+        Inventory inventory = gui.createInventory(player, new PortableAnalysisHolder(player.getUniqueId()), GuiPresentation.Screen.PORTABLE_ANALYZER,
                 ChatColor.DARK_AQUA + "휴대 분석기");
         gui.setIcon(player, inventory, 4, named(Material.SPYGLASS, ChatColor.AQUA + "휴대 분석기",
                 List.of()), "portable_analyzer");
