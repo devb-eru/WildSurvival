@@ -134,7 +134,7 @@ public final class EquipmentService implements Listener {
                 gui.setIcon(player, inventory, guiSlot,
                         named(Material.BARRIER, ChatColor.DARK_GRAY + "장착 불가 · 인벤토리 " + storageSlot,
                                 List.of(ChatColor.GRAY + (storageSlot == 0 ? "slot 0은 장착 전용입니다." : "장착 가능한 WS 장비가 없습니다."))),
-                        "equipment_ineligible");
+                        actual == null || actual.getType().isAir() ? "blank" : "equipment_ineligible");
             } else {
                 ItemStack icon = actual.clone();
                 ItemMeta meta = icon.getItemMeta();
