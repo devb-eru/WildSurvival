@@ -1,5 +1,7 @@
 # M01 솔뿌리 갱도 주 입구·화강암 출입단
 
+![M01 솔뿌리 갱도 주 입구·화강암 출입단 콘셉트](../../../../assets/world/season1/elements/earth-m01-portal.webp)
+
 [-3190,141,-2210]; 기존 굴 북향 83
 
 ## 시공
@@ -23,3 +25,16 @@ B 솔안 둔덕 가지에서 [-3200,133,-2060]와 [-3120,139,-2150]의 숲·암�
 화강암 돌출부 아래 6×8 입구. 기존 수변 바닥을 뚫지 않고 북쪽 하강 입구로 연결. 외부 접속: B 숲 가장자리 [-3200,133,-2060]·암반 [-3120,139,-2150]에서 호안 북향으로 연결. 지역 고정 광석: 석탄/철/구리/금/회로/청금석/다이아몬드/만개 군집 56/40/32/0/0/12/0/12. 같은 수량이 하위 요소마다 생기지 않도록 같은 광산의 채취실·갈래에 나눈다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M01 솔뿌리 갱도; docs/world/season1-fantasy-world-geology.md 배포본 동굴 입구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java CAVES
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M01 솔뿌리 갱도 주 입구·화강암 출입단. Single exterior mouth cut into the wall behind a gray-pink granite slab, four blocks wide and about four blocks tall framed with spruce and a compact flat 6 by 8 dry porch. Bright pine roots beside the dry path; lake below off frame away from the walk line. Photograph one unbroken exterior rock face with one mine doorway only, no cutaway sections, stair towers, water crossings or second mouth.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 청류 협곡 성채 절벽과 보행 단구
 
+![청류 협곡 성채 절벽과 보행 단구 콘셉트](../../../../assets/world/season1/elements/surface-r02-gorge-cliff.webp)
+
 R02 L03 아래 암벽과 낙수 3단 주변, L02 양안
 
 ## 시공
@@ -23,3 +25,16 @@ R02 L03 아래 암벽과 낙수 3단 주변, L02 양안
 짙은 절벽돌에 자갈층을 얹고 직하부 흰 돌과 거친 안산암을 드러낸다. 성채 옹벽 아래 수목 띠를 끊어 관측 시야 확보.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R02 청류 협곡
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 협곡 성채 절벽과 보행 단구. Cliff cross-section in an original block-built canyon, dark rock shelves, white wet limestone accents at falls, exposed horizontal gravel seams and a separate dry path. Keep the scene centered on the described single build footprint, local rock and vegetation. No sprawling landmark reinvention in frame.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

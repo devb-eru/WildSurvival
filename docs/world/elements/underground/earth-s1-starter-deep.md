@@ -1,5 +1,7 @@
 # S1 솔안 둔덕 심부 채굴실
 
+![S1 솔안 둔덕 심부 채굴실 콘셉트](../../../../assets/world/season1/elements/earth-s1-starter-deep.webp)
+
 S1 솔안 둔덕 [-3327, -8, -1870], 착지 발 위치에서 편도 설계 421블록
 
 ## 시공
@@ -23,3 +25,16 @@ S1 솔안 둔덕 [-3327, -8, -1870], 착지 발 위치에서 편도 설계 421�
 건조 심부 Y−8 중심 14 이내의 옆벽/바닥에 금 주맥, 레드스톤 암맥, 자수정 측실을 3방향으로 나눔. 가장 먼 면 435·독립 우회 467블록. 공급은 금 4주괴, 레드스톤 112 원물, 조각 8개 부족분까지, 금 Day 5·회로 Day 4·자수정 Day 6 등록. 용암·액체 의존 금지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 첫 세션 광산·초반 재화량과 대체 획득
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S1 솔안 둔덕 심부 채굴실. One rectangular DRY deep slate room with level walked solid matte black andesite floor, a single small narrow flecked gold seam, one redstone fissure and a tiny calcite-edged purple geode side stope. Choose muted gray rock, no water, no lake, no lava, no fall, no stairs in the room and no breaching into open outside valley. One clear extraction chamber as a close geology cutaway.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

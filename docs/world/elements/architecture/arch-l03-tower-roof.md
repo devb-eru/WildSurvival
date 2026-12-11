@@ -1,5 +1,7 @@
 # 폭포 성채 망루 옥상 전망 데크
 
+![폭포 성채 망루 옥상 전망 데크 콘셉트](../../../../assets/world/season1/elements/arch-l03-tower-roof.webp)
+
 Y187, 네 망루의 지붕 위.
 
 ## 시공
@@ -22,3 +24,16 @@ Y187의 사각 데크 가장자리 한 블록에 난간을 두고, 계단 상단
 난간 바깥 등불 및 조직적인 복귀 표지. 옥상에서 성벽 길로 내려가 안뜰과 접속.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l03-폭포-성채, FantasyStructures.java#waterfallKeep, #curtain
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 폭포 성채 망루 옥상 전망 데크. Three-quarter view of the tiny top deck of one dark gray watchtower, low safe parapets, one red-and-white flag mast, two sparse warm edge lights and clear walking room around the hatch.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

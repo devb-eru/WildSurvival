@@ -1,5 +1,7 @@
 # 채운항 부두 남창고
 
+![채운항 부두 남창고 콘셉트](../../../../assets/world/season1/elements/arch-l07-quay-south-shell.webp)
+
 X3595~3627,Z929~949, 33×21. Y65·73. 북문 [3611,66,929].
 
 ## 시공
@@ -22,3 +24,16 @@ X3595~3627,Z929~949의 33×21, Y65·73. 북문 [3611,66,929] 폭 5에 길게 펼
 사암 계열 창고와 빈 건조 선반층. 하구 현장과 건물을 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#채운항-부두, FantasyStructures.java#harborQuay
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 부두 남창고. Single ochre coastal salvage warehouse with an airy upper drying level, flat brick-edged roof, north-facing wide quartz-framed door, three-quarter exterior.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

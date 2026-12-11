@@ -1,5 +1,7 @@
 # 서리솔 전망대 동쪽 비탈 샛길
 
+![서리솔 전망대 동쪽 비탈 샛길 콘셉트](../../../../assets/world/season1/elements/surface-trail-l01.webp)
+
 [-1990,-1590] → [-1930,-1900] → [-2090,-2200] → [-2220,-2460] → [-2370,-2570]
 
 ## 시공
@@ -23,3 +25,16 @@ B [-1990,-1590]에서 [-1930,-1900]→[-2090,-2200]→[-2220,-2460]→[-2370,-25
 B에서 호수 동쪽 능선을 오르는 유효 폭 3 길. L01 대기대와 접속, 위험 가장자리에는 난간, 고단차 구간마다 24블록 간격 5×5 쉼터.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § L01; assets/world/season1/references/fantasy-world-layout.json localTrails/L01
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 서리솔 전망대 동쪽 비탈 샛길. Narrow switching spruce-and-gravel trail climbing along the lake's eastern rock slope, guarded edge and small square resting pads, water to the left on the ascent. Frame this particular trail or this single cascade closely. Exclude other waterfalls and nearby architecture unless essential to locate this exact feature.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

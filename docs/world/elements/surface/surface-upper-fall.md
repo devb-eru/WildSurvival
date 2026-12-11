@@ -1,5 +1,7 @@
 # 청류 상류 첫 낙수
 
+![청류 상류 첫 낙수 콘셉트](../../../../assets/world/season1/elements/surface-upper-fall.webp)
+
 상단 [-2342,113,-1444], 하단 [-2344,107,-1441] (물 블록 Y)
 
 ## 시공
@@ -22,3 +24,16 @@
 상류 수문교 후 첫 단. 높이 6블록의 수면 차와 바위 선반. 직하부 흰 돌·거친 안산암과 별도의 마른 보행 길을 맞춘다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R02 청류 협곡·낙수 표; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § waterfalls; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java § fallingWater
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 상류 첫 낙수. First short cascade over a low granite ledge, a six-block drop into a pale rock basin below a pine-bordered river. Frame this particular trail or this single cascade closely. Exclude other waterfalls and nearby architecture unless essential to locate this exact feature.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

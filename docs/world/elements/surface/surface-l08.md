@@ -1,5 +1,7 @@
 # L08 백환 원형장·성채 사이 외부 보행 터
 
+![L08 백환 원형장·성채 사이 외부 보행 터 콘셉트](../../../../assets/world/season1/elements/surface-l08.webp)
+
 성채 X4110~4226, Z333~436, 외부 Y104·안뜰 Y105; 원형장 X4329~4431, Z300~390 경기 바닥 Y106; L08 [4380,107,345]
 
 ## 시공
@@ -23,3 +25,16 @@ H에서 성채 남문 모서리를 지나 원형장 서남 출입으로 올라�
 사암·석영·산화 구리의 해안 조망. 성채 남문 외부와 원형장 서남 진입·북 관람로를 잇고 성채를 안 거치는 퇴로 확보.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R08 백환섬과 부속 섬
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환섬 성채와 원형장 사이 도보 터. One small detached island in the ocean with uninterrupted salt water between it and ANY mainland. On the SAME island, a pale medieval fortress to the west and a circular amphitheatre to the east. Frame the humble walkable stone and gravel strip BETWEEN them as the main subject at similar terrace heights, connecting their entrances. Only simple hillside path between buildings of the single island. No long bridge or connection over ocean, no mainland foreground.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

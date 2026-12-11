@@ -1,5 +1,7 @@
 # 채운항 잔교 저단 승선 시설
 
+![채운항 잔교 저단 승선 시설 콘셉트](../../../../assets/world/season1/elements/arch-l07-quay-transfer-pier.webp)
+
 X3664~3675,Z916~924, 바닥 Y65→64와 하행 2단.
 
 ## 시공
@@ -23,3 +25,16 @@ X3664~3675,Z916~924의 12×9 잔교를 Y65와 Y64로 나눈다. X3664~3671은 �
 짙은 참나무 상판과 낮은 계단. 배의 G 진출과 걸어서 돌아오는 하구 회수 경로를 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#채운항-부두, FantasyStructures.java#harborQuay
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 잔교 저단 승선 시설. Single exposed UNCOVERED 12 by 9 wooden boarding platform projecting from the beach, two small flat levels only, one broad one-block west-facing step line, three squat stripped spruce bollards and compact amber edge lamps. Teal sea at the visible lowest landing. No building, hut, walls, roof, pavilion, large stairs or second pier. Close diagonal aerial perspective from above.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

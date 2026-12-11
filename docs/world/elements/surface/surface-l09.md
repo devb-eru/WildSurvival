@@ -1,5 +1,7 @@
 # L09 잿금 정화샘 용출 지형과 외부 보행
 
+![L09 잿금 정화샘 용출 지형과 외부 보행 콘셉트](../../../../assets/world/season1/elements/surface-l09.webp)
+
 L09 [530,83,2950]; 실제 용출 [530,2939], 바닥 Y82
 
 ## 시공
@@ -23,3 +25,16 @@ D 남쪽을 지나면서 샘을 바라보며 작업은 마른 테라스 쪽에�
 깨끗한 물과 분지 오염이 대비되게 한다. 용출 7×7, 안산암 받침 21×16. D와 램프·장식 분리. 남쪽 능선 귀환.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R06 잿금 분지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 잿금 정화샘 용출 지형과 외부 보행. A tiny 7 by 7 fully still spring pool with a low pale calcite rim and moss on a nearly flat 21 by 16 gray andesite terrace. One straight DRY wide path runs along the south edge separated from the pool, readable path goes around. Landscape: wide low gray heath of ash with low ground cover and an extremely low gradual upland. No ocean, no water cascade, no cliffs, peaks, grand bridges, walls or castles.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

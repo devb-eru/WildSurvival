@@ -1,5 +1,7 @@
 # S4 칼바위 하안단구 숲·밭과 식량터
 
+![S4 칼바위 하안단구 숲·밭과 식량터 콘셉트](../../../../assets/world/season1/elements/spawn-s4-grove-field.webp)
+
 S4 칼바위 하안단구 [-2290, 87, 1632], 착지 발 위치에서 편도 설계 123블록
 
 ## 시공
@@ -23,3 +25,16 @@ S4 칼바위 하안단구 [-2290, 87, 1632], 착지 발 위치에서 편도 설�
 높은 모래턱 뒤 초지와 바람 약한 수풀. 20블록 이내의 실제 접근면에 원목·기초 섬유·안전 식량을 나눠 둔다. 첫 식량은 착지 128블록 안에 별도로 검증하므로 이 좌표가 멀면 야영터 근방으로 돌린다. 군락 조작 없이 얇은 경계 바깥으로 이탈.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 지상 획득처·초반 재화량과 대체 획득
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S4 칼바위 하안단구 숲·밭과 식량터. 바람 약한 모래턱 뒤 짧은 참나무와 수풀, 마른 흙 단 두 개와 사람 없는 폭 3 채집길이 있는 공간의 원경
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

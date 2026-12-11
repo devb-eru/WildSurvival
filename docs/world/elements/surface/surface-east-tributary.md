@@ -1,5 +1,7 @@
 # 청류 동쪽 지류 폭포
 
+![청류 동쪽 지류 폭포 콘셉트](../../../../assets/world/season1/elements/surface-east-tributary.webp)
+
 상단 [-2174,142,-1208], 하단 [-2176,119,-1206] (물 블록 Y)
 
 ## 시공
@@ -22,3 +24,16 @@
 지류 고지 [-2128,-1378]→[-2150,-1240]→[-2200,-1175]→[-2348,-1110], 물 Y149→144→119→104. 직하부 흰 돌·거친 안산암과 별도의 마른 보행 길을 맞춘다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R02 청류 협곡·낙수 표; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § waterfalls; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java § fallingWater
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 동쪽 지류 폭포. Slender east-side tributary ribbon descending diagonally toward a broad main gorge, gray andesite folds, pale wet stone and isolated shrubs on a dry ledge. Let this narrowly scoped subject dominate; no extra bridges, towers, or waterfalls beyond the described subject.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 청류 대교 위쪽 단구 관측대
 
+![청류 대교 위쪽 단구 관측대 콘셉트](../../../../assets/world/season1/elements/surface-r02-bridge-view.webp)
+
 [-2535,122,-775], A 분기 [-2595,120,-645]
 
 ## 시공
@@ -23,3 +25,16 @@
 마른 면 12×8. 정면에 폭포·아치교·성채가 함께 보이게 하고 사진·자연 관측 공간과 보행폭을 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R02 청류 협곡
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 대교 위쪽 단구 관측대. Short dry terrace on a tall canyon shoulder above the arch bridge, sculpted low stone rail and a clear inner circulation lane, distant cliff keep and falling blue water. Keep the scene centered on the described single build footprint, local rock and vegetation. No sprawling landmark reinvention in frame.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

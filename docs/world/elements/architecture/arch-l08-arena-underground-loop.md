@@ -1,5 +1,7 @@
 # 백환 원형장 지하 순환 회랑
 
+![백환 원형장 지하 순환 회랑 콘셉트](../../../../assets/world/season1/elements/arch-l08-arena-underground-loop.webp)
+
 Y100. X4350~4410/Z320·370과 X4350·4410/Z320~370 중심선, 폭 5, 빈 높이 4.
 
 ## 시공
@@ -23,3 +25,16 @@ Y100. X4350~4410/Z320·370과 X4350·4410/Z320~370 중심선, 폭 5, 빈 높이 
 신규 제안, 섬록암 바닥·석재 벽돌 벽·사암 아치·천장 Y105. 교차점과 방 문마다 등불.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-원형장, FantasyStructures.java#arena
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 원형장 지하 순환 회랑. Single underground floor immediately under a dry oval open arena, sectional cutaway. One RECTANGULAR continuous sandstone circulation loop around four inward room openings, two opposed stairs up, eye-readable warm wall lights. Matte sand and stone floor everywhere, no water, liquid, blue decoration, lagoon, pools or extra underground floor.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

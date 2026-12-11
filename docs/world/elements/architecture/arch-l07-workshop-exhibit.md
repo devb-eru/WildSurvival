@@ -1,5 +1,7 @@
 # 채운항 공방 재료·도구 전시실
 
+![채운항 공방 재료·도구 전시실 콘셉트](../../../../assets/world/season1/elements/arch-l07-workshop-exhibit.webp)
+
 Y86 u=40~61,v=27~49, 22×23. 안내 도면 [55,42].
 
 ## 시공
@@ -22,3 +24,16 @@ Y86 u=40~61,v=27~49의 22×23에서 받침 네 점을 u=42~46,v=30·35·40·45�
 재료 견본과 측량 도면을 배치하고 전시물은 실제 재고와 분리한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 공방 재료·도구 전시실. One upper harbor workshop exhibit cutaway, four low stone-and-wood sample plinths, pale wall, unlabeled survey map and open center.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
