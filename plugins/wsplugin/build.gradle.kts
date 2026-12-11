@@ -27,6 +27,11 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+val fantasyWorldTool by sourceSets.creating {
+    java.srcDir("tools/fantasy-world/src/main/java")
+}
+configurations[fantasyWorldTool.implementationConfigurationName].extendsFrom(configurations.implementation.get())
+
 val checkDevelopmentServerStopped = tasks.register("checkDevelopmentServerStopped") {
     group = "verification"
     description = "Prevents rebuilding the plugin jar while the development Paper server is running."
@@ -101,6 +106,22 @@ tasks {
         destinationDirectory.set(layout.buildDirectory.dir("distributions"))
         isPreserveFileTimestamps = false
         isReproducibleFileOrder = true
+    }
+
+    register<JavaExec>("exportFantasyWorld") {
+        group = "build"
+        description = "Writes the playable Season 1 fantasy world and its Paper template manifest."
+        val pack = project.tasks.named<Zip>("seasonWorldgenPack")
+        val exportPath = providers.gradleProperty("fantasyWorldOutput")
+            .orElse(rootProject.layout.buildDirectory.dir("fantasy-world/season-template").map { it.asFile.path })
+        val layoutFile = layout.projectDirectory.file("../../assets/world/season1/references/fantasy-world-layout.json")
+        dependsOn(pack, fantasyWorldTool.classesTaskName)
+        classpath = fantasyWorldTool.runtimeClasspath
+        mainClass = "com.lsc.corp.wsplugin.tools.fantasyworld.FantasyWorld"
+        maxHeapSize = "3g"
+        args(layoutFile.asFile.absolutePath, pack.get().archiveFile.get().asFile.absolutePath,
+            layout.projectDirectory.file(exportPath.get()).asFile.absolutePath)
+        if (providers.gradleProperty("fantasyWorldSample").isPresent) args("--sample")
     }
 
     processResources {
