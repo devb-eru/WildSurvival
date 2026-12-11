@@ -123,8 +123,19 @@ public final class ArenaDeploymentService implements Listener {
     }
 
     public void removeFeature(String deploymentId, String role) {
-        runs.mutateAtomically(run -> run.arenaDeployments.get(deploymentId).blocks.stream()
-                .filter(block -> role.equals(block.role)).forEach(block -> block.enabled = false));
+        disableFeature(deploymentId, role, false);
+    }
+
+    public void consumeFeature(String deploymentId, String role) {
+        disableFeature(deploymentId, role, true);
+    }
+
+    private void disableFeature(String deploymentId, String role, boolean consumed) {
+        runs.mutateAtomically(run -> {
+            ArenaDeploymentState field = run.arenaDeployments.get(deploymentId);
+            if (consumed) field.usedFeatures.add(role);
+            field.blocks.stream().filter(block -> role.equals(block.role)).forEach(block -> block.enabled = false);
+        });
         ArenaDeploymentState field = require(deploymentId);
         World world = Bukkit.getWorld(field.world);
         if (world != null) for (ArenaBlockState site : field.blocks) {

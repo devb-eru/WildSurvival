@@ -345,8 +345,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         String role = feature.role;
         if ("ARENA-05".equals(field.variant) && Set.of("RIFT_0", "RIFT_1").contains(role)) {
             if (field.usedFeatures.stream().anyMatch(value -> value.startsWith("RIFT_"))) return;
-            runs.mutateAtomically(next -> next.arenaDeployments.get(field.id).usedFeatures.add(role));
-            arenaDeployment.removeFeature(field.id, role);
+            arenaDeployment.consumeFeature(field.id, role);
             runs.broadcast(ChatColor.GREEN + "균열 하나를 봉합했습니다. 남은 균열로 공명이 모입니다.");
         } else if (cooperationChannelActive && (role.startsWith("SIGNAL_")
                 && "B10-ANCHOR_SIPHON".equals(run.boss.activePatternId)
