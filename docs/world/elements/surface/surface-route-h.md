@@ -1,5 +1,7 @@
 # H 백환섬 성벽길
 
+![H 백환섬 성벽길 콘셉트](../../../../assets/world/season1/elements/surface-route-h.webp)
+
 [3827,420] → [4010,420] → [4170,440] → [4380,345]
 
 ## 시공
@@ -23,3 +25,16 @@
 570블록. [4010,420]·[4080,441]·[4134,444]·[4170,440]을 거쳐 원형장 서남 출입. 성채 남문을 통과하지 않아도 북쪽 바깥길로 귀환.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/H
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: H 백환섬 성벽길. Climbing pale island road following outside of a seawall and leading from a wooden pier to a round arena, hillside oaks and a quite clear bypass around the citadel. Focus on this one structure or trail. Keep any contextual structures modest and secondary.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

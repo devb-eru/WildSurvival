@@ -1,5 +1,7 @@
 # 폭포 성채 서남 성벽 계단
 
+![폭포 성채 서남 성벽 계단 콘셉트](../../../../assets/world/season1/elements/arch-l03-southwest-wall-stair.webp)
+
 안뜰 상대 [-43,23], Y173→180, 서쪽 상승.
 
 ## 시공
@@ -22,3 +24,16 @@
 배포 축의 돌계단. 망루 문 앞 회전 공간을 확보한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l03-폭포-성채, FantasyStructures.java#waterfallKeep, #curtain
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 폭포 성채 서남 성벽 계단. Single seven-step gray-stone stair on the southwest inner face of a cliff fortress wall, widening into a square upper landing, pale bottom nosing and warm side lamps.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

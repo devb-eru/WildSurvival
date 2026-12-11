@@ -1,5 +1,7 @@
 # S4 칼바위 하안단구 초기 획득망 샛길
 
+![S4 칼바위 하안단구 초기 획득망 샛길 콘셉트](../../../../assets/world/season1/elements/spawn-s4-paths.webp)
+
 착지 [-2370, 92, 1670] → 야영 [-2386, 92, 1683] · 숲밭 [-2290, 87, 1632] · 채석 [-2440, 84, 1570] · 회수 [-2500, 93, 1750] · 광산 [-2423, 87, 1608]; 활동터 [-2270, 91, 1800] · 전장 후보 [-2220, 88, 1690] 연결
 
 ## 시공
@@ -23,3 +25,16 @@
 검은 암봉 아래 하안단구와 D. X 먼저, Z 다음으로 시공 후 실제 오르내림의 누적 높이와 평면 이동 합산. 폭 3, 개구 높이 3, 1블록 이하 상승, 단조 높이 가정이 깨지면 실측. 현장 최종 이동 8/20/12/24블록을 각각 더하고 기존 간선과 육상 연결. 추락 방지 경계 바깥으로 우회하지 않고 복귀.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 스폰에서 500블록 이내
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S4 칼바위 하안단구 초기 획득망 샛길. 검은 암봉 사이 높은 모래턱에 놓인 폭 좁은 흙·돌 샛길이 숲밭 동쪽과 채석 서북 암벽을 연결하는 항공 사시도 All paths are cut into continuously supported dry rock and soil on the same bank or land bench. Avoid bridges or water crossings in the entire scene.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

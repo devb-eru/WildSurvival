@@ -1,5 +1,7 @@
 # S3 세물 나루 Day 10 예비 전장 부지
 
+![S3 세물 나루 Day 10 예비 전장 부지 콘셉트](../../../../assets/world/season1/elements/spawn-s3-arena-ground.webp)
+
 S3 세물 나루 [14, 72, 246], 착지 발 위치에서 편도 설계 265블록
 
 ## 시공
@@ -23,3 +25,16 @@ S3 세물 나루 [14, 72, 246], 착지 발 위치에서 편도 설계 265블록
 세물 나루 둔치와 A·E. 반경 32 마른 지반, 중심 6블록 발판 60% 이상, 독립 진입·이탈. 말뚝 세 자리 오프셋 [-14,-8] / [14,-8] / [0,16]을 비운다. 전장 장치·활성화는 별도 항목이며 안전 검사 전 고정 설치하지 않는다. 시작 광맥이나 회수 동선을 가로막으면 다른 후보를 조사.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 활동터와 전장 후보; docs/world/season1-field-layout.md 동적 전장
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S3 세물 나루 Day 10 예비 전장 부지. 물과 나뉜 남쪽 높은 둔치의 낮은 빈 전장 후보, 풍경 속 세 개 빈 흙자리와 방향이 다른 두 탈출로
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

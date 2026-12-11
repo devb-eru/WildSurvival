@@ -1,5 +1,7 @@
 # 칼바위 큰굽이 하천
 
+![칼바위 큰굽이 하천 콘셉트](../../../../assets/world/season1/elements/surface-karst-river-course.webp)
+
 [-2870,2740] → [-3070,2320] → [-3010,2020] → [-2770,1870] → [-2420,1960] → [-2080,2170] → [-1880,1970] → [-1770,1660] → [-1640,1480] → [-1340,1450] → [-1200,1250] → [-1260,970] → [-1040,790] → [-800,735] → [-490,485]
 
 ## 시공
@@ -23,3 +25,16 @@ D의 칼바위 돌다리에서 수면에 내려가기 전에 여울과 암봉을
 수위 Y92,89,86,84,82,81,79,77,76,75,74,74,72,72,70. 대표 굽이 [-2420,1960] Y82·돌다리 Y79. 안쪽 여울·바깥 암벽을 거쳐 세물평야에서 청류 합류.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R04·R05; assets/world/season1/references/fantasy-world-layout.json rivers[1]; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § karstWater
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 칼바위 큰굽이 하천. Sinusoidal foothill river wrapping around dark blocky spires, a gravel point bar inside, water against a steep black basalt outside bend, high dry steps beyond.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

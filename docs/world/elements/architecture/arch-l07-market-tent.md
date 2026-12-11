@@ -1,5 +1,7 @@
 # 채운항 야외 시장 천막 공용 규격
 
+![채운항 야외 시장 천막 공용 규격 콘셉트](../../../../assets/world/season1/elements/arch-l07-market-tent.webp)
+
 기준 v=42, u=-32·-16·0·16·32. 바닥 Y78. 천막 9×8, 지붕까지 4.
 
 ## 시공
@@ -22,3 +24,16 @@ Y78 v=42의 u=-32·-16·0·16·32에 9×8 천막을 반복한다. 기둥을 마�
 분홍·청록 천을 번갈아 설치하며 북쪽 교차로와 좌·우 시장 횡단로를 비운다. 가문비 진열대와 화분·멜론·호박 장식.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 야외 시장 천막 공용 규격. One repeatable nine-by-eight coastal market booth, cyan cloth canopy with restrained pink accents, spruce stand and small farm-produce props, open approach.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

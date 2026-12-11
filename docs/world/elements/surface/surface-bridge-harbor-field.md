@@ -1,5 +1,7 @@
 # 항구 들교 D
 
+![항구 들교 D 콘셉트](../../../../assets/world/season1/elements/surface-bridge-harbor-field.webp)
+
 [2100,77,1210], 상판 Y76, 물 Y65
 
 ## 시공
@@ -23,3 +25,16 @@
 좌우 약 72, 폭 9/순폭 7. 밝은 안산암 난간과 남쪽 단구 흙길. [2041,78,1269],[2095,77,1136] 진입. 양쪽 7×5 발판, 상판 위 1블록 난간, 하상까지 이어지는 받침.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길·교량 표; assets/world/season1/references/fantasy-world-layout.json crossings; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § bridges
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 항구 들교 D. Bright andesite field bridge over an open estuary reach, dirt approach from the south, pale gravel toward the harbor, a long simple dry span with low rail. Focus on this one structure or trail. Keep any contextual structures modest and secondary.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

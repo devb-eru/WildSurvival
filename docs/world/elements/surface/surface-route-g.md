@@ -1,5 +1,7 @@
 # G 백환섬 항로
 
+![G 백환섬 항로 콘셉트](../../../../assets/world/season1/elements/surface-route-g.webp)
+
 [3666,920] → [3820,780] → [3790,630] → [3827,420]
 
 ## 시공
@@ -23,3 +25,16 @@ Y63 바다와 사암 해안을 접속한다. 물에 잠긴 방향 말뚝은 어�
 570블록. 해수면 양쪽에서 계단으로 마른 땅에 오른다. 보트 진입구 폭 ≥9, 나무 말뚝과 백색 방향 표지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/G
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: G 백환섬 항로. Short island ferry corridor through deep blue voxel water, aligned wooden guide piles with white bands, mainland quay and bright island landing clearly visible. The required walking route is the subject. Keep unrelated landmarks out of the frame.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

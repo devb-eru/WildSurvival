@@ -1,5 +1,7 @@
 # B 솔숲 고갯길
 
+![B 솔숲 고갯길 콘셉트](../../../../assets/world/season1/elements/surface-route-b.webp)
+
 [-3110,-1930] → [-2780,-1830] → [-2500,-1770] → [-2220,-1710] → [-1990,-1590] → [-1690,-1320] → [-1510,-810]
 
 ## 시공
@@ -23,3 +25,16 @@
 2,120블록. 솔안 둔덕–수문교–A, [-1990,-1590] 전망대 분기. 호안 하강선과 능선 귀환 표시 분리, 노출 구리 선택 탐사.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/B
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: B 솔숲 고갯길. Spruce ridge trail and separate lakeshore descent near a modest mossy sluice bridge; cold lake haze, visible gravel bends and warmer lanterns on the return branch.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

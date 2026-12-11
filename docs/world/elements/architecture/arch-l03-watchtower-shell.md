@@ -1,5 +1,7 @@
 # 폭포 성채 모서리 망루 쉘
 
+![폭포 성채 모서리 망루 쉘 콘셉트](../../../../assets/world/season1/elements/arch-l03-watchtower-shell.webp)
+
 u=-51·51와 v=-54·27 교차점 4곳. 13×13. 바닥 Y173·180, 옥상 Y187.
 
 ## 시공
@@ -23,3 +25,16 @@ u=-51·51와 v=-54·27 교차점 4곳. 13×13. 바닥 Y173·180, 옥상 Y187.
 반복형 망루. 1층 안뜰 개구, 2층 성벽 개구, 돌출 깃대와 적색·백색 기. 두 계단 방향으로 복귀한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l03-폭포-성채, FantasyStructures.java#waterfallKeep, #curtain
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 폭포 성채 모서리 망루 쉘. A single 13-block-square corner watchtower module, gray stone, two visible door heights, compact rooftop with a red-and-white spruce flag and low guarded overlook, cut away at one corner.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

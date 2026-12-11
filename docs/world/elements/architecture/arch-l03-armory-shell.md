@@ -1,5 +1,7 @@
 # 폭포 성채 서쪽 무기고
 
+![폭포 성채 서쪽 무기고 콘셉트](../../../../assets/world/season1/elements/arch-l03-armory-shell.webp)
+
 u=-46~-28, v=-16~12, 19×29. 바닥 Y173·181, 평지붕 Y189. 동문 [-28,-2].
 
 ## 시공
@@ -22,3 +24,16 @@ u=-46~-28,v=-16~12의 19×29 외곽, 바닥 Y173·181과 평지붕 Y189를 적�
 본관과 같은 석재 바탕, 동문 앞 폭을 비우고 무기 진열층과 2층 정비를 잇는다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l03-폭포-성채, FantasyStructures.java#waterfallKeep, #curtain
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 폭포 성채 서쪽 무기고. Cutaway of a squat two-storey gray stone armory wing, dark spruce floors, narrow ochre glass vents and a clear internal stair, flat roof visible at the rear.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

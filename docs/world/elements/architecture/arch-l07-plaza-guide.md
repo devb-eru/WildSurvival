@@ -1,5 +1,7 @@
 # 채운항 광장 갈림 안내대
 
+![채운항 광장 갈림 안내대 콘셉트](../../../../assets/world/season1/elements/arch-l07-plaza-guide.webp)
+
 광장 중심 [2770,780], Y78. A 동서 통과 및 u=-6~6 시청 축의 곁.
 
 ## 시공
@@ -22,3 +24,16 @@ A·시장·부두 갈림을 읽으러 옆으로 비켜섰다가 광장 길에 �
 물길·시장·부두 방향을 다른 갈래로 읽는다. 공용 통과 폭을 줄이지 않는 배치.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 광장 갈림 안내대. One simple harbor wayfinder prop, low quartz base, dark timber board frame with only abstract route symbols, warm lantern, three-quarter close-up.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

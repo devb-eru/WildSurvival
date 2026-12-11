@@ -1,5 +1,7 @@
 # F 고원 동쪽 하산로
 
+![F 고원 동쪽 하산로 콘셉트](../../../../assets/world/season1/elements/surface-route-f.webp)
+
 [1120,-1700] → [1530,-1180] → [1810,-800] → [2140,-620] → [2290,-330] → [2140,180] → [2070,730]
 
 ## 시공
@@ -23,3 +25,16 @@ E [1120,-1700]에서 [1530,-1180]을 따라 내려와 [2140,-620]과 [2290,-330]
 2,920블록. E [1120,-1700]에서 고원 남사면을 돌아 A·D [2070,730] 합류. [2140,-620] 건조 관측대 지선. 본선 폭 5, 지선 3.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/F
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: F 고원 동쪽 하산로. Switchback descent through dry terracotta and broken white limestone on a warm highland hillside, broad track continuing beyond a small observation spur. The required walking route is the subject. Keep unrelated landmarks out of the frame.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

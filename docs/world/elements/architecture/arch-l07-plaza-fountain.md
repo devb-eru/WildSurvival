@@ -1,5 +1,7 @@
 # 채운항 광장 수반 분수
 
+![채운항 광장 수반 분수 콘셉트](../../../../assets/world/season1/elements/arch-l07-plaza-fountain.webp)
+
 [2770,78,796], 반지름 6. 주변 마른 둘레 폭 4.
 
 ## 시공
@@ -22,3 +24,16 @@
 프리즈머린 테두리와 바다랜턴의 중심 분수. A의 동서길과 시청의 남북축은 통과 가능.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 광장 수반 분수. Single low round prismarine civic fountain, shallow clear teal water, small glowing center plinth and broad pale dry ring, three-quarter.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

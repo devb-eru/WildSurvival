@@ -1,5 +1,7 @@
 # C 청류 남안 우회로
 
+![C 청류 남안 우회로 콘셉트](../../../../assets/world/season1/elements/surface-route-c.webp)
+
 [-3060,-100] → [-3070,240] → [-2720,570] → [-2330,620] → [-1900,610] → [-1540,460] → [-1220,390] → [-1080,-110] → [-1060,-610]
 
 ## 시공
@@ -23,3 +25,16 @@ A 대교가 막히면 C를 돌아 서거나 동쪽에 닿는다. [-2330,620]의 
 3,380블록. 청류 서안–남쪽 단구–남안 돌다리–A. [-2330,620] D 분기와 하천 곁 폭 3 대기띠.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/C
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: C 청류 남안 우회로. A quiet hillside bypass above a river, ochre track with raised three-block wet-side waiting shoulder and low arch bridge, contrasting the distant high crossing. The required walking route is the subject. Keep unrelated landmarks out of the frame.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

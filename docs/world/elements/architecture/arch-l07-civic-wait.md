@@ -1,5 +1,7 @@
 # 채운항 시청 동쪽 대기실
 
+![채운항 시청 동쪽 대기실 콘셉트](../../../../assets/world/season1/elements/arch-l07-civic-wait.webp)
+
 Y78 u=7~19,v=-50~-35, 13×16.
 
 ## 시공
@@ -22,3 +24,16 @@ Y78 u=7~19,v=-50~-35의 13×16. u=18~19,v=-46~-39에 벽 벤치를 둔다. 남�
 벽에 벤치를 배치하고 중앙 회의실 접근과 남문 안내의 흐름을 분리한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l07-채운항, FantasyStructures.java#harbor
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 시청 동쪽 대기실. Sunlit civic waiting room with a long birch wall bench, a teal window, one compact amber sconce and a wide clean floor in three-quarter cutaway.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

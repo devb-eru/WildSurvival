@@ -1,5 +1,7 @@
 # A 청류 동서길
 
+![A 청류 동서길 콘셉트](../../../../assets/world/season1/elements/surface-route-a.webp)
+
 [-3060,-100] → [-2610,-560] → [-2400,-720] → [-1960,-920] → [-1510,-810] → [-1060,-610] → [-620,-360] → [-210,-120] → [110,80] → [500,160] → [960,480] → [1520,630] → [2070,730] → [2350,600] → [2770,780] → [3200,785] → [3490,880] → [3666,920]
 
 ## 시공
@@ -23,3 +25,16 @@
 7,480블록. 청류 서안–L02–세물 나루–채운항 광장–부두. [2638,744]→[2667,780]→[2885,781]와 [3565,905]→[3594,919]의 굽이. 블록 광량 ≥8, 유효 폭 5.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § 길과 물길; docs/world/season1-fantasy-world.md § 길과 귀환로; assets/world/season1/references/fantasy-world-layout.json routes/A
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: A 청류 동서길. Long east-west voxel road crossing three terrain characters in one low isometric view, cliff approaches leading into a low floodplain and sandstone port paving.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
