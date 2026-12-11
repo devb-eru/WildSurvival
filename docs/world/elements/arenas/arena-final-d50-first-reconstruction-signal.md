@@ -1,5 +1,7 @@
 # 첫 재건 신호 전장
 
+![첫 재건 신호 전장 콘셉트](../../../../assets/world/season1/elements/arena-final-d50-first-reconstruction-signal.webp)
+
 R06에서 18~36. 전투 50·복구 70. 중심에서 교정점 14~24, 점 사이 ≥18. 보스와 시설 12 이상.
 
 ## 시공
@@ -22,3 +24,16 @@ R06에서 18~36블록 떨어진 중심을 고른다. 전투 반경 50, 복구 �
 순환로 두 개와 시설 접근 두 개. 임시 엄폐 3개, 대체 전장 검색 64 안에 임시 중계선 연결.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#동적-전장; plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/boss/ArenaFieldPlanner.java
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: Final 첫 재건 신호 전장. A wide low ash meadow on absolutely continuous flat inland ground, with a small freestanding reconstruction workbench in plain sight near the rim: dark plinth, open copper-steel frame, tiny cyan aperture. Three clearly spaced SMALL copper and white calibration stakes and two walkable dirt loops, a pair of dry paths reaching that reconstruction device, sparse low tuff cover. No castle, podium, arena wall, skyscraper, bright road, gigantic towers, suspended land or sea. Perspective from above to show the modest workbench and footprint.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One high three-quarter view of the environment footprint and open paths when a fight layout is requested; for a single installed component, isolate the component at game scale. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

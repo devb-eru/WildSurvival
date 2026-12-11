@@ -1,5 +1,7 @@
 # 렌즈 운반과 신호 검증장
 
+![렌즈 운반과 신호 검증장 콘셉트](../../../../assets/world/season1/elements/field-ev20-19-neural-escort.webp)
+
 Day 19, 세 방향 보스 신호, 35초.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 19, 세 방향 보스 신호, 35초.
 전조·공간 세 방향 보스 신호, 35초. 목표 신호 렌즈 운반→정예 호위 해제→호출 지점 검증. 대체 렌즈 강탈·소실 없음; 전장 실패 시 위치만 재탐색
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day11-20.json#EV20-19-NEURAL-ESCORT; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 렌즈 운반과 신호 검증장. 건조한 세 갈래 석영길과 세 방향 낮은 구리 신호, 맨 끝에 렌즈 받침. 마인크래프트 월드 안의 독립된 설치 콘셉트 한 장.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # M02 청류 서벽 갱도 청류 구리 갈래
 
+![M02 청류 서벽 갱도 청류 구리 갈래 콘셉트](../../../../assets/world/season1/elements/earth-m02-copper-branch.webp)
+
 Y80 방 → [-2650,76,-1467] → [-2650,70,-1507]
 
 ## 시공
@@ -23,3 +25,16 @@ Y80 방 → [-2650,76,-1467] → [-2650,70,-1507]
 56블록. [-2634,81,-1472]에서 구리·작은 정동의 층을 읽고 끝에서 채취하는 구조.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M02 청류 서벽 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M02 청류 서벽 갱도 청류 구리 갈래. 협곡 암반의 얇은 구리 띠와 작은 보라색 정동 끝, 옆쪽에 따로 열린 좁은 조약돌 채취로
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

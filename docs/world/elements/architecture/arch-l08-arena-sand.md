@@ -1,5 +1,7 @@
 # 백환 원형장 중앙 모래장
 
+![백환 원형장 중앙 모래장 콘셉트](../../../../assets/world/season1/elements/arch-l08-arena-sand.webp)
+
 바닥 Y106, 중심에서 타원 반경 약 59%, 빈 면적 약 61×51.
 
 ## 시공
@@ -22,3 +24,16 @@ Y106 모래 면을 타원 반경 약 59% 안쪽 약 61×51에 펼친다. 새 외
 중앙 모래장을 가구 없이 비우고 네 출입구와 상부의 기둥 사이 통로가 보이게 한다. 선택 탐사·관람.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-원형장, FantasyStructures.java#arena
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 원형장 중앙 모래장. One empty oval sand arena floor bounded by a thin pale sandstone threshold strip, four open archways visible on the sides, clean sunlight, aerial three-quarter.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

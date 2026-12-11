@@ -1,5 +1,7 @@
 # 이동 구조선과 결박장
 
+![이동 구조선과 결박장 콘셉트](../../../../assets/world/season1/elements/field-ev20-14-rescue-bind.webp)
+
 Day 14, 구조 빔+결박선, 30m.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 14, 구조 빔+결박선, 30m.
 전조·공간 구조 빔+결박선, 30m. 목표 결박자 중단→가상 구조 대상 10초 이동·보호. 대체 1인 잔존은 훈련 단말/단일 운반 채널로 변환
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day11-20.json#EV20-14-RESCUE-BIND; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 건조한 이동 구조선과 결박장. Single 30-block-scale mostly FLAT INLAND dry walking strip of compacted gravel under an open sky. At the beginning a small iron-bar training restraint under a narrow cyan rescue beam, then a wide four-block continuous NATURAL walking route, then a simple low emerald arrival tile. Only these two small structures. Trees at a great distance, open grass, no bridges, water, ruins, cliffs, door arches, sign or cathedral. Show both ends and entire safe route in one aerial 3/4.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

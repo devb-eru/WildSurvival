@@ -1,5 +1,7 @@
 # 백환 성채 서남 성벽 계단
 
+![백환 성채 서남 성벽 계단 콘셉트](../../../../assets/world/season1/elements/arch-l08-southwest-wall-stair.webp)
+
 [-44,41]에서 서쪽으로, Y105→112.
 
 ## 시공
@@ -22,3 +24,16 @@
 안뜰 쪽 첫 단은 밝은 사암. 망루 문이 있는 순환로와 이어진다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-성채, FantasyStructures.java#islandCitadel
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 성채 서남 성벽 계단. One southwest ascending pale sandstone stair inside a seaside castle, seven bright steps, westward square landing and soft dark guardrail.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 백환 원형장 동쪽 아치
 
+![백환 원형장 동쪽 아치 콘셉트](../../../../assets/world/season1/elements/arch-l08-arena-east-arch.webp)
+
 [4429,107,349], 폭 5 이상, 높이 6.
 
 ## 시공
@@ -22,3 +24,16 @@
 동쪽 외곽 관람 회랑으로 가는 아치. 중앙에서 관람석 둘레가 보이며 통과 폭 5 확보.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-원형장, FantasyStructures.java#arena
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 원형장 동쪽 아치. One compact east-facing coastal arena side arch, pale squared sandstone curve, open oval gallery branching sideways and subtle warm light.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

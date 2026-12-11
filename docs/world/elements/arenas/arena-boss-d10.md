@@ -1,5 +1,7 @@
 # 첫 생체 공명 전장
 
+![첫 생체 공명 전장 콘셉트](../../../../assets/world/season1/elements/arena-boss-d10.webp)
+
 반경 32. 중심 6 안 발판 60% 이상, 액체 35%·용암 10% 이하. 20~42 이격인 말뚝 3기와 머리 공간 2블록.
 
 ## 시공
@@ -22,3 +24,16 @@
 중심과 8·16블록 오프셋 검사, 기존 방어물 우선, 필요한 경우 임시 엄폐. 각 스폰 예비 전장과 회수 동선에 맞춘다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#동적-전장; plugins/wsplugin/src/main/java/com/lsc/corp/wsplugin/boss/ArenaFieldPlanner.java
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: Day 10 첫 생체 공명 전장. Wide flat modest gravel clearing in a spruce forest on continuous dry land. Exactly three thin simple copper stakes quietly stand at the corners of a wide triangle across the dry open center. A couple of tiny stone cover chunks along one side and two natural paths exiting the clearing. No manmade arena, stadium, ruin, castle, water, lava, cliff, literal walls or terraces. Show space around the triangle from gentle aerial 3/4.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One high three-quarter view of the environment footprint and open paths when a fight layout is requested; for a single installed component, isolate the component at game scale. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

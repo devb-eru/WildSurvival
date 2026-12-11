@@ -1,5 +1,7 @@
 # 보급 운반 표식 전환점
 
+![보급 운반 표식 전환점 콘셉트](../../../../assets/world/season1/elements/field-ev50-d24-ledger-track.webp)
+
 Day 24, 실제 아이템 강탈 없음.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 24, 실제 아이템 강탈 없음.
 전조·공간 실제 아이템 강탈 없음. 목표 운반자 표식 이전 2회→추적자 제압. 대체 원장·상자 파괴 없음, 표식 시간 초과 후 재시도
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day21-50.json#EV50-D24-LEDGER-TRACK; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 보급 운반 표식 전환점. 비어 있는 낮은 보급 통 표식 둘과 그 사이의 건조 둑길, 열린 후퇴 갈래. 마인크래프트 월드 안의 독립된 설치 콘셉트 한 장.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

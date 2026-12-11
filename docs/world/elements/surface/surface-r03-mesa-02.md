@@ -1,5 +1,7 @@
 # 백주 흰 석주 X2130 Z-2490
 
+![백주 흰 석주 X2130 Z-2490 콘셉트](../../../../assets/world/season1/elements/surface-r03-mesa-02.webp)
+
 기반 X/Z [2130,-2490]; X/Z 반경 파라미터 136/105, 생성식 봉우리 목표 Y217
 
 ## 시공
@@ -23,3 +25,16 @@ L04 북동 난간의 시선에서 [1920,-2470] 어깨와 정상의 높이 차가
 대표 고도 대비를 L04에서 봄. 동서로 긴 독립 봉우리. Y148 이상 방해석·섬록암 직벽과 4블록 안쪽 풀·이끼 정상. 같은 정상 구획 32×32에 가문비 2~4본. 정상 목표 Y는 생성식 값으로, 현장 표면 및 보행 발 높이와 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyTerrain.java § WHITE_MESAS[1]·decoratePeaks; docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 흰 석주 X2130 Z-2490. Broad prominent white mesa rearing behind a low grassy saddle, near-rectangular high cap with sequestered northern spruces, sampled from the southwest lookout. A compact foreground landform with the specific silhouette described. No towers, fortifications, or structures except the one explicitly named.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

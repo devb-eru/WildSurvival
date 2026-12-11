@@ -1,5 +1,7 @@
 # 백환 성채 망루 옥상 관측 데크
 
+![백환 성채 망루 옥상 관측 데크 콘셉트](../../../../assets/world/season1/elements/arch-l08-tower-roof.webp)
+
 Y119, 네 모서리 망루 위.
 
 ## 시공
@@ -22,3 +24,16 @@ Y119 지붕 모서리 안쪽 한 블록 띠를 난간에 주고 중앙 진입에
 바닷쪽 난간과 바다 조망. 열린 안뜰 계단으로 돌아간다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-성채, FantasyStructures.java#islandCitadel
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 성채 망루 옥상 관측 데크. A single island watchtower roof, pale square platform above teal sea, low dark guards, slim cyan-and-white banner and amber edge lights.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

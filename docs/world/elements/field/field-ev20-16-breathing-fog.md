@@ -1,5 +1,7 @@
 # 이동 안개 삼점 회랑
 
+![이동 안개 삼점 회랑 콘셉트](../../../../assets/world/season1/elements/field-ev20-16-breathing-fog.webp)
+
 Day 16, 이동 구름 경로 3점.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 16, 이동 구름 경로 3점.
 전조·공간 이동 구름 경로 3점. 목표 구름 밖 표본→구름 안 표본→안전 지점 귀환. 대체 구름 체류 강요 없음; 우회 관측은 70% 보상
 
 [제작 체크리스트](../README.md) · 근거 plugins/wsplugin/src/main/resources/content/ws-content-r2.1/events/day11-20.json#EV20-16-BREATHING-FOG; docs/world/season1-field-layout.md#이상-현상과-공세
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 마른 회랑의 이동 안개 삼점. Single natural gently flat dry dirt path along an ordinary low wetland edge, fully walkable end to end. Point 1 is an unobstructed tiny glass bottle sample marker on the clear edge, point 2 is a tiny dark sculk sample inside the low smooth translucent sage fog ribbon, point 3 is a clearly recognizable green emerald low safe return slab. Three spaced low markers only, no housing, shelters, gates, castles, over-water bridge, cliff or pit. Keep dry return in view on solid land.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

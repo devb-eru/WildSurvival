@@ -1,5 +1,7 @@
 # 뜬종탑 동쪽 기록관 곁섬
 
+![뜬종탑 동쪽 기록관 곁섬 콘셉트](../../../../assets/world/season1/elements/surface-r03-floating-east.webp)
+
 바닥 [844,250,-1832]; X/Z 기반 반경 12/11, 돌층 깊이 파라미터 24
 
 ## 시공
@@ -23,3 +25,16 @@
 밝은 방해석 층과 어두운 응회암 하부가 이끼·돌 상판을 받친다. 기록관 바닥과 주섬 연결의 폭 5 규격, 섬 끝 석재와 착지 공간 우선.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원·뜬종탑; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyStructures.java § floatingBelfry/island
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 뜬종탑 동쪽 기록관 곁섬. Compact east archive islet, slightly lower than the bell island, shallow stone and moss on top with a deep tuff point beneath, short guarded bridge and readable landing. Completely detached rock body and open sky beneath every side, no pillars.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

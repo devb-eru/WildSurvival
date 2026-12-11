@@ -1,5 +1,7 @@
 # M01 솔뿌리 갱도 동쪽 귀환 굴
 
+![M01 솔뿌리 갱도 동쪽 귀환 굴 콘셉트](../../../../assets/world/season1/elements/earth-m01-return.webp)
+
 Y108 → [-3155,124,-2292] → [-3155,142,-2330]
 
 ## 시공
@@ -23,3 +25,16 @@ Y108 관찰실 동쪽에서 들어가고 밖에서는 높은 솔안 둔덕 방�
 73블록. 일정 간격 조명과 높은 흙발판에서 솔안 둔덕 복귀 분기 표시.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M01 솔뿌리 갱도
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M01 솔뿌리 갱도 동쪽 귀환 굴. 호수 옆을 피해 올라가는 화강암 계단, 출구 끝의 밝은 이끼 마당과 별도 경로
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
