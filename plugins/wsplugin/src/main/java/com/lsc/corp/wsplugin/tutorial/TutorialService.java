@@ -57,7 +57,6 @@ public final class TutorialService implements Listener {
 
     public void shutdown() {
         if (task != null) { task.cancel(); task = null; }
-        for (Quest quest : quests) Bukkit.getUnsafe().removeAdvancement(key(quest.id));
         advancements.clear();
     }
 
@@ -77,8 +76,8 @@ public final class TutorialService implements Listener {
     private void loadAdvancements() {
         for (Quest quest : quests) {
             NamespacedKey key = key(quest.id);
-            if (Bukkit.getAdvancement(key) != null) Bukkit.getUnsafe().removeAdvancement(key);
-            Advancement advancement = Bukkit.getUnsafe().loadAdvancement(key, json(quest));
+            Advancement advancement = Bukkit.getAdvancement(key);
+            if (advancement == null) advancement = Bukkit.getUnsafe().loadAdvancement(key, json(quest));
             if (advancement == null) throw new IllegalStateException("Cannot register tutorial advancement " + key);
             advancements.put(quest.id, advancement);
         }
