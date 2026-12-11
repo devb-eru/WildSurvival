@@ -3,6 +3,8 @@ package com.lsc.corp.wsplugin.finale;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.lsc.corp.wsplugin.boss.ArenaDeploymentService;
+import com.lsc.corp.wsplugin.boss.ArenaFieldPlanner;
 import com.lsc.corp.wsplugin.combat.CombatService;
 import com.lsc.corp.wsplugin.content.ProductionContentCatalog;
 import com.lsc.corp.wsplugin.economy.ItemCodexService;
@@ -71,9 +73,11 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     private final FinalKeyService keys;
     private final FinalRecoveryService recovery;
     private final Set<String> activeChannels = new HashSet<>();
+    private final Set<String> loadingFields = new HashSet<>();
     private final Map<UUID, ConfirmationChannel> confirmationChannels = new java.util.HashMap<>();
     private BossBar bossBar;
     private EntityPresentationService entityPresentations;
+    private ArenaDeploymentService arenaDeployment;
 
     public FinalService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                         ItemCodexService codex, CombatService combat,
@@ -91,6 +95,14 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     public void setEntityPresentations(EntityPresentationService presentations) {
         this.entityPresentations = Objects.requireNonNull(presentations);
+    }
+
+    public void setArenaDeployment(ArenaDeploymentService deployment) {
+        this.arenaDeployment = Objects.requireNonNull(deployment);
+    }
+
+    public boolean componentChannelActive(String component) {
+        return activeChannels.stream().anyMatch(channel -> channel.endsWith(":" + component));
     }
 
     public void tickRecovery() {
@@ -239,6 +251,16 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         RunSnapshot.FacilityInstanceState r06 = facility(run, "FAC-R06", "READY").stream().findFirst().orElse(null);
         if (r06 == null || Bukkit.getWorld(r06.world) == null) return;
         int attempt = run.finalObjective.activationAttempt + 1;
+        String deploymentId = "final-arena:" + run.runId + ":" + attempt;
+        RunSnapshot.ArenaDeploymentState field = planField(run, r06, deploymentId);
+        if (field == null) {
+            runs.mutateAtomically(snapshot -> {
+                snapshot.finalObjective.activationVotes.clear();
+                snapshot.finalObjective.activationVoteStartedAtEpochMs = 0L;
+            });
+            runs.broadcast(ChatColor.RED + "R06 주변에서 두 접근로와 교정 말뚝을 설치할 전장을 찾지 못했습니다.");
+            return;
+        }
         runs.commitOnceAtomically("final-activate:" + run.runId + ":" + attempt, "FINAL_ACTIVATION_MANIFEST_COMMITTED",
                 "{\"objectiveId\":\"" + OBJECTIVE_ID + "\",\"partySize\":" + runs.effectivePartySize() + "}", snapshot -> {
                     RunSnapshot.FinalState state = snapshot.finalObjective;
@@ -246,14 +268,31 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
                     state.activationAttempt = attempt;
                     state.lockedPartySize = runs.effectivePartySize();
                     state.uniqueInputOwnerUuid = keyOwner.getUniqueId().toString();
-                    state.arenaManifestId = "final-arena:" + snapshot.runId + ":" + attempt;
-                    state.arenaWorld = r06.world;
-                    state.arenaX = r06.x + 0.5;
-                    state.arenaY = r06.y + 1.0;
-                    state.arenaZ = r06.z + 0.5;
+                    snapshot.arenaDeployments.put(deploymentId, field);
+                    setArena(state, field);
                     state.activatedAtEpochMs = runs.clockNowMillis();
                 });
         story.trigger("FINAL_STATE", "ACTIVATING");
+    }
+
+    private RunSnapshot.ArenaDeploymentState planField(RunSnapshot run, RunSnapshot.FacilityInstanceState r06,
+                                                       String deploymentId) {
+        World world = Bukkit.getWorld(r06.world);
+        if (world == null) return null;
+        RunSnapshot.ArenaDeploymentState field = ArenaFieldPlanner.finale(run, world, r06, deploymentId);
+        if (field == null) return null;
+        field.componentIds.addAll(facility(run, "FAC-R05", "CALIBRATED").stream()
+                .filter(stake -> world.getName().equals(stake.world)).limit(3)
+                .map(stake -> "F50-STAKE:" + stake.instanceId).toList());
+        return field.componentIds.size() == 3 ? field : null;
+    }
+
+    private static void setArena(RunSnapshot.FinalState state, RunSnapshot.ArenaDeploymentState field) {
+        state.arenaManifestId = field.id;
+        state.arenaWorld = field.world;
+        state.arenaX = field.x + 0.5;
+        state.arenaY = field.y;
+        state.arenaZ = field.z + 0.5;
     }
 
     @Override
@@ -321,6 +360,44 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             rollbackActivation("FINAL_OBJECT_MANIFEST_INVALID");
             return;
         }
+        RunSnapshot.ArenaDeploymentState field = run.arenaDeployments.get(state.arenaManifestId);
+        if (field == null && state.arenaManifestId != null) {
+            RunSnapshot.FacilityInstanceState r06 = facility(run, "FAC-R06", "READY").getFirst();
+            field = planField(run, r06, state.arenaManifestId);
+            if (field != null) {
+                RunSnapshot.ArenaDeploymentState recovered = field;
+                runs.mutateAtomically(snapshot -> {
+                    snapshot.arenaDeployments.put(recovered.id, recovered);
+                    setArena(snapshot.finalObjective, recovered);
+                });
+            }
+        }
+        if (field == null || arenaDeployment == null || !deviceReady(run, field)
+                || field.componentIds.stream().anyMatch(component -> stakes.stream().noneMatch(stake ->
+                        component.equals("F50-STAKE:" + stake.instanceId)))) {
+            rollbackActivation("FINAL_ARENA_INVALID");
+            return;
+        }
+        if (!ArenaDeploymentService.resident(field, Bukkit.getWorld(field.world))) {
+            String deploymentId = field.id;
+            if (loadingFields.add(deploymentId)) arenaDeployment.prepareResume(deploymentId,
+                    () -> loadingFields.remove(deploymentId), failure -> {
+                        loadingFields.remove(deploymentId);
+                        RunSnapshot current = runs.current().orElse(null);
+                        if (current != null && "ACTIVATING".equals(current.finalObjective.state)
+                                && deploymentId.equals(current.finalObjective.arenaManifestId)) {
+                            rollbackActivation("FINAL_ARENA_CHUNK_UNAVAILABLE");
+                        }
+                    });
+            return;
+        }
+        try {
+            arenaDeployment.activate(field.id);
+        } catch (IllegalStateException changed) {
+            rollbackActivation("FINAL_ARENA_CHANGED");
+            return;
+        }
+        List<String> components = List.copyOf(field.componentIds);
         List<Integer> budgets = stageOneBudgets(state.lockedPartySize);
         runs.commitOnceAtomically("final-stage1:" + run.runId + ":" + state.activationAttempt,
                 "FINAL_STAGE_STARTED", "{\"stage\":1}", snapshot -> {
@@ -334,7 +411,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             current.stage1WaveBudgets.addAll(budgets);
             current.stage1WaveIndex = 0;
             current.componentProgress.clear();
-            stakes.stream().limit(3).forEach(value -> current.componentProgress.put("F50-STAKE:" + value.instanceId, 0));
+            components.forEach(component -> current.componentProgress.put(component, 0));
             current.componentProgress.put("FAC-R06-OUTPUT", 0);
             current.activeEntityUuids.clear();
             for (RunSnapshot.FacilityInstanceState device : facility(snapshot, "FAC-R06", "READY")) {
@@ -379,7 +456,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         List<String> spawned = new ArrayList<>();
         for (int index = 0; index < count; index++) {
             double angle = Math.PI * 2.0 * index / count;
-            Location location = safe(center.clone().add(Math.cos(angle) * 10.0, 0.0, Math.sin(angle) * 10.0));
+            Location location = wavePoint(run, center, index, Math.cos(angle) * 10.0, Math.sin(angle) * 10.0);
             LivingEntity enemy = combat.spawnProductionEnemy(enemyId, location, 1.0);
             spawned.add(enemy.getUniqueId().toString());
         }
@@ -398,7 +475,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         double hp = restoring && state.finalBossHp > 0 ? state.finalBossHp : profile.get("hp").getAsDouble();
         double maxHp = restoring && state.finalBossMaxHp > 0 ? state.finalBossMaxHp : hp;
         double breakMax = restoring && state.finalBossBreakMax > 0 ? state.finalBossBreakMax : profile.get("breakMax").getAsDouble();
-        Location location = arena(state).clone().add(0.0, 1.0, 0.0);
+        Location location = arena(state);
         LivingEntity entity = (LivingEntity) location.getWorld().spawnEntity(location, EntityType.RAVAGER);
         entity.setAI(false);
         entity.setRemoveWhenFarAway(false);
@@ -438,6 +515,17 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         if (runs.clockTick() >= state.nextPatternAtTick) executeFinalPattern(boss, state);
     }
 
+    private Location wavePoint(RunSnapshot run, Location center, int index, double dx, double dz) {
+        RunSnapshot.ArenaDeploymentState field = run.arenaDeployments.get(run.finalObjective.arenaManifestId);
+        if (field == null || field.spawnPoints.isEmpty()) return safe(center.clone().add(dx, 0, dz));
+        RunSnapshot.ArenaPosition point = field.spawnPoints.get(index % field.spawnPoints.size());
+        return new Location(center.getWorld(), point.x() + 0.5, point.y(), point.z() + 0.5);
+    }
+
+    private boolean deviceReady(RunSnapshot run, RunSnapshot.ArenaDeploymentState field) {
+        return facility(run, "FAC-R06", "READY").stream().anyMatch(device -> field.facilityId.equals(device.instanceId));
+    }
+
     private void executeFinalPattern(LivingEntity boss, RunSnapshot.FinalState state) {
         List<String> pool = state.finalBossPhase == 1 ? PHASE_ONE : state.finalBossPhase == 2 ? PHASE_TWO : PHASE_THREE;
         String id = pool.get((int) Math.floorMod(state.finalBossPatternSequence, pool.size()));
@@ -465,9 +553,16 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         }
         if ("F50-PURIFY_BACKFLOW".equals(id) || "F50-FACILITY_JAM".equals(id)
                 || "F50-FRACTURE_CHANNEL".equals(id)) {
-            int loss = number(parameters, "outputLoss", 10);
-            runs.mutate(run -> run.finalObjective.componentProgress.compute("FAC-R06-OUTPUT",
-                    (ignored, value) -> Math.max(0, (value == null ? 0 : value) - loss)));
+            if (outputGuarded()) runs.broadcast(ChatColor.GREEN + "[Final] 장치 방어로 출력 교란을 막았습니다.");
+            else if ("F50-FACILITY_JAM".equals(id)) {
+                int at = number(parameters, "jamDelayTicks", 140);
+                Bukkit.getScheduler().runTaskLater(plugin, () -> disableOutput(boss,
+                        number(parameters, "outputDisabledTicks", 160)), at);
+            } else {
+                int loss = number(parameters, "outputLoss", 10);
+                runs.mutate(run -> run.finalObjective.componentProgress.compute("FAC-R06-OUTPUT",
+                        (ignored, value) -> Math.max(0, (value == null ? 0 : value) - loss)));
+            }
         }
         if ("F50-MUTATION_ROTATE".equals(id)) {
             for (Player player : activePlayers()) player.addPotionEffect(
@@ -483,6 +578,24 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             }
         }
         boss.getWorld().playSound(boss.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 0.65f);
+    }
+
+    private void disableOutput(LivingEntity boss, int ticks) {
+        if (!boss.isValid() || !handles(boss) || outputGuarded()) return;
+        runs.mutateAtomically(run -> run.finalObjective.outputDisabledUntilEpochMs = runs.clockNowMillis() + ticks * 50L);
+        runs.broadcast(ChatColor.RED + "[Final] 재건 장치의 출력이 잠시 정지했습니다.");
+    }
+
+    private boolean outputGuarded() {
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.ArenaDeploymentState field = run.arenaDeployments.get(run.finalObjective.arenaManifestId);
+        RunSnapshot.FacilityInstanceState device = field == null ? null : run.facilities.get(field.facilityId);
+        if (device == null) return false;
+        World world = Bukkit.getWorld(device.world);
+        if (world == null) return false;
+        Location guard = new Location(world, device.x + 0.5, device.y + 1, device.z + 0.5);
+        return activePlayers().stream().anyMatch(player -> player.isSneaking() && world.equals(player.getWorld())
+                && guard.distanceSquared(player.getLocation()) <= 16.0);
     }
 
     private void subdueCore(LivingEntity boss) {
@@ -522,7 +635,8 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         int stakes = (int) state.componentProgress.entrySet().stream()
                 .filter(value -> value.getKey().startsWith("F50-STAKE:") && value.getValue() >= 100).count();
         int jammers = countLiveFinalAdds(state, Set.of(EntityType.WITCH, EntityType.MAGMA_CUBE));
-        int output = 40 + stakes * 20 - jammers * 20;
+        int output = runs.clockNowMillis() < state.outputDisabledUntilEpochMs ? 0
+                : 40 + stakes * 20 - jammers * 20;
         double next = FinalPolicy.applyPurificationOutput(state.purificationTicks, output);
         int checkpoint = FinalPolicy.checkpointSeconds(next);
         if (next != state.purificationTicks || checkpoint != state.purificationCheckpointSeconds) {
@@ -599,15 +713,27 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     @EventHandler
     public void onFacilityInteract(PlayerInteractEvent event) {
-        if (event.getClickedBlock() == null || !event.getAction().isRightClick() || !runs.isRunningMember(event.getPlayer())) return;
+        if (event.getClickedBlock() == null || event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND
+                || !event.getAction().isRightClick() || !runs.isRunningMember(event.getPlayer())) return;
         RunSnapshot run = runs.current().orElse(null);
         if (run == null || run.finalObjective == null) return;
+        RunSnapshot.ArenaDeploymentState field = run.arenaDeployments.get(run.finalObjective.arenaManifestId);
+        RunSnapshot.ArenaBlockState marker = ArenaDeploymentService.feature(field, event.getClickedBlock());
+        if (marker != null && "ACTIVE_STAGE_1".equals(run.finalObjective.state)) {
+            if (marker.role.startsWith("FINAL_STAKE_")) {
+                int slot = Integer.parseInt(marker.role.substring("FINAL_STAKE_".length()));
+                if (slot < field.componentIds.size()) startChannel(event.getPlayer(), field.componentIds.get(slot), 60L, 25);
+            } else if ("RELAY_0".equals(marker.role) && hasRelay(field, event.getClickedBlock().getWorld())) {
+                startChannel(event.getPlayer(), "FAC-R06-OUTPUT", 100L, 10);
+            }
+            return;
+        }
         RunSnapshot.FacilityInstanceState instance = run.facilities.values().stream().filter(value ->
                 event.getClickedBlock().getWorld().getName().equals(value.world)
                         && event.getClickedBlock().getX() == value.x && event.getClickedBlock().getY() == value.y
                         && event.getClickedBlock().getZ() == value.z).findFirst().orElse(null);
         if (instance == null) return;
-        if ("ACTIVE_STAGE_1".equals(run.finalObjective.state) && "FAC-R05".equals(instance.facilityType)) {
+        if (field == null && "ACTIVE_STAGE_1".equals(run.finalObjective.state) && "FAC-R05".equals(instance.facilityType)) {
             startChannel(event.getPlayer(), "F50-STAKE:" + instance.instanceId, 60L, 25);
         } else if ("ACTIVE_STAGE_1".equals(run.finalObjective.state) && "FAC-R06".equals(instance.facilityType)) {
             startChannel(event.getPlayer(), "FAC-R06-OUTPUT", 100L, 10);
@@ -617,9 +743,16 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
         }
     }
 
+    private static boolean hasRelay(RunSnapshot.ArenaDeploymentState field, World world) {
+        return field.relay && field.blocks.stream().filter(block -> block.role.startsWith("RELAY_")).allMatch(block ->
+                world.isChunkLoaded(block.x >> 4, block.z >> 4)
+                        && ArenaDeploymentService.feature(field, world.getBlockAt(block.x, block.y, block.z)) != null);
+    }
+
     private void startChannel(Player player, String component, long ticks, int gain) {
         RunSnapshot run = runs.current().orElseThrow();
         if (!run.finalObjective.componentProgress.containsKey(component)) return;
+        if ("FAC-R06-OUTPUT".equals(component) && runs.clockNowMillis() < run.finalObjective.outputDisabledUntilEpochMs) return;
         int attempt = run.finalObjective.activationAttempt;
         String key = player.getUniqueId() + ":" + attempt + ":" + component;
         if (!activeChannels.add(key)) return;
@@ -725,6 +858,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
 
     public void cleanup() {
         activeChannels.clear();
+        loadingFields.clear();
         cleanupBossBar();
     }
 
@@ -769,6 +903,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
                     facility(snapshot, "FAC-R06", "ACTIVE").forEach(device -> device.state = "READY_LOCKED");
                     DayClockPolicy.resume(snapshot.seasonDay, now);
                 })) return;
+        if (arenaDeployment != null) arenaDeployment.retire(state.arenaManifestId);
         cleanup();
         withdrawEntities(runs.current().orElseThrow().finalObjective.withdrawnEntityUuids);
         for (Player member : runs.onlineMembers()) keys.reconcile(member);
@@ -802,6 +937,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
     }
 
     private void rollbackActivation(String reason) {
+        String fieldId = runs.current().orElseThrow().finalObjective.arenaManifestId;
         runs.mutate(run -> {
             run.finalObjective.state = "AVAILABLE";
             run.finalObjective.failureReason = reason;
@@ -809,6 +945,7 @@ public final class FinalService implements Listener, CombatService.BossDamageHan
             run.finalObjective.uniqueInputOwnerUuid = null;
             run.finalObjective.arenaManifestId = null;
         });
+        if (arenaDeployment != null) arenaDeployment.retire(fieldId);
         runs.broadcast(ChatColor.RED + "Final 활성화 취소: " + reason + " · 키는 소비되지 않았습니다.");
     }
 

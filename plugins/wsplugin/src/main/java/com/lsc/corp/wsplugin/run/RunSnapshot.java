@@ -43,6 +43,7 @@ public final class RunSnapshot {
     public boolean sharedLedgerUnlocked;
     public BossState boss;
     public ArenaManifestState arenaManifest;
+    public Map<String, ArenaDeploymentState> arenaDeployments = new LinkedHashMap<>();
     public BossCallTransactionState bossCallTransaction;
     public FacilityState facility;
     public Map<String, FacilityInstanceState> facilities = new LinkedHashMap<>();
@@ -355,6 +356,36 @@ public final class RunSnapshot {
         public long cleanedAtEpochMs;
     }
 
+    /** Durable ownership and geometry of an arena's reversible physical deployment. */
+    public static final class ArenaDeploymentState {
+        public String id;
+        public String world;
+        public String state = "PLANNED";
+        public String variant;
+        public String facilityId;
+        public int x;
+        public int y;
+        public int z;
+        public int radius;
+        public boolean relay;
+        public List<ArenaBlockState> blocks = new ArrayList<>();
+        public List<ArenaPosition> spawnPoints = new ArrayList<>();
+        public List<String> componentIds = new ArrayList<>();
+        public Set<String> usedFeatures = new LinkedHashSet<>();
+    }
+
+    public static final class ArenaBlockState {
+        public int x;
+        public int y;
+        public int z;
+        public String role;
+        public String material;
+        public String originalData;
+        public boolean enabled = true;
+    }
+
+    public record ArenaPosition(int x, int y, int z) { }
+
     public static final class BossCallTransactionState {
         public String transactionId;
         public String callItemId;
@@ -652,6 +683,7 @@ public final class RunSnapshot {
     public static final class ResourceNodeState {
         public String nodeInstanceId;
         public String eventId;
+        public boolean terrainFallback;
         public int day;
         public String state = "ACTIVE";
         public String world;
@@ -708,6 +740,7 @@ public final class RunSnapshot {
         public String uniqueInputOwnerUuid;
         public String arenaManifestId;
         public String arenaWorld;
+        public long outputDisabledUntilEpochMs;
         public double arenaX;
         public double arenaY;
         public double arenaZ;

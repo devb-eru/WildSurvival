@@ -73,12 +73,32 @@ public final class BossCallService implements Listener {
             return;
         }
         try {
-            boss.spawnFromCall(run.arenaManifest, transaction.transactionId);
+            boss.prepareDeploymentResume(transaction.manifestId, () -> resume(run.runId, transaction), failure -> {
+                RunSnapshot current = runs.current().orElse(null);
+                if (current != null && run.runId.equals(current.runId) && current.bossCallTransaction != null
+                        && transaction.transactionId.equals(current.bossCallTransaction.transactionId)) recoveryFailed(failure);
+            });
+        } catch (RuntimeException exception) {
+            recoveryFailed(exception);
+        }
+    }
+
+    private void resume(String runId, RunSnapshot.BossCallTransactionState transaction) {
+        RunSnapshot current = runs.current().orElse(null);
+        if (current == null || !runId.equals(current.runId) || !"RUNNING".equals(current.state)
+                || current.bossCallTransaction == null
+                || !transaction.transactionId.equals(current.bossCallTransaction.transactionId)) return;
+        try {
+            boss.spawnFromCall(current.arenaManifest, transaction.transactionId);
             commitCall(transaction.transactionId);
         } catch (RuntimeException exception) {
-            Bukkit.getLogger().severe("[WildSurvival] 보스 호출 복구 실패: " + exception.getMessage());
-            freezeRecovery("BOSS_RESTORE_FAILED");
+            recoveryFailed(exception);
         }
+    }
+
+    private void recoveryFailed(Throwable exception) {
+        Bukkit.getLogger().severe("[WildSurvival] 보스 호출 복구 실패: " + exception.getMessage());
+        freezeRecovery("BOSS_RESTORE_FAILED");
     }
 
     private void activate(Player player, String callItemId) {
@@ -108,11 +128,21 @@ public final class BossCallService implements Listener {
             player.sendMessage(ChatColor.RED + failureMessage(precondition.reason()));
             return;
         }
+        if (run.bossCallTransaction != null && Set.of("RESERVED", "SPAWNED", "ADMIN_RECOVERY_REQUIRED")
+                .contains(run.bossCallTransaction.state)) {
+            player.sendMessage(ChatColor.RED + "이전 보스 호출 거래의 복구가 진행 중입니다.");
+            return;
+        }
         World world = Bukkit.getWorld(geometry.candidate().world());
-        ArenaTerrainScanner.ScanResult terrain = ArenaTerrainScanner.find(world, geometry.candidate(), stakes,
-                FacilityStateAccess.instances(run).values());
-        if (!terrain.accepted()) {
-            player.sendMessage(ChatColor.RED + failureMessage(terrain.reason()));
+        String phaseId = run.runId + ":day" + run.day;
+        String prefix = "arena:" + phaseId + ":";
+        long attempt = 1 + run.arenaDeployments.keySet().stream().filter(id -> id.startsWith(prefix)).count();
+        String manifestId = prefix + attempt + ":" + geometry.candidate().fingerprint();
+        String transactionId = "boss-call:" + phaseId + ":" + attempt;
+        ArenaFieldPlanner.MiddlePlan plan = ArenaFieldPlanner.middle(run, world, geometry.candidate(), stakes,
+                List.copyOf(FacilityStateAccess.instances(run).values()), manifestId);
+        if (plan == null) {
+            player.sendMessage(ChatColor.RED + failureMessage("NO_SAFE_TERRAIN_CANDIDATE"));
             player.sendMessage(ChatColor.YELLOW + "호출 세트는 소비되지 않았습니다. 말뚝을 재배치할 수 있습니다.");
             Location origin = player.getLocation();
             SeasonSessionMaps.sites(run, SessionTerrainSurvey.Kind.ARENA, origin, 0, 0).stream()
@@ -136,9 +166,7 @@ public final class BossCallService implements Listener {
             player.sendMessage(ChatColor.RED + failureMessage(discoveryGate.reason()));
             return;
         }
-        String transactionId = "boss-call:" + run.runId + ":day" + run.day;
-        String manifestId = "arena:" + run.runId + ":day" + run.day + ":" + geometry.candidate().fingerprint();
-        persistManifest(player, callItemId, transactionId, manifestId, geometry.candidate(), terrain);
+        persistManifest(player, callItemId, transactionId, manifestId, geometry.candidate(), plan);
         int expectedPhysical = codex.countItem(player, callItemId) - 1;
         boolean reserved = codex.takeRegisteredItemWithRunMutation(player, callItemId, 1, snapshot -> {
             RunSnapshot.BossCallTransactionState transaction = snapshot.bossCallTransaction;
@@ -154,19 +182,26 @@ public final class BossCallService implements Listener {
         }
         try {
             boss.spawnFromCall(runs.current().orElseThrow().arenaManifest, transactionId);
-            commitCall(transactionId);
-            player.sendMessage(ChatColor.GOLD + "전장 Manifest와 호출 거래가 확정되었습니다. 공명 추적체가 출현합니다.");
         } catch (RuntimeException exception) {
+            if ("SPAWNED".equals(runs.current().orElseThrow().bossCallTransaction.state)) {
+                Bukkit.getLogger().severe("[WildSurvival] 보스 소환 후 상태 전달 실패: " + exception.getMessage());
+                return;
+            }
             rollbackAfterDebit(player, callItemId, transactionId, expectedPhysical,
                     "BOSS_SPAWN_FAILED:" + exception.getClass().getSimpleName());
+            boss.rollbackDeployment(manifestId, transactionId);
             player.sendMessage(ChatColor.RED + "보스 생성에 실패해 호출 세트를 100% 반환했습니다.");
+            return;
         }
+        commitCall(transactionId);
+        player.sendMessage(ChatColor.GOLD + "전장과 호출 거래가 확정되었습니다.");
     }
 
     private void persistManifest(Player player, String callItemId, String transactionId, String manifestId,
                                  ArenaManifestPolicy.Candidate candidate,
-                                 ArenaTerrainScanner.ScanResult terrain) {
-        boolean committed = runs.commitOnceAtomically("boss-manifest:day" + runs.current().orElseThrow().day,
+                                 ArenaFieldPlanner.MiddlePlan plan) {
+        ArenaTerrainScanner.ScanResult terrain = plan.terrain();
+        boolean committed = runs.commitOnceAtomically("boss-manifest:" + manifestId,
                 "ARENA_MANIFEST_COMMITTED", "{\"manifestId\":\"" + manifestId + "\"}", run -> {
                     RunSnapshot.ArenaManifestState manifest = new RunSnapshot.ArenaManifestState();
                     manifest.manifestId = manifestId;
@@ -194,6 +229,7 @@ public final class BossCallService implements Listener {
                     manifest.terrainProfile = terrain.terrainProfile();
                     manifest.createdAtEpochMs = runs.clockNowMillis();
                     run.arenaManifest = manifest;
+                    run.arenaDeployments.put(manifestId, plan.field());
 
                     RunSnapshot.BossCallTransactionState transaction = new RunSnapshot.BossCallTransactionState();
                     transaction.transactionId = transactionId;

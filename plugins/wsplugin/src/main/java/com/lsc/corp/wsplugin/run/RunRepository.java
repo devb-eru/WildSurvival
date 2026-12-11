@@ -200,6 +200,7 @@ public final class RunRepository {
         if (snapshot.arenaManifest != null && snapshot.arenaManifest.stakeInstanceIds == null) {
             snapshot.arenaManifest.stakeInstanceIds = new ArrayList<>();
         }
+        if (snapshot.arenaDeployments == null) snapshot.arenaDeployments = new LinkedHashMap<>();
         if (snapshot.boss != null) {
             if (snapshot.boss.channelParticipants == null) snapshot.boss.channelParticipants = new LinkedHashSet<>();
             if (snapshot.boss.state == null || snapshot.boss.state.isBlank()) snapshot.boss.state = "ACTIVE";

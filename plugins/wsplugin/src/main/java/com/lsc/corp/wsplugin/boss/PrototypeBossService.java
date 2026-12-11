@@ -22,6 +22,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
+import org.bukkit.World;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.boss.BarColor;
@@ -36,6 +37,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.persistence.PersistentDataType;
@@ -61,6 +63,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     private long channelEndsAtTick;
     private boolean cooperationChannelActive;
     private EntityPresentationService entityPresentations;
+    private ArenaDeploymentService arenaDeployment;
 
     public PrototypeBossService(JavaPlugin plugin, RunService runs, ProductionContentCatalog production,
                                 CombatService combat, GrowthService growth, LootService loot,
@@ -82,6 +85,24 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
 
     public void setEntityPresentations(EntityPresentationService presentations) {
         this.entityPresentations = Objects.requireNonNull(presentations);
+    }
+
+    public void setArenaDeployment(ArenaDeploymentService deployment) {
+        this.arenaDeployment = java.util.Objects.requireNonNull(deployment);
+    }
+
+    void rollbackDeployment(String manifestId, String transactionId) {
+        RunSnapshot.BossState failed = runs.current().map(run -> run.boss).orElse(null);
+        if (failed != null && transactionId.equals(failed.callTransactionId) && "SPAWNING".equals(failed.state)) {
+            findBossInstances(failed.instanceId).forEach(this::removeBossEntity);
+            runs.mutateAtomically(run -> run.boss = null);
+        }
+        if (arenaDeployment != null) arenaDeployment.retire(manifestId);
+    }
+
+    void prepareDeploymentResume(String manifestId, Runnable ready, java.util.function.Consumer<Throwable> failed) {
+        if (arenaDeployment == null || !runs.current().orElseThrow().arenaDeployments.containsKey(manifestId)) ready.run();
+        else arenaDeployment.prepareResume(manifestId, ready, failed);
     }
 
     public LivingEntity spawn() {
@@ -116,6 +137,10 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         }
         org.bukkit.World world = Bukkit.getWorld(manifest.world);
         if (world == null) throw new IllegalStateException("보스 전장 월드를 불러올 수 없습니다: " + manifest.world);
+        if (snapshot.arenaDeployments.containsKey(manifest.manifestId)) {
+            if (arenaDeployment == null) throw new IllegalStateException("Arena deployment is not wired");
+            arenaDeployment.activate(manifest.manifestId);
+        }
         return reserveAndMaterialize(definition(manifest.bossId),
                 new Location(world, manifest.x, manifest.y, manifest.z), manifest.manifestId, transactionId);
     }
@@ -139,7 +164,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         double maxBreak = definition.breakMax() * breakMultiplier;
         String instanceId = transactionId == null ? "boss-admin:" + UUID.randomUUID()
                 : "boss:" + transactionId;
-        boolean reserved = runs.commitOnceAtomically("boss-spawn:day" + snapshot.day, "BOSS_SPAWN_RESERVED",
+        String spawnKey = transactionId == null ? "boss-spawn:day" + snapshot.day : "boss-spawn:" + transactionId;
+        boolean reserved = runs.commitOnceAtomically(spawnKey, "BOSS_SPAWN_RESERVED",
                 "{\"bossId\":\"" + definition.id() + "\",\"players\":" + players + "}", run -> {
                     RunSnapshot.BossState state = new RunSnapshot.BossState();
                     state.instanceId = instanceId;
@@ -209,6 +235,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                 || !Set.of("SPAWNING", "ACTIVE").contains(snapshot.boss.state)) return;
         ProductionContentCatalog.BossEntry definition = definition(snapshot.boss.bossId);
         if ("SPAWNING".equals(snapshot.boss.state)) {
+            RunSnapshot.ArenaDeploymentState field = snapshot.arenaDeployments.get(snapshot.boss.arenaManifestId);
+            if (field != null && !"ACTIVE".equals(field.state)) return;
             LivingEntity entity = materializeReservedBoss(definition, snapshot.boss);
             createHealthBar(entity, definition);
             return;
@@ -298,9 +326,45 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         if (snapshot == null || snapshot.boss == null
                 || !event.getRightClicked().getUniqueId().toString().equals(snapshot.boss.entityUuid)) return;
         if (!"B10-ANCHOR_SIPHON".equals(snapshot.boss.activePatternId)) return;
+        RunSnapshot.ArenaDeploymentState field = activeField(snapshot);
+        if (field != null && "ARENA-02".equals(field.variant)) return;
         event.setCancelled(true);
         runs.mutate(run -> run.boss.channelParticipants.add(event.getPlayer().getUniqueId().toString()));
         ActionBarService.notice(event.getPlayer(), Component.text("공명 고정 참여 완료", NamedTextColor.GREEN), 40);
+    }
+
+    @EventHandler
+    public void onArenaInteract(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND || event.getClickedBlock() == null
+                || !event.getAction().isRightClick() || !runs.isRunningMember(event.getPlayer())) return;
+        RunSnapshot run = runs.current().orElse(null);
+        if (run == null || run.boss == null || !"ACTIVE".equals(run.boss.state)) return;
+        RunSnapshot.ArenaDeploymentState field = activeField(run);
+        RunSnapshot.ArenaBlockState feature = ArenaDeploymentService.feature(field, event.getClickedBlock());
+        if (feature == null) return;
+        String role = feature.role;
+        if ("ARENA-05".equals(field.variant) && Set.of("RIFT_0", "RIFT_1").contains(role)) {
+            if (field.usedFeatures.stream().anyMatch(value -> value.startsWith("RIFT_"))) return;
+            runs.mutateAtomically(next -> next.arenaDeployments.get(field.id).usedFeatures.add(role));
+            arenaDeployment.removeFeature(field.id, role);
+            runs.broadcast(ChatColor.GREEN + "균열 하나를 봉합했습니다. 남은 균열로 공명이 모입니다.");
+        } else if (cooperationChannelActive && (role.startsWith("SIGNAL_")
+                && "B10-ANCHOR_SIPHON".equals(run.boss.activePatternId)
+                || role.startsWith("INTERRUPT_") && interruptionPattern(run.boss.activePatternId))) {
+            if (run.boss.channelParticipants.contains(role)) return;
+            runs.mutateAtomically(next -> next.boss.channelParticipants.add(role));
+            event.getPlayer().sendMessage(ChatColor.AQUA + "전장 말뚝 " + (run.boss.channelParticipants.size() + 1) + "/3");
+        }
+    }
+
+    private static boolean interruptionPattern(String pattern) {
+        return pattern != null && Set.of("B40-RESONANCE_CHANNEL", "B40-ALTERNATE_CHANNEL", "B40-HALF_COLLAPSE").contains(pattern);
+    }
+
+    private static RunSnapshot.ArenaDeploymentState activeField(RunSnapshot run) {
+        if (run.boss == null || run.boss.arenaManifestId == null) return null;
+        RunSnapshot.ArenaDeploymentState field = run.arenaDeployments.get(run.boss.arenaManifestId);
+        return field != null && "ACTIVE".equals(field.state) ? field : null;
     }
 
     @EventHandler
@@ -396,11 +460,14 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     }
 
     private void resolveCooperationChannel(LivingEntity entity, ProductionContentCatalog.BossEntry definition) {
-        RunSnapshot.BossState state = runs.current().orElseThrow().boss;
+        RunSnapshot snapshot = runs.current().orElseThrow();
+        RunSnapshot.BossState state = snapshot.boss;
         boolean coreOverload = "B10-CORE_OVERLOAD".equals(state.activePatternId);
-        int required = coreOverload ? 3
+        boolean interruption = interruptionPattern(state.activePatternId);
+        RunSnapshot.ArenaDeploymentState field = activeField(snapshot);
+        int required = coreOverload || interruption || field != null && "ARENA-02".equals(field.variant) ? 3
                 : Math.min(2, Math.max(1, runs.effectivePartySize()));
-        double cooperationBreak = coreOverload ? 2_400.0 : 600.0;
+        double cooperationBreak = interruption ? 2_800.0 : coreOverload ? 2_400.0 : 600.0;
         if (state.channelParticipants.size() >= required) {
             cooperationChannelActive = false;
             entity.setAI(true);
@@ -427,7 +494,9 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         removeOverloadCores(state.instanceId);
         runs.broadcast(ChatColor.RED + "협동 중단 실패 — " + (coreOverload ? "핵 과부하" : "공명 파동"));
         double failureDamage = coreOverload ? 220.0 : 180.0;
-        for (Player player : activePlayers()) combat.damagePlayerFromPattern(entity, player, failureDamage);
+        for (Player player : activePlayers()) if (player.getWorld().equals(entity.getWorld())) {
+            combat.damagePlayerFromPattern(entity, player, failureDamage);
+        }
         nextPatternAtTick = runs.clockTick() + 80L;
     }
 
@@ -461,7 +530,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
     }
 
     private void restoreCooperationChannel(LivingEntity entity, RunSnapshot.BossState state) {
-        if (!Set.of("B10-ANCHOR_SIPHON", "B10-CORE_OVERLOAD").contains(state.activePatternId)
+        if (!("B10-ANCHOR_SIPHON".equals(state.activePatternId) || "B10-CORE_OVERLOAD".equals(state.activePatternId)
+                || interruptionPattern(state.activePatternId))
                 || state.activePatternEndsAtEpochMs <= runs.clockNowMillis()) return;
         entity.setAI(false);
         cooperationChannelActive = true;
@@ -499,6 +569,15 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
             case "B10-COLLAPSE_RING" -> scheduleCollapseRing(entity, action);
             case "B10-CORE_OVERLOAD" -> startCooperationPattern(entity, action, true);
             case "B10-FINAL_PULSE" -> scheduleFinalQuadrants(entity, action);
+            case "B20-SILENCE_CHORUS", "B20-NEURAL_FAN" -> scheduleMovingSafety(entity, action);
+            case "B20-GRAFT_CULTURE" -> scheduleGrafts(entity, action);
+            case "B30-TRIPLE_RIFT", "B30-RIFT_SPORE" -> scheduleFieldHazards(entity, action, "RIFT_", 5.0);
+            case "B30-PURIFY_BACKFLOW" -> scheduleFieldHazards(entity, action, "POOL_", 4.0);
+            case "B40-FRACTURE_SLAM" -> scheduleCoverWave(entity, action);
+            case "B40-RESONANCE_CHANNEL", "B40-ALTERNATE_CHANNEL", "B40-HALF_COLLAPSE" -> {
+                if (activeField(runs.current().orElseThrow()) != null) startCooperationPattern(entity, action, false);
+                else scheduleRadius(entity, action, action.range());
+            }
             default -> scheduleRadius(entity, action, action.range());
         }
     }
@@ -581,7 +660,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                     if (count >= 2 || !sameWorld(origin, player.getLocation())) continue;
                     Location target = player.getLocation();
                     if (BossPatternPolicy.inLine(origin.getX(), origin.getZ(), lane.getX(), lane.getZ(),
-                            target.getX(), target.getZ(), 14.0, 0.85)) {
+                            target.getX(), target.getZ(), 14.0, 0.85) && !blockedByCover(entity, player)) {
                         combat.damagePlayerFromPattern(entity, player, action.damage());
                         hits.put(player.getUniqueId(), count + 1);
                     }
@@ -595,7 +674,11 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                                          boolean coreOverload) {
         cooperationChannelActive = true;
         entity.setAI(false);
-        long endsAt = runs.clockNowMillis() + (coreOverload ? 5_000L : 6_000L);
+        RunSnapshot.ArenaDeploymentState field = activeField(runs.current().orElseThrow());
+        boolean useStakes = !coreOverload && field != null && ("ARENA-02".equals(field.variant)
+                || interruptionPattern(action.id()));
+        long duration = coreOverload ? 5_000L : useStakes && runs.effectivePartySize() == 1 ? 12_000L : 6_000L;
+        long endsAt = runs.clockNowMillis() + duration;
         runs.mutate(run -> {
             run.boss.activePatternId = action.id();
             run.boss.activePatternEndsAtEpochMs = endsAt;
@@ -606,9 +689,10 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
                 : Math.min(2, Math.max(1, runs.effectivePartySize()));
         runs.broadcast(ChatColor.LIGHT_PURPLE + (coreOverload ? "[핵 과부하] " : "[닻 흡수] ")
                 + (coreOverload ? "노출된 공명핵 3개를 공격해 파괴하세요."
+                : useStakes ? "전장 말뚝 세 곳을 차례대로 우클릭하세요."
                 : "보스를 우클릭해 " + required + "명이 공명을 끊으세요."));
         if (coreOverload) spawnOverloadCores(entity);
-        channelEndsAtTick = runs.clockTick() + (coreOverload ? 100L : 120L);
+        channelEndsAtTick = runs.clockTick() + duration / 50L;
     }
 
     private void spawnOverloadCores(LivingEntity boss) {
@@ -844,6 +928,114 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         }, Math.max(1L, action.telegraphTicks()));
     }
 
+    private void scheduleMovingSafety(LivingEntity entity, ProductionContentCatalog.ActionEntry action) {
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.ArenaDeploymentState field = activeField(run);
+        List<Location> points = fieldPoints(field, entity, "SAFE_");
+        if (points.size() < 2) {
+            scheduleRadius(entity, action, action.range());
+            return;
+        }
+        int from = Math.floorMod(run.boss.patternSequence, points.size());
+        Location start = points.get(from), next = points.get((from + 1) % points.size());
+        int ticks = Math.max(1, action.telegraphTicks());
+        runs.broadcast(ChatColor.AQUA + "안전대 이동 " + start.getBlockX() + "," + start.getBlockZ()
+                + " → " + next.getBlockX() + "," + next.getBlockZ());
+        for (int pulse = 1; pulse <= 2; pulse++) {
+            double progress = pulse / 2.0;
+            Location safe = start.clone().add(next.toVector().subtract(start.toVector()).multiply(progress));
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (!mayResolve(entity)) return;
+                Location center = arenaCenter(entity);
+                for (Player player : activePlayers()) {
+                    Location position = player.getLocation();
+                    if (sameWorld(center, position) && position.distanceSquared(center) <= field.radius * field.radius
+                            && position.distanceSquared(safe) > 25.0) {
+                        combat.damagePlayerFromPattern(entity, player, action.damage() / 2.0);
+                    }
+                }
+            }, Math.max(1L, (long) (ticks * progress)));
+        }
+    }
+
+    private void scheduleFieldHazards(LivingEntity entity, ProductionContentCatalog.ActionEntry action,
+                                      String role, double radius) {
+        if (activeField(runs.current().orElseThrow()) == null) {
+            scheduleRadius(entity, action, action.range());
+            return;
+        }
+        runs.broadcast(ChatColor.RED + ("RIFT_".equals(role) ? "열린 균열" : "오염 웅덩이") + " 주변이 위험합니다.");
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!mayResolve(entity)) return;
+            List<Location> danger = fieldPoints(activeField(runs.current().orElseThrow()), entity, role);
+            for (Player player : activePlayers()) {
+                Location position = player.getLocation();
+                if (danger.stream().anyMatch(point -> sameWorld(point, position)
+                        && point.distanceSquared(position) <= radius * radius)) {
+                    combat.damagePlayerFromPattern(entity, player, action.damage());
+                }
+            }
+        }, Math.max(1L, action.telegraphTicks()));
+    }
+
+    private void scheduleGrafts(LivingEntity entity, ProductionContentCatalog.ActionEntry action) {
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.ArenaDeploymentState field = activeField(run);
+        if (field == null || field.spawnPoints.isEmpty()) {
+            scheduleRadius(entity, action, action.range());
+            return;
+        }
+        int sequence = Math.floorMod(run.boss.patternSequence, field.spawnPoints.size());
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!mayResolve(entity)) return;
+            World world = entity.getWorld();
+            int present = (int) world.getLivingEntities().stream().filter(child -> run.boss.instanceId.equals(
+                    child.getPersistentDataContainer().get(echoInstanceKey, PersistentDataType.STRING))).count();
+            for (int index = 0; index < 2 - present; index++) {
+                RunSnapshot.ArenaPosition position = field.spawnPoints.get((sequence + index) % field.spawnPoints.size());
+                if (!world.isChunkLoaded(position.x() >> 4, position.z() >> 4)
+                        || !world.getBlockAt(position.x(), position.y(), position.z()).isPassable()) continue;
+                String enemy = "EN-D20-A0" + ((sequence + index) % 4 + 1);
+                LivingEntity child = combat.spawnProductionEnemy(enemy,
+                        new Location(world, position.x() + 0.5, position.y(), position.z() + 0.5), 1.0);
+                child.getPersistentDataContainer().set(echoInstanceKey, PersistentDataType.STRING, run.boss.instanceId);
+            }
+        }, Math.max(1L, action.telegraphTicks()));
+    }
+
+    private void scheduleCoverWave(LivingEntity entity, ProductionContentCatalog.ActionEntry action) {
+        RunSnapshot run = runs.current().orElseThrow();
+        RunSnapshot.ArenaDeploymentState field = activeField(run);
+        if (field == null || arenaDeployment == null) {
+            scheduleRadius(entity, action, action.range());
+            return;
+        }
+        int shown = Math.floorMod(run.boss.patternSequence, 2);
+        if (arenaDeployment.restoreFeature(field.id, "COVER_" + shown)) {
+            arenaDeployment.removeFeature(field.id, "COVER_" + (1 - shown));
+            runs.broadcast(ChatColor.GOLD + "공진 차폐 위치가 바뀌었습니다.");
+        }
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!mayResolve(entity)) return;
+            Location center = arenaCenter(entity);
+            for (Player player : activePlayers()) {
+                if (sameWorld(center, player.getLocation()) && player.getLocation().distanceSquared(center) <= 18 * 18
+                        && !blockedByCover(entity, player)) combat.damagePlayerFromPattern(entity, player, action.damage());
+            }
+        }, Math.max(1L, action.telegraphTicks()));
+    }
+
+    private boolean blockedByCover(LivingEntity boss, Player target) {
+        return activeField(runs.current().orElseThrow()) != null && !boss.hasLineOfSight(target);
+    }
+
+    private static List<Location> fieldPoints(RunSnapshot.ArenaDeploymentState field, LivingEntity entity, String role) {
+        if (field == null || !field.world.equals(entity.getWorld().getName())) return List.of();
+        return field.blocks.stream().filter(point -> point.enabled && point.role.startsWith(role)
+                        && !field.usedFeatures.contains(point.role))
+                .map(point -> new Location(entity.getWorld(), point.x + 0.5, point.y, point.z + 0.5)).toList();
+    }
+
     private void resolveLine(LivingEntity entity, ProductionContentCatalog.ActionEntry action,
                              Location origin, Vector direction, double length, double halfWidth,
                              double damageMultiplier) {
@@ -851,7 +1043,8 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         for (Player player : activePlayers()) {
             Location target = player.getLocation();
             if (sameWorld(origin, target) && BossPatternPolicy.inLine(origin.getX(), origin.getZ(),
-                    direction.getX(), direction.getZ(), target.getX(), target.getZ(), length, halfWidth)) {
+                    direction.getX(), direction.getZ(), target.getX(), target.getZ(), length, halfWidth)
+                    && !blockedByCover(entity, player)) {
                 combat.damagePlayerFromPattern(entity, player, action.damage() * damageMultiplier);
             }
         }
@@ -963,6 +1156,7 @@ public final class PrototypeBossService implements Listener, CombatService.BossD
         removeEchoes(snapshot.boss.instanceId);
         removeBossEntity(entity);
         cleanup();
+        if (arenaDeployment != null) arenaDeployment.retire(snapshot.boss.arenaManifestId);
         boolean committed = runs.commitOnceAtomically("boss-defeat:day" + dayNumber, "BOSS_DEFEATED",
                 "{\"bossId\":\"" + definition.id() + "\"}", run -> {
                     run.boss.state = "DEFEATED";
