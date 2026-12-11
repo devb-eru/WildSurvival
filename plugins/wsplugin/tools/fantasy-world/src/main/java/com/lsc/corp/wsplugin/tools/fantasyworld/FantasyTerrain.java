@@ -47,6 +47,7 @@ final class FantasyTerrain {
     }
 
     record Bridge(Point position, String course, int floor, int span, int width) {}
+    record Drop(Point upperLip, Point foot, int high, int low) {}
     record Column(int surface, int water, Zone zone, boolean road, boolean reserved, Bridge bridge, int bridgeFloor,
                   double roadDistance) {}
     private record Pad(int minX, int minZ, int maxX, int maxZ, int y, int taper) {
@@ -121,6 +122,12 @@ final class FantasyTerrain {
     private final Band roads = new Band();
     private final List<Pad> pads = new ArrayList<>();
     private final List<Bridge> bridges = new ArrayList<>();
+    final List<Drop> waterfalls = List.of(
+            new Drop(new Point(-2342, -1444), new Point(-2344, -1441), 113, 107),
+            new Drop(new Point(-2341, -1079), new Point(-2340, -1075), 107, 102),
+            new Drop(new Point(-2302, -639), new Point(-2299, -637), 98, 77),
+            new Drop(new Point(-2174, -1208), new Point(-2176, -1206), 142, 119),
+            new Drop(new Point(-2546, -1425), new Point(-2544, -1422), 145, 124));
     private final float[] landGrid = new float[GRID_SIZE * GRID_SIZE];
     private final float[] shoreGrid = new float[GRID_SIZE * GRID_SIZE];
     private final List<Segment> coastEdges = new ArrayList<>();
@@ -146,14 +153,14 @@ final class FantasyTerrain {
         pad(1810,-645,1850,-600,111,22);
         pad(1440,2296,1545,2370,91,22);
 
-        int[] mainWater = {118,117,112,108,103,98,77,76,73,72,71,70,69,68,67,66,65,65,64,64,63,63};
+        int[] mainWater = {118,117,113,107,102,98,77,76,73,72,71,70,69,68,67,66,65,65,64,64,63,63};
         int[] karstWater = {92,89,86,84,82,81,79,77,76,75,74,74,72,72,70};
-        addChannel(layout.rivers.get(0), mainWater, "main");
+        addChannel(layout.rivers.get(0), mainWater, "main", Map.of(3, waterfalls.get(0), 4, waterfalls.get(1), 6, waterfalls.get(2)));
         addChannel(layout.rivers.get(1), karstWater, "karst");
         addChannel(List.of(new Point(-2128,-1378), new Point(-2150,-1240), new Point(-2200,-1175),
-                new Point(-2348,-1110)), new int[] {149,144,119,104}, "fall");
+                new Point(-2348,-1110)), new int[] {149,144,119,104}, "fall", Map.of(2, waterfalls.get(3)));
         addChannel(List.of(new Point(-2600,-1552), new Point(-2572,-1454), new Point(-2520,-1395),
-                new Point(-2390,-1340)), new int[] {156,145,124,108}, "fall");
+                new Point(-2390,-1340)), new int[] {156,145,124,108}, "fall", Map.of(2, waterfalls.get(4)));
 
         for (int j = 0; j < GRID_SIZE; j++) {
             for (int i = 0; i < GRID_SIZE; i++) {
@@ -224,9 +231,21 @@ final class FantasyTerrain {
     }
 
     private void addChannel(List<Point> points, int[] y, String name) {
+        addChannel(points, y, name, Map.of());
+    }
+
+    private void addChannel(List<Point> points, int[] y, String name, Map<Integer, Drop> drops) {
         if (points.size() != y.length) throw new IllegalArgumentException("Channel heights do not match " + name);
         for (int i = 1; i < points.size(); i++) {
-            channels.add(new Segment(points.get(i - 1), points.get(i), y[i - 1], y[i], name), 137);
+            Point from = points.get(i - 1);
+            Point to = points.get(i);
+            Drop drop = drops.get(i);
+            if (drop == null) channels.add(new Segment(from, to, y[i - 1], y[i], name), 137);
+            else {
+                channels.add(new Segment(from, drop.upperLip(), y[i - 1], drop.high(), name), 137);
+                channels.add(new Segment(drop.upperLip(), drop.foot(), drop.high(), drop.low(), name), 137);
+                channels.add(new Segment(drop.foot(), to, drop.low(), y[i], name), 137);
+            }
         }
     }
 

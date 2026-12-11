@@ -100,6 +100,8 @@ final class FantasyFeatures implements FantasyStructures.Sink {
 
         for (int[] spec : CAVES) cave(spec);
         preplaceResources(layout);
+        fallingWater();
+        riverWreck();
         FantasyStructures.build(this);
         System.out.printf("Authored overlays in %,d chunks, with %,d livestock chunks%n", patches.size(), livestock.size());
     }
@@ -254,6 +256,61 @@ final class FantasyFeatures implements FantasyStructures.Sink {
                 }
             }
         }
+        // Two firm routes around the wetland pool leave a return route during
+        // the moving fog and enough room to carry a rescued player.
+        for (int dz = -32; dz <= 32; dz++) {
+            for (int side : new int[] {-1, 1}) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    wetlandPathColumn(x + side * 26 + dx, z + dz);
+                }
+            }
+        }
+        for (int dx = -26; dx <= 26; dx++) {
+            for (int dz : new int[] {-32, -31, -30, 30, 31, 32}) wetlandPathColumn(x + dx, z + dz);
+        }
+    }
+
+    private void wetlandPathColumn(int x, int z) {
+        int floor = 71;
+        for (int y = Math.min(ground(x,z), floor); y < floor; y++) set(x, y, z, "mud_bricks");
+        set(x, floor, z, "spruce_planks");
+        for (int y = floor + 1; y <= Math.max(ground(x,z), floor + 2); y++) set(x, y, z, "air");
+    }
+
+    private void fallingWater() {
+        for (var drop : terrain.waterfalls) {
+            int cx = drop.foot().x(), cz = drop.foot().z();
+            for (int dz = -38; dz <= 38; dz++) {
+                for (int dx = -38; dx <= 38; dx++) {
+                    int x = cx + dx, z = cz + dz;
+                    Column low = terrain.column(x, z);
+                    if (low.water() < drop.low() || low.water() >= drop.high() - 2 || low.road()) continue;
+                    int high = Math.max(
+                            Math.max(terrain.column(x - 1,z).water(), terrain.column(x + 1,z).water()),
+                            Math.max(terrain.column(x,z - 1).water(), terrain.column(x,z + 1).water()));
+                    if (high - low.water() < 3) continue;
+                    for (int y = low.water() + 1; y < high; y++) set(x, y, z, "water[level=8]");
+                }
+            }
+        }
+    }
+
+    private void riverWreck() {
+        int x = 2925, z = 1280;
+        int floor = ground(x, z) + 1;
+        for (int dx = -14; dx <= 14; dx++) {
+            int beam = Math.min(5, 2 + (14 - Math.abs(dx)) / 4);
+            for (int dz = -beam; dz <= beam; dz++) {
+                if (dx > 1 && dx < 6 && dz > 0) continue;
+                set(x + dx, floor, z + dz, "dark_oak_planks");
+                if (Math.abs(dz) == beam && dx % 4 != 1) set(x + dx, floor + 1, z + dz, "stripped_spruce_log[axis=x]");
+                if (Math.abs(dz) == beam && dx % 6 == 0) set(x + dx, floor + 2, z + dz, "dark_oak_stairs[facing=west,half=bottom,shape=straight,waterlogged=true]");
+            }
+        }
+        for (int y = floor + 1; y <= floor + 6; y++) set(x - 7, y, z, "stripped_spruce_log[axis=y]");
+        set(x + 6, floor + 1, z - 2, "raw_copper_block");
+        set(x - 4, floor + 1, z + 2, "barrel[facing=up,open=false]");
+        set(x - 5, floor + 1, z + 2, "oxidized_cut_copper");
     }
 
     private void spring(int x, int z) {
