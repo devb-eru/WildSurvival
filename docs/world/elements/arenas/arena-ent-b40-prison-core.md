@@ -1,0 +1,7 @@
+# 공진 감옥 해제 핵
+
+Day 40 전장 스크립트가 고른 발판·공기 슬롯. 소유권이 같은 전장 안에 배치하고 회수한다.
+
+기존 ent-b40-prison-core. 해제면 접근 공간과 감옥 경계 표시를 함께 잡는다.
+
+[제작 체크리스트](../README.md) · 근거 docs/design/art-resource-classification/entities.md#ENT-B40-PRISON-CORE; plugins/wsplugin/src/main/resources/content/ws-content-r2.1/entities/support-entities.json#ENT-B40-PRISON-CORE
