@@ -1,5 +1,7 @@
 # M08 백환섬 해식굴 백환섬 물때 표본 지선
 
+![M08 백환섬 해식굴 백환섬 물때 표본 지선 콘셉트](../../../../assets/world/season1/elements/earth-m08-tide-branch.webp)
+
 Y61 방 → [4176,58,608]
 
 ## 시공
@@ -23,3 +25,16 @@ Y61 방 → [4176,58,608]
 16블록, 얕은 금맥과 물때를 선반의 다른 높이에서 관찰. 건조 복귀로를 표시하고 섬 접근 실패는 본토 M03/M07 사용.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M08 백환섬 해식굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M08 백환섬 해식굴 백환섬 물때 표본 지선. The last short, 3×3 narrow optional white island limestone tidal spur, shown in one compact cutaway. End has a low strip of very shallow water beside a dry gravel shelf with a few gold-ore grains, with a small high three-block-wide breathing niche above water. Dry approach remains higher on stone at near edge. Never an open ocean scene, no gigantic pool, no dock, no walk bridge or ruins.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

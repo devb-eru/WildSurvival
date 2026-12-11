@@ -1,5 +1,7 @@
 # M07 채운항 소금내 굴 소금내 얕은 금·회로 건조 회수층
 
+![M07 채운항 소금내 굴 소금내 얕은 금·회로 건조 회수층 콘셉트](../../../../assets/world/season1/elements/earth-m07-lower.webp)
+
 Y50 방 → [2436,27,1475]
 
 ## 시공
@@ -23,3 +25,16 @@ Y50 방 → [2436,27,1475]
 55블록, 염분선 아래 금 세맥과 붉은 틈. 물 관찰 갈래와 불투수 경계를 두고 방을 나눔.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M07 채운항 소금내 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M07 채운항 소금내 굴 소금내 얕은 금·회로 건조 회수층. Single game-level three-quarter interior view standing in one tiny dry 7-by-7 sandstone basement mine chamber, with four-block ceiling. The visible wall ahead includes two visibly DISTINCT small embedded ore patches: one tiny gold ore cluster of warm yellow speckles, one tiny dark redstone ore cluster of red speckles, with a broad uninterrupted plain sandstone strip at least four blocks between the ore patches. Dry rounded estuary gravel underneath one wall, no water anywhere. Edge of a 3-by-3 stair opening on one side establishes return. Clear gold and red ones as separate visible rock pockets. Modest lantern lit minecraft geology, NO exterior landscape, NO above-ground harbor architecture, NO grand rooms, NO sci-fi machines or ores piled as items.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

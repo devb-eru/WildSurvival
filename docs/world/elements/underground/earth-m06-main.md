@@ -1,5 +1,7 @@
 # M06 잿금 동쪽 굴 잿금 오염 경계 주 굴
 
+![M06 잿금 동쪽 굴 잿금 오염 경계 주 굴 콘셉트](../../../../assets/world/season1/elements/earth-m06-main.webp)
+
 [1250,126,2540] → [1250,104,2482] → [1250,76,2412]
 
 ## 시공
@@ -23,3 +25,16 @@
 128블록. 구리·압축 암반이 보이는 낮은 정동 갈래의 입구를 따로 냄.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M06 잿금 동쪽 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M06 잿금 동쪽 굴 잿금 오염 경계 주 굴. 잿금 동쪽 굴의 긴 응회암 주통로와 분지의 보랏빛 관찰층, 좌우에 다른 표식 Show the modest four-block-wide supported dry gallery as a single continuous path with small height changes and a small work bay only. Avoid cavern cities, giant halls, suspended catwalks and natural abyss.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

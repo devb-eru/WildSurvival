@@ -1,5 +1,7 @@
 # M06 잿금 동쪽 굴 잿금 동쪽 건조 귀환 굴
 
+![M06 잿금 동쪽 굴 잿금 동쪽 건조 귀환 굴 콘셉트](../../../../assets/world/season1/elements/earth-m06-return.webp)
+
 Y76 → [1336,95,2412] → [1336,119,2534] → [1336,124,2650] → [1360,131,2650]
 
 ## 시공
@@ -23,3 +25,16 @@ Y76 → [1336,95,2412] → [1336,119,2534] → [1336,124,2650] → [1360,131,265
 348블록. 정화 대기 면과 우회 입구를 별동으로 둬 행사가 바뀌어도 나들목이 열림.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M06 잿금 동쪽 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M06 잿금 동쪽 굴 잿금 동쪽 건조 귀환 굴. 잿금 동쪽 귀환굴의 밝은 출구, 어두운 응회암 속 흰 대피 표식과 독립 마른 계단
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

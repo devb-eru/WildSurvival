@@ -1,5 +1,7 @@
 # 백주 북쪽 석회동굴
 
+![백주 북쪽 석회동굴 콘셉트](../../../../assets/world/season1/elements/earth-cave-white-north-limestone.webp)
+
 [1340,107,-3180], 기존 남향 83블록
 
 ## 시공
@@ -23,3 +25,16 @@
 남향 마른 주 굴과 24블록 초입의 층 관찰 발판. 끝의 정동은 별도 요소로 이어서 배치. 막다른 끝에서 입구 쪽으로 귀환 표지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 배포본 동굴 입구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java CAVES
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 북쪽 석회동굴. Full connected narrow north limestone cave as one isometric archaeology-like single cutaway: the shallow bright calcite mouth next to highland grass, immediately a dry 4x4 narrow observation route with one simple 7x7 pale layered stone side pad, then a long gently declining passage receding into bedrock. Modest small interior without an amethyst room visible, no water nor timber architecture. Pale natural limestone, highlights of moss outside.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

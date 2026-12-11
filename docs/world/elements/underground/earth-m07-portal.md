@@ -1,5 +1,7 @@
 # M07 채운항 소금내 굴 소금내 육상 주 입구
 
+![M07 채운항 소금내 굴 소금내 육상 주 입구 콘셉트](../../../../assets/world/season1/elements/earth-m07-portal.webp)
+
 [2520,81,1530]; 기존 굴 서향 83
 
 ## 시공
@@ -23,3 +25,16 @@ D 항구 들교의 마른 남안 [2470,66,1320]–[2500,82,1460]에서 입구로
 하구 잔해 [2925,1280] 수상 방향과 마른 입구 앞 회수 터를 분리. 외부 접속: D 항구 들교 남안 [2470,66,1320] → [2500,82,1460]의 마른 접근. 지역 고정 광석: 석탄/철/구리/금/회로/청금석/다이아몬드/만개 군집 24/32/32/12/12/4/0/4. 같은 수량이 하위 요소마다 생기지 않도록 같은 광산의 채취실·갈래에 나눈다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M07 채운항 소금내 굴; docs/world/season1-fantasy-world-geology.md 배포본 동굴 입구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java CAVES
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M07 채운항 소금내 굴 소금내 육상 주 입구. Exterior at ground level, one modest clear 4-by-4 mine opening set into a low dry sandstone hill on the mainland south bank of a coastal estuary. Simple compact 6-by-8 dry stone apron and spruce lintel, two separate dry walking approaches, distant estuary blue water far below and behind, no castle, no dock in foreground, no long tunnel interior or visible ores. Clearly a small entrance.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # M07 채운항 소금내 굴 소금내 철·구리 주 굴
 
+![M07 채운항 소금내 굴 소금내 철·구리 주 굴 콘셉트](../../../../assets/world/season1/elements/earth-m07-main.webp)
+
 [2520,81,1530] → [2472,63,1530] → [2436,50,1530]
 
 ## 시공
@@ -23,3 +25,16 @@
 84블록. [2472,64,1535] 맞은편 철·구리 마른 추출면, 염분선 위 굴의 상태를 읽음.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M07 채운항 소금내 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M07 채운항 소금내 굴 소금내 철·구리 주 굴. One connected natural underground cutaway following a narrow sandstone mine stair, four Minecraft blocks wide and four high, on two successive downward levels with a bend. Dry floor along the complete route, 5x5 level observation turnout at the first bend with a few sparse iron and copper ore specks in the adjacent natural wall. No water, extra mining halls, tracks, carts, machinery, or exterior architecture. Original grounded mine scale, warm gray sandstone and subtle spruce timber.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # M07 굴 입구 앞 육상 회수 터
 
+![M07 굴 입구 앞 육상 회수 터 콘셉트](../../../../assets/world/season1/elements/earth-m07-dry-yard.webp)
+
 육상 입구 [2520,81,1530] 바로 바깥의 건조 도보 영역; D 쪽 접근 [2500,82,1460]에서 진입
 
 ## 시공
@@ -23,3 +25,16 @@
 하구 북안 [2912,70,1228] 잔해대 및 S5의 초기 회수처 [2220,83,695]와 별개의 마른 고정 작업장. 얕은 도보 회수의 가용 후보를 세우고 구조물 없이 기존 A/D로 왕복. 보상은 같은 범주의 동적 잔해 조건과 회차 예산을 적용한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M07 채운항 소금내 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M07 굴 입구 앞 육상 회수 터. Camera at ground level just OUTDOORS on a tiny dry rectangular 12-by-10 open-air hand-salvage yard beside a mainland sandstone slope. There is one simple spruce A-frame drying rack and one closed work box each along the perimeter, modest scattered fallen sandstone, and a clearly unobstructed four-block-wide straight carrying lane in the middle. The small mine doorway is dark and modest in the background, showing NO TUNNEL INTERIOR. No underground views, no cutaway, no subterranean galleries, no city at all. Sunlight, small earthworks and maybe a distant blue estuary below the yard on the far horizon only. Emphasize little dry working pad with rack and absolutely empty middle.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

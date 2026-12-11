@@ -1,5 +1,7 @@
 # M06 잿금 동쪽 굴 잿금 정화 전후 관찰통·정동실
 
+![M06 잿금 동쪽 굴 잿금 정화 전후 관찰통·정동실 콘셉트](../../../../assets/world/season1/elements/earth-m06-chamber.webp)
+
 [1255,77,2412] 관찰통; Y76 분기와 가까운 낮은 정동 갈래
 
 ## 시공
@@ -23,3 +25,16 @@
 안팎의 색 다른 돌 표식을 기준으로 정화 전·후 표본 관측. 밖의 폭 4 마른 대기 면. 장식 자수정과 회차 보상을 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M06 잿금 동쪽 굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M06 잿금 동쪽 굴 잿금 정화 전후 관찰통·정동실. 색이 다른 두 정화 관찰통과 옆의 작은 응회암 정동, 한 단계 높은 건조 작은 방 Small dry stone room, two distinct low stone observation basins side by side near a small dark rock geode, normal walking surface across the whole room, not a large pool or interior spa.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

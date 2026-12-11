@@ -1,5 +1,7 @@
 # M05 칼바위 검은 광산 검은 광산 선택 다이아몬드 갈래
 
+![M05 칼바위 검은 광산 검은 광산 선택 다이아몬드 갈래 콘셉트](../../../../assets/world/season1/elements/earth-m05-diamond.webp)
+
 [-2046,-12,2550] → [-2046,-32,2596]; Y−31 채취대
 
 ## 시공
@@ -23,3 +25,16 @@
 46블록, 암체를 가린 모암 유지. 선택 광물은 첫 보스나 핵심 진행에 강제하지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M05 칼바위 검은 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M05 칼바위 검은 광산 검은 광산 선택 다이아몬드 갈래. 어두운 칼바위 심층망의 작은 다이아몬드 주머니 단면, 겉에서는 보이지 않는 돌 한 겹과 회전 공간 A miniature cutaway only, small hidden diamond clusters behind an intact layer at the end of the passage. Keep entirely below ground, no broad gemstone room.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

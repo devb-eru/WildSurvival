@@ -1,5 +1,7 @@
 # M08 백환섬 해식굴 백환섬 해식 입구
 
+![M08 백환섬 해식굴 백환섬 해식 입구 콘셉트](../../../../assets/world/season1/elements/earth-m08-portal.webp)
+
 [4140,99,540]; 새 선택 탐사 포털
 
 ## 시공
@@ -23,3 +25,16 @@ H 성벽 남쪽 [4170,106,440]과 [4170,106,490] 풀밭을 지나 들어간다. 
 옛 물길과 석벽 경계, 섬의 원형장·기초 아래 암반 피복 12블록 이상. 본토 필수 진행과 분리. 외부 접속: H 성벽 남쪽 [4170,106,440]·[4170,106,490]의 섬 풀밭. 지역 고정 광석: 석탄/철/구리/금/회로/청금석/다이아몬드/만개 군집 12/16/12/4/0/4/0/8. 같은 수량이 하위 요소마다 생기지 않도록 같은 광산의 채취실·갈래에 나눈다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M08 백환섬 해식굴
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M08 백환섬 해식굴 백환섬 해식 입구. Ground-level view of a very small 4×4 dry rock opening newly carved in a white limestone slope on the south side of a remote island. Nearby 6-by-8 dry stone approach and low guard. Limestone seawall high on the grassy slope behind, only distant open sea at the side. Entrance only, no vast tunnel, no cavern lake, no mainland, no castle in foreground.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

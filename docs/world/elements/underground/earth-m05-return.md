@@ -1,5 +1,7 @@
 # M05 칼바위 검은 광산 칼바위 남동 귀환 굴
 
+![M05 칼바위 검은 광산 칼바위 남동 귀환 굴 콘셉트](../../../../assets/world/season1/elements/earth-m05-return.webp)
+
 Y−32 → [-1960,-5,2596] → [-1960,18,2550] → [-1855,62,2550] → [-1855,70,2530] → [-1960,93,2530]
 
 ## 시공
@@ -23,3 +25,16 @@ Y−32 → [-1960,-5,2596] → [-1960,18,2550] → [-1855,62,2550] → [-1855,70
 362블록. D 바깥길의 남쪽 구릉 건조 출구. 귀환 육상 동선에서 강을 건너지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md M05 칼바위 검은 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: M05 칼바위 검은 광산 칼바위 남동 귀환 굴. 어두운 칼바위 심층에서 낮은 검은 구릉으로 이어지는 긴 마른 독립 계단 컷어웨이
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
