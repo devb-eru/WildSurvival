@@ -154,7 +154,8 @@ public final class TutorialService implements Listener {
                 "\"icon\":{\"id\":\"minecraft:" + quest.icon.name().toLowerCase(java.util.Locale.ROOT) + "\"}," +
                 "\"title\":{\"text\":\"" + escape(quest.title) + "\",\"color\":\"" + titleColor.asHexString() + "\"}," +
                 "\"description\":{\"text\":\"" + escape(quest.description) + "\",\"color\":\"" + HudTheme.PARCHMENT.asHexString() + "\"}," +
-                background + "\"frame\":\"" + quest.frame + "\",\"show_toast\":true,\"announce_to_chat\":false,\"hidden\":false}," +
+                background + "\"frame\":\"" + quest.frame + "\",\"show_toast\":" + (quest.parent != null)
+                + ",\"announce_to_chat\":false,\"hidden\":false}," +
                 "\"criteria\":{\"done\":{\"trigger\":\"minecraft:impossible\"}}}";
     }
 
