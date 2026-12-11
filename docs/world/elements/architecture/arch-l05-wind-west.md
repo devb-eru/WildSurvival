@@ -1,5 +1,7 @@
 # 뜬종탑 바람 기록층 서쪽 서가
 
+![뜬종탑 바람 기록층 서쪽 서가 콘셉트](../../../../assets/world/season1/elements/arch-l05-wind-west.webp)
+
 Y261 u=-8~-2,v=-19~-3, 7×17.
 
 ## 시공
@@ -22,3 +24,16 @@ Y261 u=-8~-2,v=-19~-3에 7×17. u=-8 벽을 따라 v=-17~-12 및 -10~-5의 책�
 책꽂이 높이 3, 폭 3 중앙 통로에 등불과 표지만 둔다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l05-뜬종탑, FantasyStructures.java#floatingBelfry
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 뜬종탑 바람 기록층 서쪽 서가. Single narrow belfry west archive bay, two short oak stacks under a violet window, rose plaster and amber end lights, three-quarter cutaway.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

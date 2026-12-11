@@ -1,5 +1,7 @@
 # 뜬종탑 연결교 장치 정비실
 
+![뜬종탑 연결교 장치 정비실 콘셉트](../../../../assets/world/season1/elements/arch-l05-maint-workroom.webp)
+
 Y270 u=-9~9,v=-17~-2, 19×16. 연결교 모형 [6,-10].
 
 ## 시공
@@ -22,3 +24,16 @@ Y270 u=-9~9,v=-17~-2의 19×16. 연결교 모형 [6,-10]은 3×3 받침에 높�
 2블록 이하 모형의 연결교 받침·밧줄 장치. 실제 동력·이동 시설과 분리.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l05-뜬종탑, FantasyStructures.java#floatingBelfry
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 뜬종탑 연결교 장치 정비실. One tower maintenance exhibit room cutaway, little static cross-section of a tuff bridge support on a timber plinth, a small rope specimen against rose stone.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

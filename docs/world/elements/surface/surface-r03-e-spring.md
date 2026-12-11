@@ -1,5 +1,7 @@
 # 백주 능선 E 지선 자연 샘
 
+![백주 능선 E 지선 자연 샘 콘셉트](../../../../assets/world/season1/elements/surface-r03-e-spring.webp)
+
 E [1092,-1686], FantasyFeatures.spring(1092,-1686)
 
 ## 시공
@@ -23,3 +25,16 @@ E/F 갈림의 연결을 보면서 낮은 계단으로 물가에 내려갔다 돌
 소형 이끼·점토 용출. E/F 경작 재료 갈림 근처, 본선을 침수시키지 않으며 복귀 폭을 확보. Y는 현장 조사.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java § spring/preplaceResources
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 능선 E 지선 자연 샘. Small crystalline freshwater spring amid rough white calcite and green meadow on a high ridge, optional short step down from a dry pale gravel trail. This is a small local spot, with no large landmark structure. Let the foreground terrain, specified plant density and path shape dominate.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

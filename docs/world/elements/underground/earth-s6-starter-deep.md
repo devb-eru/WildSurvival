@@ -1,5 +1,7 @@
 # S6 백주 샘터 심부 채굴실
 
+![S6 백주 샘터 심부 채굴실 콘셉트](../../../../assets/world/season1/elements/earth-s6-starter-deep.webp)
+
 S6 백주 샘터 [1242, -8, -1800], 착지 발 위치에서 편도 설계 407블록
 
 ## 시공
@@ -23,3 +25,16 @@ S6 백주 샘터 [1242, -8, -1800], 착지 발 위치에서 편도 설계 407블
 건조 심부 Y−8 중심 14 이내의 옆벽/바닥에 금 주맥, 레드스톤 암맥, 자수정 측실을 3방향으로 나눔. 가장 먼 면 421·독립 우회 453블록. 공급은 금 4주괴, 레드스톤 112 원물, 조각 8개 부족분까지, 금 Day 5·회로 Day 4·자수정 Day 6 등록. 용암·액체 의존 금지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 첫 세션 광산·초반 재화량과 대체 획득
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S6 백주 샘터 심부 채굴실. 백주 샘터의 밝은 방해석 그물과 검은 심층암 층 차이, 북쪽 금·서쪽 회로와 작은 자수정 측실이 분리된 심부 컷어웨이 Show one modest low-ceiling dry room at one floor level, with three distinct reachable ore faces and a tiny amethyst niche, only low local head height. No walkways at different heights, no vast opening and no grand architecture.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

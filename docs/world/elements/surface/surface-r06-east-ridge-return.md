@@ -1,5 +1,7 @@
 # 잿금 분지 동쪽 비탈 귀환로
 
+![잿금 분지 동쪽 비탈 귀환로 콘셉트](../../../../assets/world/season1/elements/surface-r06-east-ridge-return.webp)
+
 [990,2210]→[1240,2260]→[1390,2295]→예비 시험대·D
 
 ## 시공
@@ -23,3 +25,16 @@
 마른 동측 능선 샛길. 남쪽 능선이 막혀도 관측 발판에서 안전 이탈.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R06 잿금 분지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 잿금 분지 동쪽 비탈 귀환로. Narrow dry east-ridge path stepping diagonally up the tuff-and-moss slopes, separate from a broad violet basin puddle, pale turnaround points visible. Shallow rounded basin and mild grass ridge, avoid backdrops of giant rock spires, avoid large structures. Subject localized to the described walkway or ground.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

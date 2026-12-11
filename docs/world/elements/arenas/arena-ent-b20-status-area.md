@@ -1,5 +1,7 @@
 # 신경 상태 지대 경계
 
+![신경 상태 지대 경계 콘셉트](../../../../assets/world/season1/elements/arena-ent-b20-status-area.webp)
+
 Day 20 전장 스크립트가 고른 발판·공기 슬롯. 소유권이 같은 전장 안에 배치하고 회수한다.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 20 전장 스크립트가 고른 발판·공기 슬롯. 소유권이 같은 
 Area Effect Cloud와 바닥 Display. 두 범주 반응을 전조 형태와 안전 발판으로 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/design/art-resource-classification/entities.md#ENT-B20-STATUS-AREA; plugins/wsplugin/src/main/resources/content/ws-content-r2.1/entities/support-entities.json#ENT-B20-STATUS-AREA
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 두 상태 지대의 지상 경계. Two compact purely TEMPORARY status markings on an ordinary open dry gravel floor. Left trace teal broken pattern with very thin low translucent mist; right trace warm ochre dotted outline with equally low faint light. Dry passing lane in the middle, no crystals, pools, water, high platforms, cliffs, rooms, walls, islands, bridges or castle. Wide level-ground view.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One high three-quarter view of the environment footprint and open paths when a fight layout is requested; for a single installed component, isolate the component at game scale. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

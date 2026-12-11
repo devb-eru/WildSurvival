@@ -1,5 +1,7 @@
 # D 잿금 동측 시험 지형 하강 계단
 
+![D 잿금 동측 시험 지형 하강 계단 콘셉트](../../../../assets/world/season1/elements/surface-r06-rebuild-downstairs.webp)
+
 [1510,2450] 약 Y127→[1510,2410]→시험대 Y91
 
 ## 시공
@@ -23,3 +25,16 @@ D 양방향에서 시험지를 가리키는 낮은 방향 표식이 보인다. �
 폭 3 마른 발판과 상·하단 방향 표지. 동쪽 능선의 별도 귀환선과 연결.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R06 잿금 분지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: D 잿금 동측 시험 지형 하강 계단. Pale andesite stair spur dropping from a higher dry grass loop to empty testing terraces below, three-block clear width and low mossy retaining walls. Shallow rounded basin and mild grass ridge, avoid backdrops of giant rock spires, avoid large structures. Subject localized to the described walkway or ground.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

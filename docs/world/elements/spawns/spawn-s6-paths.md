@@ -1,5 +1,7 @@
 # S6 백주 샘터 초기 획득망 샛길
 
+![S6 백주 샘터 초기 획득망 샛길 콘셉트](../../../../assets/world/season1/elements/spawn-s6-paths.webp)
+
 착지 [1450, 131, -1740] → 야영 [1434, 128, -1727] · 숲밭 [1380, 104, -1660] · 채석 [1530, 110, -1720] · 회수 [1300, 115, -1728] · 광산 [1400, 110, -1800]; 활동터 [1570, 106, -1630] · 전장 후보 [1490, 101, -1580] 연결
 
 ## 시공
@@ -23,3 +25,16 @@
 백주 석회 벼랑 아래 샘터 계단과 E. X 먼저, Z 다음으로 시공 후 실제 오르내림의 누적 높이와 평면 이동 합산. 폭 3, 개구 높이 3, 1블록 이하 상승, 단조 높이 가정이 깨지면 실측. 현장 최종 이동 8/20/12/24블록을 각각 더하고 기존 간선과 육상 연결. 샘과 석주 사이 단차를 계단으로 연결.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 스폰에서 500블록 이내
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: S6 백주 샘터 초기 획득망 샛길. 흰 석벽 아래 샘터 잔디 단에 놓인 폭 좁은 흙·돌 샛길이 샘으로 흐르는 물과 평행한 마른 비탈을 연결하는 항공 사시도 All paths are cut into continuously supported dry rock and soil on the same bank or land bench. Avoid bridges or water crossings in the entire scene.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

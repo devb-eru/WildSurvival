@@ -1,5 +1,7 @@
 # 백주 석주 정상 초록 지붕 식재
 
+![백주 석주 정상 초록 지붕 식재 콘셉트](../../../../assets/world/season1/elements/surface-r03-summit-planting.webp)
+
 평평한 정상의 가장자리 안쪽 4블록 띠, 정상 32×32 구역
 
 ## 시공
@@ -23,3 +25,16 @@
 풀과 이끼로 흰 벽의 위를 덮고 가문비 2–4본/구획 식재. 보조 조망점과 절벽선을 가리지 않음.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 석주 정상 초록 지붕 식재. Green cap planting on a flat pale limestone voxel summit, very small spruce clusters set back from the bright vertical cliff and compact mossy blue-green margin. This is a small local spot, with no large landmark structure. Let the foreground terrain, specified plant density and path shape dominate.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 백주 노천 철 광물 표본 발판
 
+![백주 노천 철 광물 표본 발판 콘셉트](../../../../assets/world/season1/elements/surface-r03-ore-view.webp)
+
 [1690,116,-2110], 12×9 건조 바닥
 
 ## 시공
@@ -23,3 +25,16 @@ E에서 지상으로 발판에 닿으면 마른 면에서 노두를 본다. 실�
 흰 바위 턱을 두고 E 통행을 방해하지 않는다. 자연 철광맥의 채굴 보상과 접근 발판을 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 노천 철 광물 표본 발판. Dry pale observation platform at the toe of a white mesa, natural iron ore patches clearly visible in a small seam ahead, low calcite viewing rim.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

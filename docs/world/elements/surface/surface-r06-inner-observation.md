@@ -1,5 +1,7 @@
 # 잿금 분지 안쪽 오염 관측 발판
 
+![잿금 분지 안쪽 오염 관측 발판 콘셉트](../../../../assets/world/season1/elements/surface-r06-inner-observation.webp)
+
 [500,76,2260], 27×25 마른 발판
 
 ## 시공
@@ -23,3 +25,16 @@
 응회암 마른 발판에서 실제 균열 바이옴 관측. 웅덩이 경계의 두 칸 바깥 경고, 동·남 두 방향 귀환.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R06 잿금 분지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 잿금 분지 안쪽 오염 관측 발판. A clear dry twenty-seven by twenty-five tuff observation pad just inside an eerie rippling rift basin, low pale warning run along the safe side, two dry paths behind. Shallow rounded basin and mild grass ridge, avoid backdrops of giant rock spires, avoid large structures. Subject localized to the described walkway or ground.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 세물 나루 A·E 공용 진입부
 
+![세물 나루 A·E 공용 진입부 콘셉트](../../../../assets/world/season1/elements/surface-r04-s3-public-approach.webp)
+
 S3 [110,75,80] 바깥의 A·E 교차점
 
 ## 시공
@@ -23,3 +25,16 @@ S3 발판에서 뜻밖의 재화나 이벤트를 요구하지 않고 양쪽 길�
 접속 폭 5. 배수 홈·울타리·창고는 통로 바깥. 두 방향을 각기 밝은 돌로 표시하고 스폰 내부 시설은 초기 획득망에 둔다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R04 세물평야
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 세물 나루 A·E 공용 진입부. Dry public fork outside a grassy river crossing spawn, two clearly different pale stone trail markers, low field drainage and crates far from the broad lane. Essential local geometry is a very flat, low green plain with a distant level horizon, few widely spaced deciduous trees, no pine forest, no cliff, no waterfall, no high bridge, no castle. Keep details tightly centered on this specific subject.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

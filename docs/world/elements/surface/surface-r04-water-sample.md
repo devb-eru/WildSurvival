@@ -1,5 +1,7 @@
 # 청류 하류 남안 물 표본 발판
 
+![청류 하류 남안 물 표본 발판 콘셉트](../../../../assets/world/season1/elements/surface-r04-water-sample.webp)
+
 [1050,1020] 물 Y66/하상 Y62; [1050,75,1060] 표본, [1050,71,1050] 물가 계단
 
 ## 시공
@@ -23,3 +25,16 @@
 9×7 채취 발판. [1066,1096]과 [1150,1100] 상단 단구로 돌아오는 마른 바닥, 물과 안내 표지 구분.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R04 세물평야
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청류 하류 남안 물 표본 발판. Small nine-by-seven dry river sampling pad on the south bank, pale steps down to clear water and gray clay bed, uninterrupted dry return embankment behind. Essential local geometry is a very flat, low green plain with a distant level horizon, few widely spaced deciduous trees, no pine forest, no cliff, no waterfall, no high bridge, no castle. Keep details tightly centered on this specific subject.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

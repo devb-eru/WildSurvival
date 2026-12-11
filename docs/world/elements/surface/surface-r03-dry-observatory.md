@@ -1,5 +1,7 @@
 # 백주 고원 남사면 건조 관측대
 
+![백주 고원 남사면 건조 관측대 콘셉트](../../../../assets/world/season1/elements/surface-r03-dry-observatory.webp)
+
 [1830,112,-620]; X1810~1850, Z-645~-600, 바닥 Y111
 
 ## 시공
@@ -23,3 +25,16 @@ F의 남쪽 사면 길로 올라가 표본을 보고 북쪽 돌단을 따라 돌
 테라코타·마른 흙·노암, 41×18 열 표식 후보 띠와 3폭 F 지선. 양끝 진입, 북쪽 돌단 복귀. 바이옴 minecraft:savanna_plateau.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 고원 남사면 건조 관측대. Dry highland observation terrace of exposed terracotta and coarse earth, long clear test strip, distinct cool shaded north escape behind a natural stone ledge. This is a small local spot, with no large landmark structure. Let the foreground terrain, specified plant density and path shape dominate.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

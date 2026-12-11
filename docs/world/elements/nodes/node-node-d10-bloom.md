@@ -1,5 +1,7 @@
 # 오염 식생 개화
 
+![오염 식생 개화 콘셉트](../../../../assets/world/season1/elements/node-node-d10-bloom.webp)
+
 Day 4~10. 식생·습윤 지형.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 4~10. 식생·습윤 지형.
 `SPORE_BLOSSOM` · 갑옷 거치대 표식, HAPPY_VILLAGER. 단서 염색 잎·버섯·영혼 입자. 대체 조건은 범용 균열.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#채집처; docs/design/art-resource-classification/world.md#NODE-D10-BLOOM
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 오염 식생 개화. 낮은 축축한 바위의 거꾸로 매달린 포자꽃과 변색된 잎, 잔버섯. 한 곳만 단일 사선으로 보여준다.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One isolated field point on the instructed terrain in a player-height low three-quarter view, the intended resource visually dominant. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

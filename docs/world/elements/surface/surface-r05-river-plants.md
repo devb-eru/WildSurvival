@@ -1,5 +1,7 @@
 # 칼바위 여울 식생과 검은 단구 숲
 
+![칼바위 여울 식생과 검은 단구 숲 콘셉트](../../../../assets/world/season1/elements/surface-r05-river-plants.webp)
+
 양안 폭 10~30 물가 띠, 앞단구 Y90~112, 검은 암봉 정상
 
 ## 시공
@@ -23,3 +25,16 @@ D 길과 L06 오름의 도로 가장자리에 큰 나무가 닿지 않게 한다
 단구 32×32당 침엽수 2~4본, 물가 키 낮은 식생 5~8포기, 정상 0~2본의 칼날 실루엣.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R05 칼바위 곡류지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 칼바위 여울 식생과 검은 단구 숲. Close landscape sample of dark karst riverbank, low fern clusters between gravel bars, a few angular conifers on dry steps and mostly bare pointed summits. Render this small local texture, rock formation or walking site; larger cave or tower structures should not dominate.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 흰기둥 마루 서쪽 보조 조망점
 
+![흰기둥 마루 서쪽 보조 조망점 콘셉트](../../../../assets/world/season1/elements/surface-r03-l04-secondary-lookout.webp)
+
 [1770,205,-2385], L04 서쪽
 
 ## 시공
@@ -23,3 +25,16 @@ E나 L04에서 올라온 뒤 서쪽 돌기둥 사이 안부와 하늘을 보고 
 큰 수목 없이 서쪽 조망 확보. 바위 단차를 확인하고 E나 L04에 다시 합류.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 흰기둥 마루 서쪽 보조 조망점. Tiny unroofed overlook on a west limestone lip, low pale platform and sparse moss, no trees blocking the view to several rising white mesas. This is a small local spot, with no large landmark structure. Let the foreground terrain, specified plant density and path shape dominate.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

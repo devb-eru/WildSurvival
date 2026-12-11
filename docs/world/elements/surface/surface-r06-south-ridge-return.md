@@ -1,5 +1,7 @@
 # 잿금 정화샘 남쪽 능선 귀환로
 
+![잿금 정화샘 남쪽 능선 귀환로 콘셉트](../../../../assets/world/season1/elements/surface-r06-south-ridge-return.webp)
+
 [584,2938]→[610,2910]→[558,2878] 약 Y131→[593,2800]→[650,2750]→[720,2600]
 
 ## 시공
@@ -23,3 +25,16 @@ L09에서 출발해 D와 다시 만나는 능선길을 우선 읽는다. 남쪽 
 상승 축 수평 보행 최소 104블록. 웅덩이 동편 [920,2450]으로 돌아 북측 지선에 복귀. Y72 이하 지형은 기본 동선에서 제외.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R06 잿금 분지
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 잿금 정화샘 남쪽 능선 귀환로. Long dry switchback on a south ridge with pale andesite steps rising toward grass and clean spring, violet rift pond deliberately far below and to the side. Shallow rounded basin and mild grass ridge, avoid backdrops of giant rock spires, avoid large structures. Subject localized to the described walkway or ground.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

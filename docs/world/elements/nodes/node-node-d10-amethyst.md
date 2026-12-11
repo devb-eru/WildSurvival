@@ -1,5 +1,7 @@
 # 불안정 자수정 군락
 
+![불안정 자수정 군락 콘셉트](../../../../assets/world/season1/elements/node-node-d10-amethyst.webp)
+
 Day 4~10. 동굴, 자수정 또는 빈 암반.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 4~10. 동굴, 자수정 또는 빈 암반.
 `AMETHYST_BLOCK` · 갑옷 거치대 표식, HAPPY_VILLAGER. 단서 자수정·엔드 막대·보라 입자. 대체 조건은 반응 재료가 막히면 `C05` 정제 대체.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#채집처; docs/design/art-resource-classification/world.md#NODE-D10-AMETHYST
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 작은 동굴의 불안정 자수정 군락. Strictly one SMALL 5x5 side alcove INSIDE an unlit enclosed stone cave, viewed as close voxel cutaway. Handful of reachable violet amethyst clusters rising from waist-height calcite shelf, black basalt cap and squared matte gray DRY floor, an exit turn visible in the foreground. One warm lamp. No daylight, huge void, wood deck, water, lava, chasm, bridge or waterfall. Preserve intimate narrow cave scale.
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One isolated field point on the instructed terrain in a player-height low three-quarter view, the intended resource visually dominant. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
