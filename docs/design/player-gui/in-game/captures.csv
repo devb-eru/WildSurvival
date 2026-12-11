@@ -1,0 +1,86 @@
+﻿file,surface,rows,glyph,entry,client_title,width,height,sha256
+inventory/season_setup.png,season_setup,6,E020,Player menu · operator · no active season,ContainerScreen:Season 1 회차 생성,1152,828,581eec9b3ad51ff418ec1da2101e2f1ec124a7f61458727701e68cd08c9656a1
+inventory/season_lobby.png,season_lobby,3,E021,Player menu · operator · season lobby,ContainerScreen:Season 1 시작 대기,1152,828,32e6fc9dc14a479ea455c769161762dd2604ef0fc8f63fadc0969e1ce675d7d7
+inventory/menu.png,menu,6,E000,Shift+F · swap offhand while sneaking,ContainerScreen:플레이어 메뉴,1152,828,7d4b3522b283fa96b81bbfcf56f7da917b4e3f326d9fa88a823eb0bd37d0e454
+inventory/codex.png,codex,6,E001,Player menu slot 21,ContainerScreen:아이템 도감,1152,828,2927867b24803d682af04b4a4631728af6eda2bf24a9f3321e3f1777f58e28ff
+inventory/stat_allocation.png,stat_allocation,6,E024,Player menu slot 23,ContainerScreen:스탯 배분,1152,828,c63227d5faeb7ca83d853b3ac9273e3c08ddd8f6f201a1ece9136346153fa816
+inventory/equipment.png,equipment,6,E025,Player menu slot 25,ContainerScreen:장비,1152,828,c2141c4402e60695a8d2edaacbf21d9f8450dbc0077e9b3025101e2896eec42a
+inventory/skill_loadout.png,skill_loadout,6,E026,Player menu slot 27,ContainerScreen:스킬 · 무기/공용,1152,828,a2032210681b3e151b8fb0ed4709ed33e4913810ffdc38d6289ae317c324c21f
+inventory/settings.png,settings,3,E022,Player menu slot 33,ContainerScreen:설정,1152,828,093543536c08334f882c68ae178a54cc40354bf65e906b58af4495d13542f471
+inventory/discovery.png,discovery,6,E044,Player menu slot 37,ContainerScreen:발견 기록,1152,828,f06f4f2db34780f60b27bcf026fb25510d09c2c86e23a84a71dddf0d639ce482
+inventory/final.png,final,6,E043,Player menu slot 41 · before completion,ContainerScreen:첫 재건 신호,1152,828,282e6fc288b56a09d9c47cd211a070614a9c355b47ac7ffad9c4ffee40e8e2ba
+inventory/party_ammo.png,party_ammo,6,E023,Player menu slot 45,ContainerScreen:파티 · 탄약 전달,1152,828,496dbd96238e60e9fd65d455dac2c28d210b2473ab8324fff84d593cff2dfa21
+inventory/test_lab.png,test_lab,6,E048,Operator Test Lab · /ws test gui,ContainerScreen:WildSurvival Test Lab,1152,828,df04e701d2c57d37963154abeccf0961e412a04a17db93c5bf714b799adfd80a
+inventory/craft_unlock.png,craft_unlock,3,E02C,Craft tab · locked,ContainerScreen:Craft 잠금 해제,1152,828,3a7ac8461821560f97cf4b09c40dd6523d4f4093b0d5ea2b2bc4a69733eca68a
+inventory/craft.png,craft,6,E002,Craft tab · unlocked,ContainerScreen:제작,1152,828,abb283a7fa5f4767c5c96b9a89769d7e4c30bf31ea1db64390f04930a2d973e3
+inventory/raw_normalization.png,raw_normalization,4,E02D,Craft slot 47,ContainerScreen:원자재 등록,1152,828,ad2cedeaa562a33940ca6b8d37a82e18c344c485f7afca24dc37628c0753098b
+inventory/shared_ledger.png,shared_ledger,6,E02E,Shared ledger · depot FAC-S16 placed,ContainerScreen:공용 자원 원장 1/1,1152,828,142d121dbb73e77fd6fd7e5854db46ececff9e6be3514ace1928306f74bf521a
+inventory/research.png,research,6,E047,Party research · available project,ContainerScreen:파티 연구 원장,1152,828,dfe6324e83f161d4c5c13a3366ad7197eb99a56380d2099759dd21946b7a1553
+inventory/story_log.png,story_log,6,E046,Story log · scene history,ContainerScreen:Story 기록,1152,828,3b7abf8f8bee383ff87a752517fd6f809936fbc725904dac8829eb7210f1eb3b
+inventory/facility.png,facility,6,E032,Facility FAC-S02 · general controls,ContainerScreen:강화 단조대,1152,828,b368abe1ee62e9a1eb97fb27379d6e2e134f64d7ff87e7b83098946b54e66509
+inventory/facility_clinic.png,facility_clinic,6,E033,Facility FAC-S11 · clinic,ContainerScreen:치료소,1152,828,4640894f9d910b03df65ea52598d93bf603a0cb50649a12d053a09f73b11e9bd
+inventory/facility_observatory.png,facility_observatory,6,E034,Facility FAC-S06 · observatory,ContainerScreen:연구 단말,1152,828,ceaa98d390f8399dc52f241e8d1ebe13e7d05d046957a176d2b682a5395ed1a6
+inventory/facility_survival_bench.png,facility_survival_bench,6,E035,Facility FAC-S08 · survival bench,ContainerScreen:패턴 기록기,1152,828,98ae1e33545f5b1c80d8be4a7c0e0b0c3e0137c0d223eae3833284b566cc5d23
+inventory/facility_training.png,facility_training,6,E036,Facility FAC-S10 · training,ContainerScreen:훈련 단말,1152,828,b93e64549266d9d8cc681eb8a97f7788f9d14d297ba541dcefd0894d75a04c1d
+inventory/facility_crafting.png,facility_crafting,6,E038,Facility FAC-C01 · facility crafting control,ContainerScreen:간이 작업대,1152,828,783a39cf7a4d4637ae91bf80bafc142a2811ad7e0a2e160ddb98709cc0dedb2d
+inventory/facility_storage.png,facility_storage,1,E039,Facility storage · populated item slots,ContainerScreen:임시 보관함,1152,828,86e2f5b3ce7b3c836988d47c7a7f4177bdb0f22b8d21636b4c1ed9bd55789397
+inventory/facility_rebuild_observation.png,facility_rebuild_observation,6,E037,Facility FAC-S13 · reconstruction observation control,ContainerScreen:정화기,1152,828,8f0ac409c343b09c56b14c2aa796d872ff387090b3c096fd69d7c90107575a63
+inventory/portable_analyzer.png,portable_analyzer,3,E03A,"Portable analyzer · status, purification and reconstruction available",ContainerScreen:휴대 분석기,1152,828,bce1fcdb75e7411c8c7a62ea1b5681bd2df2acf521d35a6da23e336976243c09
+inventory/status_observation.png,status_observation,6,E049,Portable analyzer · status observation,ContainerScreen:상태 관측,1152,828,a5ec8829cbcb033f14c33606f7a39b3fd5dae2708031cc1992d62d7a4699f88c
+inventory/mutation_samples.png,mutation_samples,3,E045,Portable analyzer · mutation samples + prerequisite C13 and Day 20 boss,ContainerScreen:변이 표본 분석,1152,828,0cb2dc05ed5c38317bdc39f7e800ecfcd22e912f572e3127b0f22b0051df3355
+inventory/rebuild_locked.png,rebuild_locked,6,E03B,Reconstruction analyzer · before Day 41,ContainerScreen:재건 관측·시험,1152,828,64044338129743eaa8e4a6a3e29f434572ec512b5ed800fc09301260893ff1a5
+inventory/rebuild_scan.png,rebuild_scan,6,E04A,Reconstruction analyzer · C27 pending,ContainerScreen:재건 관측·시험,1152,828,d4d92b595d53b06f7123e1994bfafc1ffa6330de07012a6a8ed965c074921514
+inventory/rebuild_observation.png,rebuild_observation,6,E03C,Reconstruction analyzer · C27 recorded,ContainerScreen:재건 관측·시험,1152,828,05958067fc5be188dc292d6585d57391adbfbeec04b60bc7c211dc6c5920768a
+inventory/rebuild_sample.png,rebuild_sample,6,E03D,Facility FAC-S13 slot 29 · collect and compare samples,ContainerScreen:재건 관측·시험,1152,828,2b77ba14cbf4b61ee410bcd4b13ef9e38b3eb021c9ee0d66512c425d9c4bba43
+inventory/rebuild_frame.png,rebuild_frame,6,E03E,Reconstruction facility FAC-R01 · frame,ContainerScreen:재건 관측·시험,1152,828,5e1f4b3f3a2dc66b54b6db68a27a87c81e8cb7acdd3be9437858849907e681b0
+inventory/rebuild_power.png,rebuild_power,6,E03F,Reconstruction facility FAC-R02 · power,ContainerScreen:재건 관측·시험,1152,828,7f904bdb8206830a130a482a65eeaf885b84d4affe8a74c2a24f6c3376c10e52
+inventory/rebuild_lens.png,rebuild_lens,6,E040,Reconstruction facility FAC-R03 · lens,ContainerScreen:재건 관측·시험,1152,828,47e06a880a51d494d65eb4bee9a94d4798cc3dc59ca0edadb5a58b03cbd4937f
+inventory/rebuild_purifier.png,rebuild_purifier,6,E041,Reconstruction facility FAC-R04 · purifier,ContainerScreen:재건 관측·시험,1152,828,01bef030ee2ab5b51d39ab5de54dcc092129c67bb9ee93ff7088843c37bb38f1
+inventory/rebuild_stake.png,rebuild_stake,6,E042,Reconstruction facility FAC-R05 · stake,ContainerScreen:재건 관측·시험,1152,828,7e702aee1c13d487c3e31ecb0593a468fc29e1c09d116a68946e352c0756215f
+inventory/augment_silver.png,augment_silver,3,E027,Augments · personal milestone Lv.3,ContainerScreen:SILVER 개인 증강,1152,828,aa11eb7ec6e5045b787f9f3aa9afe8946915c0be850fd59eb27285ca3db4fcf9
+inventory/augment_gold.png,augment_gold,3,E028,Augments · personal milestone Lv.6,ContainerScreen:GOLD 개인 증강,1152,828,3da17e4e341e44cc99042720e405bed8d252e432f98cf7c0bbd40761507dfaa6
+inventory/augment_prism.png,augment_prism,3,E029,Augments · personal milestone Lv.10,ContainerScreen:PRISM 개인 증강,1152,828,cde7c96f5d4153ca247e7b83663a3a6bba0ac89e10915339e35bcd3b30c5fba7
+inventory/augment_party.png,augment_party,3,E02A,Augments · Day 10 party vote,ContainerScreen:Day 10 파티 증강 투표,1152,828,672e9087789b34a436f1952f6f0619af342f96de5a00bbda004f269b9b0bd673
+inventory/augment_owned.png,augment_owned,6,E02B,Augments · personal and party augments owned,ContainerScreen:보유 증강,1152,828,50c24f3ee570c2a997a74a337d3ef66898803a0bcd33bc043623b4280659c662
+inventory/boss_loot_vote.png,boss_loot_vote,3,E02F,Boss reward · 3 equipment choices,ContainerScreen:보스 장비 3개 중 파티 투표,1152,828,b0a7531dd94e6a414506f934827b7f589b17176ea35314644d3c11358dd4ab61
+inventory/grave.png,grave,6,E030,Grave panel · teammate's available remains,ContainerScreen:WS 동료의 유품,1152,828,ae7c27a2c8d28176e365d30b89a15040c5c4c19148fb9d9a70d191a8282d91d0
+inventory/revival_ritual.png,revival_ritual,3,E031,Clinic FAC-S11 slot 23 · eligible teammate,ContainerScreen:재생 신호 의식,1152,828,e1458a54d2029a5cb4c666cafc9d64ba737b33109007e4f050821ef49323ceae
+overlay/hud-betterhud-ready.png,hud-betterhud-ready,,,overlay-hud ready,WORLD,1152,828,e05d2c0b481b043b366a871b0e866e3e60bf950f028d06543a3f55ef6088a724
+overlay/hud-betterhud-cooldown.png,hud-betterhud-cooldown,,,overlay-hud cooldown,WORLD,1152,828,8393f5f05fa713495b84257a8a8486e5b5297027ae127ef25255bded6940e9b7
+overlay/hud-betterhud-empty.png,hud-betterhud-empty,,,overlay-hud empty,WORLD,1152,828,3a21f2aeaf7562435f3322d87c38aaed6e9b368b12e2cd87b4832726e7730ee4
+overlay/hud-betterhud-common.png,hud-betterhud-common,,,overlay-hud common,WORLD,1152,828,c9984c648a613bfdcd521d2c70ce20ba1df2d880ea57034d58f5dc477ef4ef2e
+overlay/hud-fallback-active.png,hud-fallback-active,,,overlay-fallback active,WORLD,1152,828,883cb7884b43a5c78cb71cdcf8ed75dd42e33dfb0dd27445f2bf673fb26da4b4
+overlay/hud-fallback-low.png,hud-fallback-low,,,overlay-fallback low · AP 15/100,WORLD,1152,828,aabd05568047752f4dc254cd48641cda878f606a9f87f77f54f39d8180b55ea3
+overlay/hud-fallback-downed.png,hud-fallback-downed,,,overlay-fallback downed,WORLD,1152,828,d95ebb8b4349930be244c0a75ed09f18cc1c179ae189255e40b8ef73ece7f1af
+overlay/hud-fallback-grace.png,hud-fallback-grace,,,overlay-fallback grace,WORLD,1152,828,ae0e6314aa3e06e65574fd078fe2b70e0c691aee099d71dc1bcd56ea36181d7f
+overlay/hud-fallback-reviving.png,hud-fallback-reviving,,,overlay-fallback reviving,WORLD,1152,828,5b4cb8d24def913e86d0444ab61e683d4e2578fdfb714b94ac4d34167211702b
+overlay/hud-fallback-dead.png,hud-fallback-dead,,,overlay-fallback dead,WORLD,1152,828,5ef06aa44aa9718b921014bbb7c08bfacc600a70f4149e7b6ee6ca95b9659407
+overlay/notice-actionbar-info.png,notice-actionbar-info,,,overlay-actionbar info,WORLD,1152,828,72cb047f94b673c86474272b0b5d69eb0447b6ddb8ea7032995485a9b71bf80a
+overlay/notice-actionbar-important.png,notice-actionbar-important,,,overlay-actionbar important,WORLD,1152,828,9bb58545c8f2c7f360367d610dcfe4e59484618c9daafd09f058e3bc1962280c
+overlay/notice-actionbar-critical.png,notice-actionbar-critical,,,overlay-actionbar critical,WORLD,1152,828,12303f9c1fc3e23aea7c6c5c98f780f78a5ed7c998311c0e640614959d769a92
+overlay/hud-sample-progress.png,hud-sample-progress,,,overlay-sample,WORLD,1152,828,d95102fd6c574acf229c98291b07f692d27da046fbe6324904d69281f862350b
+overlay/hud-damage-number.png,hud-damage-number,,,damage_number,WORLD,1152,828,164873d6419e44f489ec7fbfe7d76c2ee104cb3c2d3271d1d35a0d58852ff148
+overlay/bossbar-day1-cache-active.png,bossbar-day1-cache-active,,,overlay-guidance cache-active,WORLD,1152,828,31f29b06fefcae640162020e9b8fb99d88a467b6729310d80f3b16de63635b9b
+overlay/bossbar-day1-cache-missing.png,bossbar-day1-cache-missing,,,overlay-guidance cache-missing,WORLD,1152,828,79971c55d33f240a4e423bb5a9119f69353318bff58066934fd8abd367624a7f
+overlay/bossbar-day1-locked-warning.png,bossbar-day1-locked-warning,,,overlay-guidance locked-warning,WORLD,1152,828,15c6f43dec1a18afefa5c9fecf961cf33339a5ea0dc32c7d7acce491a715939d
+overlay/bossbar-day1-unlocked-active.png,bossbar-day1-unlocked-active,,,overlay-guidance unlocked-active,WORLD,1152,828,0b5aba3ced535258ec48f876bd0a8c1c475cfe90739a8a60b1d3df9d10d7e45c
+overlay/title-tutorial.png,title-tutorial,,,guide,WORLD,1152,828,47fbf2bd0b029ddce41d4f844a39389f2318dd91b19c14c707e222d5843366a2
+overlay/guide-advancements.png,guide-advancements,,,L · wsplugin:tutorial/root,AdvancementsScreen:발전 과제,1152,828,538636f8207b80f30223d5237e09f28d4af89f0ab998c5eb57095b0fcb9f0a08
+overlay/tutorial-toast.png,tutorial-toast,,,First wood gathered · wsplugin:tutorial/gather_wood,WORLD,1152,828,ba76888e34391fd2a779b4d764ffa77643503d73a744722c01cae7306f22ee9a
+overlay/title-story.png,title-story,,,overlay-story,WORLD,1152,828,954c3d1a0b3f842c81d40c6c68bb0132490932d6c50ac8d2c38c325f5f724eb5
+overlay/bossbar-encounter-phase1.png,bossbar-encounter-phase1,,,overlay-boss phase1,WORLD,1152,828,a2abd762fa9b212243d09f302c3edd651bd3cc4b2ec7dca6e89d9d2a7c7a7b31
+overlay/title-boss-transition.png,title-boss-transition,,,overlay-boss phase2,WORLD,1152,828,033af821f189448cbeb06b5a6772153a1d89b5df3b241a144eda17bf29018e0a
+overlay/bossbar-encounter-phase2.png,bossbar-encounter-phase2,,,overlay-boss phase2 · after title,WORLD,1152,828,728726ced480ef193d503557ca67b7bb8b72691eff2ce1ffa2767641b2b7049b
+overlay/bossbar-break.png,bossbar-break,,,overlay-break,WORLD,1152,828,8f7b7636a5f5fac7ecaa5eb05402fb53b1dc7a6c74955523e10437c56b63180e
+overlay/bossbar-final.png,bossbar-final,,,overlay-final-boss,WORLD,1152,828,bc0c51429efafe1c8522f4d4d6a758fb19ff57d17d08220c6ad5f0ad306987dc
+overlay/title-final.png,title-final,,,overlay-final-title,WORLD,1152,828,4a875b78d82e2e7c3a3a9395bf1d574efb45617a73910b289f9d14ea5617d200
+overlay/title-epilogue.png,title-epilogue,,,overlay-epilogue,WORLD,1152,828,846e7446d32a0c23575863d426c7561585a182597fdf65089e705b6b3d6160a4
+overlay/final-completed.png,final-completed,,,final-completed,ContainerScreen:첫 재건 신호,1152,828,77991ba5da64231f2bb5808c8aedbde97f017de05d26e276d6d51e3c44f5b710
+overlay/result-book-1.png,result-book-1,,,result-book · page 1,BookViewScreen:책 보기 화면,1152,828,4bac001cba4461f1eab9ac170cf75411f57e46e66639e19c0cdd87f6d12f81ad
+overlay/result-book-2.png,result-book-2,,,result-book · page 2,BookViewScreen:책 보기 화면,1152,828,bb36567776f0b94562fab90966ed08131382422fbc2fcf86a94cd8c70ca70f84
+overlay/result-book-3.png,result-book-3,,,result-book · page 3,BookViewScreen:책 보기 화면,1152,828,3ffcf5b8e869b941ea28e037d51c45572e44cd6bcb765816ebf5741309dc32e5
+overlay/result-book-4.png,result-book-4,,,result-book · page 4,BookViewScreen:책 보기 화면,1152,828,497c849b600594cf4da46280133e5414f586be27e71ccdfc0393742860b57a50
+controls/settings-damage-number-off.png,settings-damage-number-off,,,Shift+F → settings → slot 11 · false → true → back to menu,ContainerScreen:설정,1152,828,478ea933741dc46caa0c07b3b4590b07a9b83561a0cb911277318751a231a802
+controls/fallback-stat-allocation.png,fallback-stat-allocation,6,,GUI pack absent · player menu slot 23,ContainerScreen:스탯 배분,1152,828,6d58344bfcfe868a5c9ec6c925607c676f766ff95dd119eca2f858b86106b624
+controls/fallback-equipment.png,fallback-equipment,6,,GUI pack absent · player menu slot 25,ContainerScreen:WildSurvival 장비,1152,828,e7072ec0a1d4d01880c9de267e5cd2a10454e06d182c83a572d7eec4ad65dc3a
+controls/fallback-settings.png,fallback-settings,3,,GUI pack absent · player menu slot 33,ContainerScreen:WildSurvival 설정,1152,828,6cb78e72cae75d706cfccd59685a84aefd8b4ed20be6f97924c874115df6c455
