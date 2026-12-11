@@ -197,7 +197,7 @@ def add(files, name, data):
     files[name] = data
 
 
-def textures(model, slug, files):
+def textures(model, slug, files, domain):
     texture_ids = {}
     texture_names = {}
     uv_sizes = {}
@@ -210,7 +210,7 @@ def textures(model, slug, files):
         h = texture.get("uv_height") or model.get("resolution", {}).get("height") or height
         require(w > 0 and h > 0, f"Invalid UV size for {slug}")
         # Minecraft 26.2 stitches textures/item into the item-model sprite atlas.
-        path = f"item/entity/{slug}/texture_{i:02d}"
+        path = f"item/{domain}/{slug}/texture_{i:02d}"
         add(files, f"{ASSET_ROOT}/textures/{path}.png", buffer)
         texture_ids[texture["uuid"]] = i
         texture_names[f"t{i}"] = f"{NS}:{path}"
@@ -266,11 +266,11 @@ def native_element(cube, center, coordinate_scale, texture_ids, uv_sizes):
     return element
 
 
-def pack_model(source, files):
+def pack_model(source, files, domain):
     slug = source.stem
     require(SLUG.fullmatch(slug), f"Invalid model resource name {slug}")
     model = load_json(source)
-    texture_ids, texture_names, uv_sizes = textures(model, slug, files)
+    texture_ids, texture_names, uv_sizes = textures(model, slug, files, domain)
     bones = make_bones(model)
     positions = {}
     parts = []
@@ -285,7 +285,7 @@ def pack_model(source, files):
                           for cube in bone.cubes) for axis in range(3))
         span = max(minus(upper, lower))
         center = tuple((lo + hi) / 2 for lo, hi in zip(lower, upper, strict=True))
-        part_name = f"entity/{slug}/part_{len(parts):02d}"
+        part_name = f"{domain}/{slug}/part_{len(parts):02d}"
         elements = [native_element(cube, center, 16 / span, texture_ids, uv_sizes) for cube in bone.cubes]
         add(files, f"{ASSET_ROOT}/models/{part_name}.json", json_bytes({
             "ambientocclusion": False,
@@ -337,9 +337,9 @@ def clips_from(model, bones, parts):
         name = clip["name"]
         loop = clip["loop"]
         length = float(clip["length"])
-        ticks = round(length * TICKS_PER_SECOND)
+        ticks = math.ceil(length * TICKS_PER_SECOND - 1e-8)
         require(name not in source and loop in {"once", "hold", "loop"}, f"Invalid animation {name}")
-        require(ticks > 0 and abs(ticks - length * TICKS_PER_SECOND) < 1e-5, f"Invalid length on {name}")
+        require(ticks > 0, f"Invalid length on {name}")
         require(not any(clip.get(field) for field in ("anim_time_update", "start_delay", "loop_delay", "blend_weight")),
                 f"Unsupported AnimationClip playback expression in {name}")
         tracks = {}
@@ -352,7 +352,10 @@ def clips_from(model, bones, parts):
         source[name] = {
             "loop": loop,
             "ticks": ticks,
-            "frames": [poses(bones, parts, tracks, tick / TICKS_PER_SECOND) for tick in range(ticks + 1)],
+            "frames": [
+                poses(bones, parts, tracks, min(length, tick / TICKS_PER_SECOND))
+                for tick in range(ticks + 1)
+            ],
         }
     return source
 
@@ -441,13 +444,36 @@ def validate_archive(files, manifest):
     require(f"{ASSET_ROOT}/items/vfx/guard_cut_01.json" in files, "Existing VFX entries were omitted")
 
 
+def add_world_models(repo, files, models, bindings):
+    world_root = repo / "assets/world/season1/models"
+    matchers = {
+        "facilities": re.compile(r"(fac-r[0-9]{2})-.+"),
+        "nodes": re.compile(r"(node-d[0-9]{2}-.+)"),
+        "story": re.compile(r"(pres-st[0-9]+-d[0-9]+)-.+"),
+    }
+    for directory, pattern in matchers.items():
+        sources = sorted((world_root / directory).glob("*.bbmodel"))
+        require(sources, f"No World source models in {directory}")
+        for source in sources:
+            match = pattern.fullmatch(source.stem)
+            require(match is not None, f"No World content ID in {source.name}")
+            content_id = match[1].upper()
+            require(content_id not in bindings and source.stem not in models,
+                    f"Ambiguous World model binding: {source.name}")
+            bindings[content_id] = [source.stem]
+            try:
+                models[source.stem] = pack_model(source, files, "world")
+            except (KeyError, ValueError, ZeroDivisionError) as error:
+                raise ValueError(f"Cannot export {source}: {error}") from error
+
+
 def build(repo, output_dir):
     wsplugin = repo / "plugins/wsplugin"
     vfx = wsplugin / "resourcepacks/skill-vfx"
     files = {path.relative_to(vfx).as_posix(): path.read_bytes()
              for path in sorted(vfx.rglob("*")) if path.is_file()}
     pack = json.loads(files["pack.mcmeta"])
-    pack["pack"]["description"] = "WildSurvival S1 entity visuals and skill VFX for Minecraft 26.2"
+    pack["pack"]["description"] = "WildSurvival S1 entity and world visuals and skill VFX for Minecraft 26.2"
     files["pack.mcmeta"] = json_bytes(pack)
 
     entities_root = repo / "assets/entities"
@@ -459,14 +485,16 @@ def build(repo, output_dir):
     for path in source_models:
         require(path.stem not in models, f"Ambiguous model file stem: {path.stem}")
         try:
-            models[path.stem] = pack_model(path, files)
+            models[path.stem] = pack_model(path, files, "entity")
         except (KeyError, ValueError, ZeroDivisionError) as error:
             raise ValueError(f"Cannot export {path}: {error}") from error
 
     glyphs, entity_glyphs = glyph_atlas(source_root, files)
+    bindings = read_entity_bindings(repo, models)
+    add_world_models(repo, files, models, bindings)
     manifest = {
         "models": dict(sorted(models.items())),
-        "entities": read_entity_bindings(repo, models),
+        "entities": dict(sorted(bindings.items())),
         "glyphs": glyphs,
         "entityGlyphs": entity_glyphs,
     }

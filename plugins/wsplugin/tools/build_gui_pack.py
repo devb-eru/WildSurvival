@@ -341,13 +341,13 @@ def read_base_pack(path):
     return entries
 
 
-def build_pack(repo, output, *, cutouts):
-    base_pack = repo / BASE_RELEASE
+def build_pack(repo, output, *, cutouts, base_pack=None):
+    base_pack = base_pack or repo / BASE_RELEASE
     if output.resolve() == base_pack.resolve():
         raise ValueError("The merged pack must use a different path from its entity base")
     entries = read_base_pack(base_pack)
     metadata = json.loads(entries["pack.mcmeta"])
-    metadata["pack"]["description"] = "WildSurvival S1 GUI, entity visuals, and skill VFX for Minecraft 26.2"
+    metadata["pack"]["description"] = "WildSurvival S1 GUI, entity and world visuals, and skill VFX for Minecraft 26.2"
     entries["pack.mcmeta"] = json_bytes(metadata)
 
     gui_entries = {}
@@ -374,11 +374,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--base-pack", type=Path, help="Use the generated entity and world visuals archive")
     parser.add_argument("--cutouts", action="store_true",
                         help="Use transparent item footprints for compatibility checks")
     args = parser.parse_args()
     output = args.output or args.repo / "plugins/wsplugin/build/distributions/ws-season1-gui-26.2.zip"
-    build_pack(args.repo, output, cutouts=args.cutouts)
+    build_pack(args.repo, output, cutouts=args.cutouts, base_pack=args.base_pack)
 
 
 if __name__ == "__main__":

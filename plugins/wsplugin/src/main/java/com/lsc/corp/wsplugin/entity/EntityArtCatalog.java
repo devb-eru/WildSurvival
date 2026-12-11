@@ -41,7 +41,8 @@ record EntityArtCatalog(Map<String, Rig> models, Map<String, List<String>> entit
                 throw new IOException("Broken rig: " + entry.getKey());
             }
             for (Part part : rig.parts) {
-                if (part.item == null || !part.item.startsWith("wildsurvival:entity/")) {
+                if (part.item == null || (!part.item.startsWith("wildsurvival:entity/")
+                        && !part.item.startsWith("wildsurvival:world/"))) {
                     throw new IOException("Broken part key: " + entry.getKey());
                 }
                 validateMatrix(part.rest);
