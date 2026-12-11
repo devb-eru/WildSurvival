@@ -1,5 +1,7 @@
 # 백주 샘터 착지 아래 샘터 계단
 
+![백주 샘터 착지 아래 샘터 계단 콘셉트](../../../../assets/world/season1/elements/spawn-s6-spring-stair.webp)
+
 S6 착지 [1450,131,-1740]와 야영 [1434,128,-1727] 사이의 낮은 석벽 접속 조건
 
 ## 시공
@@ -23,3 +25,16 @@ S6 착지 [1450,131,-1740]와 야영 [1434,128,-1727] 사이의 낮은 석벽 �
 밝은 석재 계단, 남서쪽 풀밭과 동쪽 석주 발치의 첫 시선 갈림. 별도 생성기 샘 (1092,-1686)의 정원과 다른 초반 생활 경로. 계단 폭과 퇴로를 스폰 공통 기준에 맞춰 실측.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 지상 획득처 S6; docs/world/season1-fantasy-world-landscape.md 고정 시작점과 E
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백주 샘터 착지 아래 샘터 계단. 백주 흰 석벽 앞 세 단의 석재 샘터 계단, 낮은 자작나무 난간과 작은 작업용 참
+Scene and material direction drawn from supplied reference 6: white calcite bluffs with flat green caps, trees on light rock and warm gold natural light. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

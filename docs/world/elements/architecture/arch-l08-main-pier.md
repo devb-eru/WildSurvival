@@ -1,5 +1,7 @@
 # 백환섬 주 잔교
 
+![백환섬 주 잔교 콘셉트](../../../../assets/world/season1/elements/arch-l08-main-pier.webp)
+
 X3818~3856,Z416~424, 폭 9. Y66→[3858,70,420].
 
 ## 시공
@@ -22,3 +24,16 @@ X3818~3856,Z416~424 폭 9, 서쪽 Y66에서 [3858,70,420]까지 올라간다. �
 다크 오크 상판·말뚝, 사암 대지 받침과 난간 등불. 본선에서 섬 H 오름에 접속한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l08-백환섬-부두와-성채, FantasyStructures.java#islandPier
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환섬 주 잔교. One dark-oak island pier gently becoming pale sandstone, squat repetitive edge posts, calm teal water, clear broad central route leading uphill to the island.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

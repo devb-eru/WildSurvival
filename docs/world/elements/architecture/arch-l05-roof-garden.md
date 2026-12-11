@@ -1,5 +1,7 @@
 # 뜬종탑 본탑 진입 화분 쌍
 
+![뜬종탑 본탑 진입 화분 쌍 콘셉트](../../../../assets/world/season1/elements/arch-l05-roof-garden.webp)
+
 [776,252,-1851]·[824,252,-1851].
 
 ## 시공
@@ -22,3 +24,16 @@
 매끈한 석영 화분에 꽃 핀 진달래. 주·동·서 진입선의 난간과 연결교 접점을 비운다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l05-뜬종탑, FantasyStructures.java#floatingBelfry
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 뜬종탑 본탑 진입 화분 쌍. One matched pair of shallow quartz flowering azalea planters flanking a rose tower base, sprigs of pale pink, quiet open stone path between them.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

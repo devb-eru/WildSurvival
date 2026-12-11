@@ -1,5 +1,7 @@
 # 청금석 층간 주머니
 
+![청금석 층간 주머니 콘셉트](../../../../assets/world/season1/elements/earth-vein-lapis.webp)
+
 Y−36~110, 접힌 돌층 사이 평평한 렌즈
 
 ## 시공
@@ -23,3 +25,16 @@ Y−36~110 적용. 돌층 사이에 반경 2~3의 짧고 납작한 주머니를 
 중심 반경 2~3, 같은 벽의 두 주머니 사이 6블록 이상. 4~8개, 노출 10~20%. 벽 채취부 밖의 진한 바위는 장식. 광맥 사이 모암 4 이상, 주요 바닥·지주·배수로의 피복 2 이상. 광석 블록 통계와 원물/등록 수치 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 지층과 광물·지역별 매장량
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 청금석 층간 주머니. 회색 지층이 접힌 틈에 들어간 납작한 파란 청금석 주머니와 암석 배면 Use one close exposed cross section of the natural rock, one mineral system as the subject. Focus on the ore distribution and layer thickness rather than architecture; no huge room or complex structures.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

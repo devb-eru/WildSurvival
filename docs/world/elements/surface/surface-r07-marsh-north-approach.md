@@ -1,5 +1,7 @@
 # 배후 습지 북쪽 운반 진입 지선
 
+![배후 습지 북쪽 운반 진입 지선 콘셉트](../../../../assets/world/season1/elements/surface-r07-marsh-north-approach.webp)
+
 A·D 북쪽 [2070,730]에서 판자길 북접속부
 
 ## 시공
@@ -23,3 +25,16 @@ A·D의 북 분기 [2070,730]에서 배후 습지 북판자길 쪽으로 방향�
 습지 방향 표시와 마른 진입, 운반·결박 반경 기준 확인. 북측 안개가 열리면 동·서 보행선 중 안전한 방향을 선택.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyFeatures.java § wetland
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 배후 습지 북쪽 운반 진입 지선. Dry approach from a north field road down to a wetland boardwalk fork, clear gravel-to-spruce material shift and two inviting dry options by low lanterns. This is an entirely natural low meadow wetland, no large building and no streets; only tiny walking effects.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

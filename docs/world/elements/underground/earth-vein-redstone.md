@@ -1,5 +1,7 @@
 # 레드스톤 수직 파쇄맥
 
+![레드스톤 수직 파쇄맥 콘셉트](../../../../assets/world/season1/elements/earth-vein-redstone.webp)
+
 Y−56~28, 어두운 모암의 수직 파쇄대
 
 ## 시공
@@ -23,3 +25,16 @@ Y−56~28 적용. 따라 내려오는 수직 파쇄대에 길이 5~10·두께 1~
 길이 5~10·두께 1~2, 4~8개, 노출 15~25%. 비채굴 산화 구리의 바위 틈과 회로 가루 산출을 구분한다. 가루 4개가 Day 4 등록 1단위. 광맥 사이 모암 4 이상, 주요 바닥·지주·배수로의 피복 2 이상. 광석 블록 통계와 원물/등록 수치 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 지층과 광물·지역별 매장량
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 레드스톤 수직 파쇄맥. 짙은 암석 파쇄대를 세로로 흐르는 좁은 붉은 레드스톤, 옆 옅은 산화 구리 흔적 Use one close exposed cross section of the natural rock, one mineral system as the subject. Focus on the ore distribution and layer thickness rather than architecture; no huge room or complex structures.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

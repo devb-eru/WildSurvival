@@ -1,5 +1,7 @@
 # 석탄 렌즈형 광체
 
+![석탄 렌즈형 광체 콘셉트](../../../../assets/world/season1/elements/earth-vein-coal.webp)
+
 Y18~171, 사암질·석질 퇴적층
 
 ## 시공
@@ -23,3 +25,16 @@ Y18~171 적용. 사암질·석질 퇴적층의 길이 7~12, 폭 2~4, 두께 1~2 
 두께 1~2, 길이 7~12, 폭 2~4, 8~12개, 노출 25~35%. 호안과 협곡에서는 물길을 따라 길게 둔다. 광맥 사이 모암 4 이상, 주요 바닥·지주·배수로의 피복 2 이상. 광석 블록 통계와 원물/등록 수치 분리.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 지층과 광물·지역별 매장량
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 석탄 렌즈형 광체. 하천과 나란히 뻗는 옅은 사암 속 검은 석탄 렌즈, 얇고 너른 옆 지층 단면 Use one close exposed cross section of the natural rock, one mineral system as the subject. Focus on the ore distribution and layer thickness rather than architecture; no huge room or complex structures.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

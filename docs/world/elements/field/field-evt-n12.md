@@ -1,5 +1,7 @@
 # 잔류 핵
 
+![잔류 핵 콘셉트](../../../../assets/world/season1/elements/field-evt-n12.webp)
+
 잔류 핵에 맞는 실제 지형을 사건 활성 시 검사한다. 기존 시설·건축·출발 동선과 분리한다.
 
 ## 시공
@@ -22,3 +24,16 @@
 기획 표현. 잔류 적과 오염 원점 표시
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#이상-현상과-공세; docs/design/art-resource-classification/world.md#EVT-N12
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 잔류 핵. 지나갈 수 있는 회랑 옆의 작은 오염 잔류 핵과 아래 짙은 돌 받침, 안전한 쪽 열린 길. 지형을 지나는 플레이어가 설치 요소를 한 화면에서 알아보는 장면.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

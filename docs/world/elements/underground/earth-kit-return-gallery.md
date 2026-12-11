@@ -1,5 +1,7 @@
 # 독립 귀환 굴 공용 단면
 
+![독립 귀환 굴 공용 단면 콘셉트](../../../../assets/world/season1/elements/earth-kit-return-gallery.webp)
+
 대표 광산의 독립 육상 출구와 귀환 갈래
 
 ## 시공
@@ -23,3 +25,16 @@
 3×3 마른 단면, 높은 차는 12블록마다 폭 3 대피면. 입구·독립 출구 각각 6×8 평탄지를 연결하고 수평 2블록당 높이 차 1 이하를 실측. 화염·액체에 잠기지 않음.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 광산 연결과 단면·고갈과 점검; docs/world/season1-fantasy-world-detail.md 첫 세션 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 독립 귀환 굴 공용 단면. 3×3의 좁은 마른 독립 갱도, 밝은 높낮이 귀환 표식, 높이 차가 보이는 대피 홈 This is one buildable reusable module. Keep it small, with a single clear structure and foreground scale.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

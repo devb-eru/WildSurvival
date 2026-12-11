@@ -1,5 +1,7 @@
 # Day 1 야전 회수함
 
+![Day 1 야전 회수함 콘셉트](../../../../assets/world/season1/elements/spawn-kit-field-cache.webp)
+
 모든 착지로부터 편도 24~48블록의 건조 야영 접근, 회차 초반 부족이 있을 때만
 
 ## 시공
@@ -23,3 +25,16 @@ N=1~4의 첫 원목 4+8N, 섬유 4N, 석재 8N 중 편도 48블록 내 부족분
 돌 받침과 낮은 목재 함을 상호작용점으로 두고 양옆 진입을 비움. N=1~4의 원목 4+8N·섬유 4N·석재 8N 48블록 조건과 첫 장비 4분을 보조. 회차 부족분만 지급; 별도의 Day 5/6 건조 상자와 중복하지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 스폰에서 500블록 이내; docs/world/season1-field-layout.md 세션이 열릴 때
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: Day 1 야전 회수함. Close product-style single world placed object, one small plain spruce chest, exactly one player-block wide, one player-block high, on a low rectangular three by two loose-cobblestone dry pad at the junction of two paths. Tiny fold-up wooden field cache, no roof, no gazebo, no house, no props, no other furniture, no supplies visible. Frame chest tightly from slightly above near eye level. Soft blurred pine woods only as background, not a full landscape.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

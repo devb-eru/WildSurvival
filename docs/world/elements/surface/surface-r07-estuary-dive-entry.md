@@ -1,5 +1,7 @@
 # 하구 잠수 진입과 북안 탈출 계단
 
+![하구 잠수 진입과 북안 탈출 계단 콘셉트](../../../../assets/world/season1/elements/surface-r07-estuary-dive-entry.webp)
+
 [2935,66,1248] 입수, [2954,68,1240] 북안 출수, [2912,70,1228] 건조 대기
 
 ## 시공
@@ -23,3 +25,16 @@
 입수 위치에서 수면으로 돌아오는 방향 가시. 낮은 공기 공간 및 홀로 막히는 선실은 기본 복귀로에서 제외.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 하구 잠수 진입과 북안 탈출 계단. Low pale stone steps on a north riverbank with an unmistakable air-side dive entry and separate exit notch, weathered piles above the shallow water. Only the modest riverbank or the small local wreck and steps in scope. No elaborate harbor wall, castle, large town or separate ships.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

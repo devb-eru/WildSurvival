@@ -1,5 +1,7 @@
 # 초기 채석장 1×2 노출면
 
+![초기 채석장 1×2 노출면 콘셉트](../../../../assets/world/season1/elements/spawn-kit-rock-outcrop.webp)
+
 각 초기 채석장 최종 12블록 안에서 세 군데 이상
 
 ## 시공
@@ -23,3 +25,16 @@
 노두의 1×2 면과 배경 돌을 연속시키고 눈에 띄는 실제 채굴면은 사이를 벌려 반복한다. 안전 발판에서 채석하고 기존 등록식에 들어가는 돌과 장식 암석을 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-detail.md 초반 재화량과 대체 획득
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 초기 채석장 1×2 노출면. 마른 채석장의 높이 두 블록 작은 노두, 회색 옆벽과 실물 광종, 낮은 채취 심도
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One living-scale three-quarter world-building view with the planned approach and nearby recognizable surface. When describing a mine use one cutaway showing approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

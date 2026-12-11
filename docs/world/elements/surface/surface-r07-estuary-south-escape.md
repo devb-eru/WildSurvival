@@ -1,5 +1,7 @@
 # 하구 남안 탈출과 후퇴대
 
+![하구 남안 탈출과 후퇴대 콘셉트](../../../../assets/world/season1/elements/surface-r07-estuary-south-escape.webp)
+
 [2935,66,1327] 남안 출수 → [2958,71,1355] 후퇴대
 
 ## 시공
@@ -23,3 +25,16 @@
 수몰 선체 남쪽의 독립 마른 이탈 길. 북안이 막혀도 올라설 수 있고 남쪽 표지에서 위쪽 길이 보인다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 하구 남안 탈출과 후퇴대. A separate south-bank water escape with low pale stone steps, dry gravel recovery shelf higher up, pale rag on a spruce pile and open river in foreground. Keep the small unknown river bank natural, isolated and undecorated besides the instructed path and marker.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

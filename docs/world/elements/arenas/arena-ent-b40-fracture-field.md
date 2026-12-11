@@ -1,5 +1,7 @@
 # 파괴자 균열 지대 경계
 
+![파괴자 균열 지대 경계 콘셉트](../../../../assets/world/season1/elements/arena-ent-b40-fracture-field.webp)
+
 Day 40 전장 스크립트가 고른 발판·공기 슬롯. 소유권이 같은 전장 안에 배치하고 회수한다.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 40 전장 스크립트가 고른 발판·공기 슬롯. 소유권이 같은 
 기존 지형에 임시 균열 띠, 위험 범위와 양옆 우회 방향. 중단점으로 가는 경로를 구분한다.
 
 [제작 체크리스트](../README.md) · 근거 docs/design/art-resource-classification/entities.md#ENT-B40-FRACTURE-FIELD; plugins/wsplugin/src/main/resources/content/ws-content-r2.1/entities/support-entities.json#ENT-B40-FRACTURE-FIELD
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 파괴자 전장 지면 균열 경계. One thin painted-looking luminous violet fracture-warning strip, flat on solid black deepslate ground. No fissure in the actual stone, no excavation or cavity. Keep broad unchanged drab matte walkable surface on BOTH sides, small dark copper interruption stake on the edge. Draw a quiet temporary dangerous line not a deep chasm or explosions. No castle or surrounding tall stage.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One high three-quarter view of the environment footprint and open paths when a fight layout is requested; for a single installed component, isolate the component at game scale. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

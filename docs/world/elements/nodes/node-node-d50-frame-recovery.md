@@ -1,5 +1,7 @@
 # 재건 골재 회수점
 
+![재건 골재 회수점 콘셉트](../../../../assets/world/season1/elements/node-node-d50-frame-recovery.webp)
+
 Day 44~50. 보스·시설 잔해.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 44~50. 보스·시설 잔해.
 `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 보스·시설 잔해 · 공성 추적. 대체 조건은 합금과 골재 제작.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#채집처; docs/design/art-resource-classification/world.md#NODE-D50-FRAME-RECOVERY
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 재건 골재 회수점. 옆으로 무너진 철 재건 프레임, 벌어진 흰 골재와 응회암, 한쪽 밝은 운반로. 한 곳만 단일 사선으로 보여준다.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One isolated field point on the instructed terrain in a player-height low three-quarter view, the intended resource visually dominant. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

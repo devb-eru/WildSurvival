@@ -1,5 +1,7 @@
 # 갱도 귀환 이정 표식
 
+![갱도 귀환 이정 표식 콘셉트](../../../../assets/world/season1/elements/earth-kit-marker.webp)
+
 독립 귀환 굴과 돌아오는 길이 하나인 보조 굴의 분기/끝
 
 ## 시공
@@ -23,3 +25,16 @@
 들어가는 방향보다 출구 방향의 대비를 높여 들어간 쪽에서 역방향을 읽게 한다. 벽의 낮은 부분에 규격을 반복하고 상부 광석 표식과 구분. 낙석·침수 경고와 별도로 다룬다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 광산 연결과 단면·고갈과 점검; docs/world/season1-fantasy-world-detail.md 첫 세션 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 갱도 귀환 이정 표식. 작은 갱도의 두 칸 밝은 귀환 돌 띠와 짧은 등불, 재료의 대비가 읽히는 벽 표식 Show only a wall-mounted two-block pale stone marker and nearby lantern at player eye height. No writing, lettering, signs, HUD or numbers.
+Scene and material direction drawn from supplied reference 7: cold pine wood, green spruce silhouettes, pale exposed granite, clean blue water and dappled gray-brown stone. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 주 굴과 외부 접근부 공용 단면
 
+![주 굴과 외부 접근부 공용 단면 콘셉트](../../../../assets/world/season1/elements/earth-kit-main-gallery.webp)
+
 외부 접근·대표 광산 주 굴
 
 ## 시공
@@ -23,3 +25,16 @@
 4×4 순폭·높이. 돌 또는 조약돌 계단과 변환점마다 5×5 평탄지, 양쪽 난간, 벽 한쪽 조명 8블록 이내. 갈림길은 양벽을 밝힌다. 발 위치와 바닥 Y−1을 도면에서 구분.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-geology.md 광산 연결과 단면·고갈과 점검; docs/world/season1-fantasy-world-detail.md 첫 세션 광산
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 주 굴과 외부 접근부 공용 단면. 4×4 표준 석재 주 굴 단면, 낮은 계단, 5×5의 옆 회전 면과 규칙적인 등불 This is one buildable reusable module. Keep it small, with a single clear structure and foreground scale.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One detailed Minecraft geology cutaway when underground, with visible walk line, rock layers, ore pockets and a readable full section; if an exterior entrance show the entry at ground level. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

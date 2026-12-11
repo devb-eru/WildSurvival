@@ -1,5 +1,7 @@
 # 백환 성채 남쪽 성문
 
+![백환 성채 남쪽 성문 콘셉트](../../../../assets/world/season1/elements/arch-l08-south-gate.webp)
+
 [4170,106,431], u=0,v=45.
 
 ## 시공
@@ -22,3 +24,16 @@ H에서 안뜰에 들어오는 주 통로다. 남문을 사용할 수 없으면 
 원형장 H 방향의 주축에 붙는 사암 아치. 큰 남문과 별개의 서문은 둘 다 통행 가능.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-성채, FantasyStructures.java#islandCitadel
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 성채 남쪽 성문. One main southern gate in bright island fortress sandstone, low squared shoulder arches, a broad clean pale approach, cool marine shadows and paired lanterns.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

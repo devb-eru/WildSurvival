@@ -1,5 +1,7 @@
 # 채운항 하구 북안 육상 잔해대
 
+![채운항 하구 북안 육상 잔해대 콘셉트](../../../../assets/world/season1/elements/surface-r07-estuary-land-salvage.webp)
+
 [2912,70,1228], 북안 대기 발판 11×9
 
 ## 시공
@@ -23,3 +25,16 @@
 볕바랜 널빤지·들보·밀봉 빈 상자. 잠수 대체의 기존 승인 범주만 사용. 자연 장식과 보상 장치, 수로와 마른 바닥 구분.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 하구 북안 육상 잔해대. Sun-bleached shore salvage apron, broken beams and sealed empty crates along the edge of an eleven-by-nine dry pad, shallows and a wreck shape just across the water. Only the modest riverbank or the small local wreck and steps in scope. No elaborate harbor wall, castle, large town or separate ships.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

@@ -1,5 +1,7 @@
 # 뜬종탑 오름길 중간 경유섬
 
+![뜬종탑 오름길 중간 경유섬 콘셉트](../../../../assets/world/season1/elements/surface-r03-floating-middle.webp)
+
 바닥 [725,212,-1710]; X/Z 기반 반경 20/22, 돌층 깊이 파라미터 31
 
 ## 시공
@@ -23,3 +25,16 @@
 밝은 방해석 층과 어두운 응회암 하부가 이끼·돌 상판을 받친다. I의 두 주 계단교와 7×7 중간 착지. 남서쪽 쉼터 표지와 동북쪽 높은 방향을 구분.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R03 백주 고원·뜬종탑; plugins/wsplugin/tools/fantasy-world/src/main/java/com/lsc/corp/wsplugin/tools/fantasyworld/FantasyStructures.java § floatingBelfry/island
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 뜬종탑 오름길 중간 경유섬. Intermediate floating rest island with a tapered rock underside and dark tuff tip, moss surface, wide sky stairs joining at a clear seven-square landing, higher bell island above. Sky visibly all around and underneath its independent floating rock body. No support piers, no ground-connected facade.
+Scene and material direction drawn from supplied reference 4: a historical belfry over a high mineral landscape: muted lilac, tuff, pale stone and weathered copper joints; stepped cubical massing. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

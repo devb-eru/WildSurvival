@@ -1,5 +1,7 @@
 # 정화 매질 세 범주 수집점
 
+![정화 매질 세 범주 수집점 콘셉트](../../../../assets/world/season1/elements/node-node-d50-purify-triad.webp)
+
 Day 43~50. 물·광물·생체 정화 지점.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 43~50. 물·광물·생체 정화 지점.
 `AMETHYST_BLOCK` · 갑옷 거치대 표식. 단서 물/광물/생체 정화 3범주 · 정화 역류. 대체 조건은 정화 매질 제작.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#채집처; docs/design/art-resource-classification/world.md#NODE-D50-PURIFY-TRIAD
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 정화 매질 세 범주 수집점. 맑은 물 표본, 보라 광물 표본, 짙은 작은 식생이 낮은 세 받침에 나뉘고 마른 접근이 둘러쌈. 한 곳만 단일 사선으로 보여준다.
+Scene and material direction drawn from supplied reference 1: a stepped teal-water canyon, warm gray arched masonry, dark shrubs, a restrained turquoise accent and crisp voxel cliffs. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One isolated field point on the instructed terrain in a player-height low three-quarter view, the intended resource visually dominant. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

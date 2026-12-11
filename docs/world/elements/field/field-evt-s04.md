@@ -1,5 +1,7 @@
 # 화염 확산
 
+![화염 확산 콘셉트](../../../../assets/world/season1/elements/field-evt-s04.webp)
+
 화염 확산에 맞는 실제 지형을 사건 활성 시 검사한다. 기존 시설·건축·출발 동선과 분리한다.
 
 ## 시공
@@ -22,3 +24,16 @@
 기획 표현. 불꽃 확산 지점 세 곳
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#이상-현상과-공세; docs/design/art-resource-classification/world.md#EVT-S04
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 화염 확산 원점 세 곳. Three SMALL SEPARATE temporary ember origin stones with clear gaps, each the shape of a tiny low campfire mark deliberately separated by broad fully dry unlit fireproof light gray walkable stone. Arrange triangularly at ground level with dry bypass visible leaving the scene. Orange sparks over each only, no fire elsewhere, no spreading blaze, no lava, no cliff, no water, no towering set.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter staged environmental view showing the relevant walkable paths, fixed props and event landmarks in the correct relation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

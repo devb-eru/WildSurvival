@@ -1,5 +1,7 @@
 # 채운항 사암 방파제와 접근 수역
 
+![채운항 사암 방파제와 접근 수역 콘셉트](../../../../assets/world/season1/elements/surface-r07-breakwater.webp)
+
 채운항 해안·G 시작 부두 [3666,920], 해수면 Y63
 
 ## 시공
@@ -23,3 +25,16 @@ G 기점 [3666,920] 주변 해안선에 낮은 사암 방파제와 Y63 수역을
 사암 방파제, 하역 처마, 지붕 순서가 낮은 물에서 보인다. 보트 폭 9와 진입 계단을 비우고 물과 하역선 연결 유지.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-fantasy-world-landscape.md § R07 채운항과 하구
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 채운항 사암 방파제와 접근 수역. Low pale sandstone harbor breakwater reaching into teal ocean, a wide unobstructed boat gap with lanterns, working quay and blue-pink roofs behind. Keep the object as described in scale, keep unrelated architecture small and background-only.
+Scene and material direction drawn from supplied reference 2: a pale stone eastern port, pastel colored sloped roofs, timber braces, salt-weathered cobbles and sea-green copper. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One three-quarter landscape view that explains terrain, level changes and approach. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

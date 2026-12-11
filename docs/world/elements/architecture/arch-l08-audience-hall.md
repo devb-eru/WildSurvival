@@ -1,5 +1,7 @@
 # 백환 성채 본관 접견실
 
+![백환 성채 본관 접견실 콘셉트](../../../../assets/world/season1/elements/arch-l08-audience-hall.webp)
+
 Y105 u=-12~15,v=-31~-14, 28×18.
 
 ## 시공
@@ -22,3 +24,16 @@ Y105 u=-12~15,v=-31~-14, 28×18. 중앙 u=0~4 폭 5를 연단 방향으로 비�
 낮은 장의자와 사암 기둥을 양옆으로 놓고 연단 조망과 남문 귀환을 확보한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#백환-성채, FantasyStructures.java#islandCitadel
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환 성채 본관 접견실. One pale citadel audience chamber cutaway, dark timber benches in three rows, birch floor and blue window light, broad center aisle flanked by soft sandstone columns.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

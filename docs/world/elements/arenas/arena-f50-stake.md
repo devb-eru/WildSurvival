@@ -1,5 +1,7 @@
 # Final 교정 말뚝과 잠김 표시
 
+![Final 교정 말뚝과 잠김 표시 콘셉트](../../../../assets/world/season1/elements/arena-f50-stake.webp)
+
 현재 전장에 허용된 바닥·공기 슬롯. 활성 전장 판정과 장치 소유권이 맞아야 설치.
 
 ## 시공
@@ -22,3 +24,16 @@ Final 활성 때만 세 기를 놓고 각 기의 잠김 상태를 따로 표시�
 FAC-R05 모델을 쓰며 F50 전용 설치 간격과 잠김 상태로 구분. 실제 R05 교정 개수에 다시 넣지 않는다.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#동적-전장; plugins/wsplugin/src/main/resources/content/ws-content-r2.1/final/day50-reconstruction-signal.json
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: Final 교정 말뚝과 잠김 표시. Final용 한 기의 짧은 자석석 말뚝, 반짝이는 석영 정렬 지면 띠와 잠긴 흰 막대. 실제 배치용 마인크래프트 콘셉트, 표기 문자 없이 한 장면.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One high three-quarter view of the environment footprint and open paths when a fight layout is requested; for a single installed component, isolate the component at game scale. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

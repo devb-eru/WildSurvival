@@ -1,5 +1,7 @@
 # 백환섬 부두 대기실
 
+![백환섬 부두 대기실 콘셉트](../../../../assets/world/season1/elements/arch-l08-pierhouse-room.webp)
+
 X3855~3865,Z407~412, 11×6. 안내 [3864,71,409].
 
 ## 시공
@@ -22,3 +24,16 @@ X3855~3865,Z407~412의 11×6. 동쪽 X3864~3865에 깊이 2 벤치와 빈 통, �
 동쪽 벤치와 빈 통, 서쪽 항로 안내. H 진입과 G 귀항 방향을 함께 열람한다.
 
 [제작 체크리스트](../README.md) · 근거 season1-fantasy-world-interiors.md#l08-백환섬-부두와-성채, FantasyStructures.java#islandPier
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 백환섬 부두 대기실. One small island ferry waiting room with pale sandstone, a dark bench and empty barrels on one wall, compact map board with no words, amber lamp and sea-blue light.
+Scene and material direction drawn from supplied reference 3: a white limestone ocean fortress, carved masonry terraces, amber light and clear blue deep-water accents. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One architectural three-quarter view, use a partial open wall only when an interior needs to be visible; retain the usable doorway and circulation. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>

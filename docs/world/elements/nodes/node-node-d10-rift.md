@@ -1,5 +1,7 @@
 # 짧은 균열 결정
 
+![짧은 균열 결정 콘셉트](../../../../assets/world/season1/elements/node-node-d10-rift.webp)
+
 Day 7~10. 열린 지상·동굴.
 
 ## 시공
@@ -22,3 +24,16 @@ Day 7~10. 열린 지상·동굴.
 `CRYING_OBSIDIAN` · 갑옷 거치대 표식, HAPPY_VILLAGER. 단서 울음 흑요석·자수정·표시. 대체 조건은 시설과 24블록 이상, 봉합점 3곳.
 
 [제작 체크리스트](../README.md) · 근거 docs/world/season1-field-layout.md#채집처; docs/design/art-resource-classification/world.md#NODE-D10-RIFT
+
+<details>
+<summary>ImageGen 프롬프트</summary>
+
+```text
+Use case: stylized-concept. Asset type: one original production concept for the custom block-built WildSurvival S1 world.
+Subject: 초반의 짧은 균열 결정. Small ground irregularity on a FLAT WALKABLE dry Minecraft field. One very narrow seam of almost-black crying obsidian, a handful of pale PURPLE amethyst clusters, and three low pale seal markers placed around it. Clearly magenta/lilac light ONLY, not teal or cyan. Just a narrow low break on ordinary ground, no bridges, castles, lava, water or cliffs.
+Scene and material direction drawn from supplied reference 5: a black pointed karst landscape, deep layered charcoal stone, rippled water and saturated warm-green grass. Borrow compatible material and lighting cues; keep the unique subject in the preceding sentence rather than recreating a reference scene.
+Framing: One isolated field point on the instructed terrain in a player-height low three-quarter view, the intended resource visually dominant. Use stepped cubical vanilla Minecraft-scale construction, consistent voxel textures and clearly readable paths and proportions.
+Output one scene and one concept, no panel grid, captions, writing, coordinates, UI, title, visible watermark, or repeated variants. Simple framing, readable at thumbnail size.
+```
+
+</details>
